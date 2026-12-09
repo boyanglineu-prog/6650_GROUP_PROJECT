@@ -90,6 +90,7 @@ public class JobWaiter {
     private final long waitMs;
     private final long pollMs;
     private final int maxWaiting;
+    private final boolean dbPoll; // false: the answer only comes in the agent's message, the job table is never read here
     private final Gson gson = new Gson();
     private final ConcurrentHashMap<String, Waiting> waiting = new ConcurrentHashMap<>();
 
@@ -114,9 +115,15 @@ public class JobWaiter {
     private volatile long notified;
     private volatile long earlyUsed;
     private volatile long timedOut;
+    private volatile long deadlineRescued; // answered by the one read of the job row at the deadline (no-poll mode)
     private volatile long pollErrors;
 
     public JobWaiter(JobStore store, long waitMs, long pollMs, int maxWaiting) {
+        this(store, waitMs, pollMs, maxWaiting, true);
+    }
+
+    public JobWaiter(JobStore store, long waitMs, long pollMs, int maxWaiting, boolean dbPoll) {
+        this.dbPoll = dbPoll;
         this.store = store;
         this.waitMs = waitMs;
         this.pollMs = pollMs;
@@ -140,8 +147,10 @@ public class JobWaiter {
         m.put("completed", completed);
         m.put("completedByNotification", notified);
         m.put("notificationBeforeRegister", earlyUsed);
-        m.put("pollMs", pollMs);
+        m.put("pollMs", dbPoll ? pollMs : 0);
+        m.put("dbPoll", dbPoll);
         m.put("timedOut", timedOut);
+        m.put("rescuedAtDeadline", deadlineRescued);
         m.put("pollErrors", pollErrors);
         return m;
     }
@@ -160,7 +169,7 @@ public class JobWaiter {
             public void onTimeout(AsyncEvent event) {
                 Waiting w = waiting.remove(jobId);
                 if (w != null) {
-                    timeoutResponse(w);
+                    expire(w);
                 }
             }
 
@@ -230,7 +239,7 @@ public class JobWaiter {
             if (waiting.isEmpty()) {
                 continue;
             }
-            try {
+            if (dbPoll) try {
                 List<String> ids = new ArrayList<>(waiting.keySet());
                 for (Map.Entry<String, Map<String, Object>> e : store.findFinished(ids).entrySet()) {
                     Waiting w = waiting.remove(e.getKey());
@@ -245,10 +254,32 @@ public class JobWaiter {
             long now = System.currentTimeMillis();
             for (Waiting w : new ArrayList<>(waiting.values())) {
                 if (now >= w.deadlineMs && waiting.remove(w.jobId) != null) {
-                    timeoutResponse(w);
+                    expire(w);
                 }
             }
         }
+    }
+
+    /**
+     * The deadline passed without the agent's message. In no-poll mode the job table has not been read so far, so read this
+     * one row now (the agent writes the row before it sends the message): if the answer is there, give it; else 504.
+     */
+    private void expire(Waiting w) {
+        if (!dbPoll) {
+            try {
+                Map<String, Object> row = store.get(w.jobId);
+                Object st = row == null ? null : row.get("status");
+                if ("done".equals(st) || "failed".equals(st)) {
+                    deadlineRescued++;
+                    completed++;
+                    respond(w, "done".equals(st) ? 200 : 502, gson.toJson(row));
+                    return;
+                }
+            } catch (SQLException e) {
+                pollErrors++; // database trouble: fall through to the 504
+            }
+        }
+        timeoutResponse(w);
     }
 
     private void timeoutResponse(Waiting w) {

@@ -9,7 +9,6 @@ import com.rabbitmq.client.BuiltinExchangeType;
 import com.rabbitmq.client.Channel;
 import com.rabbitmq.client.ShutdownSignalException;
 import model.ResponseMsg;
-import util.AgentAuth;
 import util.ChannelPool;
 import util.RequestStats;
 import util.RateLimiter;
@@ -332,9 +331,6 @@ public class SkierServlet extends HttpServlet {
     // 429 with Retry-After when this client used up its tokens. Behind the load balancer the client is the first
     // address of X-Forwarded-For, otherwise the connection's address.
     private boolean tooManyRequests(RateLimiter limiter, HttpServletRequest req, HttpServletResponse res) throws IOException {
-        if (AgentAuth.isAgent(req)) {
-            return false; // the concierge agent calls the stats endpoint as a tool; it proves itself with X-Agent-Key
-        }
         String client = req.getHeader("X-Forwarded-For");
         client = client == null || client.isEmpty() ? req.getRemoteAddr() : client.split(",")[0].trim();
         if (limiter.tryAcquire(client)) {

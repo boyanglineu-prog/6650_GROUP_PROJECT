@@ -47,7 +47,6 @@ Run JMeter from your **laptop** against the load balancer. Open the plan in the 
 | `concierge_ws.jmx` | Part B over the WebSocket (`/concierge-ws`): each user opens ONE WebSocket and keeps it; one sample per question, from sending it to the answer (`ask over WebSocket`), with a marker sample `degraded answer (marker)` for each fallback answer. **Written but not yet run: it needs the plugin below.** Same properties as the HTTP plan; `-Jthreads` is the number of connections; `-Jrecapshare` (default 0.1) is the share of recaps. |
 | `run_jmeter.sh` | One measured run: `bash run_jmeter.sh <stats\|concierge> <label> [-Jname=value ...]`. Saves `results/<label>_<time>/` with the raw samples, the HTML report, `summary.md` (steady state, ramp-up skipped), a copy of the plan and the exact command. |
 | `summarize_jtl.py` | The summary table of a `results.jtl`: samples, errors, req/s, mean, p50, p95, p99, max, response codes per label, and the share of degraded concierge answers. Run by `run_jmeter.sh`. |
-| `concierge.jmx` | Part B: `POST /concierge` in wait mode (90% questions, 10% recaps) with the same properties. The sample time is the end-to-end time of the whole job. A degraded answer is a 200 whose label gets ` [degraded]`; 503, 504 and 429 stay errors. |
 
 ## Properties (`-Jname=value`)
 
@@ -98,7 +97,7 @@ Start the sampler on the laptop before each JMeter run (its counters are cumulat
 
 ```
 python3 ../monitoring/concierge_sampler.py --out sampler_run1.csv --interval 1 --seconds 240 &
-bash run_jmeter.sh concierge run1_healthy -Jthreads=40 -Jrampup=30 -Jduration=180
+bash run_jmeter.sh concierge-ws run1_healthy -Jthreads=40 -Jrampup=30 -Jduration=180
 mv sampler_run1.csv results/run1_healthy_*/
 ```
 
@@ -110,7 +109,7 @@ mv sampler_run1.csv results/run1_healthy_*/
 
 Restart the agent (`sudo systemctl restart ski-agent`) between runs so each starts with a closed breaker. Per run, report p50/p95/p99 (JMeter report), queue depth over time and the degraded share (`sampler.csv`), and the cost per 1,000 requests (`cost_usd` at the end divided by `jobs_done` times 1,000). For the "after" comparison, repeat runs 2 and 3 with the protection switched off (for example `LLM_MAX_ATTEMPTS=1`, `BREAKER_FAILURE_RATIO=1.1`, `AGENT_SLA_MS=60000`) to show what the timeouts, the breaker and the fallback prevent.
 
-Before the runs: raise `CONCIERGE_RATE_PER_SEC` and `CONCIERGE_RATE_BURST` on the servers (the whole test comes from one address) and set the same `AGENT_KEY` on the servers and the agent. A JMeter test of 40 users needs about 40 jobs in flight: with 32 agent workers the surplus waits in the queue, which is what the queue-depth graph shows.
+Before the runs: raise `CONCIERGE_RATE_PER_SEC` and `CONCIERGE_RATE_BURST` on the servers (the whole test comes from one address). A JMeter test of 40 users needs about 40 jobs in flight: with 32 agent workers the surplus waits in the queue, which is what the queue-depth graph shows.
 
 **The notification switch (`CONCIERGE_NOTIFY`).** Run the same concierge plan with the servers set to `CONCIERGE_NOTIFY=off`, then `on` (edit `setenv.sh` on every ingest node, restart Tomcat, check `GET /ski-servlet/concierge/status` shows `"notify"`), then `off` and `on` again. Use the healthy model with little jitter (`MOCK_LLM_JITTER_MS=0`, `MOCK_LLM_TAIL_RATE=0`, for example `MOCK_LLM_BASE_LATENCY_MS=300`), otherwise the model's own variation hides the difference of about 75 to 120 ms. Compare the median and p95 in `summary.md`; with `on`, `completedByNotification` in `/concierge/status` should be close to the number of requests, and the polling queries on the job table drop.
 

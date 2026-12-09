@@ -1,6 +1,5 @@
 import com.google.gson.Gson;
 import model.ResponseMsg;
-import util.AgentAuth;
 import util.RateLimiter;
 import util.StatsDao;
 
@@ -17,7 +16,7 @@ import java.util.Map;
 /**
  * GET /resorts/{resortID}/leaderboard?day=D&top=N : the top skiers of a resort on a day, from PostgreSQL (the same
  * query and 1 s cache as in /metrics). The live leaderboard stays a WebSocket; this is the request-and-response form
- * that the concierge agent needs as a tool. The agent sends X-Agent-Key and is not rate limited.
+ * that the concierge agent needs as a tool.
  */
 public class ResortServlet extends HttpServlet {
     private final Gson gson = new Gson();
@@ -42,7 +41,7 @@ public class ResortServlet extends HttpServlet {
             send(res, 404, new ResponseMsg("GET /resorts/{resortID}/leaderboard"));
             return;
         }
-        if (!AgentAuth.isAgent(req) && !limiter.tryAcquire(client(req))) {
+        if (!limiter.tryAcquire(client(req))) {
             res.setHeader("Retry-After", "1");
             send(res, 429, new ResponseMsg("rate limit exceeded"));
             return;

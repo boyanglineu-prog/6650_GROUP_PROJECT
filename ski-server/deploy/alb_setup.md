@@ -65,7 +65,7 @@ SKI_WS_URL=ws://<alb-dns-name>/ski-servlet/leaderboard
 
 ## 7. Assignment 4 additions
 
-- **The agent node calls the load balancer** for its tool calls (`GET /skiers/{id}/stats`, `GET /resorts/{id}/leaderboard`): add an inbound rule `TCP 80` from the agent node's security group to `ski-alb-sg`. The agent sends `X-Agent-Key`, so those calls skip the servers' rate limiter.
-- **Held requests:** `POST /concierge` is held open by the server for up to `CONCIERGE_WAIT_MS` (15 s) while the agent works. That is far below the idle timeout of 120 s, so nothing has to change on the load balancer. Stickiness is not needed for the concierge: any server can answer `GET /concierge/{jobId}`, because the answer is in the database.
+- **The agent node calls the load balancer** for its tool calls (`GET /skiers/{id}/stats`, `GET /resorts/{id}/leaderboard`): add an inbound rule `TCP 80` from the agent node's security group to `ski-alb-sg`. Those calls are rate limited like any other client's.
+- **Held requests:** A question on `/concierge-ws` is held by the server for up to `CONCIERGE_WAIT_MS` (15 s) while the agent works; the WebSocket connection stays open, and the load balancer's idle timeout (120 s) is far above the 55 s ping. Nothing has to change on the load balancer. Stickiness is not needed for the concierge: any server can answer `GET /concierge/{jobId}`, because the answer is in the database.
 - **Recreating the load balancer** (it was deleted to stop the daily charge): create it with the settings above, register the same target group `ski-tg` (it can be kept while the load balancer is deleted), and note that the DNS name changes. Use the new name in the agent's `TOOLS_BASE` and as `-Jhost=` in the JMeter runs.
 - **Extra security-group rules for the new nodes:** agent → RabbitMQ 5672, PostgreSQL 5432, model node 9000; ingest nodes → PostgreSQL 5432 (they already read it); your IP → agent 8090.

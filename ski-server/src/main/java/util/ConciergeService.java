@@ -124,12 +124,14 @@ public class ConciergeService {
         } catch (IOException | TimeoutException e) {
             // borrowChannel() reconnects on a later question
         }
-        notifyOn = "on".equalsIgnoreCase(env("CONCIERGE_NOTIFY", "off"));
+        String notifyMode = env("CONCIERGE_NOTIFY", "off");
+        boolean only = "only".equalsIgnoreCase(notifyMode); // the answer comes in the agent's message; the job table is never read
+        notifyOn = only || "on".equalsIgnoreCase(notifyMode);
         // with notifications the poll is only a fallback, so it can be slow (fewer database queries)
-        long pollMs = notifyOn ? Long.parseLong(env("CONCIERGE_FALLBACK_POLL_MS", "1000"))
+        long pollMs = only ? 200 : notifyOn ? Long.parseLong(env("CONCIERGE_FALLBACK_POLL_MS", "1000"))
                 : Long.parseLong(env("CONCIERGE_POLL_MS", "150"));
         waiter = new JobWaiter(store, Long.parseLong(env("CONCIERGE_WAIT_MS", "15000")), pollMs,
-                Integer.parseInt(env("CONCIERGE_MAX_WAITING", "200")));
+                Integer.parseInt(env("CONCIERGE_MAX_WAITING", "200")), !only);
         if (notifyOn) {
             serverId = hostName() + "-" + Integer.toHexString(new java.util.Random().nextInt(0xFFFFFF));
             resultListener = new ResultListener(env("RABBITMQ_HOST", "localhost"), Integer.parseInt(env("RABBITMQ_PORT", "5672")),
@@ -226,7 +228,7 @@ public class ConciergeService {
             out.put("queueDepth", queueDepth());
             out.put("waiter", waiter.stats());
         }
-        out.put("notify", notifyOn ? "on" : "off");
+        out.put("notify", notifyOn ? (waiter.stats().get("dbPoll").equals(Boolean.FALSE) ? "only" : "on") : "off");
         if (resultListener != null) {
             Map<String, Object> l = new LinkedHashMap<>();
             l.put("serverId", serverId);

@@ -32,11 +32,9 @@ export DB_PASSWORD=<password>
 # export STATS_CACHE_MAX=20000   # entries per node; when full the cache is emptied (about 20,000 x a few KB)
 
 # ---------------------------------------------------------------------------------------------------------
-# Assignment 4, Part B: the concierge endpoint (POST /concierge, GET /concierge/{jobId}) and the leaderboard tool
+# Assignment 4, Part B: the concierge (questions over /concierge-ws; read-only GET /concierge/{jobId}) and the leaderboard tool
 # ---------------------------------------------------------------------------------------------------------
 # the servers only accept jobs, hold the waiting requests and read the results; the agent node protects the model call.
-# shared secret: the agent sends it as X-Agent-Key, and its tool calls skip the rate limiter. Same value as AGENT_KEY in ski-agent.env.
-# export AGENT_KEY=<long random string>
 # how long a waiting request is held before it answers 504 (with the job id). Keep it above the agent's AGENT_SLA_MS (12000) and below the
 # load balancer idle timeout (120 s in deploy/alb_setup.md; 60 s is the default).
 # export CONCIERGE_WAIT_MS=15000
@@ -46,6 +44,10 @@ export DB_PASSWORD=<password>
 #   off (default): the server finds the answer by polling the job table (CONCIERGE_POLL_MS).
 #   on: the server puts its id in the job message, listens on its own result queue, and answers the moment the agent's message
 #       arrives; the poll becomes a slow fallback (CONCIERGE_FALLBACK_POLL_MS). A lost message costs only that delay.
+#   only: like on, but the server NEVER reads the job table: the answer is the agent's message, the poll is off. If the message is
+#       lost (broker down, server restarted, message older than 30 s) the server reads that ONE job row when the wait runs out
+#       (CONCIERGE_WAIT_MS) and answers from it if the agent has finished; otherwise 504 with the job id, and GET /concierge/{jobId} later. The agent writes the row first, then sends the message,
+#       and the message carries the whole answer.
 # Set it the same on every ingest node, then restart Tomcat. GET /concierge/status shows "notify" and the counters.
 # export CONCIERGE_NOTIFY=off
 # export CONCIERGE_FALLBACK_POLL_MS=1000
@@ -61,5 +63,5 @@ export DB_PASSWORD=<password>
 # export CONCIERGE_RATE_PER_SEC=50 ; export CONCIERGE_RATE_BURST=100
 # own small pools, separate from the stats pool and from the swipe channels: a flood of concierge requests cannot starve them
 # export CONCIERGE_DB_POOL=3 ; export CONCIERGE_CHANNELS=10
-# GET /resorts/{id}/leaderboard (the agent is exempt through X-Agent-Key)
+# GET /resorts/{id}/leaderboard
 # export RESORT_RATE_PER_SEC=50 ; export RESORT_RATE_BURST=100

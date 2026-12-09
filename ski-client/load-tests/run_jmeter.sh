@@ -2,23 +2,22 @@
 # One measured JMeter run, saved in results/<label>_<time>/: the raw samples, the HTML report, a summary of the steady state
 # and a record of exactly what was run.
 #
-#   bash run_jmeter.sh <stats|concierge|concierge-ws> <label> [-Jname=value ...]
+#   bash run_jmeter.sh <stats|concierge-ws> <label> [-Jname=value ...]
 #
 # the address comes from ALB_DNS in nodes.env (next to this script); -Jhost=<dns> overrides it. Examples:
 #   bash run_jmeter.sh stats smoke -Jthreads=2 -Jrampup=1 -Jduration=10        # a short check first
 #   bash run_jmeter.sh stats A_baseline -Jthreads=50 -Jrampup=30 -Jduration=180
-#   bash run_jmeter.sh concierge run1_healthy -Jthreads=40 -Jduration=180
+#   bash run_jmeter.sh concierge-ws run1_healthy -Jthreads=40 -Jduration=180
 #
 # Use a new label for every run. The properties are in README.md. Run it on the laptop; never use the JMeter GUI for a measured run.
 
-PLAN_NAME="${1:?usage: bash run_jmeter.sh <stats|concierge|concierge-ws> <label> [-Jname=value ...]}"
-LABEL="${2:?usage: bash run_jmeter.sh <stats|concierge|concierge-ws> <label> [-Jname=value ...]}"
+PLAN_NAME="${1:?usage: bash run_jmeter.sh <stats|concierge-ws> <label> [-Jname=value ...]}"
+LABEL="${2:?usage: bash run_jmeter.sh <stats|concierge-ws> <label> [-Jname=value ...]}"
 shift 2
 case "$PLAN_NAME" in
   stats) PLAN=skier_stats.jmx ;;
-  concierge) PLAN=concierge.jmx ;;
   concierge-ws) PLAN=concierge_ws.jmx ;;   # needs the JMeter plugin "WebSocket Samplers" (see README.md)
-  *) echo "plan must be stats, concierge or concierge-ws"; exit 1 ;;
+  *) echo "plan must be stats or concierge-ws"; exit 1 ;;
 esac
 
 cd "$(dirname "$0")" || exit 1

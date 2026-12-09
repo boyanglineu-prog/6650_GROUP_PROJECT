@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Load driver for the concierge WebSocket (the WebSocket counterpart of the JMeter plan concierge.jmx).
+Load driver for the concierge WebSocket.
 
   python3 concierge_ws_load.py --connections 20 --inflight 2 --duration 60
   python3 concierge_ws_load.py --url ws://localhost:18080/ski-servlet/concierge-ws --connections 5 --duration 20 --out ws_run.csv
