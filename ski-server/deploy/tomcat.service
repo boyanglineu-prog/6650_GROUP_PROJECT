@@ -1,0 +1,21 @@
+[Unit]
+Description=Apache Tomcat 9
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# startup.sh starts Tomcat in the background and returns, so systemd must expect a forked process
+Type=forking
+User=root
+Environment=CATALINA_HOME=/opt/tomcat9
+# catalina.sh writes the process id here when this is set; systemd uses it to track Tomcat
+Environment=CATALINA_PID=/opt/tomcat9/temp/tomcat.pid
+# bin/setenv.sh (the RABBITMQ_* settings) is still read by catalina.sh, nothing to repeat here
+ExecStart=/opt/tomcat9/bin/startup.sh
+ExecStop=/opt/tomcat9/bin/shutdown.sh
+PIDFile=/opt/tomcat9/temp/tomcat.pid
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

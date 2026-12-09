@@ -1,0 +1,16 @@
+# Monitoring scripts
+
+These scripts collect, summarize and chart the node metrics for the load tests. They are started by the scripts in `../load-tests/`; you rarely run them by hand.
+
+| file | what it does | where it runs |
+|---|---|---|
+| `sampler.py` | Writes one CSV row every few seconds: CPU, steal and I/O wait %, memory, free disk, disk read and write MB/s. Options add Postgres numbers (connections, active queries, lock waiters, transactions/s, buffer hit ratio, rows written/s, deadlocks, checkpoints), the consumer's `/health` (queue depth, swipes/s, write buffer), and a Docker container's CPU and memory (the RabbitMQ broker). Standard library only. | **on each node** (database, consumer, RabbitMQ), because those numbers exist only there |
+| `loadlib.sh` | Shared helper functions for `run_load_test.sh` and `run_endurance.sh` (`source` it, do not run it): reads `nodes.env`, runs commands on a node over SSH, copies `sampler.py` to the nodes and starts it (`start_monitors`), checks that it started (`check_monitors`), stops it and collects the CSV files (`stop_monitors`), and resets the consumer (`reset_consumer`). | laptop |
+| `summarize_load.py` | `python3 summarize_load.py <result folder> [--drift]`: reads the client output and the node CSVs of one run and writes `summary.md` and `summary.json` (throughput, latency, queue depth, database and memory statistics). `--drift` compares the start and end of a long run. | laptop |
+| `make_charts.py` | `python3 make_charts.py`: reads the result folders in `../load-tests/results/` and writes the report's figures to `../load-tests/charts/`. | laptop |
+| `readload.py` | `python3 readload.py <base-url> <threads> <seconds>`: sends `GET /skiers/<random id>/stats` back to back on open connections and prints requests/s and p50, p95 and p99 latency. Used by the connection-pool experiment. | on a Tomcat node |
+| `concierge_sampler.py` | `python3 concierge_sampler.py --out run.csv` (the addresses come from `AGENT_IP` and `ALB_DNS` in `nodes.env`; `--agent http://<agent-ip>:8090` and `--server http://<ALB-DNS>/ski-servlet` override them): once per second the queue depth of `concierge.jobs`, the agent's jobs in flight, done and degraded counts, model timeouts and 429s, the circuit breaker state and the cost so far. Standard library only. | laptop, during a concierge run |
+| `alb.sh` | `source ../monitoring/alb.sh` (from a script in `load-tests/`): reads `nodes.env`, exports `ALB_DNS` and `SKI_HOST` (the address the Java load client uses), and stops the script with a message if no load balancer address is set. | laptop |
+| `nodes.env.example` | Template for `nodes.env`: the current public IPs of the consumer, database, RabbitMQ and agent nodes (they change after a stop and start) and `ALB_DNS`, the load balancer's DNS name, the one place on the laptop where it is set. Copy it to `../load-tests/nodes.env` and fill it in. | laptop |
+
+**Flow of one run:** `run_*.sh` starts `sampler.py` on the three nodes over SSH, runs the client, stops the samplers and copies their CSV files into `../load-tests/results/<run>/`. At the end the script runs `summarize_load.py` itself to write the run's summary. `make_charts.py` is run by hand afterwards to produce the figures.

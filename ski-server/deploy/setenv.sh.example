@@ -1,0 +1,65 @@
+#!/bin/bash
+# Copy to /opt/tomcat9/bin/setenv.sh on every ingest node and `chmod +x` it.
+# catalina.sh runs it at startup, so Tomcat (and the servlet) read these variables.
+
+# broker (use the broker's PRIVATE ip)
+export RABBITMQ_HOST=<BROKER_PRIVATE_IP>
+export RABBITMQ_USER=ski
+export RABBITMQ_PASSWORD=<password>
+# optional: channels in the publishing pool of this server (default 200)
+# export CHANNEL_POOL_SIZE=200
+
+# database, used only by the READ endpoints (GET /skiers/{id}/stats, GET /metrics); ingest never touches it
+export DB_URL=jdbc:postgresql://<DB_PRIVATE_IP>:5432/ski
+export DB_USER=ski
+export DB_PASSWORD=<password>
+# connection pool per node. Chosen by the pool experiment: 2/5/10 gave 1744/2365/2755 reads/s, but at 10 the consumer fell
+# 21 s behind (reads and writes share one small database). 5 per node + 3 in the consumer = 23 connections.
+# export DB_POOL_SIZE=5       # default 5
+
+# rate limits per client address (token bucket, per node); exceeding gives 429 + Retry-After
+# export STATS_RATE_PER_SEC=50 ; export STATS_RATE_BURST=100       # GET /skiers/{id}/stats
+# export METRICS_RATE_PER_SEC=2 ; export METRICS_RATE_BURST=5      # GET /metrics (about ten queries per call)
+
+# read-path circuit breaker (constants in util/StatsDao.java): opens after 5 failed connection attempts in a row,
+# stays open 5 s (503 + Retry-After: 5), then one trial; connection timeout 2 s.
+# result cache TTLs (util/StatsDao.java): leaderboard 1 s, active skiers 5 s.
+
+# Assignment 4 switch: cache of GET /skiers/{id}/stats (per node, keyed by skier id).
+#   0 (default) = off: every request reads PostgreSQL.   5000 = an answer is reused for 5 s (it may be up to 5 s old).
+# Set it the same on every ingest node, then restart Tomcat. The counters are in GET /metrics -> cache.skierStatsHits / Misses.
+# export STATS_CACHE_TTL_MS=0
+# export STATS_CACHE_MAX=20000   # entries per node; when full the cache is emptied (about 20,000 x a few KB)
+
+# ---------------------------------------------------------------------------------------------------------
+# Assignment 4, Part B: the concierge endpoint (POST /concierge, GET /concierge/{jobId}) and the leaderboard tool
+# ---------------------------------------------------------------------------------------------------------
+# the servers only accept jobs, hold the waiting requests and read the results; the agent node protects the model call.
+# shared secret: the agent sends it as X-Agent-Key, and its tool calls skip the rate limiter. Same value as AGENT_KEY in ski-agent.env.
+# export AGENT_KEY=<long random string>
+# how long a waiting request is held before it answers 504 (with the job id). Keep it above the agent's AGENT_SLA_MS (12000) and below the
+# load balancer idle timeout (120 s in deploy/alb_setup.md; 60 s is the default).
+# export CONCIERGE_WAIT_MS=15000
+# how often this server looks for finished jobs (one query for all its waiting requests)
+# export CONCIERGE_POLL_MS=150
+# Optimization switch: the agent sends the finished answer to the server that holds the request ("job done" notification).
+#   off (default): the server finds the answer by polling the job table (CONCIERGE_POLL_MS).
+#   on: the server puts its id in the job message, listens on its own result queue, and answers the moment the agent's message
+#       arrives; the poll becomes a slow fallback (CONCIERGE_FALLBACK_POLL_MS). A lost message costs only that delay.
+# Set it the same on every ingest node, then restart Tomcat. GET /concierge/status shows "notify" and the counters.
+# export CONCIERGE_NOTIFY=off
+# export CONCIERGE_FALLBACK_POLL_MS=1000
+# at most this many requests may wait at once on one server (HTTP requests and WebSocket questions together); more get 503 + Retry-After
+# export CONCIERGE_MAX_WAITING=200
+# the WebSocket front door ws://<host>/ski-servlet/concierge-ws: at most this many open questions per connection (more get an error 429),
+# and the server pings every connection this often, in seconds, so the load balancer's idle timeout does not close it (0 = no pings)
+# export CONCIERGE_WS_MAX_INFLIGHT=5
+# export CONCIERGE_WS_PING_SEC=55
+# a full job queue (messages in concierge.jobs) gets 503 + Retry-After
+# export CONCIERGE_QUEUE_MAX=2000
+# per client address and node: 429 above this (raise it for the load test, the whole test comes from one address)
+# export CONCIERGE_RATE_PER_SEC=50 ; export CONCIERGE_RATE_BURST=100
+# own small pools, separate from the stats pool and from the swipe channels: a flood of concierge requests cannot starve them
+# export CONCIERGE_DB_POOL=3 ; export CONCIERGE_CHANNELS=10
+# GET /resorts/{id}/leaderboard (the agent is exempt through X-Agent-Key)
+# export RESORT_RATE_PER_SEC=50 ; export RESORT_RATE_BURST=100

@@ -1,0 +1,582 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1796699664149,22,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,1,1,http://localhost:8766/x/skiers/45578/stats,22,0,7
+1796699664421,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,1,1,http://localhost:8766/x/skiers/41675/stats,13,0,0
+1796699664435,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,1,1,http://localhost:8766/x/skiers/88995/stats,13,0,0
+1796699664449,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,1,1,http://localhost:8766/x/skiers/96404/stats,13,0,0
+1796699664472,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,1,1,http://localhost:8766/x/skiers/72501/stats,13,0,0
+1796699664485,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,138,1,1,http://localhost:8766/x/skiers/3343/stats,14,0,1
+1796699664499,12,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,1,1,http://localhost:8766/x/skiers/46171/stats,12,0,0
+1796699664511,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,1,1,http://localhost:8766/x/skiers/92789/stats,13,0,0
+1796699664524,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,1,1,http://localhost:8766/x/skiers/13052/stats,14,0,1
+1796699664538,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,1,1,http://localhost:8766/x/skiers/39406/stats,13,0,0
+1796699664551,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,1,1,http://localhost:8766/x/skiers/15985/stats,13,0,1
+1796699664565,11,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,1,1,http://localhost:8766/x/skiers/82178/stats,11,0,0
+1796699664577,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,1,1,http://localhost:8766/x/skiers/88659/stats,13,0,0
+1796699664591,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,1,1,http://localhost:8766/x/skiers/84387/stats,13,0,0
+1796699664605,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/29388/stats,13,0,0
+1796699664618,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/20585/stats,14,0,1
+1796699664618,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/11104/stats,14,0,1
+1796699664633,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/47920/stats,13,0,0
+1796699664633,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/25396/stats,13,0,0
+1796699664647,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/82178/stats,13,0,0
+1796699664647,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,137,2,2,http://localhost:8766/x/skiers/419/stats,13,0,1
+1796699664660,12,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/58771/stats,11,0,1
+1796699664660,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/46512/stats,13,0,1
+1796699664674,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/60568/stats,13,0,1
+1796699664673,16,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,138,2,2,http://localhost:8766/x/skiers/6893/stats,16,0,0
+1796699664689,15,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/10989/stats,15,0,1
+1796699664690,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/66540/stats,14,0,0
+1796699664705,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/34076/stats,13,0,1
+1796699664705,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/39735/stats,15,0,1
+1796699664720,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/44039/stats,14,0,1
+1796699664721,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,137,2,2,http://localhost:8766/x/skiers/402/stats,13,0,1
+1796699664736,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/97481/stats,14,0,1
+1796699664736,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,138,2,2,http://localhost:8766/x/skiers/2583/stats,14,0,1
+1796699664753,12,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,138,2,2,http://localhost:8766/x/skiers/8782/stats,12,0,1
+1796699664752,15,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/18035/stats,15,0,1
+1796699664766,16,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/74736/stats,16,0,1
+1796699664768,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/76087/stats,14,0,1
+1796699664783,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/77910/stats,15,0,2
+1796699664784,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/98712/stats,14,0,1
+1796699664800,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/62296/stats,14,0,1
+1796699664800,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/47120/stats,15,0,1
+1796699664816,28,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/42289/stats,28,0,2
+1796699664816,28,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/62226/stats,28,0,2
+1796699664845,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/27981/stats,12,0,1
+1796699664845,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,138,2,2,http://localhost:8766/x/skiers/6636/stats,12,0,1
+1796699664859,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/27533/stats,14,0,0
+1796699664859,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/96404/stats,14,0,0
+1796699664875,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/90381/stats,14,0,1
+1796699664875,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/73040/stats,14,0,1
+1796699664891,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/67068/stats,13,0,1
+1796699664891,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/81373/stats,15,0,1
+1796699664907,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/71956/stats,13,0,1
+1796699664906,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/54442/stats,14,0,1
+1796699664922,16,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/47594/stats,15,0,2
+1796699664924,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/31660/stats,14,0,0
+1796699664940,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/13529/stats,14,0,0
+1796699664939,16,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/38132/stats,16,0,1
+1796699664956,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/98493/stats,14,0,1
+1796699664956,16,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/59500/stats,16,0,2
+1796699664972,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/56041/stats,15,0,1
+1796699664972,15,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/19289/stats,15,0,1
+1796699664988,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/19611/stats,14,0,1
+1796699664988,17,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/88382/stats,17,0,1
+1796699665005,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/45073/stats,13,0,1
+1796699665006,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/58233/stats,14,0,1
+1796699665024,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/11498/stats,14,0,0
+1796699665020,18,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/53884/stats,18,0,4
+1796699665040,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/91857/stats,13,0,1
+1796699665040,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/39748/stats,13,0,1
+1796699665055,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/67304/stats,13,0,0
+1796699665055,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,138,2,2,http://localhost:8766/x/skiers/3638/stats,15,0,0
+1796699665070,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/39443/stats,13,0,2
+1796699665072,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/15504/stats,14,0,0
+1796699665085,17,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,138,2,2,http://localhost:8766/x/skiers/6441/stats,17,0,1
+1796699665087,17,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/18416/stats,17,0,2
+1796699665105,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/25520/stats,13,0,1
+1796699665106,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/96183/stats,14,0,0
+1796699665119,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,138,2,2,http://localhost:8766/x/skiers/4641/stats,14,0,1
+1796699665121,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/38701/stats,14,0,1
+1796699665134,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/70619/stats,14,0,1
+1796699665136,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/72989/stats,15,0,1
+1796699665150,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/48304/stats,14,0,1
+1796699665152,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/65624/stats,13,0,1
+1796699665166,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/23187/stats,14,0,1
+1796699665166,16,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/71824/stats,15,0,1
+1796699665183,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/24815/stats,14,0,2
+1796699665183,17,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/62849/stats,17,0,2
+1796699665199,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/62643/stats,15,0,2
+1796699665202,12,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/58745/stats,12,0,1
+1796699665216,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/80065/stats,15,0,1
+1796699665216,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/54704/stats,15,0,1
+1796699665232,25,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,138,2,2,http://localhost:8766/x/skiers/9592/stats,25,0,2
+1796699665232,25,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/32903/stats,25,0,2
+1796699665260,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/84852/stats,14,0,0
+1796699665260,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,138,2,2,http://localhost:8766/x/skiers/7322/stats,14,0,0
+1796699665275,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/51535/stats,12,0,0
+1796699665275,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/74990/stats,12,0,0
+1796699665290,15,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/93537/stats,15,0,1
+1796699665290,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/46338/stats,15,0,1
+1796699665306,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/54300/stats,14,0,1
+1796699665306,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/56026/stats,14,0,1
+1796699665322,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/24325/stats,13,0,1
+1796699665322,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/96183/stats,14,0,1
+1796699665337,17,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,138,2,2,http://localhost:8766/x/skiers/2111/stats,17,0,1
+1796699665337,17,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/18416/stats,16,0,1
+1796699665356,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/49186/stats,14,0,1
+1796699665356,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/24245/stats,14,0,1
+1796699665373,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/93537/stats,13,0,1
+1796699665373,16,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/75799/stats,16,0,1
+1796699665387,15,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/75915/stats,14,0,1
+1796699665390,16,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/15985/stats,15,0,1
+1796699665404,17,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/95161/stats,17,0,2
+1796699665409,20,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,138,2,2,http://localhost:8766/x/skiers/3527/stats,20,0,3
+1796699665423,20,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/54322/stats,20,0,6
+1796699665431,16,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/13514/stats,16,0,1
+1796699665447,17,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/56206/stats,17,0,3
+1796699665450,17,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/17826/stats,16,0,2
+1796699665468,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/78977/stats,15,0,1
+1796699665466,16,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/76103/stats,16,0,1
+1796699665489,20,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/46145/stats,20,0,8
+1796699665497,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/78497/stats,14,0,1
+1796699665510,12,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/57300/stats,12,0,1
+1796699665511,12,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/21752/stats,12,0,0
+1796699665523,12,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/10534/stats,12,0,0
+1796699665522,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/30219/stats,14,0,1
+1796699665538,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,138,2,2,http://localhost:8766/x/skiers/6256/stats,14,0,1
+1796699665536,16,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/13059/stats,16,0,2
+1796699665555,16,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/23754/stats,16,0,1
+1796699665555,17,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/95852/stats,16,0,1
+1796699665574,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/90381/stats,15,0,2
+1796699665574,17,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/93677/stats,17,0,2
+1796699665592,18,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/43039/stats,18,0,2
+1796699665593,17,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/16935/stats,16,0,1
+1796699665617,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/22262/stats,15,0,1
+1796699665617,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/79800/stats,15,0,1
+1796699665634,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/90381/stats,15,0,1
+1796699665634,15,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/39406/stats,15,0,1
+1796699665652,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/91534/stats,13,0,1
+1796699665652,15,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/53229/stats,15,0,1
+1796699665668,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/79909/stats,15,0,1
+1796699665669,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/66573/stats,14,0,0
+1796699665685,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/62999/stats,13,0,1
+1796699665685,15,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/45578/stats,15,0,1
+1796699665699,12,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/33836/stats,12,0,0
+1796699665701,12,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,138,2,2,http://localhost:8766/x/skiers/2725/stats,12,0,0
+1796699665711,11,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,138,2,2,http://localhost:8766/x/skiers/2081/stats,11,0,1
+1796699665713,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/26092/stats,13,0,0
+1796699665722,11,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/41135/stats,11,0,1
+1796699665727,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/80526/stats,13,0,0
+1796699665734,12,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/34451/stats,12,0,1
+1796699665741,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/37671/stats,13,0,0
+1796699665747,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/86384/stats,12,0,0
+1796699665755,15,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/28080/stats,15,0,1
+1796699665761,11,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/18881/stats,11,0,0
+1796699665773,11,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/89999/stats,11,0,0
+1796699665771,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/78431/stats,13,0,1
+1796699665785,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/60293/stats,15,0,1
+1796699665785,15,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/43683/stats,15,0,1
+1796699665801,48,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/34352/stats,48,0,2
+1796699665801,46,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/21599/stats,18,0,1
+1796699665856,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/13514/stats,15,0,1
+1796699665855,16,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/21845/stats,16,0,2
+1796699665872,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/69467/stats,14,0,1
+1796699665872,17,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/24863/stats,16,0,1
+1796699665886,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/51441/stats,13,0,1
+1796699665889,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/51461/stats,13,0,0
+1796699665899,11,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/53229/stats,11,0,1
+1796699665903,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/21554/stats,13,0,0
+1796699665911,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/67484/stats,13,0,0
+1796699665916,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/12061/stats,13,0,0
+1796699665924,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/67198/stats,13,0,1
+1796699665930,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/40341/stats,13,0,0
+1796699665938,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/90128/stats,13,0,0
+1796699665943,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/86688/stats,14,0,1
+1796699665952,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/56918/stats,13,0,0
+1796699665958,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/19981/stats,14,0,0
+1796699665966,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/69397/stats,12,0,0
+1796699665975,12,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/23187/stats,12,0,0
+1796699665979,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/23537/stats,14,0,1
+1796699665988,12,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/95068/stats,12,0,0
+1796699665994,15,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/71937/stats,15,0,0
+1796699666001,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/33335/stats,13,0,1
+1796699666010,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/57285/stats,14,0,1
+1796699666015,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/69397/stats,13,0,0
+1796699666025,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/75504/stats,14,0,0
+1796699666031,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/19427/stats,12,0,1
+1796699666040,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/44039/stats,13,0,0
+1796699666045,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/53610/stats,15,0,2
+1796699666055,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,138,2,2,http://localhost:8766/x/skiers/3391/stats,14,0,0
+1796699666061,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/27761/stats,14,0,1
+1796699666070,19,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/97846/stats,19,0,1
+1796699666076,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/79909/stats,13,0,1
+1796699666090,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/39735/stats,15,0,2
+1796699666090,17,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/40520/stats,17,0,2
+1796699666110,19,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/69397/stats,19,0,4
+1796699666114,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/90493/stats,15,0,2
+1796699666130,12,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/19706/stats,12,0,1
+1796699666130,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/80526/stats,14,0,1
+1796699666144,12,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/78496/stats,12,0,0
+1796699666145,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/72033/stats,13,0,1
+1796699666157,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/15344/stats,14,0,1
+1796699666159,12,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/79489/stats,12,0,0
+1796699666171,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/52407/stats,14,0,1
+1796699666171,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/86384/stats,14,0,1
+1796699666185,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,138,2,2,http://localhost:8766/x/skiers/7197/stats,13,0,0
+1796699666185,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/41054/stats,13,0,0
+1796699666200,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/72899/stats,12,0,0
+1796699666200,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/57300/stats,12,0,0
+1796699666213,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/40926/stats,14,0,1
+1796699666213,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,138,2,2,http://localhost:8766/x/skiers/2120/stats,14,0,1
+1796699666228,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,138,2,2,http://localhost:8766/x/skiers/6256/stats,13,0,0
+1796699666228,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/47594/stats,13,0,0
+1796699666243,12,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/80065/stats,12,0,0
+1796699666243,12,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/75219/stats,11,0,0
+1796699666256,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/82641/stats,14,0,0
+1796699666256,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/61641/stats,15,0,0
+1796699666272,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/81141/stats,13,0,0
+1796699666272,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,138,2,2,http://localhost:8766/x/skiers/1247/stats,13,0,0
+1796699666286,12,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/38832/stats,12,0,1
+1796699666286,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/23217/stats,14,0,1
+1796699666299,11,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/76746/stats,11,0,0
+1796699666300,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/62752/stats,13,0,0
+1796699666311,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/60368/stats,13,0,0
+1796699666313,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/49889/stats,13,0,0
+1796699666325,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/64354/stats,13,0,0
+1796699666326,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/14675/stats,13,0,1
+1796699666339,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,138,2,2,http://localhost:8766/x/skiers/9390/stats,13,0,0
+1796699666340,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/91939/stats,13,0,0
+1796699666352,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/95790/stats,14,0,1
+1796699666353,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/11010/stats,13,0,0
+1796699666366,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/45578/stats,12,0,1
+1796699666366,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/16967/stats,14,0,1
+1796699666380,12,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,138,2,2,http://localhost:8766/x/skiers/6256/stats,12,0,0
+1796699666379,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/80885/stats,13,0,0
+1796699666393,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/80526/stats,13,0,0
+1796699666393,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,138,2,2,http://localhost:8766/x/skiers/3505/stats,13,0,0
+1796699666407,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/97200/stats,13,0,0
+1796699666407,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/38832/stats,13,0,0
+1796699666420,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/83413/stats,14,0,1
+1796699666420,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/71880/stats,14,0,1
+1796699666434,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/46171/stats,13,0,0
+1796699666434,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/57023/stats,13,0,0
+1796699666448,12,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/62296/stats,12,0,1
+1796699666448,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/12061/stats,13,0,1
+1796699666462,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/83502/stats,13,0,0
+1796699666461,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/65053/stats,14,0,1
+1796699666476,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/45073/stats,13,0,2
+1796699666476,15,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/33836/stats,15,0,1
+1796699666491,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/79836/stats,13,0,1
+1796699666490,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/13618/stats,14,0,1
+1796699666505,17,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/59500/stats,17,0,2
+1796699666506,16,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/13911/stats,16,0,0
+1796699666523,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/34195/stats,13,0,1
+1796699666523,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/51441/stats,14,0,1
+1796699666537,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/23187/stats,12,0,0
+1796699666537,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/95871/stats,13,0,0
+1796699666553,16,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/58635/stats,16,0,2
+1796699666554,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/71937/stats,15,0,2
+1796699666570,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/85771/stats,12,0,0
+1796699666570,19,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/28806/stats,19,0,0
+1796699666588,18,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/91267/stats,17,0,1
+1796699666591,15,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/23261/stats,15,0,1
+1796699666606,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/22009/stats,14,0,1
+1796699666606,15,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/70469/stats,15,0,1
+1796699666621,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/62999/stats,13,0,1
+1796699666621,12,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/54094/stats,12,0,1
+1796699666635,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/80526/stats,13,0,0
+1796699666635,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/60568/stats,13,0,1
+1796699666649,12,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/38080/stats,11,0,0
+1796699666649,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/31509/stats,13,0,0
+1796699666662,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/60508/stats,13,0,0
+1796699666662,15,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/51793/stats,15,0,1
+1796699666676,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/19289/stats,14,0,0
+1796699666678,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,138,2,2,http://localhost:8766/x/skiers/8709/stats,13,0,0
+1796699666692,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/69397/stats,13,0,1
+1796699666692,17,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/67260/stats,16,0,1
+1796699666707,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/15080/stats,15,0,1
+1796699666710,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/56576/stats,14,0,0
+1796699666722,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/12030/stats,14,0,1
+1796699666724,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/10219/stats,13,0,0
+1796699666738,12,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/31440/stats,12,0,0
+1796699666737,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/54637/stats,13,0,0
+1796699666751,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,138,2,2,http://localhost:8766/x/skiers/3942/stats,14,0,0
+1796699666751,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/78496/stats,14,0,0
+1796699666766,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/36745/stats,13,0,0
+1796699666766,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/69999/stats,13,0,0
+1796699666780,12,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/78497/stats,12,0,1
+1796699666780,12,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/79521/stats,12,0,1
+1796699666793,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/78969/stats,14,0,1
+1796699666793,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/77910/stats,14,0,1
+1796699666808,19,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/57300/stats,19,0,1
+1796699666808,20,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/77910/stats,20,0,1
+1796699666829,12,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,138,2,2,http://localhost:8766/x/skiers/3343/stats,12,0,0
+1796699666828,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/41937/stats,13,0,1
+1796699666843,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/49917/stats,15,0,1
+1796699666843,16,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/58170/stats,16,0,1
+1796699666861,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,138,2,2,http://localhost:8766/x/skiers/2725/stats,13,0,1
+1796699666861,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/45164/stats,13,0,1
+1796699666875,15,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/75504/stats,15,0,1
+1796699666875,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/70619/stats,14,0,1
+1796699666893,19,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/95369/stats,19,0,2
+1796699666893,19,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/51234/stats,19,0,5
+1796699666913,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,138,2,2,http://localhost:8766/x/skiers/7529/stats,14,0,1
+1796699666913,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/50670/stats,14,0,1
+1796699666928,12,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/79278/stats,12,0,1
+1796699666928,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/30994/stats,15,0,1
+1796699666942,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/83413/stats,13,0,1
+1796699666943,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/15524/stats,13,0,1
+1796699666957,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/76087/stats,15,0,1
+1796699666957,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/11104/stats,15,0,1
+1796699666973,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/53099/stats,14,0,1
+1796699666973,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,138,2,2,http://localhost:8766/x/skiers/4641/stats,15,0,1
+1796699666989,12,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/42289/stats,12,0,1
+1796699666989,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/41675/stats,15,0,1
+1796699667002,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/68849/stats,15,0,1
+1796699667006,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/47920/stats,13,0,1
+1796699667018,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/78437/stats,13,0,1
+1796699667021,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/53884/stats,14,0,1
+1796699667033,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/77213/stats,13,0,0
+1796699667036,15,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/95369/stats,14,0,1
+1796699667047,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/53519/stats,13,0,0
+1796699667051,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/15037/stats,14,0,1
+1796699667061,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/79569/stats,14,0,1
+1796699667066,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/20315/stats,13,0,0
+1796699667077,18,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/90381/stats,18,0,1
+1796699667084,15,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/65708/stats,15,0,1
+1796699667097,16,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/96183/stats,15,0,1
+1796699667100,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/39374/stats,14,0,1
+1796699667114,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/38832/stats,12,0,0
+1796699667115,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/56576/stats,13,0,1
+1796699667128,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/90381/stats,12,0,0
+1796699667129,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,138,2,2,http://localhost:8766/x/skiers/5594/stats,14,0,0
+1796699667144,12,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,138,2,2,http://localhost:8766/x/skiers/6256/stats,12,0,1
+1796699667142,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/30547/stats,14,0,2
+1796699667158,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/91857/stats,14,0,1
+1796699667158,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,137,2,2,http://localhost:8766/x/skiers/476/stats,14,0,1
+1796699667174,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/95790/stats,14,0,1
+1796699667174,17,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/43039/stats,17,0,1
+1796699667190,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/86757/stats,14,0,1
+1796699667192,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/75219/stats,14,0,1
+1796699667207,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/59044/stats,13,0,0
+1796699667206,16,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/78833/stats,16,0,1
+1796699667223,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/66573/stats,15,0,1
+1796699667223,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/84619/stats,15,0,1
+1796699667240,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,138,2,2,http://localhost:8766/x/skiers/3562/stats,15,0,1
+1796699667240,18,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/56041/stats,18,0,1
+1796699667256,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/24863/stats,14,0,2
+1796699667261,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/46263/stats,14,0,1
+1796699667272,21,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/80769/stats,21,0,1
+1796699667276,17,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/45435/stats,17,0,0
+1796699667294,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/43929/stats,15,0,1
+1796699667294,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/36745/stats,15,0,1
+1796699667311,12,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/14255/stats,12,0,1
+1796699667311,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/24490/stats,14,0,1
+1796699667325,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/24798/stats,14,0,1
+1796699667326,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/50450/stats,13,0,0
+1796699667340,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/50129/stats,15,0,1
+1796699667340,15,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/95852/stats,15,0,1
+1796699667357,15,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/10989/stats,15,0,1
+1796699667357,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/60906/stats,15,0,1
+1796699667374,17,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/12555/stats,15,0,1
+1796699667374,31,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,138,2,2,http://localhost:8766/x/skiers/2989/stats,31,0,1
+1796699667405,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/96608/stats,12,0,0
+1796699667406,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/94510/stats,14,0,0
+1796699667420,12,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/43928/stats,12,0,0
+1796699667418,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/75380/stats,14,0,1
+1796699667433,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/82767/stats,13,0,1
+1796699667433,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/64706/stats,13,0,1
+1796699667447,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/30518/stats,14,0,1
+1796699667447,16,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/87844/stats,16,0,1
+1796699667463,20,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/27533/stats,20,0,1
+1796699667464,19,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/70619/stats,19,0,1
+1796699667485,12,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/21664/stats,12,0,1
+1796699667485,12,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/45504/stats,12,0,1
+1796699667498,15,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/23537/stats,15,0,1
+1796699667498,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/76103/stats,15,0,1
+1796699667514,11,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/54442/stats,11,0,0
+1796699667514,12,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/31272/stats,12,0,0
+1796699667526,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/36682/stats,13,0,0
+1796699667526,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/56405/stats,14,0,1
+1796699667540,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/71458/stats,13,0,0
+1796699667540,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,138,2,2,http://localhost:8766/x/skiers/5085/stats,13,0,0
+1796699667554,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/27256/stats,13,0,1
+1796699667554,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/14859/stats,13,0,0
+1796699667568,11,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/83833/stats,11,0,0
+1796699667568,11,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/98879/stats,11,0,0
+1796699667580,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,138,2,2,http://localhost:8766/x/skiers/9390/stats,13,0,1
+1796699667580,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/91939/stats,13,0,1
+1796699667594,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/41790/stats,14,0,1
+1796699667594,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/17826/stats,14,0,1
+1796699667609,21,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/86001/stats,21,0,2
+1796699667609,21,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/82880/stats,21,0,3
+1796699667632,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/38080/stats,14,0,1
+1796699667632,18,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/30749/stats,18,0,1
+1796699667651,15,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/37476/stats,15,0,2
+1796699667651,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/78496/stats,15,0,2
+1796699667667,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/79767/stats,14,0,1
+1796699667667,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/27690/stats,14,0,1
+1796699667682,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/90007/stats,14,0,1
+1796699667682,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/79800/stats,14,0,1
+1796699667697,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/80885/stats,13,0,0
+1796699667697,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/55663/stats,14,0,0
+1796699667711,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/64857/stats,13,0,1
+1796699667711,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,138,2,2,http://localhost:8766/x/skiers/1034/stats,13,0,1
+1796699667725,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/10138/stats,13,0,0
+1796699667725,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/33280/stats,13,0,0
+1796699667739,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/27690/stats,13,0,0
+1796699667739,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/50670/stats,13,0,0
+1796699667752,12,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/83833/stats,12,0,1
+1796699667753,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,138,2,2,http://localhost:8766/x/skiers/9412/stats,13,0,0
+1796699667766,12,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/23217/stats,12,0,1
+1796699667765,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/82178/stats,13,0,0
+1796699667779,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/19469/stats,14,0,1
+1796699667779,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/67484/stats,14,0,1
+1796699667793,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/69167/stats,14,0,1
+1796699667794,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/19344/stats,13,0,0
+1796699667807,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/18560/stats,14,0,0
+1796699667807,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/15196/stats,14,0,0
+1796699667821,15,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/88253/stats,15,0,1
+1796699667821,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/43929/stats,15,0,1
+1796699667837,26,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/91283/stats,26,0,1
+1796699667837,26,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/30547/stats,26,0,1
+1796699667864,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/77530/stats,14,0,0
+1796699667864,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,138,2,2,http://localhost:8766/x/skiers/3527/stats,14,0,0
+1796699667879,17,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/76062/stats,17,0,1
+1796699667879,17,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/38132/stats,17,0,1
+1796699667898,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/47594/stats,15,0,2
+1796699667898,20,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/34160/stats,20,0,2
+1796699667915,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/54637/stats,13,0,2
+1796699667919,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/38844/stats,13,0,0
+1796699667929,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/86001/stats,15,0,1
+1796699667933,16,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/49045/stats,15,0,1
+1796699667945,16,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/53519/stats,16,0,1
+1796699667949,12,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/31649/stats,12,0,1
+1796699667962,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/23217/stats,14,0,1
+1796699667961,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/24325/stats,15,0,1
+1796699667976,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/75872/stats,14,0,1
+1796699667976,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/10219/stats,14,0,1
+1796699667990,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/49635/stats,13,0,1
+1796699667990,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/60906/stats,13,0,0
+1796699668004,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/73096/stats,15,0,0
+1796699668004,15,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/60811/stats,15,0,0
+1796699668020,12,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/27789/stats,12,0,0
+1796699668020,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/98749/stats,14,0,0
+1796699668033,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/71880/stats,15,0,0
+1796699668035,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/17816/stats,13,0,1
+1796699668049,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/96263/stats,14,0,1
+1796699668049,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,138,2,2,http://localhost:8766/x/skiers/4209/stats,15,0,1
+1796699668065,12,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/10089/stats,12,0,1
+1796699668065,16,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/39735/stats,15,0,1
+1796699668079,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/84255/stats,14,0,1
+1796699668081,17,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,138,2,2,http://localhost:8766/x/skiers/2111/stats,16,0,1
+1796699668097,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/87235/stats,14,0,1
+1796699668099,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/18035/stats,14,0,0
+1796699668114,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/19302/stats,13,0,1
+1796699668112,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/86483/stats,15,0,1
+1796699668128,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/45578/stats,14,0,1
+1796699668128,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/36212/stats,14,0,0
+1796699668143,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/21554/stats,14,0,1
+1796699668143,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,138,2,2,http://localhost:8766/x/skiers/1230/stats,14,0,1
+1796699668158,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/56035/stats,13,0,1
+1796699668158,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/65311/stats,13,0,1
+1796699668173,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,138,2,2,http://localhost:8766/x/skiers/7986/stats,13,0,1
+1796699668173,16,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/60671/stats,15,0,1
+1796699668189,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,137,2,2,http://localhost:8766/x/skiers/419/stats,13,0,1
+1796699668188,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/58287/stats,13,0,1
+1796699668205,27,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/69167/stats,26,0,1
+1796699668205,27,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/96737/stats,27,0,1
+1796699668233,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/14866/stats,13,0,1
+1796699668233,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/99421/stats,14,0,1
+1796699668246,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/51535/stats,14,0,1
+1796699668248,12,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,138,2,2,http://localhost:8766/x/skiers/5594/stats,12,0,0
+1796699668260,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/86271/stats,13,0,0
+1796699668260,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/53910/stats,13,0,0
+1796699668274,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,137,2,2,http://localhost:8766/x/skiers/402/stats,14,0,1
+1796699668274,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/84387/stats,14,0,1
+1796699668289,17,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,138,2,2,http://localhost:8766/x/skiers/5164/stats,17,0,2
+1796699668289,16,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/36470/stats,16,0,1
+1796699668307,21,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/76963/stats,20,0,2
+1796699668307,19,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,138,2,2,http://localhost:8766/x/skiers/2750/stats,18,0,2
+1796699668329,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/53519/stats,14,0,1
+1796699668329,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/72501/stats,15,0,1
+1796699668345,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/15985/stats,14,0,0
+1796699668345,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/30685/stats,14,0,0
+1796699668360,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/24275/stats,13,0,1
+1796699668360,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/50634/stats,14,0,1
+1796699668374,16,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/74736/stats,16,0,1
+1796699668374,18,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,137,2,2,http://localhost:8766/x/skiers/402/stats,18,0,1
+1796699668414,17,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,138,2,2,http://localhost:8766/x/skiers/3908/stats,16,0,2
+1796699668415,16,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/50670/stats,16,0,1
+1796699668432,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/36969/stats,14,0,0
+1796699668432,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/58233/stats,14,0,0
+1796699668447,12,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/34076/stats,12,0,0
+1796699668447,12,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/77896/stats,12,0,1
+1796699668461,11,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/69738/stats,11,0,0
+1796699668460,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/96183/stats,13,0,1
+1796699668473,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,138,2,2,http://localhost:8766/x/skiers/9390/stats,13,0,0
+1796699668473,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/14696/stats,14,0,1
+1796699668487,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/88322/stats,13,0,0
+1796699668487,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/85435/stats,13,0,0
+1796699668500,12,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/34208/stats,12,0,1
+1796699668500,12,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/30547/stats,12,0,1
+1796699668512,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/21554/stats,14,0,1
+1796699668513,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/78431/stats,13,0,0
+1796699668526,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/58213/stats,13,0,0
+1796699668526,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,138,2,2,http://localhost:8766/x/skiers/3587/stats,13,0,0
+1796699668539,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/12712/stats,13,0,0
+1796699668539,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,138,2,2,http://localhost:8766/x/skiers/2583/stats,13,0,0
+1796699668553,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/27592/stats,13,0,0
+1796699668553,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/79767/stats,13,0,0
+1796699668566,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/23754/stats,13,0,0
+1796699668566,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,138,2,2,http://localhost:8766/x/skiers/1332/stats,13,0,0
+1796699668579,11,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/11010/stats,11,0,1
+1796699668579,12,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,138,2,2,http://localhost:8766/x/skiers/4991/stats,11,0,1
+1796699668591,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/74014/stats,13,0,0
+1796699668591,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/47469/stats,13,0,0
+1796699668604,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/79909/stats,14,0,1
+1796699668604,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/66540/stats,14,0,1
+1796699668618,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/53910/stats,14,0,1
+1796699668618,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/82641/stats,14,0,1
+1796699668632,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,138,2,2,http://localhost:8766/x/skiers/5594/stats,13,0,0
+1796699668632,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/97532/stats,13,0,0
+1796699668645,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/62296/stats,13,0,1
+1796699668645,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/30836/stats,14,0,1
+1796699668659,12,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/86001/stats,12,0,0
+1796699668659,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/53910/stats,13,0,0
+1796699668671,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/42289/stats,14,0,1
+1796699668672,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/75380/stats,13,0,0
+1796699668685,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/12336/stats,13,0,0
+1796699668685,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/51793/stats,13,0,0
+1796699668699,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/15037/stats,13,0,0
+1796699668699,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,138,2,2,http://localhost:8766/x/skiers/7580/stats,13,0,0
+1796699668712,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/28712/stats,14,0,1
+1796699668712,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,138,2,2,http://localhost:8766/x/skiers/8782/stats,14,0,1
+1796699668726,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/93537/stats,14,0,1
+1796699668726,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,138,2,2,http://localhost:8766/x/skiers/8731/stats,14,0,1
+1796699668740,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/50206/stats,14,0,1
+1796699668740,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/26567/stats,14,0,1
+1796699668754,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,138,2,2,http://localhost:8766/x/skiers/4288/stats,13,0,0
+1796699668754,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/51234/stats,13,0,0
+1796699668767,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/80885/stats,14,0,1
+1796699668767,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/51981/stats,14,0,1
+1796699668781,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/88659/stats,13,0,1
+1796699668781,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/61641/stats,13,0,1
+1796699668794,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/58500/stats,14,0,1
+1796699668794,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/59044/stats,14,0,1
+1796699668808,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/66573/stats,13,0,0
+1796699668808,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/54442/stats,13,0,0
+1796699668822,13,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/58044/stats,12,0,0
+1796699668822,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/38080/stats,15,0,0
+1796699668835,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/60811/stats,14,0,1
+1796699668838,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/51793/stats,13,0,1
+1796699668850,15,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/81859/stats,15,0,1
+1796699668852,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/38155/stats,14,0,0
+1796699668866,15,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/38844/stats,15,0,1
+1796699668866,15,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/46263/stats,15,0,1
+1796699668882,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/93224/stats,13,0,1
+1796699668882,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/53519/stats,14,0,1
+1796699668896,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/60671/stats,14,0,2
+1796699668897,16,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/78497/stats,16,0,1
+1796699668912,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/10219/stats,14,0,1
+1796699668913,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,137,2,2,http://localhost:8766/x/skiers/419/stats,14,0,1
+1796699668927,56,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/22098/stats,56,0,25
+1796699668953,40,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,138,2,2,http://localhost:8766/x/skiers/7266/stats,40,0,12
+1796699668986,15,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/90596/stats,15,0,2
+1796699668994,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/73362/stats,13,0,1
+1796699669002,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/50634/stats,13,0,0
+1796699669007,13,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/45250/stats,13,0,1
+1796699669016,12,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/77910/stats,12,0,0
+1796699669020,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/59500/stats,14,0,1
+1796699669029,12,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/21554/stats,12,0,1
+1796699669042,17,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/35739/stats,17,0,1
+1796699669035,24,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/60568/stats,24,0,1
+1796699669061,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/70469/stats,14,0,0
+1796699669061,14,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/75321/stats,14,0,0
+1796699669076,12,GET /skiers/{id}/stats,404,Not Found,Readers 1-1,text,true,,164,139,2,2,http://localhost:8766/x/skiers/57267/stats,12,0,1
+1796699669076,14,GET /skiers/{id}/stats,404,Not Found,Readers 1-2,text,true,,164,139,2,2,http://localhost:8766/x/skiers/86757/stats,14,0,1
+1796699669089,13,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/15985/stats,13,0,1
+1796699669091,14,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/64857/stats,14,0,1
+1796699669103,15,GET /skiers/{id}/stats,200,OK,Readers 1-1,text,true,,157,139,2,2,http://localhost:8766/x/skiers/48228/stats,15,0,1
+1796699669106,17,GET /skiers/{id}/stats,200,OK,Readers 1-2,text,true,,157,139,2,2,http://localhost:8766/x/skiers/56035/stats,17,0,0
