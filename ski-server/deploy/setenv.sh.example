@@ -25,6 +25,16 @@ export DB_PASSWORD=<password>
 # stays open 5 s (503 + Retry-After: 5), then one trial; connection timeout 2 s.
 # result cache TTLs (util/StatsDao.java): leaderboard 1 s, active skiers 5 s.
 
+# Shared result cache in Redis (the ski-redis node), use its PRIVATE ip. Set the same on every ingest node.
+#   With REDIS_HOST set, the three caches (stats, leaderboard 1 s, active skiers 5 s) live in Redis: one shared copy for all nodes, and a
+#   Tomcat restart does not empty it. Without it each node keeps its own in-memory copy (the old behavior).
+#   Redis is only a cache: if it is down or slow (200 ms timeout, breaker after 3 failures) the server reads PostgreSQL as before.
+#   GET /metrics -> cache shows "backend", "redisBreaker", "redisErrors" and "redisSkipped".
+export REDIS_HOST=<REDIS_PRIVATE_IP>
+export REDIS_PASSWORD=<password>
+# export REDIS_PORT=6379
+# export REDIS_POOL_SIZE=16     # connections to Redis per node
+
 # Switch: cache of GET /skiers/{id}/stats (per node, keyed by skier id).
 #   0 (default) = off: every request reads PostgreSQL.   5000 = an answer is reused for 5 s (it may be up to 5 s old).
 # Set it the same on every ingest node, then restart Tomcat. The counters are in GET /metrics -> cache.skierStatsHits / Misses.

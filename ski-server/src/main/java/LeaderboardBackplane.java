@@ -1,3 +1,4 @@
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.rabbitmq.client.BuiltinExchangeType;
 import com.rabbitmq.client.Channel;
@@ -93,7 +94,11 @@ public class LeaderboardBackplane implements ServletContextListener {
     // runs on the AMQP library's thread; messages arrive one at a time, in order
     private void onLeaderboard(String json) {
         try {
-            String resortID = JsonParser.parseString(json).getAsJsonObject().get("resortID").getAsString();
+            JsonObject board = JsonParser.parseString(json).getAsJsonObject();
+            String resortID = board.get("resortID").getAsString();
+            if (board.has("dayID")) {
+                LeaderboardEndpoint.remember(resortID, board.get("dayID").getAsString(), json); // for subscribers that connect later
+            }
             LeaderboardEndpoint.broadcast(resortID, json);
         } catch (RuntimeException e) {
             // a malformed message is skipped; the next leaderboard replaces it

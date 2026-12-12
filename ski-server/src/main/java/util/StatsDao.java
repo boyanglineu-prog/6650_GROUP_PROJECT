@@ -3,6 +3,8 @@ package util;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 
+import com.google.gson.reflect.TypeToken;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -27,16 +29,33 @@ public class StatsDao {
     // result caches: the leaderboard changes with every flush, so it is cached for 1 s; "active skiers" scans many rows, 5 s
     private static final long LEADERBOARD_TTL_MS = TimeUnit.SECONDS.toMillis(1);
     private static final long ACTIVE_SKIERS_TTL_MS = TimeUnit.SECONDS.toMillis(5);
-    private final TtlCache<String, List<Map<String, Object>>> leaderboardCache = new TtlCache<>(1_000);
-    private final TtlCache<String, Long> activeSkiersCache = new TtlCache<>(1_000);
+    private final ResultCache<String, List<Map<String, Object>>> leaderboardCache;
+    private final ResultCache<String, Long> activeSkiersCache;
 
     // Assignment 4 switch: cache of GET /skiers/{id}/stats, per node, keyed by skier id. TTL 0 = off (every request reads the database)
     private final long skierStatsTtlMs;
-    private final TtlCache<Integer, Map<String, Object>> skierStatsCache;
+    private final ResultCache<Integer, Map<String, Object>> skierStatsCache;
+    // the Redis cache node, or null: then the three caches above live in this server's memory (one copy per node)
+    private final RedisCacheClient redis;
 
     public StatsDao(String url, String user, String password, int poolSize, long skierStatsTtlMs, int skierStatsCacheMax) {
+        this(url, user, password, poolSize, skierStatsTtlMs, skierStatsCacheMax, null);
+    }
+
+    public StatsDao(String url, String user, String password, int poolSize, long skierStatsTtlMs, int skierStatsCacheMax,
+                    RedisCacheClient redis) {
         this.skierStatsTtlMs = Math.max(0, skierStatsTtlMs);
-        this.skierStatsCache = new TtlCache<>(Math.max(1, skierStatsCacheMax));
+        this.redis = redis;
+        if (redis == null) {
+            this.skierStatsCache = new TtlCache<>(Math.max(1, skierStatsCacheMax));
+            this.leaderboardCache = new TtlCache<>(1_000);
+            this.activeSkiersCache = new TtlCache<>(1_000);
+        } else {
+            // one shared copy in Redis; the key starts with the cache's name
+            this.skierStatsCache = new RedisTtlCache<>(redis, "ski:stats:", new TypeToken<Map<String, Object>>() { }.getType());
+            this.leaderboardCache = new RedisTtlCache<>(redis, "ski:lb:", new TypeToken<List<Map<String, Object>>>() { }.getType());
+            this.activeSkiersCache = new RedisTtlCache<>(redis, "ski:active:", Long.class);
+        }
         HikariConfig config = new HikariConfig();
         config.setDriverClassName("org.postgresql.Driver"); // named explicitly: inside Tomcat the driver is not found by DriverManager scanning
         config.setJdbcUrl(url);
@@ -52,6 +71,10 @@ public class StatsDao {
     /** Cache counters, shown in /metrics. */
     public Map<String, Object> cacheStats() {
         Map<String, Object> out = new LinkedHashMap<>();
+        out.put("backend", redis == null ? "local" : "redis");
+        if (redis != null) {
+            out.putAll(redis.stats());
+        }
         out.put("skierStatsTtlMs", skierStatsTtlMs);
         out.put("skierStatsHits", skierStatsCache.getHits());
         out.put("skierStatsMisses", skierStatsCache.getMisses());
@@ -59,6 +82,8 @@ public class StatsDao {
         out.put("leaderboardMisses", leaderboardCache.getMisses());
         out.put("activeSkiersHits", activeSkiersCache.getHits());
         out.put("activeSkiersMisses", activeSkiersCache.getMisses());
+        // requests that shared another request's query instead of running their own (stampede protection)
+        out.put("coalesced", skierStatsCache.getCoalesced() + leaderboardCache.getCoalesced() + activeSkiersCache.getCoalesced());
         return out;
     }
 
@@ -86,6 +111,9 @@ public class StatsDao {
 
     public void close() {
         pool.close();
+        if (redis != null) {
+            redis.close();
+        }
     }
 
     // ---------------------------------------------------------------- core queries

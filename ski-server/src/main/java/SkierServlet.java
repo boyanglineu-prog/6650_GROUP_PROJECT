@@ -12,6 +12,7 @@ import model.ResponseMsg;
 import util.ChannelPool;
 import util.RequestStats;
 import util.RateLimiter;
+import util.RedisCacheClient;
 import util.StatsDao;
 
 import javax.servlet.ServletException;
@@ -91,7 +92,8 @@ public class SkierServlet extends HttpServlet {
                     envOrDefault("DB_PASSWORD", ""),
                     Integer.parseInt(envOrDefault("DB_POOL_SIZE", "5")),
                     Long.parseLong(envOrDefault("STATS_CACHE_TTL_MS", "0")),       // 0 = no cache for GET /skiers/{id}/stats
-                    Integer.parseInt(envOrDefault("STATS_CACHE_MAX", "20000")));
+                    Integer.parseInt(envOrDefault("STATS_CACHE_MAX", "20000")),
+                    RedisCacheClient.fromEnv()); // null without REDIS_HOST: the caches then stay in this server's memory
             getServletContext().setAttribute("statsDao", statsDao); // shared with ResortServlet (the agent's leaderboard tool)
         }
     }

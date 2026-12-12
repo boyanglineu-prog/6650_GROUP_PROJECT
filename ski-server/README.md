@@ -5,13 +5,15 @@ The servers that users talk to. One WAR (`ski-servlet`, context path `/ski-servl
 | folder / file | what it is |
 |---|---|
 | `pom.xml`, `src/`, `web/` | the Java source and `web.xml`; `mvn package` builds `target/ski-servlet-1.0-SNAPSHOT.war` |
-| `deploy/setenv.sh.example` | every setting of the servlet, as `/opt/tomcat9/bin/setenv.sh` (`chmod +x`): the broker, the database (reads and the job table), the pools, the rate limits, the cache switch, the concierge settings |
+| `deploy/setenv.sh.example` | every setting of the servlet, as `/opt/tomcat9/bin/setenv.sh` (`chmod +x`): the broker, the database (reads and the job table), the pools, the rate limits, the Redis cache node, the cache switch, the concierge settings |
 | `deploy/tomcat.service` | runs Tomcat 9 as a systemd service |
 | `deploy/deploy_tomcat.sh` | rolling deploy of a new WAR from the laptop, one node at a time, waiting for `/health` before the next |
 | `tools/JobWaiterCheck.java` | a container-free check of the waiter (`JobWaiter`: the notification path and both kinds of waiting question), with the commands to run it in its header |
 | `deploy/alb_setup.md` | the load balancer in front of these nodes: target group, listener, security groups, checks |
 
 **Endpoints:** `POST /skiers/...` (publishes a swipe to RabbitMQ), `GET /skiers/{id}/stats`, `GET /metrics`, `GET /stats`, `GET /health`, `GET /concierge/{jobId}` and `GET /concierge/status` (read-only: a late answer, and queue counters), `GET /resorts/{id}/leaderboard`, and the WebSockets `/leaderboard/{resortID}` and `/concierge-ws` (the only way to ask the concierge a question; there is no HTTP POST: the user talks to the server over the WebSocket, the server to the agent through the queue; see `../network_flows.txt`).
+
+**Redis cache:** with `REDIS_HOST` (and `REDIS_PASSWORD`) set, the result caches (stats, leaderboard, active skiers) live in the Redis node (`../ski-redis/`), shared by all four servers; without it each server keeps its own in memory. If Redis is down the server reads PostgreSQL as before.
 
 **Switches:** `STATS_CACHE_TTL_MS` (0 = no cache for `GET /skiers/{id}/stats`, 5000 = answers reused for 5 s), `CONCIERGE_NOTIFY` (`off` = the server polls the job table, `on` = the agent sends the answer to the server that holds the request; the poll becomes a slow fallback, `only` = the same but the server never reads the job table), `CONCIERGE_*` (wait limit, polling interval, caps). Restart Tomcat after changing `setenv.sh`.
 
@@ -31,4 +33,4 @@ The servers that users talk to. One WAR (`ski-servlet`, context path `/ski-servl
 
 **Changing a setting:** edit `/opt/tomcat9/bin/setenv.sh` on every node, then `sudo systemctl restart tomcat`. The settings must be the same on all four nodes (the cache TTL, the rate limits).
 
-**Check:** `curl http://<node-ip>:8080/ski-servlet/health` answers 200; `curl http://<node-ip>:8080/ski-servlet/concierge/status` shows the job queue depth; `GET /ski-servlet/metrics` shows the cache settings (`cache.skierStatsTtlMs`). Behind the load balancer: every target `healthy`.
+**Check:** `curl http://<node-ip>:8080/ski-servlet/health` answers 200; `curl http://<node-ip>:8080/ski-servlet/concierge/status` shows the job queue depth; `GET /ski-servlet/metrics` shows the cache settings (`cache.backend`, `cache.skierStatsTtlMs`, and with Redis `cache.redisBreaker`). Behind the load balancer: every target `healthy`.
