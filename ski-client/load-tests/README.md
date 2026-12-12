@@ -1,8 +1,8 @@
-# Load tests (Assignment 3 experiment scripts)
+# Load tests (experiment scripts)
 
 The experiment scripts, and the saved results of every run. Run the scripts on your **laptop**: they use SSH to reset the consumer, start the samplers (`../monitoring/`) on the nodes and collect the CSV files.
 
-**Setup:** copy `../monitoring/nodes.env.example` to `load-tests/nodes.env` and fill it in: the current public IPs of the consumer, database and RabbitMQ nodes, `AGENT_IP`, and **`ALB_DNS`, the load balancer's DNS name (no `http://`), the one place on the laptop where it is set**: the `run_*.sh` scripts export it to the load client as `SKI_HOST`, `run_jmeter.sh` passes it as `-Jhost`, and `concierge_sampler.py` and `../keepalive.sh` read it (the environment wins: `ALB_DNS=<dns> bash run_...sh`). Build the client in `../client/` first (`mvn package`).
+**Setup:** copy `../monitoring/nodes.env.example` to `load-tests/nodes.env` and fill it in: the current public IPs of the consumer, database and RabbitMQ nodes, `AGENT_IP`, and **`ALB_DNS`, the load balancer's DNS name (no `http://`), the one place on the laptop where it is set**: the `run_*.sh` scripts export it to the load client as `SKI_HOST`, and `concierge_sampler.py` and `../keepalive.sh` read it (the environment wins: `ALB_DNS=<dns> bash run_...sh`). Build the client in `../client/` first (`mvn package`).
 
 ## Scripts
 
@@ -35,101 +35,23 @@ The experiment scripts, and the saved results of every run. Run the scripts on y
 
 ---
 
-# JMeter plans (Assignment 4)
+# Concierge tests
 
-Run JMeter from your **laptop** against the load balancer. Open the plan in the GUI only to look at it or to debug with a few requests; do the measured runs with the command line.
-
-| file | what it is |
-|---|---|
-| `skier_stats.jmx` | The test plan: `GET /ski-servlet/skiers/{skierId}/stats`, `skierId` read from `skier_ids.csv`. A 404 (skier without rides) counts as success, because the database was still queried; 429 and 5xx stay failures. Everything that changes between runs is a property (below). |
-| `make_skier_ids.py` | Writes `skier_ids.csv`: 50,000 lines, 80% from a set of 500 "hot" skiers and 20% from all 100,000, with a fixed seed. Every run requests the same ids in the same order, so cache on/off and indexes on/off are comparable. |
-| `skier_ids.csv` | The generated ids (regenerate with `python3 make_skier_ids.py`). |
-| `concierge_ws.jmx` | Part B over the WebSocket (`/concierge-ws`): each user opens ONE WebSocket and keeps it; one sample per question, from sending it to the answer (`ask over WebSocket`), with a marker sample `degraded answer (marker)` for each fallback answer. **Written but not yet run: it needs the plugin below.** Same properties as the HTTP plan; `-Jthreads` is the number of connections; `-Jrecapshare` (default 0.1) is the share of recaps. |
-| `run_jmeter.sh` | One measured run: `bash run_jmeter.sh <stats\|concierge> <label> [-Jname=value ...]`. Saves `results/<label>_<time>/` with the raw samples, the HTML report, `summary.md` (steady state, ramp-up skipped), a copy of the plan and the exact command. |
-| `summarize_jtl.py` | The summary table of a `results.jtl`: samples, errors, req/s, mean, p50, p95, p99, max, response codes per label, and the share of degraded concierge answers. Run by `run_jmeter.sh`. |
-
-## Properties (`-Jname=value`)
-
-| property | default | meaning |
-|---|---|---|
-| `host` | `ALB_DNS` from `nodes.env` | the load balancer DNS name (no `http://`). You normally do not pass it: `run_jmeter.sh` takes `ALB_DNS` from `nodes.env` (or from the environment) and passes it on; `-Jhost=<dns>` overrides it. It stops with a message if neither is set (there is no default, because the address changes every time the ALB is recreated) |
-| `port` | `80` | the load balancer port |
-| `context` | `/ski-servlet` | the servlet's context path |
-| `threads` | `50` | virtual users |
-| `rampup` | `30` | seconds to start all users |
-| `duration` | `180` | seconds to run (the plan loops until then) |
-| `skierfile` | `skier_ids.csv` | the id file |
-
-## A measured run
+The concierge is tested over the WebSocket `/concierge-ws` with the Python tools in `../tools/` (`pip install -r ../tools/requirements.txt`). The address is `ALB_DNS` from `nodes.env`.
 
 ```
-cd assignment4/load-tests
-bash run_jmeter.sh stats smoke -Jthreads=2 -Jrampup=1 -Jduration=10      # first a short check: errors must be 0%
-bash run_jmeter.sh stats A_baseline_1 -Jthreads=50 -Jrampup=30 -Jduration=180
+python3 ../tools/concierge_ws_load.py --connections 20 --inflight 2 --duration 60 --out ws_run.csv
+python3 ../tools/concierge_ws_client.py --skier 7 "question"      # chat with the concierge
 ```
 
-The script saves `results/<label>_<time>/`: `results.jtl` (every sample), `report/index.html` (the HTML report: percentiles, throughput and response time over time), `summary.md` (the table for the report, with the ramp-up skipped), `run.txt` (the command) and a copy of the plan. Use a new label for every run. In the GUI, only open the plan to look at it.
+The load driver prints the answers, errors, the degraded share, the throughput and p50/p95/p99. `../tools/concierge_ws_load.py` reads skier ids from `skier_ids.csv` (regenerate with `python3 make_skier_ids.py`).
 
-## Before you measure
-
-1. **Raise the rate limit on every ingest node.** The servlet answers 429 above `STATS_RATE_PER_SEC=50` (burst 100) per client address per node, and the whole test comes from one address. Set `STATS_RATE_PER_SEC=100000` and `STATS_RATE_BURST=100000` in `setenv.sh`, restart Tomcat, and use the same values for every run. Otherwise you measure the limiter and not the optimization.
-2. **Load the data once** (for example a 500K run) and do not `/reset` between measurements. Many skier ids in the file have rides only if the database holds data.
-   Check the **response codes** in `summary.md`: a skier id without rides answers 404, and a 404 is **not cached** (so a skier who has just swiped does not keep getting 404s). On a database where many of the 100,000 ids have no rides, the cache hit rate looks low and the run mostly measures 404s. Aim for a dataset in which most skiers exist (the 500K run covers about 88%) and report the share of 404s with each run.
-3. **Set the switches** (see `../../ski-server/README.md` and `../../ski-consumer/README.md`) the same on every node, restart, and check `GET /metrics` → `cache.skierStatsTtlMs` shows the value you set.
-4. **Warm up:** run 30 to 60 seconds first and discard it, so the connection pools, the JIT and the buffer pool are warm. Repeat each configuration two or three times and compare the medians.
-5. Record the node resources (CPU, database) while JMeter runs with `../monitoring/sampler.py`, as in Assignment 3.
-
-## What to compare
-
-| run | cache (`STATS_CACHE_TTL_MS`) | indexes (`SKIER_DAY_INDEXES`) |
-|---|---|---|
-| A: baseline | `0` | `on` |
-| B: cache | `5000` | `on` |
-| C: no indexes | `0` | `off` |
-
-Improvement % = (before − after) / before for response times, and (after − before) / before for throughput. B against A is the cache, C against A is the indexes (the cache must be off for C, or it hides the effect).
-
-The plan points at the ALB by default (port 80, `/ski-servlet`). It has not run against the cluster yet: the Assignment 4 servlet and consumer are not deployed. Its syntax was checked with a short run against a throwaway local HTTP server (the skier ids were substituted into the path and 404 counted as success).
-
-## Part B: the concierge runs
-
-Start the sampler on the laptop before each JMeter run (its counters are cumulative: reset them first with `curl -X POST http://<agent-ip>:8090/reset`), then run the plan:
+To follow the queue and the agent during a run, start the sampler on the laptop first (its counters are cumulative: reset them with `curl -X POST http://<agent-ip>:8090/reset`):
 
 ```
 python3 ../monitoring/concierge_sampler.py --out sampler_run1.csv --interval 1 --seconds 240 &
-bash run_jmeter.sh concierge-ws run1_healthy -Jthreads=40 -Jrampup=30 -Jduration=180
-mv sampler_run1.csv results/run1_healthy_*/
 ```
 
-| run | mock settings on the model node (`/etc/mock-llm.env`, then `sudo systemctl restart mock-llm`) |
-|---|---|
-| 1 before: healthy model | none (defaults: 800 ms + 0 to 400 ms, 5% of calls 6 s) |
-| 2 slow model | `MOCK_LLM_TAIL_RATE=0.4` and `MOCK_LLM_TAIL_LATENCY_MS=15000` |
-| 3 throttling model | `MOCK_LLM_RATE_LIMIT_RATE=0.3` |
+Before a run, raise `CONCIERGE_RATE_PER_SEC` and `CONCIERGE_RATE_BURST` (and `STATS_RATE_PER_SEC` / `STATS_RATE_BURST` for stats reads) on the servers: the whole test comes from one address, and the rate limiter applies to every client.
 
-Restart the agent (`sudo systemctl restart ski-agent`) between runs so each starts with a closed breaker. Per run, report p50/p95/p99 (JMeter report), queue depth over time and the degraded share (`sampler.csv`), and the cost per 1,000 requests (`cost_usd` at the end divided by `jobs_done` times 1,000). For the "after" comparison, repeat runs 2 and 3 with the protection switched off (for example `LLM_MAX_ATTEMPTS=1`, `BREAKER_FAILURE_RATIO=1.1`, `AGENT_SLA_MS=60000`) to show what the timeouts, the breaker and the fallback prevent.
-
-Before the runs: raise `CONCIERGE_RATE_PER_SEC` and `CONCIERGE_RATE_BURST` on the servers (the whole test comes from one address). A JMeter test of 40 users needs about 40 jobs in flight: with 32 agent workers the surplus waits in the queue, which is what the queue-depth graph shows.
-
-**The notification switch (`CONCIERGE_NOTIFY`).** Run the same concierge plan with the servers set to `CONCIERGE_NOTIFY=off`, then `on` (edit `setenv.sh` on every ingest node, restart Tomcat, check `GET /ski-servlet/concierge/status` shows `"notify"`), then `off` and `on` again. Use the healthy model with little jitter (`MOCK_LLM_JITTER_MS=0`, `MOCK_LLM_TAIL_RATE=0`, for example `MOCK_LLM_BASE_LATENCY_MS=300`), otherwise the model's own variation hides the difference of about 75 to 120 ms. Compare the median and p95 in `summary.md`; with `on`, `completedByNotification` in `/concierge/status` should be close to the number of requests, and the polling queries on the job table drop.
-
-**The WebSocket route, with the Python driver.** For the WebSocket front door (`/concierge-ws`) `../tools/concierge_ws_load.py` needs no plugin: `python3 ../tools/concierge_ws_load.py --connections 20 --inflight 2 --duration 60 --out ws_run.csv` (the address is `ALB_DNS` from `nodes.env`; it prints the answers, errors, the degraded share, the throughput and p50/p95/p99; the sampler and the degraded-model runs are used the same way as for the HTTP plan). `../tools/concierge_ws_client.py --skier 7 "question"` is the chat client.
-
-### The JMeter plan for the WebSocket (`concierge_ws.jmx`)
-
-JMeter has no WebSocket sampler of its own. The plan uses the plugin **WebSocket Samplers by Peter Doornbosch** (the one the course appendix names), version 1.3.2. **Install it once** (it is not installed by any script here):
-
-- in the JMeter GUI: Options, Plugins Manager, Available Plugins, search "WebSocket Samplers by Peter Doornbosch", Apply Changes and Restart JMeter; or
-- by hand: download `https://repo1.maven.org/maven2/net/luminis/jmeter/jmeter-websocket-samplers/1.3.2/jmeter-websocket-samplers-1.3.2.jar`, check that its SHA-1 is `cafa8b4080d02624877e5b5896bad8f749b90252` (`shasum -a 1 <file>`; it is the checksum Maven Central publishes), copy it to the folder `lib/ext/` of your JMeter (with Homebrew: `/opt/homebrew/Cellar/jmeter/<version>/libexec/lib/ext/`) and restart JMeter. A Homebrew upgrade of JMeter removes it again.
-
-Then check that the GUI's Add, Sampler menu lists "WebSocket Open Connection". Run the plan like the others:
-
-```
-bash run_jmeter.sh concierge-ws smoke -Jthreads=2 -Jrampup=1 -Jduration=10        # first a short check: errors must be 0%
-bash run_jmeter.sh concierge-ws ws_run1 -Jthreads=20 -Jrampup=10 -Jduration=120
-```
-
-**Status: written, not yet run.** The element and property names come from the classes inside the 1.3.2 jar, and the protocol it speaks was tested with the Python client (13 checks), but the plan itself could not be run on the machine where it was written, because the plugin was not installed there. If the smoke run fails, the first thing to look at is `jmeter.log` in the run's folder: the most likely causes are a property name of one of the plugin's samplers, or the plugin not being found.
-
-**What one user does:** open the connection once (`open /concierge-ws`, `read: connected`), then repeat: build a question (a recap for `-Jrecapshare` of them), `write: question`, `read: queued`, and, if it was accepted, `read: answer`. The three steps are one transaction sample, `ask over WebSocket`: the time from sending to the answer. A refused question (an `error` event) or an answer that is a `timeout` event makes that sample fail. For each degraded answer the plan adds a zero-time marker sample, `degraded answer (marker)`; `summarize_jtl.py` reports their share of the questions.
-
+**The notification switch (`CONCIERGE_NOTIFY`).** Run the same plan with the servers set to `off`, then `on` (edit `setenv.sh` on every ingest node, restart Tomcat, check `GET /ski-servlet/concierge/status` shows `"notify"`). With `on`, `completedByNotification` in `/concierge/status` should be close to the number of questions, and the polling queries on the job table drop.

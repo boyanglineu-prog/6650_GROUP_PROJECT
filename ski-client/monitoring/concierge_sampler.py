@@ -9,7 +9,7 @@ Without --agent and --server the addresses come from AGENT_IP and ALB_DNS (the e
 
 Columns: the queue depth of concierge.jobs (from the servlet's GET /concierge/status), and the agent's own counters from
 its GET /health: jobs in flight, jobs done / ok / degraded, model attempts, timeouts, 429s, the circuit breaker state,
-and the cost so far. Run it on the laptop during a JMeter run; plot queue depth and the degraded share over time.
+and the cost so far. Run it on the laptop during a load run; plot queue depth and the degraded share over time.
 Counters are cumulative: reset them between runs with `curl -X POST <agent>/reset`.
 """
 import argparse

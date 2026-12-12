@@ -1,0 +1,13 @@
+# build output
+target/
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# real addresses and keys: never commit (copy the *.example files and fill them in)
+ski-client/load-tests/nodes.env
+*.pem

@@ -2,12 +2,6 @@ package util;
 
 import com.google.gson.Gson;
 
-import javax.servlet.AsyncContext;
-import javax.servlet.AsyncEvent;
-import javax.servlet.AsyncListener;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -16,10 +10,10 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Holds the requests of clients that wait for their answer: an HTTP request (POST /concierge without async=true) or a
- * question asked over the WebSocket /concierge-ws. Both are a "Sink" that is answered at most once.
+ * Holds the questions of clients that wait for their answer: a question asked over the WebSocket /concierge-ws (the only
+ * front door). Each is a "Sink" that is answered at most once.
  *
- * A held request costs one open connection and one entry here, NOT a thread: the servlet calls startAsync() and returns.
+ * A held question costs one open connection and one entry here, NOT a thread.
  * One background thread of this server looks, every pollMs, at the job table with ONE query for all the jobs that this
  * server is waiting for, and completes the requests whose job is done. The result never goes through RabbitMQ and is
  * never broadcast to the other servers: the server that holds the connection finds the finished row itself.
@@ -31,47 +25,12 @@ import java.util.concurrent.ConcurrentHashMap;
  * registered (a fast fallback answer can) is kept for a few seconds and used by register().
  */
 public class JobWaiter {
-    /** Whoever asked: gets the answer (or an error body with the HTTP status that fits it) at most once. */
+    /** Whoever asked (a WebSocket question): gets the answer, or an error body with the status that fits it, at most once. */
     public interface Sink {
         void deliver(int status, String json);
 
         /** where the client can read the job later, for the "still running" answer */
         String pollUrl(String jobId);
-    }
-
-    /** an HTTP request held with startAsync() */
-    private static class AsyncSink implements Sink {
-        private final AsyncContext ctx;
-        private final String contextPath;
-
-        AsyncSink(AsyncContext ctx) {
-            this.ctx = ctx;
-            this.contextPath = ((HttpServletRequest) ctx.getRequest()).getContextPath();
-        }
-
-        @Override
-        public void deliver(int status, String json) {
-            try {
-                HttpServletResponse res = (HttpServletResponse) ctx.getResponse();
-                res.setStatus(status);
-                res.setContentType("application/json");
-                res.setCharacterEncoding("UTF-8");
-                res.getWriter().write(json);
-            } catch (IOException | IllegalStateException e) {
-                // the client is gone or the request already ended: nothing to answer
-            } finally {
-                try {
-                    ctx.complete();
-                } catch (IllegalStateException ignored) {
-                    // already completed (timeout or error raced with us)
-                }
-            }
-        }
-
-        @Override
-        public String pollUrl(String jobId) {
-            return "GET " + contextPath + "/concierge/" + jobId;
-        }
     }
 
     private static class Waiting {
@@ -153,36 +112,6 @@ public class JobWaiter {
         m.put("rescuedAtDeadline", deadlineRescued);
         m.put("pollErrors", pollErrors);
         return m;
-    }
-
-    /** Hold this HTTP request until the job is done. The caller has already called startAsync() and must not touch the response. */
-    public void register(String jobId, AsyncContext ctx) {
-        ctx.setTimeout(waitMs + 3_000); // our own deadline fires first; this is only a safety net of the container
-        // the listener goes on BEFORE the entry is added: an early result answers (and completes) the request inside add()
-        ctx.addListener(new AsyncListener() {
-            @Override
-            public void onComplete(AsyncEvent event) {
-                waiting.remove(jobId);
-            }
-
-            @Override
-            public void onTimeout(AsyncEvent event) {
-                Waiting w = waiting.remove(jobId);
-                if (w != null) {
-                    expire(w);
-                }
-            }
-
-            @Override
-            public void onError(AsyncEvent event) {
-                waiting.remove(jobId); // the client went away
-            }
-
-            @Override
-            public void onStartAsync(AsyncEvent event) {
-            }
-        });
-        add(jobId, new AsyncSink(ctx));
     }
 
     /** Hold this question (a WebSocket message) until the job is done. */

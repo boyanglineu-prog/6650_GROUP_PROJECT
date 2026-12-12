@@ -25,14 +25,14 @@ export DB_PASSWORD=<password>
 # stays open 5 s (503 + Retry-After: 5), then one trial; connection timeout 2 s.
 # result cache TTLs (util/StatsDao.java): leaderboard 1 s, active skiers 5 s.
 
-# Assignment 4 switch: cache of GET /skiers/{id}/stats (per node, keyed by skier id).
+# Switch: cache of GET /skiers/{id}/stats (per node, keyed by skier id).
 #   0 (default) = off: every request reads PostgreSQL.   5000 = an answer is reused for 5 s (it may be up to 5 s old).
 # Set it the same on every ingest node, then restart Tomcat. The counters are in GET /metrics -> cache.skierStatsHits / Misses.
 # export STATS_CACHE_TTL_MS=0
 # export STATS_CACHE_MAX=20000   # entries per node; when full the cache is emptied (about 20,000 x a few KB)
 
 # ---------------------------------------------------------------------------------------------------------
-# Assignment 4, Part B: the concierge (questions over /concierge-ws; read-only GET /concierge/{jobId}) and the leaderboard tool
+# The concierge (questions over /concierge-ws; read-only GET /concierge/{jobId}) and the leaderboard tool
 # ---------------------------------------------------------------------------------------------------------
 # the servers only accept jobs, hold the waiting requests and read the results; the agent node protects the model call.
 # how long a waiting request is held before it answers 504 (with the job id). Keep it above the agent's AGENT_SLA_MS (12000) and below the
@@ -49,9 +49,9 @@ export DB_PASSWORD=<password>
 #       (CONCIERGE_WAIT_MS) and answers from it if the agent has finished; otherwise 504 with the job id, and GET /concierge/{jobId} later. The agent writes the row first, then sends the message,
 #       and the message carries the whole answer.
 # Set it the same on every ingest node, then restart Tomcat. GET /concierge/status shows "notify" and the counters.
-# export CONCIERGE_NOTIFY=off
+export CONCIERGE_NOTIFY=on   # chosen for the deployment; the code default is off
 # export CONCIERGE_FALLBACK_POLL_MS=1000
-# at most this many requests may wait at once on one server (HTTP requests and WebSocket questions together); more get 503 + Retry-After
+# at most this many requests may wait at once on one server (WebSocket questions); more get 503 + Retry-After
 # export CONCIERGE_MAX_WAITING=200
 # the WebSocket front door ws://<host>/ski-servlet/concierge-ws: at most this many open questions per connection (more get an error 429),
 # and the server pings every connection this often, in seconds, so the load balancer's idle timeout does not close it (0 = no pings)

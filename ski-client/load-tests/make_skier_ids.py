@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes skier_ids.csv, the skier ids that the JMeter plan requests (one per line).
+"""Writes skier_ids.csv, the skier ids that the load tools request (one per line).
 
 Realistic read pattern: a small set of "hot" skiers is asked for again and again, the rest is asked for rarely.
   80% of the lines are drawn from HOT ids, 20% from all ids. The seed is fixed, so every run (cache on or off,

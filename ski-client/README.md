@@ -6,6 +6,6 @@ Everything that runs on the laptop: it builds the load client, starts and stops 
 |---|---|
 | `client/` | the Java load client (`SwipeClient`, `EnduranceClient`); `mvn package` builds `target/ski-client-1.0-SNAPSHOT.jar` |
 | `monitoring/` | `sampler.py` (copied to the database, consumer and RabbitMQ nodes by the run scripts), `loadlib.sh`, `summarize_load.py`, `make_charts.py`, `readload.py`, `concierge_sampler.py` |
-| `load-tests/` | the Assignment 3 experiment scripts (`run_*.sh`), the JMeter plans (`skier_stats.jmx`, `concierge_ws.jmx`) with `run_jmeter.sh` and `summarize_jtl.py`, `results/` and `charts/` |
+| `load-tests/` | the Assignment 3 experiment scripts (`run_*.sh`), `results/` and `charts/` |
 | `tools/` | `concierge_ws_client.py` (chat with the concierge over the WebSocket) and `concierge_ws_load.py` (the WebSocket load driver); `pip install -r tools/requirements.txt` |
 | `keepalive.sh` | pings the load balancer's health URL every 10 s (the address is `ALB_DNS` from `load-tests/nodes.env`) |

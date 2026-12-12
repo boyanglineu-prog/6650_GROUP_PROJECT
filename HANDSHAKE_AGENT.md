@@ -18,7 +18,8 @@ Connection values (private addresses, user, password) come from the server owner
 
 ## 2. Job message (agent reads it)
 
-Queue: `concierge.jobs`. Durable, plain queue, declared by the server (declare it the same way: durable true, exclusive false,
+Queue: `concierge.jobs`. 
+Durable, plain queue, declared by the server (declare it the same way: durable true, exclusive false,
 auto-delete false, no arguments). Messages are persistent. The agent should take one message at a time per worker
 (prefetch 1) and ack it after the work is finished (or after the job is written as failed).
 
