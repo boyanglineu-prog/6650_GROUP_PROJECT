@@ -9,7 +9,7 @@
     requests                 the request file (data/<profile>/requests.csv or preload.csv)
     recycle, stoponeof       true,false for timed runs; false,true to send a file exactly once (the preload)
     threads, rampup, duration  users, seconds to start them all, seconds the run lasts (warm-up included)
-    rate                     requests per second for all users together (a shared Constant Throughput Timer)
+    rate, pacing             requests per second for all users together, and the seconds the timer plans for
     scriptdir                folder of assert_stats.groovy and assert_leaderboard.groovy
   No cookie manager on purpose: the load balancer's sticky cookie is never sent, so requests spread over all servers.
   No listeners: results go to the file given with -l.
@@ -81,11 +81,17 @@
         </CSVDataSet>
         <hashTree/>
 
-        <!-- one fixed request rate for all users together: calcMode 4 = all active threads in this group, shared schedule -->
-        <ConstantThroughputTimer guiclass="TestBeanGUI" testclass="ConstantThroughputTimer" testname="Fixed request rate">
-          <intProp name="calcMode">4</intProp>
-          <stringProp name="throughput">${__jexl3(${__P(rate,50)} * 60)}</stringProp>
-        </ConstantThroughputTimer>
+        <!-- one fixed request rate for all users together. Precise Throughput Timer, not Constant Throughput Timer: the latter's
+             shared mode rounds the gap between requests to whole milliseconds (4,000/s became unlimited, 1,500/s became 1,000/s).
+             It plans rate x pacing requests over "pacing" seconds (Poisson arrivals); the fixed seed gives every run the same plan. -->
+        <PreciseThroughputTimer guiclass="TestBeanGUI" testclass="PreciseThroughputTimer" testname="Fixed request rate">
+          <stringProp name="throughput">${__P(rate,50)}</stringProp>
+          <intProp name="throughputPeriod">1</intProp>
+          <stringProp name="duration">${__P(pacing,60)}</stringProp>
+          <intProp name="batchSize">1</intProp>
+          <intProp name="batchThreadDelay">0</intProp>
+          <longProp name="randomSeed">6650</longProp>
+        </PreciseThroughputTimer>
         <hashTree/>
 
         <!-- runs the child whose name equals the row's op -->

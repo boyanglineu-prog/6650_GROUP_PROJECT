@@ -58,7 +58,7 @@ NOFILE=$(ulimit -n)
 USERS_MAX=$(( THREADS > PRELOAD_THREADS ? THREADS : PRELOAD_THREADS ))
 [ "$NOFILE" = unlimited ] || [ "$NOFILE" -ge $((USERS_MAX + 200)) ] ||
   die "the open-file limit ($NOFILE) is too low for $USERS_MAX users: run  ulimit -n 10240  in this terminal first"
-# each user's first request is not paced by the rate timer, so the ramp-up sends a small burst: keep it in the warm-up
+# users still starting cannot hold the rate yet: keep the ramp-up inside the warm-up, which is not measured
 [ "$WARMUP" -ge "$RAMPUP" ] || die "warm-up (${WARMUP}s) must be at least the ramp-up (${RAMPUP}s), so the start-up burst is not measured"
 BASE_URL="http://$TARGET_HOST:$TARGET_PORT$TARGET_CONTEXT"
 DATA="$HERE/data/$PROFILE"
@@ -144,7 +144,7 @@ wait_idle() {
   done
 }
 
-# jmeter_run <folder> <request file> <recycle> <stop at end of file> <threads> <rate> <seconds> <rampup> <html report yes|no>
+# jmeter_run <folder> <request file> <recycle> <stop at end of file> <threads> <rate> <seconds> <rampup> <html report yes|no> <pacing seconds>
 # JMeter runs in the background (so an interrupt can stop it, see interrupted()); its 10-second progress lines are shown.
 # Writes jmeter_status.json: JMeter's exit status, whether it printed "... end of run" (it does only when it finished
 # normally), and the planned seconds. check_run.py uses it to flag an incomplete run.
@@ -158,7 +158,7 @@ jmeter_run() {
     export HEAP="${JMETER_HEAP:--Xms1g -Xmx1g}"
     exec "$JM" -n -t "$HERE/mixed.jmx" \
       -Jhost="$TARGET_HOST" -Jport="$TARGET_PORT" -Jcontext="$TARGET_CONTEXT" -Jscriptdir="$HERE" \
-      -Jrequests="$2" -Jrecycle="$3" -Jstoponeof="$4" -Jthreads="$5" -Jrate="$6" -Jduration="$7" -Jrampup="$8" \
+      -Jrequests="$2" -Jrecycle="$3" -Jstoponeof="$4" -Jthreads="$5" -Jrate="$6" -Jduration="$7" -Jrampup="$8" -Jpacing="${10}" \
       -Jsummariser.interval=10 ${EXTRA[@]+"${EXTRA[@]}"} \
       -l "$dir/results.jtl" -j "$dir/jmeter.log" ${report[@]+"${report[@]}"}
   ) > "$dir/jmeter.out" 2>&1 &
@@ -230,7 +230,7 @@ if [ "$RESET" = 1 ]; then
   [ "$runs" = 0 ] || die "day $READ_DAY still holds $runs runs after the reset"
   say "preload: sending $PRELOAD_ROWS swipes at $PRELOAD_RATE/s with $PRELOAD_THREADS users"
   STAGE="preload (JMeter)"
-  jmeter_run "$OUT/preload" "$DATA/preload.csv" false true "$PRELOAD_THREADS" "$PRELOAD_RATE" 86400 1 no
+  jmeter_run "$OUT/preload" "$DATA/preload.csv" false true "$PRELOAD_THREADS" "$PRELOAD_RATE" 86400 1 no $((PRELOAD_ROWS / PRELOAD_RATE + 1))
   grep -q '"exit": 0, "end_of_run": true' "$OUT/preload/jmeter_status.json" ||
     die "preload: JMeter did not finish normally ($(cat "$OUT/preload/jmeter_status.json")); see $OUT/preload/jmeter.out"
   python3 "$HERE/summarize_jtl.py" "$OUT/preload/results.jtl" --out-md "$OUT/preload/summary.md" --out-json "$OUT/preload/summary.json" > /dev/null
@@ -260,7 +260,7 @@ NET_MS=$(for i in 1 2 3 4 5 6 7 8 9 10 11; do curl -s -o /dev/null -m 10 -w '%{t
   sort -n | sed -n 6p | awk '{printf "%.1f", $1 * 1000}')
 say "mixed: $THREADS users, $RATE requests/s, ${WARMUP}s warm-up + ${DURATION}s (network: GET /health median $NET_MS ms)"
 STAGE="mixed run (JMeter)"
-jmeter_run "$OUT" "$DATA/requests.csv" true false "$THREADS" "$RATE" $((WARMUP + DURATION)) "$RAMPUP" yes
+jmeter_run "$OUT" "$DATA/requests.csv" true false "$THREADS" "$RATE" $((WARMUP + DURATION)) "$RAMPUP" yes $((WARMUP + DURATION))
 STAGE="summary and swipe check"
 python3 "$HERE/summarize_jtl.py" "$OUT/results.jtl" --warmup "$WARMUP" --target-rate "$RATE" \
   --out-md "$OUT/summary.md" --out-json "$OUT/summary.json" > /dev/null || die "could not summarize $OUT/results.jtl"
