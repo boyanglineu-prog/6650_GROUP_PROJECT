@@ -11,3 +11,8 @@ __pycache__/
 # real addresses and keys: never commit (copy the *.example files and fill them in)
 ski-client/load-tests/nodes.env
 *.pem
+
+# JMeter tests: personal settings, generated data and run results stay on the laptop
+ski-client/jmeter/bench.env
+ski-client/jmeter/data/
+ski-client/jmeter/results/
