@@ -65,6 +65,8 @@ WebSocket. Concierge questions come in over a WebSocket and go through a second 
 - **Next:**
   - *Stampede protection across servers.* Done per server (above). What is left: a cache-wide lock in Redis (`SET lock:<key> NX PX`) so the whole cluster runs one query, not one per server. Cost: lock expiry, owner-only release, waiters that poll, a fallback when Redis is down. Probably not worth it for four servers. Alternatives: serve the old value while one request refreshes it (no waiting, a little more staleness), or refresh the known hot keys (the leaderboards) from a timer.
   - *A shared hit rate.* Done with Redis (above). Measure: hit rate with the in-memory and the Redis mode, and the latency of a hit in each.
+  - *A backend per cache.* `REDIS_HOST` moves all three caches together. A setting per cache would keep the leaderboard (1 s, few keys) and active skiers in memory and only the per-skier stats (many keys, where a shared copy raises the hit rate) in Redis. Reason to do it: a Redis hit is slower than a local one (0.2 to 1 ms against microseconds). Evidence: only the measurement below. Idea.
+  - *Cache `busiestDay(resortId)`.* `GET /resorts/{id}/leaderboard` without `?day=` runs this query on every call before the cached leaderboard query, and the agent's tool calls often have no day. The busiest day changes slowly, so 5 to 30 s is safe. Small. Idea.
   - *The latest boards in Redis.* The server keeps them in memory (1.5). The consumer could also write each changed board to Redis (one hash per resort, field = day, flushed from a background thread every 100 to 250 ms so the swipe path is not slowed), so a restarted server has them at once and could send them to new subscribers. Costs: the consumer needs the Jedis dependency, the Redis address and a security-group rule. Not done; it only adds survival of a server restart.
   - *Let the client cache.* `Cache-Control: max-age` and an `ETag` on the answer. Idea. Cost: staleness the server cannot control after sending; useless for clients that do not cache (JMeter does not by default).
   - *Invalidate on write* (the consumer tells the servers which skiers changed, so a longer TTL stays fresh). Probably not worth it: it adds a broadcast on the broker, which is the bottleneck.
@@ -76,7 +78,11 @@ WebSocket. Concierge questions come in over a WebSocket and go through a second 
   - **Cost:** at most (resorts x days) small JSON strings in memory per server.
 - **Why a copy per server:** subscribers are spread over the four servers and a server can push only to its own connections. A shared queue would give each update to one server only. Cost: one small JSON per queue.
 - **Decision:** the leaderboard stays a WebSocket, with no GET endpoint added just to have something to cache. (`GET /resorts/{id}/leaderboard` exists only as a tool for the agent, 5.3.)
-- **Next:** throttle the broadcast to at most one update per resort every 100 to 250 ms. Cost: up to that delay on the live board. Needs a WebSocket load generator to measure.
+- **Known gap: no keepalive on this socket.** The concierge socket pings every 55 s, but `/leaderboard/{resortID}` sends nothing while a resort is quiet, so the ALB (idle timeout 120 s) can close the connection. `SubscribeClient` reconnects with backoff; a client that does not would silently stop receiving. Fix: a timer in `LeaderboardEndpoint`, the same pattern as the concierge's pinger (a ping every 55 s). Not built.
+- **Next:**
+  - throttle the broadcast to at most one update per resort every 100 to 250 ms. Cost: up to that delay on the live board. Needs a WebSocket load generator to measure.
+  - a `?day=` filter on the WebSocket path (or filtering by `dayID` on the server), so a subscriber of a resort does not receive every day's boards. Idea.
+  - restore the consumer's boards from the database when it starts. Today they are rebuilt only from swipes since the start, so after a consumer restart a board can be smaller than the true standings. Needs the skiers' day totals (a query per (resort, day), or loading a skier's total on that skier's first swipe). Idea.
 
 ### 1.6 Four identical ingest nodes behind a sticky ALB
 - **Done** (from Assignment 2): port 80, context `/ski-servlet`, idle timeout 120 s, health `/ski-servlet/health`, rolling deploy script, one node at a time.
@@ -326,11 +332,15 @@ The server protects itself (rate limit, pool, breaker). The consumer protects th
 | Duplicate-event test of `processed_event` | send the same event twice, check the totals |
 | Broker crash test (`docker stop rabbit` during a load run, then start) | confirm the servers answer 503 and recover, and the consumer reconnects, with no restart (2.6) |
 | One vs two DbWriters; sustainable rate of the final setup | not measured |
+| Keepalive on the leaderboard WebSocket | a ping timer in `LeaderboardEndpoint` (1.5), so the ALB's 120 s idle timeout does not close a quiet subscription |
+| Unit tests | none exist in the server or the consumer; the standalone checks in `ski-server/tools/` (`JobWaiterCheck`, `RedisCacheCheck`, `LeaderboardSnapshotCheck`) cover the waiter, the Redis cache and the stored boards; `ConciergeSocket` and the consumer have none |
+| Measure the Redis cache against the in-memory cache | same data, same request file, `REDIS_HOST` set against unset; report hit rate, p50/p95 and the consumer's staleness (1.4) |
 | Git | the repo is `GROUP_PROJECT`; nothing from this stage is committed |
 
 ### 8.2 The next optimizations, in the order I would do them
 1. **Prune `processed_event` (3.5) and delete old `concierge_job` rows (5.6).** They fix growth that will show in any long run, and cost little.
 2. **Check whether the upserts are multi-row (4.3).** It only needs a look at the statements, and a "no" gives a clear gain.
 3. **Read replica (1.3) or cheaper broker work (2.3),** depending on whether the report's story is "reads hurt writes" (replica) or "the broker is the limit" (direct exchange, smaller messages, batching).
-4. **Measure the caches (1.4):** the in-memory against the Redis cache, and stats with the cache off, in memory and in Redis. Stampede protection per server is done.
-5. Everything else in the "Next" lines above, as time allows.
+4. **Keepalive on the leaderboard WebSocket (1.5).** Small, and it is the one real failure case left in the live path.
+5. **Measure the caches (1.4):** the in-memory against the Redis cache, and stats with the cache off, in memory and in Redis. Stampede protection per server is done. Only then decide on a backend per cache and the `busiestDay` cache.
+6. Everything else in the "Next" lines above, as time allows.
