@@ -6,6 +6,10 @@
 #   bash local_stack.sh status
 #   bash local_stack.sh stop
 #
+#   LOCAL_PG=docker bash local_stack.sh start   # the database in Docker instead, set up as on EC2: postgres:16, user and
+#                                               # database ski, ski-database/postgresql_tuning.sql; port 55434
+# Switching database: run stop first (the consumer and the servers keep the database they were started with).
+#
 # Everything lives in $SKI_LOCAL (default ~/skitrak-local): the PostgreSQL data folder, logs, and local.env with the
 # generated local RabbitMQ password (mode 600, never printed). Ports are bound to 127.0.0.1 only.
 # Needs: Java 17 or 21, Maven, PostgreSQL server binaries (initdb, pg_ctl; any version 14+), Docker running, and
@@ -16,10 +20,16 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$HERE/../../.." && pwd)"
 SKI_LOCAL="${SKI_LOCAL:-$HOME/skitrak-local}"
 TOMCAT_HOME="${TOMCAT_HOME:-$SKI_LOCAL/apache-tomcat-9.0.125}"
-PG_PORT="${PG_PORT:-55432}"
 RABBIT_NAME=skitrak-rabbit
+PG_CONTAINER=skitrak-pg16
 die() { echo "ERROR: $*" >&2; exit 1; }
 say() { echo "[$(date +%H:%M:%S)] $*"; }
+LOCAL_PG="${LOCAL_PG:-brew}"
+case "$LOCAL_PG" in
+  brew) PG_PORT="${PG_PORT:-55432}" ;;      # a PostgreSQL cluster from the Homebrew (or other local) binaries
+  docker) PG_PORT="${PG_PORT:-55434}" ;;    # PostgreSQL 16 in Docker, as on EC2
+  *) die "LOCAL_PG must be brew or docker" ;;
+esac
 
 if [ -z "${APP_JAVA_HOME:-}" ]; then
   APP_JAVA_HOME=$(/usr/libexec/java_home -v 21 2> /dev/null || /usr/libexec/java_home -v 17 2> /dev/null || echo "${JAVA_HOME:-}")
@@ -75,6 +85,35 @@ start_pg() {
   say "PostgreSQL up on localhost:$PG_PORT (database ski)"
 }
 
+start_pg_docker() {   # what ski-database/setup_postgres.sh does on EC2, but trust on 127.0.0.1 instead of a password
+  docker info > /dev/null 2>&1 || die "Docker is not running: start Docker Desktop"
+  if docker container inspect "$PG_CONTAINER" > /dev/null 2>&1; then
+    docker start "$PG_CONTAINER" > /dev/null || die "docker start $PG_CONTAINER failed"
+  else
+    say "creating the PostgreSQL 16 container $PG_CONTAINER (data in the Docker volume skitrak-pg16-data)"
+    docker run -d --name "$PG_CONTAINER" -p "127.0.0.1:$PG_PORT:5432" -v skitrak-pg16-data:/var/lib/postgresql/data \
+      -e POSTGRES_USER=ski -e POSTGRES_DB=ski -e POSTGRES_HOST_AUTH_METHOD=trust postgres:16 > /dev/null || die "docker run failed"
+    # the image's first start runs a temporary server on the socket only; TCP answers once the real server is up
+    wait_for 90 "PostgreSQL 16 (docker logs $PG_CONTAINER)" docker exec "$PG_CONTAINER" pg_isready -h 127.0.0.1 -U ski -d ski
+    docker exec -i "$PG_CONTAINER" psql -X -q -U ski -d ski -v ON_ERROR_STOP=1 < "$REPO/ski-database/postgresql_tuning.sql" ||
+      die "the EC2 tuning (ski-database/postgresql_tuning.sql) failed"
+    docker restart "$PG_CONTAINER" > /dev/null   # shared_buffers takes effect only after a restart
+  fi
+  wait_for 90 "PostgreSQL 16 (docker logs $PG_CONTAINER)" docker exec "$PG_CONTAINER" pg_isready -h 127.0.0.1 -U ski -d ski
+  say "PostgreSQL $(docker exec "$PG_CONTAINER" psql -X -At -U ski -d ski -c 'SHOW server_version' | cut -d' ' -f1) in Docker" \
+    "($PG_CONTAINER, shared_buffers $(docker exec "$PG_CONTAINER" psql -X -At -U ski -d ski -c 'SHOW shared_buffers')) on localhost:$PG_PORT (database ski)"
+}
+
+# the consumer and the servers keep the database they were started with: refuse to mix two databases
+check_same_db() {
+  local want="jdbc:postgresql://localhost:$PG_PORT/ski" have
+  have=$(grep -h '^DB_URL=' "$SKI_LOCAL/consumer.env" 2> /dev/null | cut -d= -f2)
+  if [ -n "$have" ] && [ "$have" != "$want" ] && { curl -s -m 2 localhost:8081/health > /dev/null ||
+       curl -s -m 2 -o /dev/null localhost:8080/ski-servlet/health; }; then
+    die "the consumer/servers are running against $have, not $want: run  bash local_stack.sh stop  first"
+  fi
+}
+
 start_rabbit() {
   docker info > /dev/null 2>&1 || die "Docker is not running: start Docker Desktop"
   if docker container inspect "$RABBIT_NAME" > /dev/null 2>&1; then
@@ -124,6 +163,14 @@ start_tomcat() {
     echo "export STATS_RATE_PER_SEC=100000 STATS_RATE_BURST=100000 RESORT_RATE_PER_SEC=100000 RESORT_RATE_BURST=100000"
     echo "export CATALINA_PID=\"$SKI_LOCAL/tomcat.pid\""
   } > "$TOMCAT_HOME/bin/setenv.sh")
+  # no access log: one line per request filled 587 MB in an afternoon of load tests (and the disk with it)
+  python3 - "$TOMCAT_HOME/conf/server.xml" << 'PY'
+import re, sys
+p = sys.argv[1]; s = open(p).read()
+t = re.sub(r'<Valve className="org\.apache\.catalina\.valves\.AccessLogValve"[^>]*/>', '<!-- access log off (local_stack.sh) -->', s)
+if t != s:
+    open(p, "w").write(t)
+PY
   rm -rf "$TOMCAT_HOME/webapps/ski-servlet"
   cp "$WAR" "$TOMCAT_HOME/webapps/ski-servlet.war"
   JAVA_HOME="$APP_JAVA_HOME" CATALINA_OUT="$SKI_LOCAL/logs/catalina.out" "$TOMCAT_HOME/bin/catalina.sh" start > /dev/null
@@ -138,12 +185,17 @@ stop_all() {
   fi
   if [ -f "$SKI_LOCAL/consumer.pid" ]; then kill "$(cat "$SKI_LOCAL/consumer.pid")" 2> /dev/null; rm -f "$SKI_LOCAL/consumer.pid"; fi
   docker stop "$RABBIT_NAME" > /dev/null 2>&1
+  docker stop "$PG_CONTAINER" > /dev/null 2>&1
   LC_ALL=C "$PG_BIN/pg_ctl" -D "$PGDATA" stop -m fast > /dev/null 2>&1
-  say "stopped (data kept in $SKI_LOCAL)"
+  say "stopped (data kept in $SKI_LOCAL and the Docker volume skitrak-pg16-data)"
 }
 
 status() {
-  printf "%-12s %s\n" PostgreSQL "$("$PG_BIN/pg_ctl" -D "$PGDATA" status > /dev/null 2>&1 && echo "up :$PG_PORT" || echo down)"
+  local brew_state docker_state
+  brew_state=$("$PG_BIN/pg_ctl" -D "$PGDATA" status > /dev/null 2>&1 && echo up || echo down)
+  docker_state=$(docker container inspect -f '{{.State.Status}}' "$PG_CONTAINER" 2> /dev/null | tr -d '\n')
+  printf "%-12s %s\n" PostgreSQL "Homebrew cluster $brew_state; Docker $PG_CONTAINER ${docker_state:-absent}"
+  printf "%-12s %s\n" "app uses" "$(grep -h '^DB_URL=' "$SKI_LOCAL/consumer.env" 2> /dev/null | cut -d= -f2)"
   printf "%-12s %s\n" RabbitMQ "$(docker inspect -f '{{.State.Status}}' "$RABBIT_NAME" 2> /dev/null || echo 'down (or Docker not running)')"
   printf "%-12s %s\n" consumer "$(curl -s -m 2 localhost:8081/health > /dev/null && echo 'up :8081' || echo down)"
   printf "%-12s %s\n" server "$(curl -sf -m 2 -o /dev/null localhost:8080/ski-servlet/health && echo 'up :8080/ski-servlet' || echo down)"
@@ -151,7 +203,10 @@ status() {
 
 case "${1:-}" in
   build) build ;;
-  start) secrets; start_pg; start_rabbit; start_consumer; start_tomcat ;;
+  start)
+    secrets; check_same_db
+    if [ "$LOCAL_PG" = docker ]; then start_pg_docker; else start_pg; fi
+    start_rabbit; start_consumer; start_tomcat ;;
   stop) stop_all ;;
   status) status ;;
   *) die "usage: bash local_stack.sh build|start|status|stop" ;;
