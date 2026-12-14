@@ -1,0 +1,103 @@
+{
+  "corpus": "Juniper Mesa (resort 9)",
+  "synthetic": true,
+  "provenance": "SYNTHETIC SAMPLE DATA: invented for testing the SkiTrak Concierge; not verified resort information.",
+  "documents": [
+    {
+      "document_id": "r9-lift-35",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 35,
+      "title": "Juniper Quad",
+      "content": "Juniper Quad is a fixed-grip quad (SkiTrak lift ID 35). It runs from the base to the top of the mesa. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 340 ft (value for lift ID 35 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-37",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 37,
+      "title": "Sagebrush Triple",
+      "content": "Sagebrush Triple is a triple chair (SkiTrak lift ID 37). It serves the sunny south side of the mesa and the canyon run. Operating hours: 9:30 AM to 3:30 PM. Vertical per ride: 296 ft (value for lift ID 37 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-36",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 36,
+      "title": "Jackrabbit Carpet",
+      "content": "Jackrabbit Carpet is a surface lift (magic carpet) (SkiTrak lift ID 36). It is the conveyor in the learning area. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 63 ft (value for lift ID 36 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-trail-jackrabbit-flats",
+      "resort_id": 9,
+      "document_type": "trail",
+      "lift_id": 36,
+      "title": "Jackrabbit Flats",
+      "content": "Jackrabbit Flats is a green (beginner) trail served by Jackrabbit Carpet (lift ID 36). A flat learning area next to the base."
+    },
+    {
+      "document_id": "r9-trail-pinon-path",
+      "resort_id": 9,
+      "document_type": "trail",
+      "lift_id": 35,
+      "title": "Pinon Path",
+      "content": "Pinon Path is a green (beginner) trail served by Juniper Quad (lift ID 35). A gentle run from the top of the mesa through pinon pines."
+    },
+    {
+      "document_id": "r9-trail-juniper-jaunt",
+      "resort_id": 9,
+      "document_type": "trail",
+      "lift_id": 35,
+      "title": "Juniper Jaunt",
+      "content": "Juniper Jaunt is a blue (intermediate) trail served by Juniper Quad (lift ID 35). A wide intermediate run down the mesa face."
+    },
+    {
+      "document_id": "r9-trail-mesa-top",
+      "resort_id": 9,
+      "document_type": "trail",
+      "lift_id": 37,
+      "title": "Mesa Top",
+      "content": "Mesa Top is a blue (intermediate) trail served by Sagebrush Triple (lift ID 37). An intermediate run along the sunny south rim."
+    },
+    {
+      "document_id": "r9-trail-coyote-canyon",
+      "resort_id": 9,
+      "document_type": "trail",
+      "lift_id": 37,
+      "title": "Coyote Canyon",
+      "content": "Coyote Canyon is a black diamond (advanced) trail served by Sagebrush Triple (lift ID 37). A steep run into a narrow canyon; snow softens in the afternoon."
+    },
+    {
+      "document_id": "r9-hours-lifts",
+      "resort_id": 9,
+      "document_type": "hours",
+      "lift_id": null,
+      "title": "Lift operating hours",
+      "content": "Lifts open between 9:00 AM and 9:30 AM and close between 3:30 PM and 4:00 PM. Juniper Quad and Jackrabbit Carpet run 9:00 AM to 4:00 PM; Sagebrush Triple runs 9:30 AM to 3:30 PM. From March 1 all lifts run 8:30 AM to 3:00 PM."
+    },
+    {
+      "document_id": "r9-hours-night-holiday",
+      "resort_id": 9,
+      "document_type": "hours",
+      "lift_id": null,
+      "title": "Night skiing and holiday hours",
+      "content": "There is no night skiing. From March 1 (spring hours) all lifts run from 8:30 AM to 3:00 PM because the sunny slopes soften early in the afternoon."
+    },
+    {
+      "document_id": "r9-general-overview",
+      "resort_id": 9,
+      "document_type": "general",
+      "lift_id": null,
+      "title": "Juniper Mesa resort overview",
+      "content": "Juniper Mesa (SkiTrak resort ID 9) has 3 lifts and 5 trails: 2 beginner, 2 intermediate, 1 advanced and 0 expert. It is a sunny, low-key resort known for spring skiing."
+    },
+    {
+      "document_id": "r9-general-tickets",
+      "resort_id": 9,
+      "document_type": "general",
+      "lift_id": null,
+      "title": "Juniper Mesa tickets, lessons and rentals",
+      "content": "Lift tickets are sold at the mesa base cabin. Morning lessons start at 9:30 AM. Rentals are in the base cabin; sunscreen is sold at the ticket window."
+    }
+  ]
+}

@@ -1,5 +1,24 @@
+# ---- HTTP / tools ----
 requests>=2.31
+httpx==0.29.0
+
+# ---- Web service ----
+fastapi==0.168.0
+uvicorn[standard]==0.56.0   # pulls in httptools/uvloop/watchfiles/websockets automatically; uvloop is skipped on Windows
+pydantic==2.14.4
+python-dotenv==1.2.4
+PyYAML==6.0.4
+
+# ---- Storage / messaging ----
+psycopg2-binary>=2.9        # PostgresRecapRepository (daily_recap); tests do not need it
+pika>=1.3                   # RabbitMQ: worker + recap scheduler
+
+# ---- Observability (keep only if the code actually imports it) ----
+opentelemetry-api==1.46.1
+
+# ---- Misc ----
 typing_extensions>=4.0
-psycopg2-binary>=2.9   # PostgresRecapRepository (daily_recap); tests do not need it
-pika>=1.3              # RabbitMQ: the worker and recap scheduler (next step)
-pytest>=7.0
+
+# ---- Testing ----
+pytest==9.2.0
+pytest-asyncio==1.5.0

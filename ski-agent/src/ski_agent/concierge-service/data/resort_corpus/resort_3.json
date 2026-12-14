@@ -1,0 +1,135 @@
+{
+  "corpus": "Silverbirch Valley (resort 3)",
+  "synthetic": true,
+  "provenance": "SYNTHETIC SAMPLE DATA: invented for testing the SkiTrak Concierge; not verified resort information.",
+  "documents": [
+    {
+      "document_id": "r3-lift-06",
+      "resort_id": 3,
+      "document_type": "lift",
+      "lift_id": 6,
+      "title": "Birch Summit Six",
+      "content": "Birch Summit Six is a high-speed six-person chair (SkiTrak lift ID 6). It runs from the valley base to the summit and serves the longest intermediate and advanced runs. Operating hours: 8:30 AM to 4:00 PM. Vertical per ride: 397 ft (value for lift ID 6 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r3-lift-09",
+      "resort_id": 3,
+      "document_type": "lift",
+      "lift_id": 9,
+      "title": "Lakeview Quad",
+      "content": "Lakeview Quad is a fixed-grip quad (SkiTrak lift ID 9). It serves the intermediate runs on the west face above Loon Lake. Operating hours: 9:00 AM to 3:45 PM. Vertical per ride: 288 ft (value for lift ID 9 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r3-lift-10",
+      "resort_id": 3,
+      "document_type": "lift",
+      "lift_id": 10,
+      "title": "Hollow Double",
+      "content": "Hollow Double is a fixed-grip double chair (SkiTrak lift ID 10). It serves the beginner trails in the lower hollow and is the lift used for night skiing. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 183 ft (value for lift ID 10 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r3-lift-07",
+      "resort_id": 3,
+      "document_type": "lift",
+      "lift_id": 7,
+      "title": "Chickadee T-Bar",
+      "content": "Chickadee T-Bar is a T-bar surface lift (SkiTrak lift ID 7). It serves the small terrain park next to the base lodge. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 104 ft (value for lift ID 7 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r3-lift-08",
+      "resort_id": 3,
+      "document_type": "lift",
+      "lift_id": 8,
+      "title": "Sprout Carpet",
+      "content": "Sprout Carpet is a surface lift (magic carpet) (SkiTrak lift ID 8). It is the conveyor in the children's learning area. Operating hours: 9:00 AM to 4:30 PM. Vertical per ride: 88 ft (value for lift ID 8 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r3-trail-sprout-hill",
+      "resort_id": 3,
+      "document_type": "trail",
+      "lift_id": 8,
+      "title": "Sprout Hill",
+      "content": "Sprout Hill is a green (beginner) trail served by Sprout Carpet (lift ID 8). A tiny, almost flat slope inside the children's learning area."
+    },
+    {
+      "document_id": "r3-trail-lakeshore-loop",
+      "resort_id": 3,
+      "document_type": "trail",
+      "lift_id": 10,
+      "title": "Lakeshore Loop",
+      "content": "Lakeshore Loop is a green (beginner) trail served by Hollow Double (lift ID 10). A wide groomed run along the frozen lake shore; lit for night skiing."
+    },
+    {
+      "document_id": "r3-trail-woodpecker-way",
+      "resort_id": 3,
+      "document_type": "trail",
+      "lift_id": 10,
+      "title": "Woodpecker Way",
+      "content": "Woodpecker Way is a green (beginner) trail served by Hollow Double (lift ID 10). A gentle, winding path through the birch trees back to the base; lit for night skiing."
+    },
+    {
+      "document_id": "r3-trail-chickadee-park",
+      "resort_id": 3,
+      "document_type": "trail",
+      "lift_id": 7,
+      "title": "Chickadee Park",
+      "content": "Chickadee Park is a blue (intermediate) trail served by Chickadee T-Bar (lift ID 7). A small terrain park with beginner boxes, rails and two small jumps."
+    },
+    {
+      "document_id": "r3-trail-birch-boulevard",
+      "resort_id": 3,
+      "document_type": "trail",
+      "lift_id": 9,
+      "title": "Birch Boulevard",
+      "content": "Birch Boulevard is a blue (intermediate) trail served by Lakeview Quad (lift ID 9). A broad, steady groomer down the west face, the most popular intermediate run."
+    },
+    {
+      "document_id": "r3-trail-loon-lake-run",
+      "resort_id": 3,
+      "document_type": "trail",
+      "lift_id": 6,
+      "title": "Loon Lake Run",
+      "content": "Loon Lake Run is a blue (intermediate) trail served by Birch Summit Six (lift ID 6). A long intermediate descent from the summit with views over Loon Lake."
+    },
+    {
+      "document_id": "r3-trail-silver-streak",
+      "resort_id": 3,
+      "document_type": "trail",
+      "lift_id": 6,
+      "title": "Silver Streak",
+      "content": "Silver Streak is a black diamond (advanced) trail served by Birch Summit Six (lift ID 6). A steep, fast run straight down the summit fall line, groomed every other night."
+    },
+    {
+      "document_id": "r3-hours-lifts",
+      "resort_id": 3,
+      "document_type": "hours",
+      "lift_id": null,
+      "title": "Lift operating hours",
+      "content": "Lifts open between 8:30 AM and 9:00 AM and close between 3:45 PM and 4:30 PM. Birch Summit Six runs 8:30 AM to 4:00 PM; Lakeview Quad runs 9:00 AM to 3:45 PM; Hollow Double and Chickadee T-Bar run 9:00 AM to 4:00 PM; Sprout Carpet runs 9:00 AM to 4:30 PM. The last chair is loaded at the posted closing time."
+    },
+    {
+      "document_id": "r3-hours-night-holiday",
+      "resort_id": 3,
+      "document_type": "hours",
+      "lift_id": null,
+      "title": "Night skiing and holiday hours",
+      "content": "Night skiing runs Tuesday to Saturday from 4:30 PM to 9:00 PM on Lakeshore Loop and Woodpecker Way, served by Hollow Double; Sprout Carpet also runs until 9:00 PM. During school holidays night skiing runs every evening."
+    },
+    {
+      "document_id": "r3-general-overview",
+      "resort_id": 3,
+      "document_type": "general",
+      "lift_id": null,
+      "title": "Silverbirch Valley resort overview",
+      "content": "Silverbirch Valley (SkiTrak resort ID 3) has 5 lifts and 7 trails: 3 beginner, 3 intermediate, 1 advanced and 0 expert. It is a family resort with no expert terrain; the learning area and terrain park are next to the base lodge."
+    },
+    {
+      "document_id": "r3-general-tickets",
+      "resort_id": 3,
+      "document_type": "general",
+      "lift_id": null,
+      "title": "Silverbirch Valley tickets, lessons and rentals",
+      "content": "Lift tickets are sold at the base lodge and online. Children's ski school meets at the Sprout Carpet at 9:30 AM and 1:00 PM. Rentals and helmets are in the base lodge basement."
+    }
+  ]
+}

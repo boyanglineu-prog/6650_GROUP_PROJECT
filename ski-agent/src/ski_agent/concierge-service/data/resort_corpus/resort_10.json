@@ -1,0 +1,111 @@
+{
+  "corpus": "Larchwood Peaks (resort 10)",
+  "synthetic": true,
+  "provenance": "SYNTHETIC SAMPLE DATA: invented for testing the SkiTrak Concierge; not verified resort information.",
+  "documents": [
+    {
+      "document_id": "r10-lift-39",
+      "resort_id": 10,
+      "document_type": "lift",
+      "lift_id": 39,
+      "title": "North Peak Express",
+      "content": "North Peak Express is a high-speed detachable quad (SkiTrak lift ID 39). It runs from the base to the top of the north peak. Operating hours: 8:30 AM to 4:00 PM. Vertical per ride: 374 ft (value for lift ID 39 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r10-lift-40",
+      "resort_id": 10,
+      "document_type": "lift",
+      "lift_id": 40,
+      "title": "South Peak Chair",
+      "content": "South Peak Chair is a fixed-grip triple chair (SkiTrak lift ID 40). It serves the south peak and its steep face. Operating hours: 9:00 AM to 3:45 PM. Vertical per ride: 269 ft (value for lift ID 40 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r10-lift-38",
+      "resort_id": 10,
+      "document_type": "lift",
+      "lift_id": 38,
+      "title": "Larch T-Bar",
+      "content": "Larch T-Bar is a T-bar surface lift (SkiTrak lift ID 38). It links the two peaks through the saddle and serves the beginner runs there. Operating hours: 9:00 AM to 3:30 PM. Vertical per ride: 103 ft (value for lift ID 38 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r10-trail-larch-lane",
+      "resort_id": 10,
+      "document_type": "trail",
+      "lift_id": 38,
+      "title": "Larch Lane",
+      "content": "Larch Lane is a green (beginner) trail served by Larch T-Bar (lift ID 38). A gentle run through the larch trees in the saddle."
+    },
+    {
+      "document_id": "r10-trail-twin-peaks-traverse",
+      "resort_id": 10,
+      "document_type": "trail",
+      "lift_id": 40,
+      "title": "Twin Peaks Traverse",
+      "content": "Twin Peaks Traverse is a green (beginner) trail served by South Peak Chair (lift ID 40). An easy catwalk from the south peak back to the saddle."
+    },
+    {
+      "document_id": "r10-trail-north-bowl",
+      "resort_id": 10,
+      "document_type": "trail",
+      "lift_id": 39,
+      "title": "North Bowl",
+      "content": "North Bowl is a blue (intermediate) trail served by North Peak Express (lift ID 39). A wide intermediate bowl below the north peak."
+    },
+    {
+      "document_id": "r10-trail-saddle-run",
+      "resort_id": 10,
+      "document_type": "trail",
+      "lift_id": 38,
+      "title": "Saddle Run",
+      "content": "Saddle Run is a blue (intermediate) trail served by Larch T-Bar (lift ID 38). A short intermediate run down from the saddle."
+    },
+    {
+      "document_id": "r10-trail-south-face",
+      "resort_id": 10,
+      "document_type": "trail",
+      "lift_id": 40,
+      "title": "South Face",
+      "content": "South Face is a black diamond (advanced) trail served by South Peak Chair (lift ID 40). A steep face below the south peak, often wind-packed."
+    },
+    {
+      "document_id": "r10-trail-the-notch",
+      "resort_id": 10,
+      "document_type": "trail",
+      "lift_id": 39,
+      "title": "The Notch",
+      "content": "The Notch is a double black diamond (expert) trail served by North Peak Express (lift ID 39). A narrow, very steep gap between rocks near the north summit; experts only."
+    },
+    {
+      "document_id": "r10-hours-lifts",
+      "resort_id": 10,
+      "document_type": "hours",
+      "lift_id": null,
+      "title": "Lift operating hours",
+      "content": "Lifts open between 8:30 AM and 9:00 AM and close between 3:30 PM and 4:00 PM. North Peak Express runs 8:30 AM to 4:00 PM; South Peak Chair runs 9:00 AM to 3:45 PM; Larch T-Bar runs 9:00 AM to 3:30 PM. Use the Larch T-Bar before 3:30 PM to get back to the other peak."
+    },
+    {
+      "document_id": "r10-hours-night-holiday",
+      "resort_id": 10,
+      "document_type": "hours",
+      "lift_id": null,
+      "title": "Night skiing and holiday hours",
+      "content": "There is no night skiing. During the holiday period North Peak Express stays open until 4:30 PM."
+    },
+    {
+      "document_id": "r10-general-overview",
+      "resort_id": 10,
+      "document_type": "general",
+      "lift_id": null,
+      "title": "Larchwood Peaks resort overview",
+      "content": "Larchwood Peaks (SkiTrak resort ID 10) has 3 lifts and 6 trails: 2 beginner, 2 intermediate, 1 advanced and 1 expert. It has two peaks linked by a T-bar through the saddle."
+    },
+    {
+      "document_id": "r10-general-tickets",
+      "resort_id": 10,
+      "document_type": "general",
+      "lift_id": null,
+      "title": "Larchwood Peaks tickets, lessons and rentals",
+      "content": "Lift tickets are sold at the Larchwood base lodge. Peak-to-peak guided tours start at 10:30 AM. Rentals are in the base lodge."
+    }
+  ]
+}

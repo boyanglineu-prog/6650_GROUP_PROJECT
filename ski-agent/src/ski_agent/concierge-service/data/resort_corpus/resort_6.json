@@ -1,0 +1,127 @@
+{
+  "corpus": "Frostfall Glacier (resort 6)",
+  "synthetic": true,
+  "provenance": "SYNTHETIC SAMPLE DATA: invented for testing the SkiTrak Concierge; not verified resort information.",
+  "documents": [
+    {
+      "document_id": "r6-lift-25",
+      "resort_id": 6,
+      "document_type": "lift",
+      "lift_id": 25,
+      "title": "Icefield Gondola",
+      "content": "Icefield Gondola is a eight-person gondola (SkiTrak lift ID 25). It carries skiers from the village to the glacier station and serves the expert icefall and the long beginner catwalk home. Operating hours: 8:00 AM to 4:30 PM. Vertical per ride: 368 ft (value for lift ID 25 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r6-lift-27",
+      "resort_id": 6,
+      "document_type": "lift",
+      "lift_id": 27,
+      "title": "Nunatak Express",
+      "content": "Nunatak Express is a high-speed detachable quad (SkiTrak lift ID 27). It serves the intermediate runs around the rock nunatak. Operating hours: 8:30 AM to 4:00 PM. Vertical per ride: 223 ft (value for lift ID 27 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r6-lift-24",
+      "resort_id": 6,
+      "document_type": "lift",
+      "lift_id": 24,
+      "title": "Crevasse Triple",
+      "content": "Crevasse Triple is a triple chair (SkiTrak lift ID 24). It serves the advanced runs above the crevasse field. Operating hours: 9:00 AM to 3:30 PM. Vertical per ride: 200 ft (value for lift ID 24 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r6-lift-26",
+      "resort_id": 6,
+      "document_type": "lift",
+      "lift_id": 26,
+      "title": "Snowfield Double",
+      "content": "Snowfield Double is a fixed-grip double chair (SkiTrak lift ID 26). It serves the beginner snowfield near the village. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 181 ft (value for lift ID 26 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r6-trail-snowfield-saunter",
+      "resort_id": 6,
+      "document_type": "trail",
+      "lift_id": 26,
+      "title": "Snowfield Saunter",
+      "content": "Snowfield Saunter is a green (beginner) trail served by Snowfield Double (lift ID 26). A wide, gentle beginner run on the lower snowfield."
+    },
+    {
+      "document_id": "r6-trail-glacier-highway",
+      "resort_id": 6,
+      "document_type": "trail",
+      "lift_id": 25,
+      "title": "Glacier Highway",
+      "content": "Glacier Highway is a green (beginner) trail served by Icefield Gondola (lift ID 25). A very long, gentle catwalk from the glacier station back to the village."
+    },
+    {
+      "document_id": "r6-trail-ice-bridge",
+      "resort_id": 6,
+      "document_type": "trail",
+      "lift_id": 27,
+      "title": "Ice Bridge",
+      "content": "Ice Bridge is a blue (intermediate) trail served by Nunatak Express (lift ID 27). A groomed intermediate run that crosses a snow bridge above the glacier."
+    },
+    {
+      "document_id": "r6-trail-polar-run",
+      "resort_id": 6,
+      "document_type": "trail",
+      "lift_id": 25,
+      "title": "Polar Run",
+      "content": "Polar Run is a blue (intermediate) trail served by Icefield Gondola (lift ID 25). A long intermediate run from the glacier station to mid-mountain."
+    },
+    {
+      "document_id": "r6-trail-serac-steeps",
+      "resort_id": 6,
+      "document_type": "trail",
+      "lift_id": 24,
+      "title": "Serac Steeps",
+      "content": "Serac Steeps is a black diamond (advanced) trail served by Crevasse Triple (lift ID 24). Steep slopes between ice towers above the crevasse field."
+    },
+    {
+      "document_id": "r6-trail-crevasse-bumps",
+      "resort_id": 6,
+      "document_type": "trail",
+      "lift_id": 24,
+      "title": "Crevasse Bumps",
+      "content": "Crevasse Bumps is a black diamond (advanced) trail served by Crevasse Triple (lift ID 24). A mogul run along the marked edge of the crevasse field."
+    },
+    {
+      "document_id": "r6-trail-the-icefall",
+      "resort_id": 6,
+      "document_type": "trail",
+      "lift_id": 25,
+      "title": "The Icefall",
+      "content": "The Icefall is a double black diamond (expert) trail served by Icefield Gondola (lift ID 25). A steep, icy descent from the glacier station; experts only, guided in poor visibility."
+    },
+    {
+      "document_id": "r6-hours-lifts",
+      "resort_id": 6,
+      "document_type": "hours",
+      "lift_id": null,
+      "title": "Lift operating hours",
+      "content": "Lifts open between 8:00 AM and 9:00 AM and close between 3:30 PM and 4:30 PM. Icefield Gondola runs 8:00 AM to 4:30 PM; Nunatak Express runs 8:30 AM to 4:00 PM; Crevasse Triple runs 9:00 AM to 3:30 PM; Snowfield Double runs 9:00 AM to 4:00 PM. Icefield Gondola stops loading uphill at 4:30 PM but carries skiers down to the village until 5:00 PM."
+    },
+    {
+      "document_id": "r6-hours-night-holiday",
+      "resort_id": 6,
+      "document_type": "hours",
+      "lift_id": null,
+      "title": "Night skiing and holiday hours",
+      "content": "There is no night skiing. On Saturdays and holidays the Icefield Gondola runs until 6:00 PM for the glacier-station restaurant, but the ski runs close at 4:30 PM."
+    },
+    {
+      "document_id": "r6-general-overview",
+      "resort_id": 6,
+      "document_type": "general",
+      "lift_id": null,
+      "title": "Frostfall Glacier resort overview",
+      "content": "Frostfall Glacier (SkiTrak resort ID 6) has 4 lifts and 7 trails: 2 beginner, 2 intermediate, 2 advanced and 1 expert. It is a destination resort on a glacier, reached by the gondola from the village."
+    },
+    {
+      "document_id": "r6-general-tickets",
+      "resort_id": 6,
+      "document_type": "general",
+      "lift_id": null,
+      "title": "Frostfall Glacier tickets, lessons and rentals",
+      "content": "Lift tickets are sold at the gondola base station in the village. Glacier tours with a guide start at 10:00 AM. Rentals and ski storage are in the village."
+    }
+  ]
+}
