@@ -1,0 +1,135 @@
+{
+  "corpus": "Cobalt Basin (resort 4)",
+  "synthetic": true,
+  "provenance": "SYNTHETIC SAMPLE DATA: invented for testing the SkiTrak Concierge; not verified resort information.",
+  "documents": [
+    {
+      "document_id": "r4-lift-16",
+      "resort_id": 4,
+      "document_type": "lift",
+      "lift_id": 16,
+      "title": "Basin Express",
+      "content": "Basin Express is a high-speed detachable quad (SkiTrak lift ID 16). It climbs from the base to the rim of the basin and serves intermediate and advanced terrain. Operating hours: 8:00 AM to 3:30 PM. Vertical per ride: 357 ft (value for lift ID 16 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r4-lift-18",
+      "resort_id": 4,
+      "document_type": "lift",
+      "lift_id": 18,
+      "title": "Headwall Lift",
+      "content": "Headwall Lift is a fixed-grip triple chair (SkiTrak lift ID 18). It serves the steep headwall and the expert chutes; it opens only after avalanche control. Operating hours: 9:00 AM to 3:00 PM. Vertical per ride: 336 ft (value for lift ID 18 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r4-lift-17",
+      "resort_id": 4,
+      "document_type": "lift",
+      "lift_id": 17,
+      "title": "Moraine Quad",
+      "content": "Moraine Quad is a fixed-grip quad (SkiTrak lift ID 17). It serves the intermediate runs on the old moraine. Operating hours: 8:30 AM to 3:30 PM. Vertical per ride: 213 ft (value for lift ID 17 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r4-lift-19",
+      "resort_id": 4,
+      "document_type": "lift",
+      "lift_id": 19,
+      "title": "Tarn Double",
+      "content": "Tarn Double is a fixed-grip double chair (SkiTrak lift ID 19). It serves the small beginner area beside the frozen tarn. Operating hours: 9:00 AM to 3:30 PM. Vertical per ride: 173 ft (value for lift ID 19 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r4-trail-frozen-tarn-loop",
+      "resort_id": 4,
+      "document_type": "trail",
+      "lift_id": 19,
+      "title": "Frozen Tarn Loop",
+      "content": "Frozen Tarn Loop is a green (beginner) trail served by Tarn Double (lift ID 19). A short, gentle run around the frozen tarn."
+    },
+    {
+      "document_id": "r4-trail-marmot-meadow",
+      "resort_id": 4,
+      "document_type": "trail",
+      "lift_id": 19,
+      "title": "Marmot Meadow",
+      "content": "Marmot Meadow is a green (beginner) trail served by Tarn Double (lift ID 19). A wide, open beginner meadow below the Tarn Double."
+    },
+    {
+      "document_id": "r4-trail-moraine-drift",
+      "resort_id": 4,
+      "document_type": "trail",
+      "lift_id": 17,
+      "title": "Moraine Drift",
+      "content": "Moraine Drift is a blue (intermediate) trail served by Moraine Quad (lift ID 17). A rolling intermediate run over the moraine ridges."
+    },
+    {
+      "document_id": "r4-trail-blue-ice-run",
+      "resort_id": 4,
+      "document_type": "trail",
+      "lift_id": 16,
+      "title": "Blue Ice Run",
+      "content": "Blue Ice Run is a blue (intermediate) trail served by Basin Express (lift ID 16). A long groomed cruiser from the basin rim; firm and fast in the morning."
+    },
+    {
+      "document_id": "r4-trail-basin-bumps",
+      "resort_id": 4,
+      "document_type": "trail",
+      "lift_id": 16,
+      "title": "Basin Bumps",
+      "content": "Basin Bumps is a black diamond (advanced) trail served by Basin Express (lift ID 16). A sustained mogul run down the middle of the basin."
+    },
+    {
+      "document_id": "r4-trail-scree-field",
+      "resort_id": 4,
+      "document_type": "trail",
+      "lift_id": 18,
+      "title": "Scree Field",
+      "content": "Scree Field is a black diamond (advanced) trail served by Headwall Lift (lift ID 18). A steep, ungroomed slope with rocks showing in low snow."
+    },
+    {
+      "document_id": "r4-trail-headwall-direct",
+      "resort_id": 4,
+      "document_type": "trail",
+      "lift_id": 18,
+      "title": "Headwall Direct",
+      "content": "Headwall Direct is a double black diamond (expert) trail served by Headwall Lift (lift ID 18). The steepest line straight down the headwall; experts only."
+    },
+    {
+      "document_id": "r4-trail-iron-gate-chute",
+      "resort_id": 4,
+      "document_type": "trail",
+      "lift_id": 18,
+      "title": "Iron Gate Chute",
+      "content": "Iron Gate Chute is a double black diamond (expert) trail served by Headwall Lift (lift ID 18). A narrow chute through a rock gate; experts only, closed when avalanche danger is high."
+    },
+    {
+      "document_id": "r4-hours-lifts",
+      "resort_id": 4,
+      "document_type": "hours",
+      "lift_id": null,
+      "title": "Lift operating hours",
+      "content": "Lifts open between 8:00 AM and 9:00 AM and close between 3:00 PM and 3:30 PM. Basin Express runs 8:00 AM to 3:30 PM; Headwall Lift runs 9:00 AM to 3:00 PM; Moraine Quad runs 8:30 AM to 3:30 PM; Tarn Double runs 9:00 AM to 3:30 PM. Headwall Lift may open late after new snow, once avalanche control is finished."
+    },
+    {
+      "document_id": "r4-hours-night-holiday",
+      "resort_id": 4,
+      "document_type": "hours",
+      "lift_id": null,
+      "title": "Night skiing and holiday hours",
+      "content": "There is no night skiing. On holiday weekends Basin Express opens at 7:30 AM; after a storm Headwall Lift usually opens by 10:00 AM once avalanche control is complete."
+    },
+    {
+      "document_id": "r4-general-overview",
+      "resort_id": 4,
+      "document_type": "general",
+      "lift_id": null,
+      "title": "Cobalt Basin resort overview",
+      "content": "Cobalt Basin (SkiTrak resort ID 4) has 4 lifts and 8 trails: 2 beginner, 2 intermediate, 2 advanced and 2 expert. It is a high-alpine resort known for its steep expert terrain and late spring season."
+    },
+    {
+      "document_id": "r4-general-tickets",
+      "resort_id": 4,
+      "document_type": "general",
+      "lift_id": null,
+      "title": "Cobalt Basin tickets, lessons and rentals",
+      "content": "Lift tickets are sold at the Basin Lodge ticket windows. Avalanche-awareness clinics run on Saturdays at 8:30 AM. Rentals, including avalanche beacons, are in the Basin Lodge."
+    }
+  ]
+}

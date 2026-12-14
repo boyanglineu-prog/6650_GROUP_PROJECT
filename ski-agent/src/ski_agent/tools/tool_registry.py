@@ -1,19 +1,25 @@
 """Tool execution: what the agent loop calls when the model returns a tool_call. Layer 2 of the tool layer.
 
-    A's agent_loop:  tools=registry.specs() -> model -> tool_call(name, arguments) -> registry.execute(name, arguments, ctx)
-    recap:           registry.execute("get_skier_stats", {"skierID": job.skier_id}, ctx)   (no model in between)
+    A's agent_loop:  tools=registry.specs() -> model -> tool_call(name, arguments) -> await registry.execute(name, arguments, ctx)
+    recap:           await registry.execute("get_skier_stats", {"skierID": job.skier_id}, ctx)   (no model in between)
+
+Async only: execute() is a coroutine and every tool fn is an async def. The built-in tools run the (blocking)
+SkiApiClient calls in a worker thread (asyncio.to_thread), so they never block the event loop.
 
 execute() never raises: it returns a ToolResult, so the caller can show the error to the model or fall back.
+(Cancellation, e.g. a caller's timeout, still propagates.)
 """
 from __future__ import annotations
 
+import asyncio
+import inspect
 import json
 import logging
 import threading
 import time
 from collections import defaultdict
 from dataclasses import dataclass, field
-from typing import Any, Callable, Dict, List, Optional, Set, Tuple
+from typing import Any, Awaitable, Callable, Dict, List, Optional, Set, Tuple
 
 from ski_agent.contracts.errors import ToolError
 from ski_agent.contracts.job import Job
@@ -60,7 +66,7 @@ class ToolContext:
         return {s for s in (self.job.skier_id, self.job.friend_id) if s is not None}
 
 
-ToolFn = Callable[[Dict[str, Any], ToolContext], ToolResult]
+ToolFn = Callable[[Dict[str, Any], ToolContext], Awaitable[ToolResult]]   # an async def
 
 
 class ToolRegistry:
@@ -81,10 +87,12 @@ class ToolRegistry:
         name = spec["function"]["name"]
         if name in self._fns:
             raise ValueError(f"tool {name} already registered")
+        if not inspect.iscoroutinefunction(fn):      # a sync fn would only fail later, at its first call
+            raise TypeError(f"tool {name}: fn must be an async def")
         self._specs.append(spec)
         self._fns[name] = fn
 
-    def execute(self, name: str, args: Any, ctx: ToolContext) -> ToolResult:
+    async def execute(self, name: str, args: Any, ctx: ToolContext) -> ToolResult:
         if isinstance(args, str):                    # tool_call.function.arguments is a JSON string
             try:
                 args = json.loads(args) if args.strip() else {}
@@ -103,7 +111,7 @@ class ToolRegistry:
 
         start = time.monotonic()
         try:
-            result = fn(args, ctx)
+            result = await fn(args, ctx)
         except ToolError as e:
             result = ToolResult(ok=False, error=e.reason)
         except Exception:                            # a bug in a tool must not kill the job
@@ -126,20 +134,21 @@ class ToolRegistry:
             return out
 
     # ---- built-in tools ----
-    def _get_skier_stats(self, args: Dict[str, Any], ctx: ToolContext) -> ToolResult:
+    # SkiApiClient is synchronous: its calls run in a worker thread (interim, until an async client exists).
+    async def _get_skier_stats(self, args: Dict[str, Any], ctx: ToolContext) -> ToolResult:
         skier, note = self._allowed_skier(args.get("skierID"), ctx)
-        r = self._api.get_skier_stats(skier, ctx.deadline)
+        r = await asyncio.to_thread(self._api.get_skier_stats, skier, ctx.deadline)
         return ToolResult(ok=True, data=r.data, not_found=r.data is None, latency_ms=r.latency_ms,
                           attempts=r.attempts, note=note)
 
-    def _get_resort_leaderboard(self, args: Dict[str, Any], ctx: ToolContext) -> ToolResult:
+    async def _get_resort_leaderboard(self, args: Dict[str, Any], ctx: ToolContext) -> ToolResult:
         resort = _int_in(args.get("resortID", ctx.job.resort_id), 1, 10)
         top = _int_in(args.get("top", 10), 1, 100)
         raw_day = args.get("dayID", ctx.job.day_id)          # optional: None = the resort's busiest day
         day = None if raw_day is None else _int_in(raw_day, 1, 366)
         if resort is None or top is None or (raw_day is not None and day is None):
             raise ToolError(GET_RESORT_LEADERBOARD, "bad_args")
-        r = self._api.get_resort_leaderboard(resort, ctx.deadline, day_id=day, top=top)
+        r = await asyncio.to_thread(self._api.get_resort_leaderboard, resort, ctx.deadline, day_id=day, top=top)
         return ToolResult(ok=True, data=r.data, not_found=r.data is None, latency_ms=r.latency_ms,
                           attempts=r.attempts)
 
