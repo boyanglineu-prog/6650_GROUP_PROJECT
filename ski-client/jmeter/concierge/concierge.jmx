@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SkiTrak Concierge over the WebSocket /concierge-ws: how long from sending a question to its FINAL reply.
+  Needs the plugin "WebSocket Samplers by Peter Doornbosch" (jmeter-websocket-samplers jar in JMeter's lib/ext).
+  Each JMeter user is one WebSocket connection with one question open at a time:
+    connect      open the connection, read {"event":"connected"} (again after a broken connection)
+    ask, recap   send {"requestId":..., <a row of the questions file>}; a text frame filter discards the
+                 {"event":"queued"} reply, so the sample's time runs from sending to the final reply:
+                 answer (200, maybe degraded), timeout (504), failed (502) or error (refused: 400, 429, 503).
+                 concierge_reply.groovy records the outcome (c_event, c_code, c_degraded, c_jobid).
+  All users together send a fixed number of questions per second (Precise Throughput Timer, seed 6650) for send_s
+  seconds after the test starts; then each user waits for its last reply and stops. Server pings are answered.
+  Run it with run_concierge.sh (non-GUI). Properties (-Jname=value):
+    host, port, context   where the server is (default localhost:8080, /ski-servlet)
+    questions             the questions file (make_questions.py)
+    connections, rampup   users (= connections) and the seconds to open them all
+    rate, send_s          questions per second for all users together, and for how long
+    readtimeout           ms to wait for a final reply (default 20000: longer than the server's 15 s wait)
+    stop_s                a safety limit for the whole test (send_s + readtimeout + a margin)
+    scriptdir             folder of concierge_reply.groovy
+  No listeners: results go to the file given with -l.
+-->
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="SkiTrak Concierge: time to the final reply">
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+      <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+        <collectionProp name="Arguments.arguments">
+          <elementProp name="host" elementType="Argument">
+            <stringProp name="Argument.name">host</stringProp>
+            <stringProp name="Argument.value">${__P(host,localhost)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="port" elementType="Argument">
+            <stringProp name="Argument.name">port</stringProp>
+            <stringProp name="Argument.value">${__P(port,8080)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="context" elementType="Argument">
+            <stringProp name="Argument.name">context</stringProp>
+            <stringProp name="Argument.value">${__P(context,/ski-servlet)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+        </collectionProp>
+      </elementProp>
+    </TestPlan>
+    <hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Users">
+        <stringProp name="ThreadGroup.num_threads">${__P(connections,10)}</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">${__P(rampup,5)}</stringProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <boolProp name="ThreadGroup.scheduler">true</boolProp>
+        <stringProp name="ThreadGroup.duration">${__P(stop_s,120)}</stringProp>
+        <stringProp name="ThreadGroup.delay">0</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <stringProp name="LoopController.loops">-1</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <!-- the server pings every connection now and then: answer with a pong, and never hand a ping to a sampler -->
+        <eu.luminis.jmeter.wssampler.PingFrameFilter guiclass="eu.luminis.jmeter.wssampler.PingFrameFilterGui" testclass="eu.luminis.jmeter.wssampler.PingFrameFilter" testname="answer server pings">
+          <boolProp name="replyToPing">true</boolProp>
+        </eu.luminis.jmeter.wssampler.PingFrameFilter>
+        <hashTree/>
+
+        <!-- all users read the one file in order (shareMode.all), so every run asks the same questions in the same order -->
+        <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="Questions file">
+          <stringProp name="filename">${__P(questions,data/local/concierge_questions.csv)}</stringProp>
+          <stringProp name="fileEncoding">UTF-8</stringProp>
+          <stringProp name="variableNames">kind,body</stringProp>
+          <boolProp name="ignoreFirstLine">false</boolProp>
+          <stringProp name="delimiter">|</stringProp>
+          <boolProp name="quotedData">false</boolProp>
+          <boolProp name="recycle">true</boolProp>
+          <boolProp name="stopThread">false</boolProp>
+          <stringProp name="shareMode">shareMode.all</stringProp>
+        </CSVDataSet>
+        <hashTree/>
+
+        <!-- a new connection at the start, and after a broken one -->
+        <IfController guiclass="IfControllerPanel" testclass="IfController" testname="no connection yet">
+          <stringProp name="IfController.condition">${__groovy(vars.get('ws_ok') != 'true')}</stringProp>
+          <boolProp name="IfController.evaluateAll">false</boolProp>
+          <boolProp name="IfController.useExpression">true</boolProp>
+        </IfController>
+        <hashTree>
+          <eu.luminis.jmeter.wssampler.OpenWebSocketSampler guiclass="eu.luminis.jmeter.wssampler.OpenWebSocketSamplerGui" testclass="eu.luminis.jmeter.wssampler.OpenWebSocketSampler" testname="connect">
+            <stringProp name="server">${host}</stringProp>
+            <stringProp name="port">${port}</stringProp>
+            <stringProp name="path">${context}/concierge-ws</stringProp>
+            <stringProp name="connectTimeout">5000</stringProp>
+            <stringProp name="readTimeout">5000</stringProp>
+            <boolProp name="TLS">false</boolProp>
+          </eu.luminis.jmeter.wssampler.OpenWebSocketSampler>
+          <hashTree/>
+          <eu.luminis.jmeter.wssampler.SingleReadWebSocketSampler guiclass="eu.luminis.jmeter.wssampler.SingleReadWebSocketSamplerGui" testclass="eu.luminis.jmeter.wssampler.SingleReadWebSocketSampler" testname="connected">
+            <boolProp name="TLS">false</boolProp>
+            <stringProp name="server">${host}</stringProp>
+            <stringProp name="port">${port}</stringProp>
+            <stringProp name="path">${context}/concierge-ws</stringProp>
+            <stringProp name="connectTimeout">5000</stringProp>
+            <stringProp name="dataType">Text</stringProp>
+            <boolProp name="createNewConnection">false</boolProp>
+            <stringProp name="readTimeout">5000</stringProp>
+            <boolProp name="optional">false</boolProp>
+          </eu.luminis.jmeter.wssampler.SingleReadWebSocketSampler>
+          <hashTree>
+            <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="connection ready?">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">true</stringProp>
+              <stringProp name="script">boolean ok = prev.isSuccessful() &amp;&amp; prev.getResponseDataAsString().contains('"event":"connected"')
+if (!ok) {
+    prev.setSuccessful(false)
+}
+vars.put('ws_ok', ok ? 'true' : 'false')</stringProp>
+            </JSR223PostProcessor>
+            <hashTree/>
+          </hashTree>
+          <IfController guiclass="IfControllerPanel" testclass="IfController" testname="connect failed">
+            <stringProp name="IfController.condition">${__groovy(vars.get('ws_ok') != 'true')}</stringProp>
+            <boolProp name="IfController.evaluateAll">false</boolProp>
+            <boolProp name="IfController.useExpression">true</boolProp>
+          </IfController>
+          <hashTree>
+            <TestAction guiclass="TestActionGui" testclass="TestAction" testname="wait 1 s before trying again">
+              <intProp name="ActionProcessor.action">1</intProp>
+              <intProp name="ActionProcessor.target">0</intProp>
+              <stringProp name="ActionProcessor.duration">1000</stringProp>
+            </TestAction>
+            <hashTree/>
+          </hashTree>
+        </hashTree>
+
+        <!-- wait for this user's next slot in one fixed question rate for all users together (as in mixed.jmx); the
+             time check below comes AFTER the wait, so no question leaves after send_s -->
+        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="next question slot">
+          <intProp name="ActionProcessor.action">1</intProp>
+          <intProp name="ActionProcessor.target">0</intProp>
+          <stringProp name="ActionProcessor.duration">0</stringProp>
+        </TestAction>
+        <hashTree>
+          <PreciseThroughputTimer guiclass="TestBeanGUI" testclass="PreciseThroughputTimer" testname="Fixed question rate">
+            <stringProp name="throughput">${__P(rate,1)}</stringProp>
+            <intProp name="throughputPeriod">1</intProp>
+            <stringProp name="duration">${__P(send_s,60)}</stringProp>
+            <intProp name="batchSize">1</intProp>
+            <intProp name="batchThreadDelay">0</intProp>
+            <longProp name="randomSeed">6650</longProp>
+          </PreciseThroughputTimer>
+          <hashTree/>
+        </hashTree>
+
+        <!-- after send_s seconds no new questions: the user stops (its last question has had its reply) -->
+        <IfController guiclass="IfControllerPanel" testclass="IfController" testname="sending time over">
+          <stringProp name="IfController.condition">${__groovy(System.currentTimeMillis() &gt;= (props.get('TESTSTART.MS') as long) + 1000L * (props.get('send_s') as long))}</stringProp>
+          <boolProp name="IfController.evaluateAll">false</boolProp>
+          <boolProp name="IfController.useExpression">true</boolProp>
+        </IfController>
+        <hashTree>
+          <TestAction guiclass="TestActionGui" testclass="TestAction" testname="stop this user">
+            <intProp name="ActionProcessor.action">0</intProp>
+            <intProp name="ActionProcessor.target">0</intProp>
+            <stringProp name="ActionProcessor.duration">0</stringProp>
+          </TestAction>
+          <hashTree/>
+        </hashTree>
+
+        <IfController guiclass="IfControllerPanel" testclass="IfController" testname="connected">
+          <stringProp name="IfController.condition">${__groovy(vars.get('ws_ok') == 'true')}</stringProp>
+          <boolProp name="IfController.evaluateAll">false</boolProp>
+          <boolProp name="IfController.useExpression">true</boolProp>
+        </IfController>
+        <hashTree>
+          <eu.luminis.jmeter.wssampler.RequestResponseWebSocketSampler guiclass="eu.luminis.jmeter.wssampler.RequestResponseWebSocketSamplerGui" testclass="eu.luminis.jmeter.wssampler.RequestResponseWebSocketSampler" testname="${kind}">
+            <boolProp name="createNewConnection">false</boolProp>
+            <boolProp name="TLS">false</boolProp>
+            <stringProp name="server">${host}</stringProp>
+            <stringProp name="port">${port}</stringProp>
+            <stringProp name="path">${context}/concierge-ws</stringProp>
+            <stringProp name="connectTimeout">5000</stringProp>
+            <stringProp name="requestData">{"requestId":"${rid}",${body}}</stringProp>
+            <stringProp name="readTimeout">${__P(readtimeout,20000)}</stringProp>
+            <boolProp name="loadDataFromFile">false</boolProp>
+            <boolProp name="binaryPayload">false</boolProp>
+          </eu.luminis.jmeter.wssampler.RequestResponseWebSocketSampler>
+          <hashTree>
+            <!-- a requestId unique in the whole run: u<user>-<question number of that user> -->
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="requestId">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">true</stringProp>
+              <stringProp name="script">long n = ((vars.get('qn') ?: '0') as long) + 1
+vars.put('qn', n as String)
+vars.put('rid', 'u' + ctx.getThreadNum() + '-' + n)</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+            <!-- discard the "queued" reply: the sampler's response is the final reply -->
+            <eu.luminis.jmeter.wssampler.TextFrameFilter guiclass="eu.luminis.jmeter.wssampler.TextFrameFilterGui" testclass="eu.luminis.jmeter.wssampler.TextFrameFilter" testname="skip the queued reply">
+              <stringProp name="comparisonType">Contains</stringProp>
+              <stringProp name="matchValue">"event":"queued"</stringProp>
+            </eu.luminis.jmeter.wssampler.TextFrameFilter>
+            <hashTree/>
+            <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="record the outcome">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename">${__P(scriptdir,.)}/concierge_reply.groovy</stringProp>
+              <stringProp name="cacheKey">true</stringProp>
+              <stringProp name="script"></stringProp>
+            </JSR223PostProcessor>
+            <hashTree/>
+          </hashTree>
+        </hashTree>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>
