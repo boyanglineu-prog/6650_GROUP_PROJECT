@@ -26,7 +26,8 @@ RESTORE_PORT="${RESTORE_PORT:-55433}"; COMPARE_SOURCE="${COMPARE_SOURCE:-no}"
 # ---- which backup
 WANT="${1:-latest}"
 if [ "$WANT" = latest ]; then
-  M=$(list_manifests | tail -1)
+  M=$(list_manifests) || die "cannot list the backups in $BACKUP_DEST"
+  M=$(echo "$M" | tail -1)
   [ -n "$M" ] || die "no complete backup (no *.manifest.json) in $BACKUP_DEST"
   NAME=${M%.manifest.json}
 else

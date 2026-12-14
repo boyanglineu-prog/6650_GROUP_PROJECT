@@ -11,8 +11,11 @@
 # the warm-up); each start and end time goes into windows.json. A --no-backup run records the same seconds, so
 # impact_report.py compares the same part of both kinds of run.
 # Each backup is identified by the one new manifest that appears in the backup store (BACKUP_DEST of BACKUP_ENV) while it
-# runs; this works for a backup that prints nothing, like the EC2 systemd job. Two new manifests at once (the timer fired
-# as well: stop it during the test) or none means the backup is not identified.
+# runs; this works for a backup that prints nothing, like the EC2 systemd job. The store is listed just before and just
+# after each backup. The backup is not identified if either listing fails (an older backup could then look new), if no
+# or two new manifests appear (the timer fired as well: stop it during the test), or if the new manifest's name (its
+# start time, UTC) is not within the backup's run, allowing CLOCK_SKEW_S between this machine and the database node.
+# The store must be listable before the run starts.
 # --verify-restores: after JMeter has finished, restore every backup of the run into a fresh database
 # (../pg_restore_verify.sh; its reports go into the run folder).
 # The backup check passes only if every scheduled backup was taken and succeeded, was identified, and (with
@@ -28,9 +31,13 @@
 #                   BACKUP_CMD='ssh -i "$SSH_KEY" ec2-user@"$DB_NODE" sudo systemctl start ski-backup.service'
 #   BACKUP_AT       seconds into the measured window (default "60 120 180")
 #   RESTORE_CMD     the restore check, given the backup's name (default: bash ../pg_restore_verify.sh)
+#   CLOCK_SKEW_S    the clock difference allowed when matching a backup's start time to its run (default 30 s; keep it
+#                   below the gap between backups)
 #   IMPACT_RESULTS  where run folders go (default: ./impact-results)
-# Results: IMPACT_RESULTS/<label>_<UTC time>/  windows.json, runner.out, backup_<n>.log, jmeter/ (run_mixed.sh's folder),
-# restores/ (with --verify-restores). Exit status: run_mixed.sh's if it failed, else 1 if the backup check failed.
+# Results: IMPACT_RESULTS/<label>_<UTC time>/  windows.json, runner.out, backup_<n>.log, store_listing.log (errors of
+# the store listings), jmeter/ (run_mixed.sh's folder), restores/ (with --verify-restores).
+# Exit status: 2 if it could not start (settings, or the backup store cannot be listed), run_mixed.sh's if that failed,
+# else 1 if the backup check failed.
 # Regression test of the backup check: bash test_run_impact.sh
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -70,14 +77,22 @@ BACKUP_CMD="${BACKUP_CMD:-bash \"$HERE/../pg_backup.sh\"}"
 RESTORE_CMD="${RESTORE_CMD:-bash \"$HERE/../pg_restore_verify.sh\"}"
 BACKUP_DIR="$(cd "$HERE/.." && pwd)"
 
-# the complete backups in the backup store, one manifest name per line, sorted (empty if the store cannot be read)
+CLOCK_SKEW_S="${CLOCK_SKEW_S:-30}"
+[ "$CLOCK_SKEW_S" -ge 0 ] 2> /dev/null || die "CLOCK_SKEW_S must be a whole number of seconds"
+
+# the complete backups in the backup store, one manifest name per line, sorted; exit status non-zero if the store could
+# not be listed (an empty store lists nothing and succeeds). Error messages go to stderr.
 manifests() {
-  ( HERE="$BACKUP_DIR"; set +o pipefail; source "$BACKUP_DIR/backup_lib.sh"; load_env > /dev/null; list_manifests ) 2> /dev/null
+  ( HERE="$BACKUP_DIR"; source "$BACKUP_DIR/backup_lib.sh"; load_env > /dev/null; list_manifests )
 }
 STORE=no
 ( HERE="$BACKUP_DIR"; source "$BACKUP_DIR/backup_lib.sh"; load_env; : "${BACKUP_DEST:?}" ) > /dev/null 2>&1 && STORE=yes
 if [ "$MODE" = backup ] && [ "$VERIFY" = yes ] && [ "$STORE" = no ]; then
   die "--verify-restores needs the backup settings (BACKUP_ENV) with BACKUP_DEST, the store each backup is identified in"
+fi
+if [ "$MODE" = backup ] && [ "$STORE" = yes ]; then
+  ERR=$(manifests 2>&1 > /dev/null) ||
+    die "cannot list the backup store (BACKUP_DEST in ${BACKUP_ENV:-the backup settings}): ${ERR:-no message}"
 fi
 
 OUT="${IMPACT_RESULTS:-./impact-results}/${LABEL}_$(date -u +%Y%m%dT%H%M%SZ)"
@@ -114,7 +129,11 @@ if [ "$MODE" = backup ]; then
   SCHEDULED=$(echo $BACKUP_AT | wc -w | tr -d ' ')
   for s in $BACKUP_AT; do
     n=$((n + 1))
-    [ "$STORE" = yes ] && SEEN=$(manifests)
+    SEEN=""; SEEN_OK=no
+    if [ "$STORE" = yes ]; then
+      SEEN=$(manifests 2>> "$OUT/store_listing.log") && SEEN_OK=yes
+      [ "$SEEN_OK" = yes ] || echo "[$(date -u +%H:%M:%S)] the listing before backup $n failed" >> "$OUT/store_listing.log"
+    fi
     sleep_until_ms $((MEASURE_START + s * 1000))
     kill -0 "$RUNNER" 2> /dev/null || { say "the JMeter run ended early: backup $n (at +${s}s) and any later ones not taken"; break; }
     T0=$(now_ms)
@@ -126,17 +145,40 @@ if [ "$MODE" = backup ]; then
     OWN=$(grep -o 'backup ski_[0-9TZ]* done' "$OUT/backup_$n.log" | awk '{print $2}' | tail -1)
     NAME=""; WHY=""
     if [ "$STORE" = yes ]; then
-      NEW=$(comm -13 <(echo "$SEEN") <(manifests) | sed 's/\.manifest\.json$//' | grep . )
-      case $(echo "$NEW" | grep -c .) in
-        1) NAME=$NEW ;;
-        0) WHY="no new backup appeared in the store" ;;
-        *) WHY="$(echo "$NEW" | grep -c .) new backups appeared in the store at once ($(echo $NEW)); is the timer running?" ;;
-      esac
+      if [ "$SEEN_OK" != yes ]; then
+        # without the list from before, every older backup would look new
+        WHY="the store could not be listed just before it (store_listing.log), so a new backup cannot be told from an older one"
+      elif ! AFTER=$(manifests 2>> "$OUT/store_listing.log"); then
+        echo "[$(date -u +%H:%M:%S)] the listing after backup $n failed" >> "$OUT/store_listing.log"
+        WHY="the store could not be listed just after it (store_listing.log)"
+      else
+        NEW=$(comm -13 <(echo "$SEEN") <(echo "$AFTER") | sed 's/\.manifest\.json$//' | grep . )
+        case $(echo "$NEW" | grep -c .) in
+          1) NAME=$NEW ;;
+          0) WHY="no new backup appeared in the store" ;;
+          *) WHY="$(echo "$NEW" | grep -c .) new backups appeared in the store at once ($(echo $NEW)); is the timer running?" ;;
+        esac
+      fi
       if [ -n "$NAME" ] && [ -n "$OWN" ] && [ "$OWN" != "$NAME" ]; then
         WHY="its output names $OWN but the store got $NAME"; NAME=""
       fi
     else
       NAME=$OWN; [ -n "$NAME" ] || WHY="no backup name in its output and no backup store to look in (BACKUP_ENV)"
+    fi
+    # and it must have started while this backup command ran (pg_backup.sh names a backup by its start time, UTC)
+    if [ -n "$NAME" ]; then
+      STALE=$(python3 -c '
+import calendar, sys, time
+name, t0, t1, tol = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
+try:
+    start = calendar.timegm(time.strptime(name, "ski_%Y%m%dT%H%M%SZ")) * 1000
+except ValueError:
+    print("its name %s carries no start time" % name); sys.exit()
+if not t0 - (tol + 1) * 1000 <= start <= t1 + tol * 1000:   # + 1 s: the name is rounded down to the second
+    hms = lambda ms: time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(ms / 1000))
+    print("%s is not from this backup: it started at %s UTC, this backup ran from %s to %s UTC (allowing %d s of clock difference)"
+          % (name, hms(start), hms(t0), hms(t1), tol))' "$NAME" "$T0" "$T1" "$CLOCK_SKEW_S")
+      [ -z "$STALE" ] || { WHY=$STALE; NAME=""; }
     fi
     if [ $rc != 0 ]; then
       problem "backup $n (at +${s}s) failed with exit $rc (backup_$n.log)"

@@ -165,12 +165,21 @@ makes each backup the node's own systemd job (it returns when the backup is done
 (`--verify-restores`) then run on the laptop, from S3, with a `BACKUP_ENV` that has `RESTORE_MODE=docker`.
 
 The systemd job prints nothing on the laptop, so `run_impact.sh` identifies each backup by the one new manifest that
-appears in `BACKUP_DEST` while it runs (the laptop needs read access to the bucket). Stop the timer during the test: a
-second new manifest at the same moment makes the backup unidentifiable. A run with `--verify-restores` passes only if
-every scheduled backup was taken and succeeded, was identified, restored and passed its checks; otherwise it exits 1 and
-`windows.json` (`backup_check`) lists each problem. `bash impact/test_run_impact.sh` (about 45 s, no database needed)
-checks this with stand-ins: a backup that stores nothing, two backups at once, a failed backup, a failed restore, and a
-run that ends before the last backup.
+appears in `BACKUP_DEST` while it runs (the laptop needs to list and read the bucket). It lists the store just before and
+just after each backup, and the backup is not identified if:
+- either listing fails: without the list from before, an older backup would look new (a failed listing is never taken
+  for an empty store: `aws s3api list-objects-v2` exits 0 for an empty prefix and non-zero only on errors);
+- no new manifest appears, or two do (stop the timer during the test);
+- the new manifest's name, its start time in UTC, is outside the backup's run, allowing `CLOCK_SKEW_S` (30 s) of clock
+  difference between the laptop and the database node.
+
+The store must be listable before the run starts (exit 2 otherwise). A run with `--verify-restores` passes only if every
+scheduled backup was taken and succeeded, was identified, restored and passed its checks; otherwise it exits 1 and
+`windows.json` (`backup_check`) lists each problem; listing errors go to `store_listing.log`.
+`bash impact/test_run_impact.sh` (about 80 s; no database or AWS account needed) checks this with stand-ins, including an
+S3 bucket served from a folder by a stand-in `aws` command: a backup that stores nothing, two backups at once, a failed
+backup, a failed restore, a run that ends before the last backup, a failed listing while an older backup is in the store
+(S3 and folder), a new backup with an old start time, and a store that cannot be listed at the start.
 
 **Local result** (`local-measurements/2026-12-13_laptop/RESULTS.md`): with 500,000 starting swipes, each backup took
 2.2–2.8 s at 1,000 requests/s. Throughput, errors (none) and the swipe and read checks were the same with and without

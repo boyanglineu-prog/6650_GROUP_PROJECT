@@ -61,12 +61,26 @@ get_file() {
   esac
 }
 
-# list_manifests: the manifest names in BACKUP_DEST, oldest first (a manifest is written only after its dump was stored)
+# list_manifests: the manifest names in BACKUP_DEST, oldest first (a manifest is written only after its dump was stored).
+# An empty store lists nothing and succeeds; exit status 1 if the store could not be listed, so that an error never
+# looks like an empty store.
 list_manifests() {
+  local out
   case "$BACKUP_DEST" in
-    s3://*) aws s3 ls "${BACKUP_DEST%/}/" | awk '{print $4}' | grep -E '^ski_[0-9TZ]+\.manifest\.json$' | sort ;;
-    file://*) ls -1 "${BACKUP_DEST#file://}" 2> /dev/null | grep -E '^ski_[0-9TZ]+\.manifest\.json$' | sort ;;
+    s3://*)
+      local rest=${BACKUP_DEST#s3://} bucket prefix
+      bucket=${rest%%/*}; prefix="${rest#"$bucket"}"; prefix="${prefix#/}"; prefix="${prefix%/}"; prefix="${prefix:+$prefix/}"
+      # list-objects-v2, not "aws s3 ls": "s3 ls" also exits 1 when it finds nothing, list-objects-v2 prints "None" and
+      # exits 0, so a non-zero status always means the listing failed
+      out=$(aws s3api list-objects-v2 --bucket "$bucket" ${prefix:+--prefix "$prefix"} --delimiter / \
+              --query 'Contents[].Key' --output text) || return 1 ;;
+    file://*)
+      local dir=${BACKUP_DEST#file://}
+      [ -e "$dir" ] || return 0                     # not created yet (the first backup creates it): empty
+      out=$(ls -1 "$dir") || return 1 ;;
+    *) return 1 ;;
   esac
+  printf '%s\n' "$out" | tr '\t' '\n' | sed 's#.*/##' | grep -E '^ski_[0-9TZ]+\.manifest\.json$' | sort || true
 }
 
 file_sha256() {
