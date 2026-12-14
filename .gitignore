@@ -11,3 +11,11 @@ __pycache__/
 # real addresses and keys: never commit (copy the *.example files and fill them in)
 ski-client/load-tests/nodes.env
 *.pem
+
+# backup settings and local restore results stay on the machine
+ski-database/backup/backup.env
+ski-database/backup/restore-results/
+ski-database/backup/impact-results/
+# raw JMeter output of the local measurements is large: keep the summaries, checks and reports only
+ski-database/backup/local-measurements/**/results.jtl*
+ski-database/backup/local-measurements/**/report/

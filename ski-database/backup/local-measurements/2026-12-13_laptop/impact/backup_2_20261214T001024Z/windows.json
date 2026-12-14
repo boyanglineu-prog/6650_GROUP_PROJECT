@@ -1,0 +1,56 @@
+{
+  "label": "backup_2",
+  "with_backup": true,
+  "jmeter_start_ms": 1797207166966,
+  "measure_start_ms": 1797207196966,
+  "warmup_s": 30,
+  "duration_s": 240,
+  "backup_at_s": [
+    60,
+    120,
+    180
+  ],
+  "backup_cmd": "bash \"~/Desktop/NEU_CSA/cs6650/Assignment_4-backup/ski-database/backup/impact/../pg_backup.sh\"",
+  "backups": [
+    {
+      "n": 1,
+      "at_s": 60,
+      "start_ms": 1797207257005,
+      "end_ms": 1797207259200,
+      "exit": 0,
+      "name": "ski_20261214T001417Z"
+    },
+    {
+      "n": 2,
+      "at_s": 120,
+      "start_ms": 1797207317015,
+      "end_ms": 1797207319239,
+      "exit": 0,
+      "name": "ski_20261214T001517Z"
+    },
+    {
+      "n": 3,
+      "at_s": 180,
+      "start_ms": 1797207377001,
+      "end_ms": 1797207379206,
+      "exit": 0,
+      "name": "ski_20261214T001617Z"
+    }
+  ],
+  "restores": [
+    {
+      "backup": "ski_20261214T001417Z",
+      "exit": 0
+    },
+    {
+      "backup": "ski_20261214T001517Z",
+      "exit": 0
+    },
+    {
+      "backup": "ski_20261214T001617Z",
+      "exit": 0
+    }
+  ],
+  "run_mixed_exit": 0,
+  "bench_env": "<scratch folder>/bench-pg16.env"
+}

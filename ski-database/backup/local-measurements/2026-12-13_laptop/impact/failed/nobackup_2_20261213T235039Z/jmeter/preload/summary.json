@@ -1,0 +1,54 @@
+{
+  "jtl": "~/Desktop/NEU_CSA/cs6650/Assignment_4-backup/ski-database/backup/local-measurements/2026-12-13_laptop/impact/nobackup_2_20261213T235039Z/jmeter/preload/results.jtl",
+  "warmup_s": 0.0,
+  "target_rps": null,
+  "bad_rows": 2,
+  "run_s": 124.5,
+  "whole_run": {
+    "POST swipe": {
+      "samples": 499979,
+      "failures": 0,
+      "codes": {
+        "201": 499979
+      }
+    }
+  },
+  "total_samples": 499979,
+  "total_failures": 0,
+  "accepted_swipes": 499979,
+  "http_429": 0,
+  "wrong_data": 0,
+  "wrong_data_examples": [],
+  "other_failure_examples": [],
+  "steady": {
+    "POST swipe": {
+      "samples": 499979,
+      "errors": 0,
+      "error_pct": 0.0,
+      "rps": 4016.5,
+      "mean_ms": 0.3,
+      "p50_ms": 0,
+      "p95_ms": 1,
+      "p99_ms": 4,
+      "max_ms": 61,
+      "codes": {
+        "201": 499979
+      }
+    },
+    "TOTAL": {
+      "samples": 499979,
+      "errors": 0,
+      "error_pct": 0.0,
+      "rps": 4016.5,
+      "mean_ms": 0.3,
+      "p50_ms": 0,
+      "p95_ms": 1,
+      "p99_ms": 4,
+      "max_ms": 61,
+      "codes": {
+        "201": 499979
+      }
+    }
+  },
+  "achieved_rps": 4016.5
+}

@@ -1,0 +1,63 @@
+{
+  "backup": "ski_20261213T234710Z",
+  "verdict": "PASS",
+  "backup_taken_utc": "2026-12-13T23:47:10Z",
+  "backup_label": "laptop-docker-pg16",
+  "dump_bytes": 18640369,
+  "sha256_ok": true,
+  "restore_mode": "docker",
+  "restored_on": "container postgres:16",
+  "restored_server_version": "16.16 (Debian 16.16-1.pgdg13+1)",
+  "source_server_version": "16.16 (Debian 16.16-1.pgdg13+1)",
+  "jobs": 2,
+  "times_s": {
+    "fetch": 0.1,
+    "start_fresh_db": 1.8,
+    "restore": 3.0,
+    "recovery_total": 4.9,
+    "verify": 1.6
+  },
+  "backup_times_s": {
+    "dump": 1.7,
+    "upload": 0.2
+  },
+  "expected_answers": "~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/requests.csv",
+  "compared_with_source": true,
+  "checks": [
+    {
+      "name": "schema restored",
+      "result": "PASS",
+      "detail": "7 tables, 15 indexes, 4 materialized views (all populated)"
+    },
+    {
+      "name": "row counts within the backup's window",
+      "result": "PASS",
+      "detail": "7 tables, 1849502 rows; 1 exactly equal (nothing written to them during the dump)"
+    },
+    {
+      "name": "day 222 totals equal the test data's preload",
+      "result": "PASS",
+      "detail": "runs 500000, vertical 111984406 (expected 500000, 111984406)"
+    },
+    {
+      "name": "skier stats equal the test data's expected answers",
+      "result": "PASS",
+      "detail": "22876 skiers, 0 different"
+    },
+    {
+      "name": "leaderboards equal the test data's expected answers",
+      "result": "PASS",
+      "detail": "10 leaderboards, 0 different"
+    },
+    {
+      "name": "skier stats equal the source database",
+      "result": "PASS",
+      "detail": "22876 skiers, 0 different"
+    },
+    {
+      "name": "leaderboards equal the source database",
+      "result": "PASS",
+      "detail": "10 leaderboards, 0 different"
+    }
+  ]
+}

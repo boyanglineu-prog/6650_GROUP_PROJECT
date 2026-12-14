@@ -1,0 +1,40 @@
+WARNING: package sun.awt.X11 not in java.desktop
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using ~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/mixed.jmx
+Starting standalone test @ 2026 Dec 13 16:10:25 PST (1797207025426)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +      1 in 00:00:00 =    8.1/s Avg:     9 Min:     9 Max:     9 Err:     0 (0.00%) Active: 6 Started: 6 Finished: 0
+summary +  22211 in 00:00:05 = 4146.9/s Avg:     0 Min:     0 Max:    16 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary =  22212 in 00:00:05 = 4053.3/s Avg:     0 Min:     0 Max:    16 Err:     0 (0.00%)
+summary +  35899 in 00:00:09 = 3988.8/s Avg:     0 Min:     0 Max:    53 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary =  58111 in 00:00:14 = 4013.2/s Avg:     0 Min:     0 Max:    53 Err:     0 (0.00%)
+summary +  39991 in 00:00:10 = 3998.7/s Avg:     0 Min:     0 Max:    16 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary =  98102 in 00:00:24 = 4007.1/s Avg:     0 Min:     0 Max:    53 Err:     0 (0.00%)
+summary +  40067 in 00:00:10 = 4007.5/s Avg:     0 Min:     0 Max:    25 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary = 138169 in 00:00:34 = 4007.2/s Avg:     0 Min:     0 Max:    53 Err:     0 (0.00%)
+summary +  39992 in 00:00:10 = 3999.2/s Avg:     0 Min:     0 Max:    73 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary = 178161 in 00:00:44 = 4005.4/s Avg:     0 Min:     0 Max:    73 Err:     0 (0.00%)
+summary +  39829 in 00:00:10 = 3982.5/s Avg:     0 Min:     0 Max:    23 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary = 217990 in 00:00:54 = 4001.2/s Avg:     0 Min:     0 Max:    73 Err:     0 (0.00%)
+summary +  40391 in 00:00:10 = 4039.5/s Avg:     0 Min:     0 Max:    45 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary = 258381 in 00:01:04 = 4007.1/s Avg:     0 Min:     0 Max:    73 Err:     0 (0.00%)
+summary +  40223 in 00:00:10 = 4022.3/s Avg:     0 Min:     0 Max:    47 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary = 298604 in 00:01:14 = 4009.2/s Avg:     0 Min:     0 Max:    73 Err:     0 (0.00%)
+summary +  40128 in 00:00:10 = 4012.8/s Avg:     0 Min:     0 Max:    48 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary = 338732 in 00:01:24 = 4009.6/s Avg:     0 Min:     0 Max:    73 Err:     0 (0.00%)
+summary +  39603 in 00:00:10 = 3960.3/s Avg:     0 Min:     0 Max:    92 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary = 378335 in 00:01:34 = 4004.4/s Avg:     0 Min:     0 Max:    92 Err:     0 (0.00%)
+summary +  39878 in 00:00:10 = 3987.8/s Avg:     0 Min:     0 Max:    60 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary = 418213 in 00:01:44 = 4002.8/s Avg:     0 Min:     0 Max:    92 Err:     0 (0.00%)
+summary +  39816 in 00:00:10 = 3981.6/s Avg:     0 Min:     0 Max:    19 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary = 458029 in 00:01:54 = 4000.9/s Avg:     0 Min:     0 Max:    92 Err:     0 (0.00%)
+summary +  40121 in 00:00:10 = 4012.5/s Avg:     0 Min:     0 Max:    73 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary = 498150 in 00:02:04 = 4001.8/s Avg:     0 Min:     0 Max:    92 Err:     0 (0.00%)
+summary +   1850 in 00:00:00 = 4102.0/s Avg:     0 Min:     0 Max:    28 Err:     0 (0.00%) Active: 0 Started: 50 Finished: 50
+summary = 500000 in 00:02:05 = 4002.2/s Avg:     0 Min:     0 Max:    92 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 13 16:12:30 PST (1797207150452)
+... end of run

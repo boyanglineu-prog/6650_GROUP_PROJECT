@@ -1,0 +1,88 @@
+{
+  "name": "ski_20261213T234710Z",
+  "dump": "ski_20261213T234710Z.dump",
+  "size_bytes": 18640369,
+  "sha256": "e77c5c975b0db5eb308af0b29e26fc74fc64498ffab3a5b4607adeb5b8a35c82",
+  "started_utc": "2026-12-13T23:47:10Z",
+  "dump_ended_utc": "2026-12-13T23:47:12Z",
+  "dump_s": 1.7,
+  "upload_s": 0.2,
+  "destination": "file://~/skitrak-local/fake-s3/ski-backups-pg16",
+  "label": "laptop-docker-pg16",
+  "pg_mode": "docker",
+  "database": "ski",
+  "pg_dump_version": "pg_dump (PostgreSQL) 16.16 (Debian 16.16-1.pgdg13+1)",
+  "format": "custom (pg_dump -Fc)",
+  "before": {
+    "server_version": "16.16 (Debian 16.16-1.pgdg13+1)",
+    "tables": {
+      "concierge_job": 0,
+      "processed_event": 527105,
+      "skier_day": 343282,
+      "skier_lift": 470248,
+      "skier_minute": 164921,
+      "skier_resort": 343282,
+      "swipe_second": 216
+    },
+    "indexes": [
+      "concierge_job_created",
+      "concierge_job_pkey",
+      "mv_participation_resorts_pk",
+      "mv_participation_runs_pk",
+      "mv_resort_totals_pk",
+      "mv_skier_totals_pk",
+      "mv_skier_totals_top",
+      "processed_event_pkey",
+      "skier_day_leaderboard",
+      "skier_day_pkey",
+      "skier_day_skier",
+      "skier_lift_pkey",
+      "skier_minute_pkey",
+      "skier_resort_pkey",
+      "swipe_second_pkey"
+    ],
+    "matviews": [
+      "mv_participation_resorts",
+      "mv_participation_runs",
+      "mv_resort_totals",
+      "mv_skier_totals"
+    ],
+    "matviews_unpopulated": null
+  },
+  "after": {
+    "server_version": "16.16 (Debian 16.16-1.pgdg13+1)",
+    "tables": {
+      "concierge_job": 0,
+      "processed_event": 527691,
+      "skier_day": 343835,
+      "skier_lift": 470825,
+      "skier_minute": 165463,
+      "skier_resort": 343835,
+      "swipe_second": 218
+    },
+    "indexes": [
+      "concierge_job_created",
+      "concierge_job_pkey",
+      "mv_participation_resorts_pk",
+      "mv_participation_runs_pk",
+      "mv_resort_totals_pk",
+      "mv_skier_totals_pk",
+      "mv_skier_totals_top",
+      "processed_event_pkey",
+      "skier_day_leaderboard",
+      "skier_day_pkey",
+      "skier_day_skier",
+      "skier_lift_pkey",
+      "skier_minute_pkey",
+      "skier_resort_pkey",
+      "swipe_second_pkey"
+    ],
+    "matviews": [
+      "mv_participation_resorts",
+      "mv_participation_runs",
+      "mv_resort_totals",
+      "mv_skier_totals"
+    ],
+    "matviews_unpopulated": null
+  }
+}

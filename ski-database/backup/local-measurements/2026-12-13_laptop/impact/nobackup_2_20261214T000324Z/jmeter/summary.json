@@ -1,0 +1,97 @@
+{
+  "jtl": "~/Desktop/NEU_CSA/cs6650/Assignment_4-backup/ski-database/backup/local-measurements/2026-12-13_laptop/impact/nobackup_2_20261214T000324Z/jmeter/results.jtl",
+  "warmup_s": 30.0,
+  "target_rps": 1000.0,
+  "bad_rows": 0,
+  "run_s": 269.9,
+  "whole_run": {
+    "GET leaderboard": {
+      "samples": 53915,
+      "failures": 0,
+      "codes": {
+        "200": 53915
+      }
+    },
+    "GET stats": {
+      "samples": 135382,
+      "failures": 0,
+      "codes": {
+        "200": 135382
+      }
+    },
+    "POST swipe": {
+      "samples": 80812,
+      "failures": 0,
+      "codes": {
+        "201": 80812
+      }
+    }
+  },
+  "total_samples": 270109,
+  "total_failures": 0,
+  "accepted_swipes": 80812,
+  "http_429": 0,
+  "wrong_data": 0,
+  "wrong_data_examples": [],
+  "other_failure_examples": [],
+  "steady": {
+    "GET leaderboard": {
+      "samples": 47978,
+      "errors": 0,
+      "error_pct": 0.0,
+      "rps": 200.0,
+      "mean_ms": 5.7,
+      "p50_ms": 5,
+      "p95_ms": 7,
+      "p99_ms": 43,
+      "max_ms": 206,
+      "codes": {
+        "200": 47978
+      }
+    },
+    "GET stats": {
+      "samples": 120215,
+      "errors": 0,
+      "error_pct": 0.0,
+      "rps": 501.1,
+      "mean_ms": 2.3,
+      "p50_ms": 1,
+      "p95_ms": 3,
+      "p99_ms": 34,
+      "max_ms": 177,
+      "codes": {
+        "200": 120215
+      }
+    },
+    "POST swipe": {
+      "samples": 71769,
+      "errors": 0,
+      "error_pct": 0.0,
+      "rps": 299.1,
+      "mean_ms": 0.4,
+      "p50_ms": 0,
+      "p95_ms": 1,
+      "p99_ms": 2,
+      "max_ms": 74,
+      "codes": {
+        "201": 71769
+      }
+    },
+    "TOTAL": {
+      "samples": 239962,
+      "errors": 0,
+      "error_pct": 0.0,
+      "rps": 1000.2,
+      "mean_ms": 2.4,
+      "p50_ms": 1,
+      "p95_ms": 6,
+      "p99_ms": 25,
+      "max_ms": 206,
+      "codes": {
+        "200": 168193,
+        "201": 71769
+      }
+    }
+  },
+  "achieved_rps": 1000.2
+}
