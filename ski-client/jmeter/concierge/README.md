@@ -23,6 +23,9 @@ model condition (healthy, slow, rate-limited) with the same settings, and compar
 | `sample_status.py` | the queue depth of `concierge.jobs` every second (the server's `GET /concierge/status`), and the agent's health if given |
 | `run_concierge.sh` | one run: JMeter, queue depth, the job rows from PostgreSQL, summary and checks, all in one folder |
 | `summarize_concierge.py` | the summary and the checks (called by the script) |
+| `compare_concierge.py` | several runs side by side, one column each (the three model conditions) |
+| `test_summarize_concierge.py` | regression test of the job-row accounting: missing and unfinished rows make the cost provisional (`python3 test_summarize_concierge.py`) |
+| `example/` | an EXAMPLE comparison made from local sample data, and `sample_jobs.py`, which made the sample job results (not an agent) |
 
 ## Setup (once per laptop)
 
@@ -60,11 +63,23 @@ Results: `../results/concierge_<label>_<UTC time>/`
 
 - `summary.md`: the outcomes; the time from sending to the final reply (p50/p95/p99, mean, max) for all replies,
   answers, degraded answers and timeouts, and per kind; the queue depth; from the job rows, the queue wait (picked up -
-  created) and agent work (finished - picked up), the model calls, tokens and **cost per 1,000 questions**.
+  created) and agent work (finished - picked up), the model calls, tokens and **cost per 1,000 questions**. Every
+  measured question the server accepted should have one job row. The cost is marked **PROVISIONAL** (a lower bound:
+  what is missing can only add to it), with the counts and a warning in the checks, when expected rows are **missing**
+  (the reply carried no job id, or the id is not among the rows read), even if every row found is complete, or when
+  found jobs were still `queued` or `running` when the runner read the rows (right after the last reply). With no rows
+  at all the cost is unknown. The cost per 1,000 is over all expected jobs.
 - `checks.md`: is the run valid? JMeter finished; every question got its final reply; nothing was refused by the
   server's own limits (400, 429); the planned questions were all sent; the queue was empty at the start; job rows were found.
 - `results.jtl` (one row per question, with `c_event`, `c_code`, `c_degraded`, `c_jobid`), `status.csv` (queue depth per
   second, for the queue-depth graph), `jobs.csv` (the job rows), `run.json` (condition, settings, versions).
+
+Compare the three conditions, one column per run (it warns when the runs differ in anything but the model condition):
+
+```bash
+python3 compare_concierge.py ../results/concierge_healthy_1_* ../results/concierge_slow_1_* ../results/concierge_limited_1_* \
+    --out-md ../results/concierge_comparison.md
+```
 
 Exit status: 0 the checks passed, 1 a check failed, 2 the run could not start, 3 incomplete (interrupted, or JMeter did not
 finish). A run's checks say whether its numbers are valid, not whether the concierge did well: timeouts and degraded
@@ -75,7 +90,7 @@ one client), 5 open questions per connection (the test keeps one), and at most 2
 (`CONCIERGE_MAX_WAITING`; beyond that, 503). The number of connections defaults to rate x read timeout + 10, enough to
 hold the rate even if every reply takes the whole wait.
 
-## Checked locally, without an agent (2026-12-13)
+## Checked locally (2026-12-13)
 
 On the laptop stack (`LOCAL_PG=docker bash ../local/local_stack.sh start`), with no agent running:
 
@@ -85,5 +100,9 @@ On the laptop stack (`LOCAL_PG=docker bash ../local/local_stack.sh start`), with
 | read timeout 5 s (shorter than the server's wait) | 15 of 15 questions without a final reply: check FAIL, exit 1; each user reconnected, so no late reply was taken for the next question |
 | runner interrupted after 12 s | exit 3, checks marked INCOMPLETE, no JMeter or sampler left running |
 | job rows finished by SQL 2 s after creation (a check of the test, not an agent) | answers in 2.26 s (p50), degraded and failed replies recorded as such, $0.40 per 1,000 questions from the rows' cost |
+| the end of a run, with the sample jobs of `example/` | the test ends as soon as sending is over and every question has its reply (an end-of-test user stops JMeter; before, idle users waited in the rate timer for up to 35 s more), so the job rows are read 5-6 s after the last reply |
+| no agent: the job rows read while all jobs were still `queued` | the summary counts them (54 of 54 unfinished) and marks the cost PROVISIONAL, with a warning in the checks |
+| a copy of the healthy example run with 5 of its 140 job rows removed (the 135 left all `done`) | cost PROVISIONAL, "5 of 140 expected job rows missing", a warning in the checks; the comparison shows "PROVISIONAL (at least; 5 missing)" next to the original's final $0.3584 |
+| `test_summarize_concierge.py` | 7 cases (complete; one row missing; no rows read; one job running; a question with no final reply; a refused question, which has no job) and the comparison: all pass |
 
 Not run yet: the agent and the mock model (the three conditions).

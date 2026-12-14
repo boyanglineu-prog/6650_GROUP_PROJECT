@@ -1,0 +1,38 @@
+{
+  "label": "no_agent_check",
+  "started_utc": "2026-12-14T05:50:49Z",
+  "condition": "no-agent",
+  "model_settings": "not stated (use --model)",
+  "target": {
+    "label": "laptop, PostgreSQL 16 in Docker (local measurement)",
+    "host": "localhost",
+    "port": 8080,
+    "context": "/ski-servlet"
+  },
+  "app_commit": "local checkout 40b78bd63533",
+  "agent_commit": "NOT RECORDED: set AGENT_COMMIT",
+  "tools_commit": "40b78bd63533524de8cb9f87b72e52cd836bfcb1",
+  "tools_uncommitted_changes": true,
+  "workload": {
+    "rate": 2.0,
+    "send_s": 40,
+    "warmup_s": 10,
+    "rampup_s": 5,
+    "connections": 50,
+    "read_timeout_ms": 20000
+  },
+  "questions": {
+    "file": "concierge_questions.csv",
+    "sha256": "1cf5e7d7e0ef725223b59f229b02a01cb48cccdbeece68a41735830b53a94428"
+  },
+  "jmeter": {
+    "version": "5.6.3",
+    "java": "21.0.9"
+  },
+  "load_generator": {
+    "label": "macbook-local",
+    "os": "Darwin 24.1.0",
+    "cpus": 12
+  },
+  "checks_via": "local"
+}

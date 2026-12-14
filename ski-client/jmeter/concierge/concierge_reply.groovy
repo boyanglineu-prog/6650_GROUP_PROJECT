@@ -10,6 +10,7 @@
 import groovy.json.JsonSlurper
 
 String rid = vars.get("rid")
+props.get('open_q')?.decrementAndGet()   // this question has its final reply (or none will come)
 ['event', 'code', 'degraded', 'jobid'].each { vars.put('c_' + it, '') }
 
 void outcome(String event, String code, boolean ok, String message) {

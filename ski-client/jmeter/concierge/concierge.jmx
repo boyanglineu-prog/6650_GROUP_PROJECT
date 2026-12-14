@@ -197,7 +197,10 @@ vars.put('ws_ok', ok ? 'true' : 'false')</stringProp>
               <stringProp name="cacheKey">true</stringProp>
               <stringProp name="script">long n = ((vars.get('qn') ?: '0') as long) + 1
 vars.put('qn', n as String)
-vars.put('rid', 'u' + ctx.getThreadNum() + '-' + n)</stringProp>
+vars.put('rid', 'u' + ctx.getThreadNum() + '-' + n)
+// open questions of the whole test (concierge_reply.groovy counts the replies): the end-of-test user waits for 0
+props.putIfAbsent('open_q', new java.util.concurrent.atomic.AtomicInteger())
+props.get('open_q').incrementAndGet()</stringProp>
             </JSR223PreProcessor>
             <hashTree/>
             <!-- discard the "queued" reply: the sampler's response is the final reply -->
@@ -215,6 +218,49 @@ vars.put('rid', 'u' + ctx.getThreadNum() + '-' + n)</stringProp>
             </JSR223PostProcessor>
             <hashTree/>
           </hashTree>
+        </hashTree>
+      </hashTree>
+
+      <!-- ends the test as soon as sending is over and every question has had its final reply: otherwise idle users wait
+           in the rate timer, which goes on handing out slots, until stop_s; the runner then reads the job rows late -->
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="End of test">
+        <stringProp name="ThreadGroup.num_threads">1</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">0</stringProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <boolProp name="ThreadGroup.scheduler">true</boolProp>
+        <stringProp name="ThreadGroup.duration">${__P(stop_s,120)}</stringProp>
+        <stringProp name="ThreadGroup.delay">0</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <stringProp name="LoopController.loops">1</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="end when every question has its reply">
+          <intProp name="ActionProcessor.action">1</intProp>
+          <intProp name="ActionProcessor.target">0</intProp>
+          <stringProp name="ActionProcessor.duration">0</stringProp>
+        </TestAction>
+        <hashTree>
+          <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="wait, then end the test">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="script">// 1 s after the sending time, and no open question in two checks 0.5 s apart: end the test NOW (the users left are
+// idle in the rate timer, so no question is cut off; a graceful stop would wait for their next slots)
+long until = (props.get('TESTSTART.MS') as long) + 1000L * (props.get('send_s') as long) + 1000L
+int quiet = 0
+while (quiet &lt; 2) {
+    Thread.sleep(500)
+    def open = props.get('open_q')
+    quiet = (System.currentTimeMillis() &gt;= until &amp;&amp; (open == null || open.get() &lt;= 0)) ? quiet + 1 : 0
+}
+log.info('sending is over and every question has its final reply: ending the test')
+ctx.getEngine().stopTest(true)</stringProp>
+          </JSR223PreProcessor>
+          <hashTree/>
         </hashTree>
       </hashTree>
     </hashTree>

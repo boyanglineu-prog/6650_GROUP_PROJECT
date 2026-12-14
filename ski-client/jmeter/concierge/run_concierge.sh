@@ -177,6 +177,7 @@ NOW_MS=$(python3 -c 'import time; print(int(time.time() * 1000))')
 if [ "$DB_OK" = yes ] && [ -n "$JM_START" ]; then
   psql_run "COPY (SELECT job_id, kind, status, degraded, fallback_reason, error, llm_calls, retries, tokens_in, tokens_out, cost_usd, created_ms, started_ms, finished_ms FROM concierge_job WHERE created_ms BETWEEN $((JM_START - 5000)) AND $((NOW_MS + 5000))) TO STDOUT WITH CSV HEADER" \
     > "$OUT/jobs.csv" 2> "$OUT/jobs.err" || { say "WARNING: could not read the job rows (jobs.err)"; rm -f "$OUT/jobs.csv"; }
+  JOBS_READ_MS=$NOW_MS   # jobs still queued or running at this moment make the cost provisional
   [ -s "$OUT/jobs.err" ] || rm -f "$OUT/jobs.err"
 fi
 
@@ -187,7 +188,7 @@ TOOLS_DIRTY=$([ -n "$(git -C "$HERE" status --porcelain -- . 2> /dev/null)" ] &&
 LOCAL_APP=$(git -C "$HERE" rev-parse --short=12 HEAD 2> /dev/null || echo unknown)
 [ -n "$(git -C "$JDIR/../.." status --porcelain -- ski-server 2> /dev/null)" ] && LOCAL_APP="$LOCAL_APP with uncommitted changes in ski-server"
 LABEL="$LABEL" CONDITION="$CONDITION" MODEL="$MODEL" RATE="$RATE" SEND_S="$SEND_S" WARMUP="$WARMUP" RAMPUP="$RAMPUP" \
-CONNECTIONS="$CONNECTIONS" READ_MS="$READ_MS" JM_START="${JM_START:-0}" STARTED="$STARTED" TOOLS_COMMIT="$TOOLS_COMMIT" \
+CONNECTIONS="$CONNECTIONS" READ_MS="$READ_MS" JM_START="${JM_START:-0}" JOBS_READ_MS="${JOBS_READ_MS:-0}" STARTED="$STARTED" TOOLS_COMMIT="$TOOLS_COMMIT" \
 TOOLS_DIRTY="$TOOLS_DIRTY" LOCAL_APP="$LOCAL_APP" QUESTIONS="$QUESTIONS" TARGET_HOST="$TARGET_HOST" TARGET_PORT="$TARGET_PORT" \
 TARGET_CONTEXT="$TARGET_CONTEXT" TARGET_LABEL="${TARGET_LABEL:-unnamed}" APP_COMMIT="${APP_COMMIT:-}" AGENT_COMMIT="${AGENT_COMMIT:-}" \
 LAPTOP_LABEL="${LAPTOP_LABEL:-unnamed}" CHECK_VIA="$CHECK_VIA" python3 - "$OUT" << 'EOF'
@@ -195,7 +196,8 @@ import hashlib, json, os, platform, re, sys
 out, e = sys.argv[1], os.environ
 params = {"label": e["LABEL"], "condition": e["CONDITION"], "model_settings": e["MODEL"] or None, "rate": float(e["RATE"]),
           "send_s": int(e["SEND_S"]), "warmup_s": int(e["WARMUP"]), "rampup_s": int(e["RAMPUP"]),
-          "connections": int(e["CONNECTIONS"]), "read_timeout_ms": int(e["READ_MS"]), "jmeter_start_ms": int(e["JM_START"]) or None}
+          "connections": int(e["CONNECTIONS"]), "read_timeout_ms": int(e["READ_MS"]), "jmeter_start_ms": int(e["JM_START"]) or None,
+          "jobs_read_ms": int(e["JOBS_READ_MS"]) or None}
 json.dump(params, open(os.path.join(out, "params.json"), "w"), indent=2)
 log = open(os.path.join(out, "jmeter.log"), errors="replace").read()
 jm = re.search(r"Version (\d[\w.\-]*)", log); jv = re.search(r"java\.version=(\S+)", log)

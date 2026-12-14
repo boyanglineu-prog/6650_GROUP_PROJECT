@@ -1,0 +1,41 @@
+{
+  "verdict": "PASS",
+  "incomplete": false,
+  "checks": [
+    {
+      "name": "JMeter run complete",
+      "result": "PASS",
+      "detail": "exit 0, end of run, 180 questions sent in all"
+    },
+    {
+      "name": "every question got its final reply",
+      "result": "PASS",
+      "detail": "0 of 140 measured questions without one (none)"
+    },
+    {
+      "name": "nothing refused by the server's own limits",
+      "result": "PASS",
+      "detail": "no 400 or 429 replies"
+    },
+    {
+      "name": "target rate reached",
+      "result": "PASS",
+      "detail": "180 of 180 planned questions sent; 140 in the measured 70 s (expected about 140 at 2/s, at least 105 with random arrival times)"
+    },
+    {
+      "name": "queue empty at the start",
+      "result": "PASS",
+      "detail": "queue depth 0 when the run started"
+    },
+    {
+      "name": "every expected job row found",
+      "result": "PASS",
+      "detail": "140 of 140 (one per measured question the server accepted)"
+    },
+    {
+      "name": "jobs finished when their rows were read",
+      "result": "PASS",
+      "detail": "all 140 found jobs done or failed"
+    }
+  ]
+}

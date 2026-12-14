@@ -1,0 +1,38 @@
+{
+  "label": "example_healthy",
+  "started_utc": "2026-12-14T06:27:21Z",
+  "condition": "healthy",
+  "model_settings": "EXAMPLE: sample data from example/sample_jobs.py --condition healthy (no agent, no model)",
+  "target": {
+    "label": "laptop, PostgreSQL 16 in Docker (local measurement)",
+    "host": "localhost",
+    "port": 8080,
+    "context": "/ski-servlet"
+  },
+  "app_commit": "local checkout 1d823678aed8",
+  "agent_commit": "NOT RECORDED: set AGENT_COMMIT",
+  "tools_commit": "1d823678aed8e2ba2641df500a3be1a18117e8b8",
+  "tools_uncommitted_changes": true,
+  "workload": {
+    "rate": 2.0,
+    "send_s": 90,
+    "warmup_s": 20,
+    "rampup_s": 5,
+    "connections": 50,
+    "read_timeout_ms": 20000
+  },
+  "questions": {
+    "file": "concierge_questions.csv",
+    "sha256": "1cf5e7d7e0ef725223b59f229b02a01cb48cccdbeece68a41735830b53a94428"
+  },
+  "jmeter": {
+    "version": "5.6.3",
+    "java": "21.0.9"
+  },
+  "load_generator": {
+    "label": "macbook-local",
+    "os": "Darwin 24.1.0",
+    "cpus": 12
+  },
+  "checks_via": "local"
+}
