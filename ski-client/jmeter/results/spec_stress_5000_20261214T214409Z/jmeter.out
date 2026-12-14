@@ -1,0 +1,386 @@
+WARNING: package sun.awt.X11 not in java.desktop
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using /Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter/mixed.jmx
+Starting standalone test @ 2026 Dec 14 13:44:21 PST (1797284661217)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +      1 in 00:00:01 =    1.0/s Avg:   125 Min:   125 Max:   125 Err:     0 (0.00%) Active: 8 Started: 8 Finished: 0
+summary +  10073 in 00:00:08 = 1314.0/s Avg:    30 Min:    13 Max:   139 Err:     0 (0.00%) Active: 72 Started: 72 Finished: 0
+summary =  10074 in 00:00:09 = 1167.5/s Avg:    30 Min:    13 Max:   139 Err:     0 (0.00%)
+summary +  35075 in 00:00:10 = 3506.1/s Avg:    32 Min:    13 Max:    99 Err:     0 (0.00%) Active: 156 Started: 156 Finished: 0
+summary =  45149 in 00:00:19 = 2421.8/s Avg:    31 Min:    13 Max:   139 Err:     0 (0.00%)
+summary +  54892 in 00:00:10 = 5496.3/s Avg:    35 Min:    13 Max:    92 Err:     0 (0.00%) Active: 239 Started: 239 Finished: 0
+summary = 100041 in 00:00:29 = 3494.3/s Avg:    33 Min:    13 Max:   139 Err:     0 (0.00%)
+summary +  73804 in 00:00:10 = 7381.1/s Avg:    37 Min:    15 Max:   245 Err:     0 (0.00%) Active: 322 Started: 322 Finished: 0
+summary = 173845 in 00:00:39 = 4500.4/s Avg:    35 Min:    13 Max:   245 Err:     0 (0.00%)
+summary +  68942 in 00:00:10 = 6894.2/s Avg:    45 Min:    15 Max:   586 Err:     0 (0.00%) Active: 406 Started: 406 Finished: 0
+summary = 242787 in 00:00:49 = 4992.6/s Avg:    38 Min:    13 Max:   586 Err:     0 (0.00%)
+summary +  50098 in 00:00:10 = 5008.3/s Avg:    34 Min:    14 Max:   108 Err:     0 (0.00%) Active: 489 Started: 489 Finished: 0
+summary = 292885 in 00:00:59 = 4995.2/s Avg:    37 Min:    13 Max:   586 Err:     0 (0.00%)
+summary +  50099 in 00:00:10 = 5011.9/s Avg:    32 Min:    13 Max:   106 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 342984 in 00:01:09 = 4997.6/s Avg:    36 Min:    13 Max:   586 Err:     0 (0.00%)
+summary +  49687 in 00:00:10 = 4968.2/s Avg:    32 Min:    14 Max:    92 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 392671 in 00:01:19 = 4993.8/s Avg:    36 Min:    13 Max:   586 Err:     0 (0.00%)
+summary +  50124 in 00:00:10 = 5013.4/s Avg:    34 Min:    14 Max:   126 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 442795 in 00:01:29 = 4995.7/s Avg:    36 Min:    13 Max:   586 Err:     0 (0.00%)
+summary +  50261 in 00:00:10 = 5029.6/s Avg:    34 Min:    15 Max:   172 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 493056 in 00:01:39 = 4998.6/s Avg:    35 Min:    13 Max:   586 Err:     0 (0.00%)
+summary +  50022 in 00:00:10 = 5006.7/s Avg:    33 Min:    15 Max:   105 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 543078 in 00:01:49 = 4999.3/s Avg:    35 Min:    13 Max:   586 Err:     0 (0.00%)
+summary +  49903 in 00:00:10 = 4990.8/s Avg:    36 Min:    15 Max:   820 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 592981 in 00:01:59 = 4998.5/s Avg:    35 Min:    13 Max:   820 Err:     0 (0.00%)
+summary +  49933 in 00:00:10 = 4994.3/s Avg:    35 Min:    14 Max:   118 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 642914 in 00:02:09 = 4998.0/s Avg:    35 Min:    13 Max:   820 Err:     0 (0.00%)
+summary +  50179 in 00:00:10 = 5017.9/s Avg:    34 Min:    14 Max:   131 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 693093 in 00:02:19 = 4999.3/s Avg:    35 Min:    13 Max:   820 Err:     0 (0.00%)
+summary +  50073 in 00:00:10 = 5010.8/s Avg:    34 Min:    15 Max:    98 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 743166 in 00:02:29 = 5000.0/s Avg:    35 Min:    13 Max:   820 Err:     0 (0.00%)
+summary +  49851 in 00:00:10 = 4986.6/s Avg:    36 Min:    15 Max:   483 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 793017 in 00:02:39 = 4998.7/s Avg:    35 Min:    13 Max:   820 Err:     0 (0.00%)
+summary +  50119 in 00:00:10 = 5019.9/s Avg:    36 Min:    15 Max:   544 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 843136 in 00:02:49 = 4999.8/s Avg:    35 Min:    13 Max:   820 Err:     0 (0.00%)
+summary +  49701 in 00:00:10 = 4972.1/s Avg:    34 Min:    16 Max:   103 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 892837 in 00:02:59 = 4998.2/s Avg:    35 Min:    13 Max:   820 Err:     0 (0.00%)
+summary +  49525 in 00:00:10 = 4953.0/s Avg:    33 Min:    15 Max:   139 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 942362 in 00:03:09 = 4995.8/s Avg:    35 Min:    13 Max:   820 Err:     0 (0.00%)
+summary +  46514 in 00:00:10 = 4611.3/s Avg:    34 Min:    15 Max:   818 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 988876 in 00:03:19 = 4976.3/s Avg:    35 Min:    13 Max:   820 Err:     0 (0.00%)
+summary +  53485 in 00:00:10 = 5396.5/s Avg:    46 Min:    15 Max:  2850 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 1042361 in 00:03:29 = 4995.9/s Avg:    35 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50017 in 00:00:10 = 5008.2/s Avg:    35 Min:    14 Max:   205 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 1092378 in 00:03:39 = 4996.4/s Avg:    35 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49724 in 00:00:10 = 4974.4/s Avg:    36 Min:    14 Max:   223 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 1142102 in 00:03:49 = 4995.4/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49643 in 00:00:10 = 4965.3/s Avg:    35 Min:    15 Max:   169 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 1191745 in 00:03:59 = 4994.1/s Avg:    35 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50180 in 00:00:10 = 5018.5/s Avg:    33 Min:    14 Max:   240 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 1241925 in 00:04:09 = 4995.1/s Avg:    35 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50299 in 00:00:10 = 5030.4/s Avg:    34 Min:    14 Max:   112 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 1292224 in 00:04:19 = 4996.4/s Avg:    35 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50315 in 00:00:10 = 5031.5/s Avg:    35 Min:    16 Max:   159 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 1342539 in 00:04:29 = 4997.7/s Avg:    35 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50496 in 00:00:10 = 5049.6/s Avg:    35 Min:    15 Max:   234 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 1393035 in 00:04:39 = 4999.4/s Avg:    35 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50123 in 00:00:10 = 5017.8/s Avg:    36 Min:    14 Max:   473 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 1443158 in 00:04:49 = 5000.0/s Avg:    35 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49620 in 00:00:10 = 4962.5/s Avg:    33 Min:    15 Max:   105 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 1492778 in 00:04:59 = 4998.7/s Avg:    35 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49422 in 00:00:10 = 4944.2/s Avg:    34 Min:    15 Max:    95 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 1542200 in 00:05:09 = 4996.9/s Avg:    35 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49806 in 00:00:10 = 4978.6/s Avg:    34 Min:    15 Max:   104 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 1592006 in 00:05:19 = 4996.3/s Avg:    35 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50143 in 00:00:10 = 5013.3/s Avg:    37 Min:    16 Max:   225 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 1642149 in 00:05:29 = 4996.8/s Avg:    35 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49381 in 00:00:10 = 4943.0/s Avg:    37 Min:    14 Max:   271 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 1691530 in 00:05:39 = 4995.0/s Avg:    35 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49806 in 00:00:10 = 4986.6/s Avg:    51 Min:    14 Max:  1053 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 1741336 in 00:05:49 = 4994.7/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49892 in 00:00:10 = 4992.7/s Avg:    35 Min:    15 Max:   115 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 1791228 in 00:05:59 = 4994.6/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49941 in 00:00:10 = 4995.6/s Avg:    35 Min:    15 Max:   139 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 1841169 in 00:06:09 = 4994.6/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49935 in 00:00:10 = 4994.0/s Avg:    34 Min:    15 Max:   106 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 1891104 in 00:06:19 = 4994.6/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49903 in 00:00:10 = 4990.8/s Avg:    36 Min:    15 Max:   104 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 1941007 in 00:06:29 = 4994.5/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50217 in 00:00:10 = 5015.7/s Avg:    34 Min:    16 Max:    96 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 1991224 in 00:06:39 = 4995.0/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50246 in 00:00:10 = 5031.6/s Avg:    40 Min:    16 Max:   813 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 2041470 in 00:06:49 = 4995.9/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50059 in 00:00:10 = 5005.9/s Avg:    34 Min:    15 Max:   281 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 2091529 in 00:06:59 = 4996.1/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49896 in 00:00:10 = 4990.1/s Avg:    35 Min:    16 Max:   108 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 2141425 in 00:07:09 = 4995.8/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49807 in 00:00:10 = 4986.7/s Avg:    35 Min:    14 Max:   126 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 2191232 in 00:07:19 = 4995.6/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50305 in 00:00:10 = 5031.5/s Avg:    34 Min:    14 Max:   252 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 2241537 in 00:07:29 = 4996.4/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49991 in 00:00:10 = 4999.1/s Avg:    36 Min:    15 Max:   149 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 2291528 in 00:07:39 = 4996.5/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49901 in 00:00:10 = 4990.6/s Avg:    41 Min:    15 Max:   654 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 2341429 in 00:07:49 = 4996.3/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49917 in 00:00:10 = 4991.2/s Avg:    35 Min:    15 Max:   250 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 2391346 in 00:07:59 = 4996.1/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49662 in 00:00:10 = 4971.7/s Avg:    36 Min:    15 Max:   218 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 2441008 in 00:08:09 = 4995.6/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50216 in 00:00:10 = 5023.1/s Avg:    36 Min:    16 Max:   216 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 2491224 in 00:08:19 = 4996.1/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50442 in 00:00:10 = 5045.2/s Avg:    35 Min:    15 Max:   273 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 2541666 in 00:08:29 = 4997.1/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49808 in 00:00:10 = 4980.8/s Avg:    33 Min:    13 Max:   122 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 2591474 in 00:08:39 = 4996.8/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49676 in 00:00:10 = 4968.6/s Avg:    42 Min:    15 Max:  1026 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 2641150 in 00:08:49 = 4996.2/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50281 in 00:00:10 = 5028.1/s Avg:    36 Min:    15 Max:   254 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 2691431 in 00:08:59 = 4996.8/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50433 in 00:00:10 = 5044.3/s Avg:    35 Min:    15 Max:   164 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 2741864 in 00:09:09 = 4997.7/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50036 in 00:00:10 = 5003.6/s Avg:    35 Min:    15 Max:   238 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 2791900 in 00:09:19 = 4997.8/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50388 in 00:00:10 = 5039.3/s Avg:    35 Min:    13 Max:   128 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 2842288 in 00:09:29 = 4998.4/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49746 in 00:00:10 = 4979.1/s Avg:    34 Min:    14 Max:    97 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 2892034 in 00:09:39 = 4998.0/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50289 in 00:00:10 = 5033.4/s Avg:    36 Min:    15 Max:   355 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 2942323 in 00:09:49 = 4998.5/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49720 in 00:00:10 = 4975.5/s Avg:    34 Min:    16 Max:   102 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 2992043 in 00:09:59 = 4998.1/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50373 in 00:00:10 = 5039.8/s Avg:    36 Min:    15 Max:   409 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 3042416 in 00:10:09 = 4998.8/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50200 in 00:00:10 = 5014.5/s Avg:    33 Min:    14 Max:  1070 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 3092616 in 00:10:19 = 4999.0/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49877 in 00:00:10 = 4995.2/s Avg:    35 Min:    15 Max:   150 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 3142493 in 00:10:29 = 4998.9/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49968 in 00:00:10 = 5000.3/s Avg:    36 Min:    15 Max:   132 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 3192461 in 00:10:39 = 4998.9/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49669 in 00:00:10 = 4966.9/s Avg:    41 Min:    17 Max:   879 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 3242130 in 00:10:49 = 4998.4/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49694 in 00:00:10 = 4971.9/s Avg:    33 Min:    15 Max:   106 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 3291824 in 00:10:59 = 4998.0/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50028 in 00:00:10 = 5003.3/s Avg:    33 Min:    14 Max:   111 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 3341852 in 00:11:09 = 4998.1/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49996 in 00:00:10 = 5000.6/s Avg:    34 Min:    14 Max:   100 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 3391848 in 00:11:19 = 4998.1/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49968 in 00:00:10 = 4996.3/s Avg:    45 Min:    16 Max:  1118 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 3441816 in 00:11:29 = 4998.1/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49972 in 00:00:10 = 4997.7/s Avg:    34 Min:    15 Max:   111 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 3491788 in 00:11:39 = 4998.1/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50283 in 00:00:10 = 5028.8/s Avg:    42 Min:    15 Max:   776 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 3542071 in 00:11:49 = 4998.4/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49862 in 00:00:10 = 4989.7/s Avg:    34 Min:    14 Max:   112 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 3591933 in 00:11:59 = 4998.3/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50167 in 00:00:10 = 5017.7/s Avg:    33 Min:    14 Max:   134 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 3642100 in 00:12:09 = 4998.6/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49826 in 00:00:10 = 4983.6/s Avg:    33 Min:    15 Max:    96 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 3691926 in 00:12:19 = 4998.3/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49796 in 00:00:10 = 4979.1/s Avg:    35 Min:    14 Max:   250 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 3741722 in 00:12:29 = 4998.1/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50164 in 00:00:10 = 5017.9/s Avg:    35 Min:    15 Max:   124 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 3791886 in 00:12:39 = 4998.3/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49682 in 00:00:10 = 4968.7/s Avg:    37 Min:    16 Max:   385 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 3841568 in 00:12:49 = 4997.9/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50026 in 00:00:10 = 5002.6/s Avg:    35 Min:    15 Max:   108 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 3891594 in 00:12:59 = 4998.0/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50414 in 00:00:10 = 5042.4/s Avg:    38 Min:    15 Max:   501 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 3942008 in 00:13:09 = 4998.6/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49900 in 00:00:10 = 4990.5/s Avg:    34 Min:    15 Max:   114 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 3991908 in 00:13:19 = 4998.4/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49976 in 00:00:10 = 4998.1/s Avg:    35 Min:    14 Max:   113 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 4041884 in 00:13:29 = 4998.4/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49911 in 00:00:10 = 4992.1/s Avg:    34 Min:    14 Max:   238 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 4091795 in 00:13:39 = 4998.3/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49797 in 00:00:10 = 4983.2/s Avg:    39 Min:    14 Max:   745 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 4141592 in 00:13:49 = 4998.1/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50059 in 00:00:10 = 4953.9/s Avg:    34 Min:    14 Max:   137 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 4191651 in 00:13:59 = 4997.6/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49844 in 00:00:10 = 5039.3/s Avg:    38 Min:    15 Max:   478 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 4241495 in 00:14:09 = 4998.0/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50166 in 00:00:10 = 5017.1/s Avg:    36 Min:    15 Max:   496 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 4291661 in 00:14:19 = 4998.3/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50207 in 00:00:10 = 5020.7/s Avg:    34 Min:    15 Max:   204 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 4341868 in 00:14:29 = 4998.5/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50175 in 00:00:10 = 5021.0/s Avg:    39 Min:    15 Max:   524 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 4392043 in 00:14:39 = 4998.7/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50274 in 00:00:10 = 5029.4/s Avg:    47 Min:    15 Max:  1315 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 4442317 in 00:14:49 = 4999.1/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49993 in 00:00:10 = 4996.8/s Avg:    33 Min:    14 Max:    92 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 4492310 in 00:14:59 = 4999.0/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50156 in 00:00:10 = 5018.6/s Avg:    34 Min:    14 Max:   177 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 4542466 in 00:15:09 = 4999.2/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50196 in 00:00:10 = 5019.6/s Avg:    37 Min:    16 Max:   484 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 4592662 in 00:15:19 = 4999.5/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49432 in 00:00:10 = 4943.7/s Avg:    38 Min:    15 Max:   498 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 4642094 in 00:15:29 = 4998.9/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50722 in 00:00:10 = 5073.2/s Avg:    40 Min:    14 Max:   487 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 4692816 in 00:15:39 = 4999.6/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49560 in 00:00:10 = 4956.0/s Avg:    52 Min:    15 Max:   836 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 4742376 in 00:15:49 = 4999.2/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50219 in 00:00:10 = 5023.4/s Avg:    35 Min:    16 Max:   201 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 4792595 in 00:15:59 = 4999.4/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49816 in 00:00:10 = 4982.6/s Avg:    35 Min:    15 Max:   105 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 4842411 in 00:16:09 = 4999.2/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49916 in 00:00:10 = 4991.6/s Avg:    36 Min:    15 Max:   196 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 4892327 in 00:16:19 = 4999.1/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50119 in 00:00:10 = 5014.4/s Avg:    41 Min:    14 Max:   475 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 4942446 in 00:16:29 = 4999.3/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50033 in 00:00:10 = 5003.3/s Avg:    34 Min:    15 Max:   239 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 4992479 in 00:16:39 = 4999.3/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49786 in 00:00:10 = 4983.1/s Avg:    57 Min:    15 Max:  1703 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 5042265 in 00:16:49 = 4999.1/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49855 in 00:00:10 = 4987.0/s Avg:    35 Min:    14 Max:   167 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 5092120 in 00:16:59 = 4999.0/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50261 in 00:00:10 = 5026.1/s Avg:    37 Min:    14 Max:   157 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 5142381 in 00:17:09 = 4999.3/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50270 in 00:00:10 = 5027.5/s Avg:    36 Min:    15 Max:   203 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 5192651 in 00:17:19 = 4999.5/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49978 in 00:00:10 = 4997.8/s Avg:    41 Min:    14 Max:   481 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 5242629 in 00:17:29 = 4999.5/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49735 in 00:00:10 = 4974.5/s Avg:    38 Min:    15 Max:   242 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 5292364 in 00:17:39 = 4999.3/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49867 in 00:00:10 = 4985.7/s Avg:    40 Min:    15 Max:   731 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 5342231 in 00:17:49 = 4999.1/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49802 in 00:00:10 = 4981.2/s Avg:    34 Min:    15 Max:   277 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 5392033 in 00:17:59 = 4999.0/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50358 in 00:00:10 = 5035.8/s Avg:    35 Min:    14 Max:   136 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 5442391 in 00:18:09 = 4999.3/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50166 in 00:00:10 = 5020.1/s Avg:    38 Min:    16 Max:   250 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 5492557 in 00:18:19 = 4999.5/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50450 in 00:00:10 = 5045.0/s Avg:    34 Min:    15 Max:   243 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 5543007 in 00:18:29 = 4999.9/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49992 in 00:00:10 = 4999.7/s Avg:    35 Min:    15 Max:   110 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 5592999 in 00:18:39 = 4999.9/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50230 in 00:00:10 = 5025.0/s Avg:    37 Min:    15 Max:   415 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 5643229 in 00:18:49 = 5000.1/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49903 in 00:00:10 = 4992.3/s Avg:    35 Min:    16 Max:   105 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 5693132 in 00:18:59 = 5000.0/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50146 in 00:00:10 = 5014.6/s Avg:    35 Min:    16 Max:   125 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 5743278 in 00:19:09 = 5000.1/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50107 in 00:00:10 = 5011.2/s Avg:    35 Min:    13 Max:   147 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 5793385 in 00:19:19 = 5000.2/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50278 in 00:00:10 = 5030.8/s Avg:    35 Min:    15 Max:    95 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 5843663 in 00:19:29 = 5000.4/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50124 in 00:00:10 = 5012.9/s Avg:    34 Min:    14 Max:   160 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 5893787 in 00:19:39 = 5000.5/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50075 in 00:00:10 = 5008.0/s Avg:    38 Min:    15 Max:   522 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 5943862 in 00:19:49 = 5000.6/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50252 in 00:00:10 = 5025.7/s Avg:    34 Min:    14 Max:   149 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 5994114 in 00:19:59 = 5000.8/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49951 in 00:00:10 = 4995.1/s Avg:    35 Min:    14 Max:   144 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 6044065 in 00:20:09 = 5000.8/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50159 in 00:00:10 = 5016.9/s Avg:    35 Min:    14 Max:   252 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 6094224 in 00:20:19 = 5000.9/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50076 in 00:00:10 = 5007.6/s Avg:    34 Min:    15 Max:   143 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 6144300 in 00:20:29 = 5000.9/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50358 in 00:00:10 = 5036.8/s Avg:    36 Min:    15 Max:   166 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 6194658 in 00:20:39 = 5001.2/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49705 in 00:00:10 = 4970.5/s Avg:    49 Min:    16 Max:  1198 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 6244363 in 00:20:49 = 5001.0/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50098 in 00:00:10 = 5010.8/s Avg:    34 Min:    15 Max:   247 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 6294461 in 00:20:59 = 5001.0/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49914 in 00:00:10 = 4991.9/s Avg:    34 Min:    15 Max:   162 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 6344375 in 00:21:09 = 5001.0/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49960 in 00:00:10 = 4996.0/s Avg:    37 Min:    15 Max:   205 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 6394335 in 00:21:19 = 5000.9/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49513 in 00:00:10 = 4951.3/s Avg:    36 Min:    15 Max:   133 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 6443848 in 00:21:29 = 5000.5/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49666 in 00:00:10 = 4966.6/s Avg:    39 Min:    14 Max:   195 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 6493514 in 00:21:39 = 5000.3/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49669 in 00:00:10 = 4966.9/s Avg:    45 Min:    14 Max:   858 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 6543183 in 00:21:49 = 5000.0/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49660 in 00:00:10 = 4960.5/s Avg:    39 Min:    15 Max:   547 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 6592843 in 00:21:59 = 4999.7/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49434 in 00:00:10 = 4949.8/s Avg:    35 Min:    14 Max:   240 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 6642277 in 00:22:09 = 4999.3/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50359 in 00:00:10 = 5037.9/s Avg:    41 Min:    14 Max:   485 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 6692636 in 00:22:19 = 4999.6/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50030 in 00:00:10 = 5002.5/s Avg:    36 Min:    14 Max:   377 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 6742666 in 00:22:29 = 4999.6/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49832 in 00:00:10 = 4984.7/s Avg:    35 Min:    15 Max:   247 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 6792498 in 00:22:39 = 4999.5/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50155 in 00:00:10 = 5016.0/s Avg:    47 Min:    13 Max:  1088 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 6842653 in 00:22:49 = 4999.6/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49996 in 00:00:10 = 5000.1/s Avg:    36 Min:    16 Max:   257 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 6892649 in 00:22:59 = 4999.6/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49716 in 00:00:10 = 4971.6/s Avg:    35 Min:    14 Max:   249 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 6942365 in 00:23:09 = 4999.4/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50093 in 00:00:10 = 5009.8/s Avg:    36 Min:    15 Max:   305 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 6992458 in 00:23:19 = 4999.5/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50074 in 00:00:10 = 5006.4/s Avg:    34 Min:    15 Max:   189 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 7042532 in 00:23:29 = 4999.6/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49886 in 00:00:10 = 4989.6/s Avg:    34 Min:    14 Max:   135 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 7092418 in 00:23:39 = 4999.5/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49506 in 00:00:10 = 4951.1/s Avg:    39 Min:    15 Max:   558 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 7141924 in 00:23:49 = 4999.1/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50108 in 00:00:10 = 5011.3/s Avg:    34 Min:    15 Max:    90 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 7192032 in 00:23:59 = 4999.2/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49733 in 00:00:10 = 4971.8/s Avg:    33 Min:    13 Max:   252 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 7241765 in 00:24:09 = 4999.0/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50177 in 00:00:10 = 5024.7/s Avg:    34 Min:    14 Max:   160 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 7291942 in 00:24:19 = 4999.2/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50168 in 00:00:10 = 5017.3/s Avg:    35 Min:    13 Max:   107 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 7342110 in 00:24:29 = 4999.3/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49986 in 00:00:10 = 4998.6/s Avg:    36 Min:    14 Max:   253 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 7392096 in 00:24:39 = 4999.3/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49676 in 00:00:10 = 4968.1/s Avg:    36 Min:    14 Max:   215 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 7441772 in 00:24:49 = 4999.1/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50117 in 00:00:10 = 5011.7/s Avg:    34 Min:    13 Max:   459 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 7491889 in 00:24:59 = 4999.1/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50386 in 00:00:10 = 5039.6/s Avg:    36 Min:    14 Max:   140 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 7542275 in 00:25:09 = 4999.4/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50068 in 00:00:10 = 5008.3/s Avg:    37 Min:    13 Max:   258 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 7592343 in 00:25:19 = 4999.5/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50053 in 00:00:10 = 5005.3/s Avg:    34 Min:    15 Max:   133 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 7642396 in 00:25:29 = 4999.5/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49750 in 00:00:10 = 4976.0/s Avg:    44 Min:    16 Max:   639 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 7692146 in 00:25:39 = 4999.3/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49995 in 00:00:10 = 4999.5/s Avg:    57 Min:    14 Max:  1603 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 7742141 in 00:25:49 = 4999.3/s Avg:    37 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49709 in 00:00:10 = 4973.4/s Avg:    34 Min:    15 Max:   237 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 7791850 in 00:25:59 = 4999.2/s Avg:    37 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50143 in 00:00:10 = 5015.3/s Avg:    33 Min:    13 Max:   103 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 7841993 in 00:26:09 = 4999.3/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50069 in 00:00:10 = 5008.4/s Avg:    34 Min:    14 Max:    95 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 7892062 in 00:26:19 = 4999.3/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  50240 in 00:00:10 = 5024.0/s Avg:    34 Min:    15 Max:   269 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 7942302 in 00:26:29 = 4999.5/s Avg:    36 Min:    13 Max:  2850 Err:     0 (0.00%)
+summary +  49951 in 00:00:10 = 4996.1/s Avg:    34 Min:    12 Max:   263 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 7992253 in 00:26:39 = 4999.4/s Avg:    36 Min:    12 Max:  2850 Err:     0 (0.00%)
+summary +  49829 in 00:00:10 = 4981.9/s Avg:    37 Min:    14 Max:   343 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 8042082 in 00:26:49 = 4999.3/s Avg:    36 Min:    12 Max:  2850 Err:     0 (0.00%)
+summary +  49911 in 00:00:10 = 4992.6/s Avg:    36 Min:    15 Max:   251 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 8091993 in 00:26:59 = 4999.3/s Avg:    36 Min:    12 Max:  2850 Err:     0 (0.00%)
+summary +  49793 in 00:00:10 = 4980.8/s Avg:    34 Min:    14 Max:   152 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 8141786 in 00:27:09 = 4999.2/s Avg:    36 Min:    12 Max:  2850 Err:     0 (0.00%)
+summary +  49764 in 00:00:10 = 4976.4/s Avg:    39 Min:    14 Max:   326 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 8191550 in 00:27:19 = 4999.0/s Avg:    36 Min:    12 Max:  2850 Err:     0 (0.00%)
+summary +  50091 in 00:00:10 = 5011.6/s Avg:    34 Min:    14 Max:   135 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 8241641 in 00:27:29 = 4999.1/s Avg:    36 Min:    12 Max:  2850 Err:     0 (0.00%)
+summary +  49896 in 00:00:10 = 4990.1/s Avg:    34 Min:    15 Max:   271 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 8291537 in 00:27:39 = 4999.0/s Avg:    36 Min:    12 Max:  2850 Err:     0 (0.00%)
+summary +  50306 in 00:00:10 = 5032.6/s Avg:    43 Min:    16 Max:   958 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 8341843 in 00:27:49 = 4999.2/s Avg:    36 Min:    12 Max:  2850 Err:     0 (0.00%)
+summary +  49923 in 00:00:10 = 4992.3/s Avg:    37 Min:    14 Max:   491 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 8391766 in 00:27:59 = 4999.2/s Avg:    36 Min:    12 Max:  2850 Err:     0 (0.00%)
+summary +  50213 in 00:00:10 = 5022.3/s Avg:    34 Min:    14 Max:   205 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 8441979 in 00:28:09 = 4999.3/s Avg:    36 Min:    12 Max:  2850 Err:     0 (0.00%)
+summary +  50496 in 00:00:10 = 5049.6/s Avg:    34 Min:    14 Max:   100 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 8492475 in 00:28:19 = 4999.6/s Avg:    36 Min:    12 Max:  2850 Err:     0 (0.00%)
+summary +  50162 in 00:00:10 = 5011.2/s Avg:    34 Min:    13 Max:   106 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 8542637 in 00:28:29 = 4999.7/s Avg:    36 Min:    12 Max:  2850 Err:     0 (0.00%)
+summary +  50027 in 00:00:10 = 5009.2/s Avg:    33 Min:    15 Max:   139 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 8592664 in 00:28:39 = 4999.7/s Avg:    36 Min:    12 Max:  2850 Err:     0 (0.00%)
+summary +  50162 in 00:00:10 = 5016.7/s Avg:    59 Min:    16 Max:  1453 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 8642826 in 00:28:49 = 4999.8/s Avg:    37 Min:    12 Max:  2850 Err:     0 (0.00%)
+summary +  49989 in 00:00:10 = 4998.9/s Avg:    45 Min:    15 Max:  1107 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 8692815 in 00:28:59 = 4999.8/s Avg:    37 Min:    12 Max:  2850 Err:     0 (0.00%)
+summary +  50281 in 00:00:10 = 5032.6/s Avg:    35 Min:    15 Max:   116 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 8743096 in 00:29:09 = 5000.0/s Avg:    37 Min:    12 Max:  2850 Err:     0 (0.00%)
+summary +  49747 in 00:00:10 = 4975.2/s Avg:    34 Min:    14 Max:   103 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 8792843 in 00:29:19 = 4999.8/s Avg:    37 Min:    12 Max:  2850 Err:     0 (0.00%)
+summary +  50226 in 00:00:10 = 5023.1/s Avg:    35 Min:    15 Max:   136 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 8843069 in 00:29:29 = 5000.0/s Avg:    37 Min:    12 Max:  2850 Err:     0 (0.00%)
+summary +  49753 in 00:00:10 = 4972.3/s Avg:    34 Min:    15 Max:   115 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 8892822 in 00:29:39 = 4999.8/s Avg:    37 Min:    12 Max:  2850 Err:     0 (0.00%)
+summary +  49903 in 00:00:10 = 4993.8/s Avg:    39 Min:    16 Max:   784 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 8942725 in 00:29:49 = 4999.8/s Avg:    37 Min:    12 Max:  2850 Err:     0 (0.00%)
+summary +  50006 in 00:00:10 = 4998.6/s Avg:    34 Min:    16 Max:   212 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 8992731 in 00:29:59 = 4999.8/s Avg:    37 Min:    12 Max:  2850 Err:     0 (0.00%)
+summary +  50235 in 00:00:10 = 5025.0/s Avg:    34 Min:    15 Max:   133 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 9042966 in 00:30:09 = 4999.9/s Avg:    37 Min:    12 Max:  2850 Err:     0 (0.00%)
+summary +  50111 in 00:00:10 = 5010.6/s Avg:    34 Min:    15 Max:   101 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 9093077 in 00:30:19 = 4999.9/s Avg:    37 Min:    12 Max:  2850 Err:     0 (0.00%)
+summary +  50189 in 00:00:10 = 5019.4/s Avg:    34 Min:    16 Max:    98 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 9143266 in 00:30:29 = 5000.0/s Avg:    36 Min:    12 Max:  2850 Err:     0 (0.00%)
+summary +  50098 in 00:00:10 = 5012.3/s Avg:    43 Min:    15 Max:   557 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 9193364 in 00:30:39 = 5000.1/s Avg:    37 Min:    12 Max:  2850 Err:     0 (0.00%)
+summary +  50111 in 00:00:10 = 5014.6/s Avg:    42 Min:    14 Max:   854 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 9243475 in 00:30:49 = 5000.2/s Avg:    37 Min:    12 Max:  2850 Err:     0 (0.00%)
+summary +  50252 in 00:00:10 = 5025.2/s Avg:    35 Min:    14 Max:   239 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+summary = 9293727 in 00:30:59 = 5000.3/s Avg:    37 Min:    12 Max:  2850 Err:     0 (0.00%)
+summary +   6273 in 00:00:02 = 2913.6/s Avg:    34 Min:    19 Max:    81 Err:     0 (0.00%) Active: 0 Started: 500 Finished: 500
+summary = 9300000 in 00:31:01 = 4997.9/s Avg:    37 Min:    12 Max:  2850 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 14 14:15:22 PST (1797286522155)
+... end of run

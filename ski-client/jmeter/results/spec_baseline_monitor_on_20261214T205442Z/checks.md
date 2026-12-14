@@ -1,0 +1,12 @@
+# Checks: PASS
+
+| check | result | detail |
+|---|---|---|
+| JMeter run complete | PASS | exit 0, end of run, samples cover 360 of 360 s |
+| starting data in place | PASS | already in the database (no reset); day 222 runs 500000 (expected 500000), vertical 111984406 (expected 111984406) |
+| reads return the expected data | PASS | 84037 reads, 0 with wrong data |
+| no rate limiting (429) | PASS | 0 answers were 429 |
+| errors under 0.1% | PASS | 0 of 119948 requests failed (0.000%) |
+| every accepted swipe reached PostgreSQL | PASS | accepted (201, warm-up included) 35911; stored on day 223: 2292339 -> 2328250 (+35911) after waiting 1 s |
+| nothing dead-lettered | PASS | dlqEvents +0 |
+| target rate reached | PASS | 332.8 of 333 requests/s in steady state (100%) |

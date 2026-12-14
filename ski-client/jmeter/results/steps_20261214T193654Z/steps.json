@@ -1,0 +1,81 @@
+{
+  "max_p99_ms": 1000.0,
+  "capacity_rps": 4000.2,
+  "steps": [
+    {
+      "step": "step_250",
+      "target_rps": 250.0,
+      "achieved_rps": 250.0,
+      "error_pct": 0.0,
+      "p50_ms": 33,
+      "p95_ms": 48,
+      "p99_ms": 77,
+      "p95_by_label": {
+        "GET stats": 49,
+        "POST swipe": 46
+      },
+      "checks": "PASS",
+      "kept_up": true
+    },
+    {
+      "step": "step_500",
+      "target_rps": 500.0,
+      "achieved_rps": 498.8,
+      "error_pct": 0.0,
+      "p50_ms": 30,
+      "p95_ms": 45,
+      "p99_ms": 75,
+      "p95_by_label": {
+        "GET stats": 45,
+        "POST swipe": 42
+      },
+      "checks": "PASS",
+      "kept_up": true
+    },
+    {
+      "step": "step_1000",
+      "target_rps": 1000.0,
+      "achieved_rps": 999.0,
+      "error_pct": 0.0,
+      "p50_ms": 30,
+      "p95_ms": 41,
+      "p99_ms": 72,
+      "p95_by_label": {
+        "GET stats": 41,
+        "POST swipe": 39
+      },
+      "checks": "PASS",
+      "kept_up": true
+    },
+    {
+      "step": "step_2000",
+      "target_rps": 2000.0,
+      "achieved_rps": 1999.3,
+      "error_pct": 0.0,
+      "p50_ms": 32,
+      "p95_ms": 41,
+      "p99_ms": 52,
+      "p95_by_label": {
+        "GET stats": 42,
+        "POST swipe": 38
+      },
+      "checks": "PASS",
+      "kept_up": true
+    },
+    {
+      "step": "step_4000",
+      "target_rps": 4000.0,
+      "achieved_rps": 4000.2,
+      "error_pct": 0.0,
+      "p50_ms": 34,
+      "p95_ms": 49,
+      "p99_ms": 74,
+      "p95_by_label": {
+        "GET stats": 51,
+        "POST swipe": 40
+      },
+      "checks": "PASS",
+      "kept_up": true
+    }
+  ]
+}

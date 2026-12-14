@@ -1,0 +1,43 @@
+{
+  "profile": "aws",
+  "seed": 6650,
+  "season": 2026,
+  "read_day": 222,
+  "write_day": 223,
+  "read_skiers": [
+    1,
+    50000
+  ],
+  "write_skiers": [
+    50001,
+    100000
+  ],
+  "hot_skiers": 500,
+  "mix_percent": [
+    70,
+    0,
+    30
+  ],
+  "preload": {
+    "swipes": 500000,
+    "runs_day_222": 500000,
+    "vertical_day_222": 111984406
+  },
+  "requests": {
+    "rows": 300000,
+    "stats": 210029,
+    "leaderboard": 0,
+    "swipe": 89971
+  },
+  "files": {
+    "preload.csv": {
+      "rows": 500000,
+      "sha256": "0b0840d80262279e8ffcfbd37b4d89070928b0dde79bd2506362661f16a33c38"
+    },
+    "requests.csv": {
+      "rows": 300000,
+      "sha256": "fa648c2942640a188cddec4675bde4e8945af9c38ae08ba6bb57e0cfbdd20fa3"
+    }
+  },
+  "lift_table_sha256": "e4732ca938aae6f0b252f4ac353bfbe07a78abf3d70329f6752dc11b25367727"
+}
