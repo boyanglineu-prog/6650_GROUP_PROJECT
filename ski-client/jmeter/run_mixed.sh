@@ -1,5 +1,5 @@
 #!/bin/bash
-# One run of the mixed workload (50% GET stats, 20% GET leaderboard, 30% POST swipe) with data checks.
+# Compare A3 and A4 with 70% GET stats and 30% POST swipes. --use-profile-mix runs the original CSV instead.
 # Results go to results/<label>_<UTC time>/ (or --out DIR).
 #
 #   bash run_mixed.sh <label> [--reset] [--out DIR] [-Jname=value ...]
@@ -24,17 +24,18 @@ die() { echo "ERROR: $*" >&2; exit 2; }
 say() { echo "[$(date +%H:%M:%S)] $*"; }
 
 LABEL="${1:-}"
-[ -n "$LABEL" ] && [ "${LABEL#-}" = "$LABEL" ] || die "usage: bash run_mixed.sh <label> [--reset] [--out DIR] [-Jname=value ...]"
+[ -n "$LABEL" ] && [ "${LABEL#-}" = "$LABEL" ] || die "usage: bash run_mixed.sh <label> [--reset] [--use-profile-mix] [--out DIR] [-Jname=value ...]"
 shift
 ENV_FILE="${BENCH_ENV:-$HERE/bench.env}"
 [ -f "$ENV_FILE" ] || die "no settings file $ENV_FILE: copy bench.env.example to bench.env and fill it in"
 # shellcheck disable=SC1090
 source "$ENV_FILE"
 
-RESET=0; OUT=""; EXTRA=()
+RESET=0; OUT=""; EXTRA=(); USE_PROFILE_MIX=false
 while [ $# -gt 0 ]; do
   case "$1" in
     --reset) RESET=1 ;;
+    --use-profile-mix) USE_PROFILE_MIX=true ;;
     --out) OUT="${2:?--out needs a folder}"; shift ;;
     -Jthreads=*) THREADS="${1#*=}" ;;
     -Jrate=*) RATE="${1#*=}" ;;
@@ -62,6 +63,13 @@ USERS_MAX=$(( THREADS > PRELOAD_THREADS ? THREADS : PRELOAD_THREADS ))
 [ "$WARMUP" -ge "$RAMPUP" ] || die "warm-up (${WARMUP}s) must be at least the ramp-up (${RAMPUP}s), so the start-up burst is not measured"
 BASE_URL="http://$TARGET_HOST:$TARGET_PORT$TARGET_CONTEXT"
 DATA="$HERE/data/$PROFILE"
+if [ "$USE_PROFILE_MIX" = false ]; then
+  # A private folder keeps earlier datasets and concurrent runs independent.
+  COMMON_TMP=$(mktemp -d) || die "cannot prepare the comparison data"
+  trap 'rm -rf -- "$COMMON_TMP"' EXIT
+  DATA=$(python3 "$HERE/prepare_common_data.py" "$DATA" "$COMMON_TMP") || die "could not prepare the comparison data"
+  say "comparison workload: 70% GET skier stats, 30% POST swipe"
+fi
 for f in manifest.json preload.csv requests.csv; do
   [ -f "$DATA/$f" ] || die "missing $DATA/$f: run  python3 make_test_data.py --profile $PROFILE"
 done
@@ -300,7 +308,8 @@ run = {
                             "ski-consumer jar": sha(os.path.join("$HERE", "..", "..", "ski-consumer", "target", "ski-consumer.jar"))} if target_local else None,
     "workload": {"threads": $THREADS, "rate_rps": $RATE, "warmup_s": $WARMUP, "duration_s": $DURATION, "rampup_s": $RAMPUP,
                  "reset": $([ "$RESET" = 1 ] && echo True || echo False), "extra_jmeter_properties": "${EXTRA[*]:-}"},
-    "data": {"profile": "$PROFILE", "requests_sha256": sha(os.path.join("$DATA", "requests.csv")),
+    "data": {"profile": "$PROFILE", "mix_percent": json.load(open(os.path.join(out, "manifest.json")))["mix_percent"],
+             "requests_sha256": sha(os.path.join("$DATA", "requests.csv")),
              "preload_sha256": sha(os.path.join("$DATA", "preload.csv")), "starting_data": "$HOW"},
     "jmeter": {"version": jm.group(1) if jm else None, "java": jv.group(1) if jv else None},
     "load_generator": {"label": "${LAPTOP_LABEL:-unnamed}", "os": platform.system() + " " + platform.release(),

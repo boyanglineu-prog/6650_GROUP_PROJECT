@@ -1,17 +1,31 @@
 # JMeter tests
 
-One mixed workload against the existing APIs, with data checks, runnable the same way on a laptop stack and on EC2:
+The default workload compares the Assignment 3 baseline with Assignment 4 using the endpoints both deployments support.
 
 | share | request | must answer |
 |---|---|---|
-| 50% | `GET /skiers/{id}/stats` | 200, and `totalRuns`, `totalVertical`, `favoriteLift`, `favoriteLiftRuns` and the number of resort-days exactly as the starting data implies |
-| 20% | `GET /resorts/{r}/leaderboard?day=222&top=10` | 200, and exactly the expected top 10 (skier, vertical, runs, in the server's order) |
+| 70% | `GET /skiers/{id}/stats` | 200, and `totalRuns`, `totalVertical`, `favoriteLift`, `favoriteLiftRuns` and the number of resort-days exactly as the starting data implies |
 | 30% | `POST /skiers/{r}/seasons/2026/days/223/skiers/{id}` | 201 |
 
 The reads only ask about skiers 1..N on day 222 (the starting data); the swipes only go to skiers 50,001..100,000 on day
 223. So the writes never change a read's answer, and the expected answers hold for the whole run, with or without a cache.
 After each run the script waits until the consumer is idle and checks that PostgreSQL holds **every** swipe that got a
 201, warm-up included.
+
+**Already loaded the 500,000 starting swipes?** Keep your existing `bench.env` and run the following from
+`ski-client/jmeter` on your laptop against the baseline, then the optimized deployment:
+
+```bash
+bash run_mixed.sh common_smoke -Jthreads=10 -Jrate=20 -Jduration=30 -Jwarmup=10
+```
+
+Both `run_mixed.sh` and `run_steps.sh` select the 70/30 mix automatically, including with older generated
+files. They reuse the original seed and preload, and check the starting totals in PostgreSQL. Check for
+`PASS` in `checks.md` and the same request-file SHA-256 in both versions' `run.json`.
+
+For an A4-only run that includes the Agent's HTTP leaderboard, add `--use-profile-mix` to either command.
+It uses the generated profile's `requests.csv` directly (the generator's original mix is 50% stats, 20%
+leaderboard and 30% swipes). Use separate run labels for this workload.
 
 | file | what it is |
 |---|---|
@@ -82,15 +96,15 @@ step that did not keep up.
 ## Formal runs on EC2: baseline version against final version
 
 Before the runs:
-1. Raise the read rate limits on **every** server, the same for both versions (all JMeter traffic comes from one laptop
+1. Raise the stats read rate limit on **every** server, the same for both versions (all JMeter traffic comes from one laptop
    address, and the default is 50 requests/s per address per server): in `setenv.sh` add
-   `export STATS_RATE_PER_SEC=100000 STATS_RATE_BURST=100000 RESORT_RATE_PER_SEC=100000 RESORT_RATE_BURST=100000`,
+   `export STATS_RATE_PER_SEC=100000 STATS_RATE_BURST=100000`,
    then restart Tomcat. A run with any 429 fails its checks.
 2. In `bench.env`: the EC2 block (load balancer name, `PROFILE=aws`, `CHECK_VIA=ssh`, the SSH key and the database and
    consumer nodes), `APP_COMMIT` = the git commit deployed (the script refuses to run without it), and for 1,000 users
    `JMETER_HEAP="-Xms2g -Xmx2g"`.
-3. Once per deployment: `bash run_mixed.sh load --reset -Jthreads=20 -Jrate=50 -Jduration=30 -Jwarmup=10` (empties the
-   database and loads the 500,000 starting swipes).
+3. For a test database that still needs its initial data, `bash run_mixed.sh load --reset -Jthreads=20 -Jrate=50 -Jduration=30 -Jwarmup=10`
+   empties the swipe tables and loads the 500,000 starting swipes. For an already-loaded database use the smoke command above.
 
 The same commands for both versions, from the same laptop and network:
 
