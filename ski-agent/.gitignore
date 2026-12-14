@@ -1,0 +1,27 @@
+# virtual environments
+.venv/
+venv/
+
+# Python caches and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE settings (personal)
+.idea/
+.vscode/
+
+# macOS
+.DS_Store
+
+# local secrets: never commit (DB_URL, DB_PASSWORD, ... come from the environment)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# logs
+*.log

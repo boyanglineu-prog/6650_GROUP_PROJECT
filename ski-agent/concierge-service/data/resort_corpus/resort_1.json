@@ -1,0 +1,143 @@
+{
+  "corpus": "Pine Hollow (resort 1)",
+  "synthetic": true,
+  "provenance": "SYNTHETIC SAMPLE DATA: invented for testing the SkiTrak Concierge; not verified resort information.",
+  "documents": [
+    {
+      "document_id": "r1-lift-03",
+      "resort_id": 1,
+      "document_type": "lift",
+      "lift_id": 3,
+      "title": "Summit Express",
+      "content": "Summit Express is a high-speed detachable quad (SkiTrak lift ID 3). It climbs from the base area to the summit ridge and serves the intermediate and expert terrain. Operating hours: 8:30 AM to 4:00 PM. Vertical per ride: 344 ft (value for lift ID 3 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r1-lift-01",
+      "resort_id": 1,
+      "document_type": "lift",
+      "lift_id": 1,
+      "title": "Meadow Lift",
+      "content": "Meadow Lift is a fixed-grip double chair (SkiTrak lift ID 1). It serves the gentle beginner slopes next to the ski school. Operating hours: 9:00 AM to 3:30 PM. Vertical per ride: 167 ft (value for lift ID 1 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r1-lift-04",
+      "resort_id": 1,
+      "document_type": "lift",
+      "lift_id": 4,
+      "title": "Ridge Quad",
+      "content": "Ridge Quad is a fixed-grip quad (SkiTrak lift ID 4). It serves the blue cruisers on the east ridge. Operating hours: 9:00 AM to 3:45 PM. Vertical per ride: 273 ft (value for lift ID 4 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r1-lift-05",
+      "resort_id": 1,
+      "document_type": "lift",
+      "lift_id": 5,
+      "title": "Aspen Chair",
+      "content": "Aspen Chair is a triple chair (SkiTrak lift ID 5). It serves the tree runs and glades on the north side. Operating hours: 9:00 AM to 3:45 PM. Vertical per ride: 383 ft (value for lift ID 5 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r1-lift-02",
+      "resort_id": 1,
+      "document_type": "lift",
+      "lift_id": 2,
+      "title": "Valley Carpet",
+      "content": "Valley Carpet is a surface lift (magic carpet) (SkiTrak lift ID 2). It is the learning-area conveyor for first-time skiers. Operating hours: 8:30 AM to 4:00 PM. Vertical per ride: 74 ft (value for lift ID 2 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r1-trail-green-valley",
+      "resort_id": 1,
+      "document_type": "trail",
+      "lift_id": 1,
+      "title": "Green Valley Trail",
+      "content": "Green Valley Trail is a green (beginner) trail served by Meadow Lift (lift ID 1). A wide, gently pitched groomed run that is the recommended first trail for beginners."
+    },
+    {
+      "document_id": "r1-trail-bunny-meadow",
+      "resort_id": 1,
+      "document_type": "trail",
+      "lift_id": 2,
+      "title": "Bunny Meadow",
+      "content": "Bunny Meadow is a green (beginner) trail served by Valley Carpet (lift ID 2). A very short, flat learning slope inside the ski school area."
+    },
+    {
+      "document_id": "r1-trail-cedar-loop",
+      "resort_id": 1,
+      "document_type": "trail",
+      "lift_id": 1,
+      "title": "Cedar Loop",
+      "content": "Cedar Loop is a green (beginner) trail served by Meadow Lift (lift ID 1). A long, winding beginner road through the trees back to the base."
+    },
+    {
+      "document_id": "r1-trail-ridgeline",
+      "resort_id": 1,
+      "document_type": "trail",
+      "lift_id": 4,
+      "title": "Ridgeline",
+      "content": "Ridgeline is a blue (intermediate) trail served by Ridge Quad (lift ID 4). A rolling groomed cruiser with views of the valley."
+    },
+    {
+      "document_id": "r1-trail-aspen-glade",
+      "resort_id": 1,
+      "document_type": "trail",
+      "lift_id": 5,
+      "title": "Aspen Glade",
+      "content": "Aspen Glade is a blue (intermediate) trail served by Aspen Chair (lift ID 5). Widely spaced trees; ungroomed after fresh snow."
+    },
+    {
+      "document_id": "r1-trail-fox-run",
+      "resort_id": 1,
+      "document_type": "trail",
+      "lift_id": 3,
+      "title": "Fox Run",
+      "content": "Fox Run is a blue (intermediate) trail served by Summit Express (lift ID 3). A long intermediate run from the summit to mid-mountain."
+    },
+    {
+      "document_id": "r1-trail-widows-peak",
+      "resort_id": 1,
+      "document_type": "trail",
+      "lift_id": 3,
+      "title": "Widow's Peak",
+      "content": "Widow's Peak is a black diamond (advanced) trail served by Summit Express (lift ID 3). A steep mogul run off the top of the summit ridge."
+    },
+    {
+      "document_id": "r1-trail-avalanche-chute",
+      "resort_id": 1,
+      "document_type": "trail",
+      "lift_id": 3,
+      "title": "Avalanche Chute",
+      "content": "Avalanche Chute is a double black diamond (expert) trail served by Summit Express (lift ID 3). A narrow, very steep chute; experts only, closed in poor visibility."
+    },
+    {
+      "document_id": "r1-hours-lifts",
+      "resort_id": 1,
+      "document_type": "hours",
+      "lift_id": null,
+      "title": "Lift operating hours",
+      "content": "Lifts open between 8:30 AM and 9:00 AM and close between 3:30 PM and 4:00 PM. Summit Express and Valley Carpet run 8:30 AM to 4:00 PM; Meadow Lift runs 9:00 AM to 3:30 PM; Ridge Quad and Aspen Chair run 9:00 AM to 3:45 PM. Last chair is loaded at the closing time."
+    },
+    {
+      "document_id": "r1-hours-night-holiday",
+      "resort_id": 1,
+      "document_type": "hours",
+      "lift_id": null,
+      "title": "Night skiing and holiday hours",
+      "content": "Night skiing on Green Valley Trail and Cedar Loop runs Friday and Saturday from 4:00 PM to 8:00 PM, served by Meadow Lift. On holiday weekends all lifts open 30 minutes early."
+    },
+    {
+      "document_id": "r1-general-overview",
+      "resort_id": 1,
+      "document_type": "general",
+      "lift_id": null,
+      "title": "Pine Hollow resort overview",
+      "content": "Pine Hollow (SkiTrak resort ID 1) has 5 lifts and 8 trails: 3 beginner, 3 intermediate, 1 advanced and 1 expert. The ski school and Valley Carpet are at the base area."
+    },
+    {
+      "document_id": "r1-general-tickets",
+      "resort_id": 1,
+      "document_type": "general",
+      "lift_id": null,
+      "title": "Pine Hollow tickets, lessons and rentals",
+      "content": "Lift tickets are sold at the base lodge. Group lessons for beginners start at 10:00 AM and 1:00 PM at the ski school. Rental skis and snowboards are available in the base lodge."
+    }
+  ]
+}
