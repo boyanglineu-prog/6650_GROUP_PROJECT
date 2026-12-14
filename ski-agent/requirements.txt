@@ -1,0 +1,5 @@
+requests>=2.31
+typing_extensions>=4.0
+psycopg2-binary>=2.9   # PostgresRecapRepository (daily_recap); tests do not need it
+pika>=1.3              # RabbitMQ: the worker and recap scheduler (next step)
+pytest>=7.0
