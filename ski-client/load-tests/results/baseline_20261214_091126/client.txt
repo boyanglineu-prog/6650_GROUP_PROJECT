@@ -1,0 +1,73 @@
+=== Ingest path ===
+Warmup:
+32000 ok / 0 failed in 31431 ms
+
+Main run:
+Successful swipes: 500000
+Failed swipes: 0
+Retries: 0
+connection errors (IO/timeout): 0
+
+Worker threads: 500
+Wall-clock runtime (main run): 44952 ms
+Wall-clock runtime (warmup + main): 76383 ms
+
+Throughput: 11123.0 swipes/s
+
+Throughput per resort:
+  resort 1: 49762 swipes, 1107.0 swipes/s
+  resort 2: 50122 swipes, 1115.0 swipes/s
+  resort 3: 49542 swipes, 1102.1 swipes/s
+  resort 4: 49980 swipes, 1111.9 swipes/s
+  resort 5: 49943 swipes, 1111.0 swipes/s
+  resort 6: 50180 swipes, 1116.3 swipes/s
+  resort 7: 50321 swipes, 1119.4 swipes/s
+  resort 8: 50213 swipes, 1117.0 swipes/s
+  resort 9: 49986 swipes, 1112.0 swipes/s
+  resort 10: 49951 swipes, 1111.2 swipes/s
+
+Ingest latency ms (successful swipes): mean=44.89 median=40.72 p95=57.41 p99=111.80 min=15.25 max=2378.76
+Per-swipe CSV written to: /Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/load-tests/results/baseline_20261214_091126/swipes.csv
+
+=== Little's Law ===
+Single-swipe RTT: first request (incl. connection setup) 71.3 ms, warm average 24.3 ms
+Predicted max throughput = L / W = 500 / 0.0243 s = 20608.1 swipes/s
+Actual: 11123.0 swipes/s (54% of predicted)
+
+=== Metrics API ===
+GET /metrics -> HTTP 200 in 449.8 ms (round trip through the load balancer)
+
+Query times on the server (ms):
+  core       skierStats           4.6   target < 200 ok
+  core       leaderboard         21.9   target < 100 ok
+  core       resortsVisited       5.2   target < 50 ok
+  core       activeSkiers       153.3   target < 500 ok
+  analytics  swipeRates          12.7
+  analytics  topSkiers            3.3
+  analytics  topResorts           1.6
+  analytics  participation        7.3
+  all queries together: 329.9 ms
+
+Results (skier 86380, resort 1, day 222, window 2026-12-14T17:11:00Z to 2026-12-14T17:13:59Z):
+  skier stats      : 12 runs, vertical 3621, favorite lift 16, 7 resort/day entries
+  leaderboard      : 100 rows, top 3: 62744 (1372), 74898 (1308), 85386 (1284)
+  resorts visited  : 7
+  active skiers    : 96815 in the window
+  swipes           : 344956 total, average 5148.6/s, peak 12996/s, per minute 17:11=45, 17:12=334431, 17:13=10480
+  top skiers       : 86380 (3371), 83125 (3204), 82800 (2933)
+  top resorts      : 5 (28405), 3 (27872), 4 (27267)
+  skiers by runs   : {"1":21191,"2":25776,"3":21203,"4-5":19274,"6-10":3939,"11+":9}
+  skiers by resorts: {"1 resort":21032,"2 resorts":29227,"3 resorts":23897,"4 resorts":12856,"5 resorts":4784,"6 resorts":1206,"7 resorts":218,"8 resorts":24,"9 resorts":5}
+
+Full metrics JSON written to: /Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/load-tests/metrics.json
+
+=== Subscribe path ===
+Connections established: 10, reconnects: 0, connect failures: 0
+Connection establishment ms: min=249 mean=249 max=250 (n=10)
+  per resort: {1=249, 2=249, 3=250, 4=249, 5=250, 6=249, 7=249, 8=250, 9=249, 10=249}
+Updates per subscriber (resortID=count): {1=134, 2=134, 3=139, 4=151, 5=150, 6=138, 7=125, 8=127, 9=138, 10=145}
+Total updates received: 1381, parse errors: 0
+Rate: 16.63915563213128 msg/s
+Push latency ms: min=-60 mean=-33 p50=-48 p95=13 p99=68 max=1045
+  note: push latency = client receive time - server timestamp (different clocks, includes skew)
+  note: 1235 negative latencies (client/server clock skew)

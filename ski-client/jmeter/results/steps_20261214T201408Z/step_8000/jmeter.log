@@ -1,0 +1,1692 @@
+2026-12-14 12:19:04,689 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-12-14 12:19:04,700 INFO o.a.j.JMeter: Loading user properties from: /opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/user.properties
+2026-12-14 12:19:04,700 INFO o.a.j.JMeter: Loading system properties from: /opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/system.properties
+2026-12-14 12:19:04,701 INFO o.a.j.JMeter: Setting JMeter property: host=ski-alb-1106785673.us-west-2.elb.amazonaws.com
+2026-12-14 12:19:04,701 INFO o.a.j.JMeter: Setting JMeter property: port=80
+2026-12-14 12:19:04,701 INFO o.a.j.JMeter: Setting JMeter property: context=/ski-servlet
+2026-12-14 12:19:04,701 INFO o.a.j.JMeter: Setting JMeter property: scriptdir=/Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter
+2026-12-14 12:19:04,701 INFO o.a.j.JMeter: Setting JMeter property: requests=/var/folders/bt/6xjw95ks2fn1yntw355mf_rr0000gn/T/tmp.2CMX6wp069/requests.csv
+2026-12-14 12:19:04,701 INFO o.a.j.JMeter: Setting JMeter property: recycle=true
+2026-12-14 12:19:04,701 INFO o.a.j.JMeter: Setting JMeter property: stoponeof=false
+2026-12-14 12:19:04,701 INFO o.a.j.JMeter: Setting JMeter property: threads=500
+2026-12-14 12:19:04,701 INFO o.a.j.JMeter: Setting JMeter property: rate=8000
+2026-12-14 12:19:04,701 INFO o.a.j.JMeter: Setting JMeter property: duration=240
+2026-12-14 12:19:04,701 INFO o.a.j.JMeter: Setting JMeter property: rampup=30
+2026-12-14 12:19:04,701 INFO o.a.j.JMeter: Setting JMeter property: pacing=240
+2026-12-14 12:19:04,701 INFO o.a.j.JMeter: Setting JMeter property: summariser.interval=10
+2026-12-14 12:19:04,703 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-12-14 12:19:04,704 INFO o.a.j.JMeter: Version 5.6.3
+2026-12-14 12:19:04,704 INFO o.a.j.JMeter: java.version=21.0.13.1
+2026-12-14 12:19:04,704 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-12-14 12:19:04,704 INFO o.a.j.JMeter: os.name=Mac OS X
+2026-12-14 12:19:04,704 INFO o.a.j.JMeter: os.arch=aarch64
+2026-12-14 12:19:04,704 INFO o.a.j.JMeter: os.version=15.6
+2026-12-14 12:19:04,704 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-12-14 12:19:04,704 INFO o.a.j.JMeter: java.awt.headless=true
+2026-12-14 12:19:04,704 INFO o.a.j.JMeter: Max memory     =2147483648
+2026-12-14 12:19:04,704 INFO o.a.j.JMeter: Available Processors =8
+2026-12-14 12:19:04,709 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-12-14 12:19:04,709 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-12-14 12:19:04,709 INFO o.a.j.JMeter: JMeterHome=/opt/homebrew/Cellar/jmeter/5.6.3/libexec
+2026-12-14 12:19:04,709 INFO o.a.j.JMeter: user.dir  =/Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter
+2026-12-14 12:19:04,709 INFO o.a.j.JMeter: PWD       =/Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter
+2026-12-14 12:19:04,711 INFO o.a.j.JMeter: IP: 127.0.0.1 Name: BY.local FullName: localhost
+2026-12-14 12:19:04,717 INFO o.a.j.JMeter: Setting property 'jmeter.reportgenerator.outputdir' to:'/Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter/results/steps_20261214T201408Z/step_8000/report'
+2026-12-14 12:19:04,718 INFO o.a.j.s.FileServer: Default base='/Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter'
+2026-12-14 12:19:04,718 INFO o.a.j.s.FileServer: Set new base='/Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter'
+2026-12-14 12:19:04,788 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-12-14 12:19:04,805 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-12-14 12:19:04,806 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-12-14 12:19:04,807 INFO o.a.j.s.SaveService: Loading file: /Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter/mixed.jmx
+2026-12-14 12:19:04,833 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-14 12:19:04,833 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-14 12:19:04,833 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-14 12:19:04,833 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-14 12:19:04,833 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-12-14 12:19:04,833 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-14 12:19:04,848 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-12-14 12:19:04,852 INFO o.a.j.r.d.ReportGenerator: ReportGenerator will use for Parsing the separator: ','
+2026-12-14 12:19:04,852 INFO o.a.j.r.d.ReportGenerator: Will generate report at end of test from  results file: /Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter/results/steps_20261214T201408Z/step_8000/results.jtl
+2026-12-14 12:19:04,852 INFO o.a.j.r.d.ReportGenerator: Reading report generator properties from: /opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/reportgenerator.properties
+2026-12-14 12:19:04,852 INFO o.a.j.r.d.ReportGenerator: Merging with JMeter properties
+2026-12-14 12:19:04,854 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.temp_dir' not found, using default value 'temp' instead.
+2026-12-14 12:19:04,854 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.apdex_per_transaction' not found, using default value 'null' instead.
+2026-12-14 12:19:04,854 INFO o.a.j.r.c.ReportGeneratorConfiguration: apdex_per_transaction is empty, not APDEX per transaction customization
+2026-12-14 12:19:04,854 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.sample_filter' not found, using default value 'null' instead.
+2026-12-14 12:19:04,855 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.report_title' not found, using default value 'null' instead.
+2026-12-14 12:19:04,855 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.start_date' not found, using default value 'null' instead.
+2026-12-14 12:19:04,855 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.end_date' not found, using default value 'null' instead.
+2026-12-14 12:19:04,855 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.date_format' not found, using default value 'null' instead.
+2026-12-14 12:19:04,855 INFO o.a.j.r.c.ReportGeneratorConfiguration: Will use date range start date: null, end date: null
+2026-12-14 12:19:04,856 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.totalTPS.exclude_controllers' not found, using default value 'false' instead.
+2026-12-14 12:19:04,856 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.activeThreadsOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-14 12:19:04,857 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.timeVsThreads.exclude_controllers' not found, using default value 'false' instead.
+2026-12-14 12:19:04,857 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimeDistribution.exclude_controllers' not found, using default value 'false' instead.
+2026-12-14 12:19:04,857 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.transactionsPerSecond.exclude_controllers' not found, using default value 'false' instead.
+2026-12-14 12:19:04,857 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentiles.exclude_controllers' not found, using default value 'false' instead.
+2026-12-14 12:19:04,857 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentilesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-14 12:19:04,857 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-14 12:19:04,857 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.connectTimeOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-14 12:19:04,857 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.latenciesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-14 12:19:04,857 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.filters_only_sample_series' not found, using default value 'true' instead.
+2026-12-14 12:19:04,857 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.series_filter' not found, using default value '' instead.
+2026-12-14 12:19:04,857 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.show_controllers_only' not found, using default value 'false' instead.
+2026-12-14 12:19:04,857 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.filters_only_sample_series' not found, using default value 'true' instead.
+2026-12-14 12:19:04,857 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.series_filter' not found, using default value '' instead.
+2026-12-14 12:19:04,857 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.show_controllers_only' not found, using default value 'false' instead.
+2026-12-14 12:19:04,863 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-12-14 12:19:04,863 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-14 12:19:04,863 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-14 12:19:04,865 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-12-14 12:19:04,865 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-12-14 12:19:04,879 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-manager-1.9.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-12-14 12:19:05,042 INFO o.a.j.JMeter: Running test (1797279545042)
+2026-12-14 12:19:05,052 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Users
+2026-12-14 12:19:05,052 INFO o.a.j.e.StandardJMeterEngine: Starting 500 threads for group Users.
+2026-12-14 12:19:05,052 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-14 12:19:05,052 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=500 ramp-up=30 delayedStart=false
+2026-12-14 12:19:05,059 INFO o.a.j.t.JMeterThread: Thread started: Users 1-1
+2026-12-14 12:19:05,060 INFO o.a.j.s.FileServer: Stored: /var/folders/bt/6xjw95ks2fn1yntw355mf_rr0000gn/T/tmp.2CMX6wp069/requests.csv
+2026-12-14 12:19:05,123 INFO o.a.j.t.JMeterThread: Thread started: Users 1-2
+2026-12-14 12:19:05,148 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-12-14 12:19:05,149 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-12-14 12:19:05,183 INFO o.a.j.t.JMeterThread: Thread started: Users 1-3
+2026-12-14 12:19:05,241 INFO o.a.j.t.JMeterThread: Thread started: Users 1-4
+2026-12-14 12:19:05,299 INFO o.a.j.t.p.ConstantPoissonProcessGenerator: Generated 1920000 timings (Fixed request rate 1920000 required, rate 8000.0, duration 240) in 226 ms. First 15 events will be fired at: 1.1992541359973075E-5 (+1.1992541359973075E-5), 1.4115563033101353E-4 (+1.2916308897104045E-4), 3.067148714208656E-4 (+1.655592410898521E-4), 6.416467710490537E-4 (+3.3493189962818803E-4), 6.896520502941428E-4 (+4.800527924508913E-5), 9.818858465493463E-4 (+2.922337962552035E-4), 0.001018533133301247 (+3.6647286751900765E-5), 0.0010322942786711309 (+1.376114536988382E-5), 0.0012353208569670926 (+2.030265782959617E-4), 0.001334754706974195 (+9.943385000710236E-5), 0.0014682011064248712 (+1.3344639945067627E-4), 0.0014931279939922604 (+2.4926887567389144E-5), 0.001589349474375723 (+9.622148038346268E-5), 0.0016772922926566736 (+8.794281828095052E-5), 0.0017270132053504028 (+4.972091269372925E-5)
+2026-12-14 12:19:05,302 INFO o.a.j.t.JMeterThread: Thread started: Users 1-5
+2026-12-14 12:19:05,307 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = BY.local
+2026-12-14 12:19:05,310 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-12-14 12:19:05,311 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-12-14 12:19:05,311 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-12-14 12:19:05,311 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-12-14 12:19:05,311 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-12-14 12:19:05,358 INFO o.a.j.t.JMeterThread: Thread started: Users 1-6
+2026-12-14 12:19:05,421 INFO o.a.j.t.JMeterThread: Thread started: Users 1-7
+2026-12-14 12:19:05,463 INFO o.a.j.r.Summariser: summary +      1 in 00:00:00 =    2.4/s Avg:   125 Min:   125 Max:   125 Err:     0 (0.00%) Active: 7 Started: 7 Finished: 0
+2026-12-14 12:19:05,482 INFO o.a.j.t.JMeterThread: Thread started: Users 1-8
+2026-12-14 12:19:05,539 INFO o.a.j.t.JMeterThread: Thread started: Users 1-9
+2026-12-14 12:19:05,599 INFO o.a.j.t.JMeterThread: Thread started: Users 1-10
+2026-12-14 12:19:05,659 INFO o.a.j.t.JMeterThread: Thread started: Users 1-11
+2026-12-14 12:19:05,717 INFO o.a.j.t.JMeterThread: Thread started: Users 1-12
+2026-12-14 12:19:05,776 INFO o.a.j.t.JMeterThread: Thread started: Users 1-13
+2026-12-14 12:19:05,839 INFO o.a.j.t.JMeterThread: Thread started: Users 1-14
+2026-12-14 12:19:05,895 INFO o.a.j.t.JMeterThread: Thread started: Users 1-15
+2026-12-14 12:19:05,957 INFO o.a.j.t.JMeterThread: Thread started: Users 1-16
+2026-12-14 12:19:06,014 INFO o.a.j.t.JMeterThread: Thread started: Users 1-17
+2026-12-14 12:19:06,076 INFO o.a.j.t.JMeterThread: Thread started: Users 1-18
+2026-12-14 12:19:06,137 INFO o.a.j.t.JMeterThread: Thread started: Users 1-19
+2026-12-14 12:19:06,197 INFO o.a.j.t.JMeterThread: Thread started: Users 1-20
+2026-12-14 12:19:06,258 INFO o.a.j.t.JMeterThread: Thread started: Users 1-21
+2026-12-14 12:19:06,318 INFO o.a.j.t.JMeterThread: Thread started: Users 1-22
+2026-12-14 12:19:06,373 INFO o.a.j.t.JMeterThread: Thread started: Users 1-23
+2026-12-14 12:19:06,438 INFO o.a.j.t.JMeterThread: Thread started: Users 1-24
+2026-12-14 12:19:06,497 INFO o.a.j.t.JMeterThread: Thread started: Users 1-25
+2026-12-14 12:19:06,553 INFO o.a.j.t.JMeterThread: Thread started: Users 1-26
+2026-12-14 12:19:06,613 INFO o.a.j.t.JMeterThread: Thread started: Users 1-27
+2026-12-14 12:19:06,675 INFO o.a.j.t.JMeterThread: Thread started: Users 1-28
+2026-12-14 12:19:06,736 INFO o.a.j.t.JMeterThread: Thread started: Users 1-29
+2026-12-14 12:19:06,796 INFO o.a.j.t.JMeterThread: Thread started: Users 1-30
+2026-12-14 12:19:06,857 INFO o.a.j.t.JMeterThread: Thread started: Users 1-31
+2026-12-14 12:19:06,918 INFO o.a.j.t.JMeterThread: Thread started: Users 1-32
+2026-12-14 12:19:06,977 INFO o.a.j.t.JMeterThread: Thread started: Users 1-33
+2026-12-14 12:19:07,038 INFO o.a.j.t.JMeterThread: Thread started: Users 1-34
+2026-12-14 12:19:07,095 INFO o.a.j.t.JMeterThread: Thread started: Users 1-35
+2026-12-14 12:19:07,157 INFO o.a.j.t.JMeterThread: Thread started: Users 1-36
+2026-12-14 12:19:07,214 INFO o.a.j.t.JMeterThread: Thread started: Users 1-37
+2026-12-14 12:19:07,278 INFO o.a.j.t.JMeterThread: Thread started: Users 1-38
+2026-12-14 12:19:07,337 INFO o.a.j.t.JMeterThread: Thread started: Users 1-39
+2026-12-14 12:19:07,397 INFO o.a.j.t.JMeterThread: Thread started: Users 1-40
+2026-12-14 12:19:07,458 INFO o.a.j.t.JMeterThread: Thread started: Users 1-41
+2026-12-14 12:19:07,517 INFO o.a.j.t.JMeterThread: Thread started: Users 1-42
+2026-12-14 12:19:07,577 INFO o.a.j.t.JMeterThread: Thread started: Users 1-43
+2026-12-14 12:19:07,635 INFO o.a.j.t.JMeterThread: Thread started: Users 1-44
+2026-12-14 12:19:07,695 INFO o.a.j.t.JMeterThread: Thread started: Users 1-45
+2026-12-14 12:19:07,757 INFO o.a.j.t.JMeterThread: Thread started: Users 1-46
+2026-12-14 12:19:07,817 INFO o.a.j.t.JMeterThread: Thread started: Users 1-47
+2026-12-14 12:19:07,877 INFO o.a.j.t.JMeterThread: Thread started: Users 1-48
+2026-12-14 12:19:07,936 INFO o.a.j.t.JMeterThread: Thread started: Users 1-49
+2026-12-14 12:19:07,995 INFO o.a.j.t.JMeterThread: Thread started: Users 1-50
+2026-12-14 12:19:08,058 INFO o.a.j.t.JMeterThread: Thread started: Users 1-51
+2026-12-14 12:19:08,117 INFO o.a.j.t.JMeterThread: Thread started: Users 1-52
+2026-12-14 12:19:08,173 INFO o.a.j.t.JMeterThread: Thread started: Users 1-53
+2026-12-14 12:19:08,238 INFO o.a.j.t.JMeterThread: Thread started: Users 1-54
+2026-12-14 12:19:08,298 INFO o.a.j.t.JMeterThread: Thread started: Users 1-55
+2026-12-14 12:19:08,352 INFO o.a.j.t.JMeterThread: Thread started: Users 1-56
+2026-12-14 12:19:08,417 INFO o.a.j.t.JMeterThread: Thread started: Users 1-57
+2026-12-14 12:19:08,478 INFO o.a.j.t.JMeterThread: Thread started: Users 1-58
+2026-12-14 12:19:08,536 INFO o.a.j.t.JMeterThread: Thread started: Users 1-59
+2026-12-14 12:19:08,597 INFO o.a.j.t.JMeterThread: Thread started: Users 1-60
+2026-12-14 12:19:08,654 INFO o.a.j.t.JMeterThread: Thread started: Users 1-61
+2026-12-14 12:19:08,716 INFO o.a.j.t.JMeterThread: Thread started: Users 1-62
+2026-12-14 12:19:08,777 INFO o.a.j.t.JMeterThread: Thread started: Users 1-63
+2026-12-14 12:19:08,836 INFO o.a.j.t.JMeterThread: Thread started: Users 1-64
+2026-12-14 12:19:08,897 INFO o.a.j.t.JMeterThread: Thread started: Users 1-65
+2026-12-14 12:19:08,957 INFO o.a.j.t.JMeterThread: Thread started: Users 1-66
+2026-12-14 12:19:09,017 INFO o.a.j.t.JMeterThread: Thread started: Users 1-67
+2026-12-14 12:19:09,073 INFO o.a.j.t.JMeterThread: Thread started: Users 1-68
+2026-12-14 12:19:09,138 INFO o.a.j.t.JMeterThread: Thread started: Users 1-69
+2026-12-14 12:19:09,197 INFO o.a.j.t.JMeterThread: Thread started: Users 1-70
+2026-12-14 12:19:09,257 INFO o.a.j.t.JMeterThread: Thread started: Users 1-71
+2026-12-14 12:19:09,315 INFO o.a.j.t.JMeterThread: Thread started: Users 1-72
+2026-12-14 12:19:09,378 INFO o.a.j.t.JMeterThread: Thread started: Users 1-73
+2026-12-14 12:19:09,437 INFO o.a.j.t.JMeterThread: Thread started: Users 1-74
+2026-12-14 12:19:09,497 INFO o.a.j.t.JMeterThread: Thread started: Users 1-75
+2026-12-14 12:19:09,557 INFO o.a.j.t.JMeterThread: Thread started: Users 1-76
+2026-12-14 12:19:09,618 INFO o.a.j.t.JMeterThread: Thread started: Users 1-77
+2026-12-14 12:19:09,677 INFO o.a.j.t.JMeterThread: Thread started: Users 1-78
+2026-12-14 12:19:09,735 INFO o.a.j.t.JMeterThread: Thread started: Users 1-79
+2026-12-14 12:19:09,794 INFO o.a.j.t.JMeterThread: Thread started: Users 1-80
+2026-12-14 12:19:09,853 INFO o.a.j.t.JMeterThread: Thread started: Users 1-81
+2026-12-14 12:19:09,917 INFO o.a.j.t.JMeterThread: Thread started: Users 1-82
+2026-12-14 12:19:09,977 INFO o.a.j.t.JMeterThread: Thread started: Users 1-83
+2026-12-14 12:19:10,037 INFO o.a.j.t.JMeterThread: Thread started: Users 1-84
+2026-12-14 12:19:10,098 INFO o.a.j.t.JMeterThread: Thread started: Users 1-85
+2026-12-14 12:19:10,156 INFO o.a.j.t.JMeterThread: Thread started: Users 1-86
+2026-12-14 12:19:10,215 INFO o.a.j.t.JMeterThread: Thread started: Users 1-87
+2026-12-14 12:19:10,275 INFO o.a.j.t.JMeterThread: Thread started: Users 1-88
+2026-12-14 12:19:10,338 INFO o.a.j.t.JMeterThread: Thread started: Users 1-89
+2026-12-14 12:19:10,397 INFO o.a.j.t.JMeterThread: Thread started: Users 1-90
+2026-12-14 12:19:10,453 INFO o.a.j.t.JMeterThread: Thread started: Users 1-91
+2026-12-14 12:19:10,517 INFO o.a.j.t.JMeterThread: Thread started: Users 1-92
+2026-12-14 12:19:10,578 INFO o.a.j.t.JMeterThread: Thread started: Users 1-93
+2026-12-14 12:19:10,637 INFO o.a.j.t.JMeterThread: Thread started: Users 1-94
+2026-12-14 12:19:10,697 INFO o.a.j.t.JMeterThread: Thread started: Users 1-95
+2026-12-14 12:19:10,753 INFO o.a.j.t.JMeterThread: Thread started: Users 1-96
+2026-12-14 12:19:10,815 INFO o.a.j.t.JMeterThread: Thread started: Users 1-97
+2026-12-14 12:19:10,877 INFO o.a.j.t.JMeterThread: Thread started: Users 1-98
+2026-12-14 12:19:10,937 INFO o.a.j.t.JMeterThread: Thread started: Users 1-99
+2026-12-14 12:19:10,997 INFO o.a.j.t.JMeterThread: Thread started: Users 1-100
+2026-12-14 12:19:11,000 INFO o.a.j.r.Summariser: summary +   8862 in 00:00:06 = 1600.5/s Avg:    32 Min:    14 Max:   137 Err:     0 (0.00%) Active: 100 Started: 100 Finished: 0
+2026-12-14 12:19:11,000 INFO o.a.j.r.Summariser: summary =   8863 in 00:00:06 = 1487.6/s Avg:    32 Min:    14 Max:   137 Err:     0 (0.00%)
+2026-12-14 12:19:11,058 INFO o.a.j.t.JMeterThread: Thread started: Users 1-101
+2026-12-14 12:19:11,114 INFO o.a.j.t.JMeterThread: Thread started: Users 1-102
+2026-12-14 12:19:11,176 INFO o.a.j.t.JMeterThread: Thread started: Users 1-103
+2026-12-14 12:19:11,237 INFO o.a.j.t.JMeterThread: Thread started: Users 1-104
+2026-12-14 12:19:11,297 INFO o.a.j.t.JMeterThread: Thread started: Users 1-105
+2026-12-14 12:19:11,358 INFO o.a.j.t.JMeterThread: Thread started: Users 1-106
+2026-12-14 12:19:11,415 INFO o.a.j.t.JMeterThread: Thread started: Users 1-107
+2026-12-14 12:19:11,476 INFO o.a.j.t.JMeterThread: Thread started: Users 1-108
+2026-12-14 12:19:11,537 INFO o.a.j.t.JMeterThread: Thread started: Users 1-109
+2026-12-14 12:19:11,593 INFO o.a.j.t.JMeterThread: Thread started: Users 1-110
+2026-12-14 12:19:11,658 INFO o.a.j.t.JMeterThread: Thread started: Users 1-111
+2026-12-14 12:19:11,717 INFO o.a.j.t.JMeterThread: Thread started: Users 1-112
+2026-12-14 12:19:11,777 INFO o.a.j.t.JMeterThread: Thread started: Users 1-113
+2026-12-14 12:19:11,837 INFO o.a.j.t.JMeterThread: Thread started: Users 1-114
+2026-12-14 12:19:11,898 INFO o.a.j.t.JMeterThread: Thread started: Users 1-115
+2026-12-14 12:19:11,958 INFO o.a.j.t.JMeterThread: Thread started: Users 1-116
+2026-12-14 12:19:12,017 INFO o.a.j.t.JMeterThread: Thread started: Users 1-117
+2026-12-14 12:19:12,077 INFO o.a.j.t.JMeterThread: Thread started: Users 1-118
+2026-12-14 12:19:12,139 INFO o.a.j.t.JMeterThread: Thread started: Users 1-119
+2026-12-14 12:19:12,196 INFO o.a.j.t.JMeterThread: Thread started: Users 1-120
+2026-12-14 12:19:12,257 INFO o.a.j.t.JMeterThread: Thread started: Users 1-121
+2026-12-14 12:19:12,313 INFO o.a.j.t.JMeterThread: Thread started: Users 1-122
+2026-12-14 12:19:12,375 INFO o.a.j.t.JMeterThread: Thread started: Users 1-123
+2026-12-14 12:19:12,438 INFO o.a.j.t.JMeterThread: Thread started: Users 1-124
+2026-12-14 12:19:12,495 INFO o.a.j.t.JMeterThread: Thread started: Users 1-125
+2026-12-14 12:19:12,558 INFO o.a.j.t.JMeterThread: Thread started: Users 1-126
+2026-12-14 12:19:12,617 INFO o.a.j.t.JMeterThread: Thread started: Users 1-127
+2026-12-14 12:19:12,679 INFO o.a.j.t.JMeterThread: Thread started: Users 1-128
+2026-12-14 12:19:12,739 INFO o.a.j.t.JMeterThread: Thread started: Users 1-129
+2026-12-14 12:19:12,799 INFO o.a.j.t.JMeterThread: Thread started: Users 1-130
+2026-12-14 12:19:12,855 INFO o.a.j.t.JMeterThread: Thread started: Users 1-131
+2026-12-14 12:19:12,916 INFO o.a.j.t.JMeterThread: Thread started: Users 1-132
+2026-12-14 12:19:12,978 INFO o.a.j.t.JMeterThread: Thread started: Users 1-133
+2026-12-14 12:19:13,038 INFO o.a.j.t.JMeterThread: Thread started: Users 1-134
+2026-12-14 12:19:13,098 INFO o.a.j.t.JMeterThread: Thread started: Users 1-135
+2026-12-14 12:19:13,157 INFO o.a.j.t.JMeterThread: Thread started: Users 1-136
+2026-12-14 12:19:13,219 INFO o.a.j.t.JMeterThread: Thread started: Users 1-137
+2026-12-14 12:19:13,278 INFO o.a.j.t.JMeterThread: Thread started: Users 1-138
+2026-12-14 12:19:13,337 INFO o.a.j.t.JMeterThread: Thread started: Users 1-139
+2026-12-14 12:19:13,393 INFO o.a.j.t.JMeterThread: Thread started: Users 1-140
+2026-12-14 12:19:13,457 INFO o.a.j.t.JMeterThread: Thread started: Users 1-141
+2026-12-14 12:19:13,519 INFO o.a.j.t.JMeterThread: Thread started: Users 1-142
+2026-12-14 12:19:13,575 INFO o.a.j.t.JMeterThread: Thread started: Users 1-143
+2026-12-14 12:19:13,638 INFO o.a.j.t.JMeterThread: Thread started: Users 1-144
+2026-12-14 12:19:13,695 INFO o.a.j.t.JMeterThread: Thread started: Users 1-145
+2026-12-14 12:19:13,758 INFO o.a.j.t.JMeterThread: Thread started: Users 1-146
+2026-12-14 12:19:13,817 INFO o.a.j.t.JMeterThread: Thread started: Users 1-147
+2026-12-14 12:19:13,879 INFO o.a.j.t.JMeterThread: Thread started: Users 1-148
+2026-12-14 12:19:13,938 INFO o.a.j.t.JMeterThread: Thread started: Users 1-149
+2026-12-14 12:19:13,995 INFO o.a.j.t.JMeterThread: Thread started: Users 1-150
+2026-12-14 12:19:14,058 INFO o.a.j.t.JMeterThread: Thread started: Users 1-151
+2026-12-14 12:19:14,118 INFO o.a.j.t.JMeterThread: Thread started: Users 1-152
+2026-12-14 12:19:14,176 INFO o.a.j.t.JMeterThread: Thread started: Users 1-153
+2026-12-14 12:19:14,236 INFO o.a.j.t.JMeterThread: Thread started: Users 1-154
+2026-12-14 12:19:14,298 INFO o.a.j.t.JMeterThread: Thread started: Users 1-155
+2026-12-14 12:19:14,356 INFO o.a.j.t.JMeterThread: Thread started: Users 1-156
+2026-12-14 12:19:14,412 INFO o.a.j.t.JMeterThread: Thread started: Users 1-157
+2026-12-14 12:19:14,474 INFO o.a.j.t.JMeterThread: Thread started: Users 1-158
+2026-12-14 12:19:14,538 INFO o.a.j.t.JMeterThread: Thread started: Users 1-159
+2026-12-14 12:19:14,594 INFO o.a.j.t.JMeterThread: Thread started: Users 1-160
+2026-12-14 12:19:14,656 INFO o.a.j.t.JMeterThread: Thread started: Users 1-161
+2026-12-14 12:19:14,713 INFO o.a.j.t.JMeterThread: Thread started: Users 1-162
+2026-12-14 12:19:14,775 INFO o.a.j.t.JMeterThread: Thread started: Users 1-163
+2026-12-14 12:19:14,834 INFO o.a.j.t.JMeterThread: Thread started: Users 1-164
+2026-12-14 12:19:14,894 INFO o.a.j.t.JMeterThread: Thread started: Users 1-165
+2026-12-14 12:19:14,957 INFO o.a.j.t.JMeterThread: Thread started: Users 1-166
+2026-12-14 12:19:15,018 INFO o.a.j.t.JMeterThread: Thread started: Users 1-167
+2026-12-14 12:19:15,074 INFO o.a.j.t.JMeterThread: Thread started: Users 1-168
+2026-12-14 12:19:15,136 INFO o.a.j.t.JMeterThread: Thread started: Users 1-169
+2026-12-14 12:19:15,195 INFO o.a.j.t.JMeterThread: Thread started: Users 1-170
+2026-12-14 12:19:15,257 INFO o.a.j.t.JMeterThread: Thread started: Users 1-171
+2026-12-14 12:19:15,318 INFO o.a.j.t.JMeterThread: Thread started: Users 1-172
+2026-12-14 12:19:15,379 INFO o.a.j.t.JMeterThread: Thread started: Users 1-173
+2026-12-14 12:19:15,437 INFO o.a.j.t.JMeterThread: Thread started: Users 1-174
+2026-12-14 12:19:15,495 INFO o.a.j.t.JMeterThread: Thread started: Users 1-175
+2026-12-14 12:19:15,557 INFO o.a.j.t.JMeterThread: Thread started: Users 1-176
+2026-12-14 12:19:15,615 INFO o.a.j.t.JMeterThread: Thread started: Users 1-177
+2026-12-14 12:19:15,679 INFO o.a.j.t.JMeterThread: Thread started: Users 1-178
+2026-12-14 12:19:15,736 INFO o.a.j.t.JMeterThread: Thread started: Users 1-179
+2026-12-14 12:19:15,798 INFO o.a.j.t.JMeterThread: Thread started: Users 1-180
+2026-12-14 12:19:15,856 INFO o.a.j.t.JMeterThread: Thread started: Users 1-181
+2026-12-14 12:19:15,914 INFO o.a.j.t.JMeterThread: Thread started: Users 1-182
+2026-12-14 12:19:15,974 INFO o.a.j.t.JMeterThread: Thread started: Users 1-183
+2026-12-14 12:19:16,037 INFO o.a.j.t.JMeterThread: Thread started: Users 1-184
+2026-12-14 12:19:16,096 INFO o.a.j.t.JMeterThread: Thread started: Users 1-185
+2026-12-14 12:19:16,155 INFO o.a.j.t.JMeterThread: Thread started: Users 1-186
+2026-12-14 12:19:16,215 INFO o.a.j.t.JMeterThread: Thread started: Users 1-187
+2026-12-14 12:19:16,275 INFO o.a.j.t.JMeterThread: Thread started: Users 1-188
+2026-12-14 12:19:16,335 INFO o.a.j.t.JMeterThread: Thread started: Users 1-189
+2026-12-14 12:19:16,394 INFO o.a.j.t.JMeterThread: Thread started: Users 1-190
+2026-12-14 12:19:16,459 INFO o.a.j.t.JMeterThread: Thread started: Users 1-191
+2026-12-14 12:19:16,515 INFO o.a.j.t.JMeterThread: Thread started: Users 1-192
+2026-12-14 12:19:16,576 INFO o.a.j.t.JMeterThread: Thread started: Users 1-193
+2026-12-14 12:19:16,641 INFO o.a.j.t.JMeterThread: Thread started: Users 1-194
+2026-12-14 12:19:16,696 INFO o.a.j.t.JMeterThread: Thread started: Users 1-195
+2026-12-14 12:19:16,757 INFO o.a.j.t.JMeterThread: Thread started: Users 1-196
+2026-12-14 12:19:16,816 INFO o.a.j.t.JMeterThread: Thread started: Users 1-197
+2026-12-14 12:19:16,873 INFO o.a.j.t.JMeterThread: Thread started: Users 1-198
+2026-12-14 12:19:16,936 INFO o.a.j.t.JMeterThread: Thread started: Users 1-199
+2026-12-14 12:19:17,000 INFO o.a.j.t.JMeterThread: Thread started: Users 1-200
+2026-12-14 12:19:17,059 INFO o.a.j.t.JMeterThread: Thread started: Users 1-201
+2026-12-14 12:19:17,117 INFO o.a.j.t.JMeterThread: Thread started: Users 1-202
+2026-12-14 12:19:17,177 INFO o.a.j.t.JMeterThread: Thread started: Users 1-203
+2026-12-14 12:19:17,237 INFO o.a.j.t.JMeterThread: Thread started: Users 1-204
+2026-12-14 12:19:17,297 INFO o.a.j.t.JMeterThread: Thread started: Users 1-205
+2026-12-14 12:19:17,353 INFO o.a.j.t.JMeterThread: Thread started: Users 1-206
+2026-12-14 12:19:17,412 INFO o.a.j.t.JMeterThread: Thread started: Users 1-207
+2026-12-14 12:19:17,474 INFO o.a.j.t.JMeterThread: Thread started: Users 1-208
+2026-12-14 12:19:17,536 INFO o.a.j.t.JMeterThread: Thread started: Users 1-209
+2026-12-14 12:19:17,594 INFO o.a.j.t.JMeterThread: Thread started: Users 1-210
+2026-12-14 12:19:17,662 INFO o.a.j.t.JMeterThread: Thread started: Users 1-211
+2026-12-14 12:19:17,716 INFO o.a.j.t.JMeterThread: Thread started: Users 1-212
+2026-12-14 12:19:17,777 INFO o.a.j.t.JMeterThread: Thread started: Users 1-213
+2026-12-14 12:19:17,837 INFO o.a.j.t.JMeterThread: Thread started: Users 1-214
+2026-12-14 12:19:17,894 INFO o.a.j.t.JMeterThread: Thread started: Users 1-215
+2026-12-14 12:19:17,954 INFO o.a.j.t.JMeterThread: Thread started: Users 1-216
+2026-12-14 12:19:18,017 INFO o.a.j.t.JMeterThread: Thread started: Users 1-217
+2026-12-14 12:19:18,078 INFO o.a.j.t.JMeterThread: Thread started: Users 1-218
+2026-12-14 12:19:18,133 INFO o.a.j.t.JMeterThread: Thread started: Users 1-219
+2026-12-14 12:19:18,197 INFO o.a.j.t.JMeterThread: Thread started: Users 1-220
+2026-12-14 12:19:18,257 INFO o.a.j.t.JMeterThread: Thread started: Users 1-221
+2026-12-14 12:19:18,317 INFO o.a.j.t.JMeterThread: Thread started: Users 1-222
+2026-12-14 12:19:18,375 INFO o.a.j.t.JMeterThread: Thread started: Users 1-223
+2026-12-14 12:19:18,433 INFO o.a.j.t.JMeterThread: Thread started: Users 1-224
+2026-12-14 12:19:18,498 INFO o.a.j.t.JMeterThread: Thread started: Users 1-225
+2026-12-14 12:19:18,557 INFO o.a.j.t.JMeterThread: Thread started: Users 1-226
+2026-12-14 12:19:18,617 INFO o.a.j.t.JMeterThread: Thread started: Users 1-227
+2026-12-14 12:19:18,677 INFO o.a.j.t.JMeterThread: Thread started: Users 1-228
+2026-12-14 12:19:18,738 INFO o.a.j.t.JMeterThread: Thread started: Users 1-229
+2026-12-14 12:19:18,797 INFO o.a.j.t.JMeterThread: Thread started: Users 1-230
+2026-12-14 12:19:18,858 INFO o.a.j.t.JMeterThread: Thread started: Users 1-231
+2026-12-14 12:19:18,925 INFO o.a.j.t.JMeterThread: Thread started: Users 1-232
+2026-12-14 12:19:18,978 INFO o.a.j.t.JMeterThread: Thread started: Users 1-233
+2026-12-14 12:19:19,039 INFO o.a.j.t.JMeterThread: Thread started: Users 1-234
+2026-12-14 12:19:19,098 INFO o.a.j.t.JMeterThread: Thread started: Users 1-235
+2026-12-14 12:19:19,155 INFO o.a.j.t.JMeterThread: Thread started: Users 1-236
+2026-12-14 12:19:19,216 INFO o.a.j.t.JMeterThread: Thread started: Users 1-237
+2026-12-14 12:19:19,278 INFO o.a.j.t.JMeterThread: Thread started: Users 1-238
+2026-12-14 12:19:19,336 INFO o.a.j.t.JMeterThread: Thread started: Users 1-239
+2026-12-14 12:19:19,396 INFO o.a.j.t.JMeterThread: Thread started: Users 1-240
+2026-12-14 12:19:19,457 INFO o.a.j.t.JMeterThread: Thread started: Users 1-241
+2026-12-14 12:19:19,517 INFO o.a.j.t.JMeterThread: Thread started: Users 1-242
+2026-12-14 12:19:19,573 INFO o.a.j.t.JMeterThread: Thread started: Users 1-243
+2026-12-14 12:19:19,637 INFO o.a.j.t.JMeterThread: Thread started: Users 1-244
+2026-12-14 12:19:19,698 INFO o.a.j.t.JMeterThread: Thread started: Users 1-245
+2026-12-14 12:19:19,759 INFO o.a.j.t.JMeterThread: Thread started: Users 1-246
+2026-12-14 12:19:19,818 INFO o.a.j.t.JMeterThread: Thread started: Users 1-247
+2026-12-14 12:19:19,877 INFO o.a.j.t.JMeterThread: Thread started: Users 1-248
+2026-12-14 12:19:19,946 INFO o.a.j.t.JMeterThread: Thread started: Users 1-249
+2026-12-14 12:19:19,997 INFO o.a.j.t.JMeterThread: Thread started: Users 1-250
+2026-12-14 12:19:20,004 INFO o.a.j.r.Summariser: summary +  43641 in 00:00:09 = 4848.5/s Avg:    35 Min:    15 Max:   119 Err:     0 (0.00%) Active: 250 Started: 250 Finished: 0
+2026-12-14 12:19:20,005 INFO o.a.j.r.Summariser: summary =  52504 in 00:00:15 = 3509.9/s Avg:    35 Min:    14 Max:   137 Err:     0 (0.00%)
+2026-12-14 12:19:20,056 INFO o.a.j.t.JMeterThread: Thread started: Users 1-251
+2026-12-14 12:19:20,117 INFO o.a.j.t.JMeterThread: Thread started: Users 1-252
+2026-12-14 12:19:20,173 INFO o.a.j.t.JMeterThread: Thread started: Users 1-253
+2026-12-14 12:19:20,237 INFO o.a.j.t.JMeterThread: Thread started: Users 1-254
+2026-12-14 12:19:20,297 INFO o.a.j.t.JMeterThread: Thread started: Users 1-255
+2026-12-14 12:19:20,353 INFO o.a.j.t.JMeterThread: Thread started: Users 1-256
+2026-12-14 12:19:20,417 INFO o.a.j.t.JMeterThread: Thread started: Users 1-257
+2026-12-14 12:19:20,477 INFO o.a.j.t.JMeterThread: Thread started: Users 1-258
+2026-12-14 12:19:20,535 INFO o.a.j.t.JMeterThread: Thread started: Users 1-259
+2026-12-14 12:19:20,596 INFO o.a.j.t.JMeterThread: Thread started: Users 1-260
+2026-12-14 12:19:20,653 INFO o.a.j.t.JMeterThread: Thread started: Users 1-261
+2026-12-14 12:19:20,714 INFO o.a.j.t.JMeterThread: Thread started: Users 1-262
+2026-12-14 12:19:20,776 INFO o.a.j.t.JMeterThread: Thread started: Users 1-263
+2026-12-14 12:19:20,838 INFO o.a.j.t.JMeterThread: Thread started: Users 1-264
+2026-12-14 12:19:20,896 INFO o.a.j.t.JMeterThread: Thread started: Users 1-265
+2026-12-14 12:19:20,955 INFO o.a.j.t.JMeterThread: Thread started: Users 1-266
+2026-12-14 12:19:21,014 INFO o.a.j.t.JMeterThread: Thread started: Users 1-267
+2026-12-14 12:19:21,078 INFO o.a.j.t.JMeterThread: Thread started: Users 1-268
+2026-12-14 12:19:21,138 INFO o.a.j.t.JMeterThread: Thread started: Users 1-269
+2026-12-14 12:19:21,195 INFO o.a.j.t.JMeterThread: Thread started: Users 1-270
+2026-12-14 12:19:21,253 INFO o.a.j.t.JMeterThread: Thread started: Users 1-271
+2026-12-14 12:19:21,317 INFO o.a.j.t.JMeterThread: Thread started: Users 1-272
+2026-12-14 12:19:21,375 INFO o.a.j.t.JMeterThread: Thread started: Users 1-273
+2026-12-14 12:19:21,433 INFO o.a.j.t.JMeterThread: Thread started: Users 1-274
+2026-12-14 12:19:21,494 INFO o.a.j.t.JMeterThread: Thread started: Users 1-275
+2026-12-14 12:19:21,553 INFO o.a.j.t.JMeterThread: Thread started: Users 1-276
+2026-12-14 12:19:21,615 INFO o.a.j.t.JMeterThread: Thread started: Users 1-277
+2026-12-14 12:19:21,674 INFO o.a.j.t.JMeterThread: Thread started: Users 1-278
+2026-12-14 12:19:21,735 INFO o.a.j.t.JMeterThread: Thread started: Users 1-279
+2026-12-14 12:19:21,797 INFO o.a.j.t.JMeterThread: Thread started: Users 1-280
+2026-12-14 12:19:21,854 INFO o.a.j.t.JMeterThread: Thread started: Users 1-281
+2026-12-14 12:19:21,916 INFO o.a.j.t.JMeterThread: Thread started: Users 1-282
+2026-12-14 12:19:21,978 INFO o.a.j.t.JMeterThread: Thread started: Users 1-283
+2026-12-14 12:19:22,037 INFO o.a.j.t.JMeterThread: Thread started: Users 1-284
+2026-12-14 12:19:22,096 INFO o.a.j.t.JMeterThread: Thread started: Users 1-285
+2026-12-14 12:19:22,154 INFO o.a.j.t.JMeterThread: Thread started: Users 1-286
+2026-12-14 12:19:22,216 INFO o.a.j.t.JMeterThread: Thread started: Users 1-287
+2026-12-14 12:19:22,275 INFO o.a.j.t.JMeterThread: Thread started: Users 1-288
+2026-12-14 12:19:22,333 INFO o.a.j.t.JMeterThread: Thread started: Users 1-289
+2026-12-14 12:19:22,393 INFO o.a.j.t.JMeterThread: Thread started: Users 1-290
+2026-12-14 12:19:22,456 INFO o.a.j.t.JMeterThread: Thread started: Users 1-291
+2026-12-14 12:19:22,518 INFO o.a.j.t.JMeterThread: Thread started: Users 1-292
+2026-12-14 12:19:22,577 INFO o.a.j.t.JMeterThread: Thread started: Users 1-293
+2026-12-14 12:19:22,635 INFO o.a.j.t.JMeterThread: Thread started: Users 1-294
+2026-12-14 12:19:22,694 INFO o.a.j.t.JMeterThread: Thread started: Users 1-295
+2026-12-14 12:19:22,757 INFO o.a.j.t.JMeterThread: Thread started: Users 1-296
+2026-12-14 12:19:22,817 INFO o.a.j.t.JMeterThread: Thread started: Users 1-297
+2026-12-14 12:19:22,875 INFO o.a.j.t.JMeterThread: Thread started: Users 1-298
+2026-12-14 12:19:22,936 INFO o.a.j.t.JMeterThread: Thread started: Users 1-299
+2026-12-14 12:19:22,997 INFO o.a.j.t.JMeterThread: Thread started: Users 1-300
+2026-12-14 12:19:23,054 INFO o.a.j.t.JMeterThread: Thread started: Users 1-301
+2026-12-14 12:19:23,113 INFO o.a.j.t.JMeterThread: Thread started: Users 1-302
+2026-12-14 12:19:23,175 INFO o.a.j.t.JMeterThread: Thread started: Users 1-303
+2026-12-14 12:19:23,234 INFO o.a.j.t.JMeterThread: Thread started: Users 1-304
+2026-12-14 12:19:23,298 INFO o.a.j.t.JMeterThread: Thread started: Users 1-305
+2026-12-14 12:19:23,354 INFO o.a.j.t.JMeterThread: Thread started: Users 1-306
+2026-12-14 12:19:23,413 INFO o.a.j.t.JMeterThread: Thread started: Users 1-307
+2026-12-14 12:19:23,475 INFO o.a.j.t.JMeterThread: Thread started: Users 1-308
+2026-12-14 12:19:23,535 INFO o.a.j.t.JMeterThread: Thread started: Users 1-309
+2026-12-14 12:19:23,596 INFO o.a.j.t.JMeterThread: Thread started: Users 1-310
+2026-12-14 12:19:23,654 INFO o.a.j.t.JMeterThread: Thread started: Users 1-311
+2026-12-14 12:19:23,719 INFO o.a.j.t.JMeterThread: Thread started: Users 1-312
+2026-12-14 12:19:23,777 INFO o.a.j.t.JMeterThread: Thread started: Users 1-313
+2026-12-14 12:19:23,836 INFO o.a.j.t.JMeterThread: Thread started: Users 1-314
+2026-12-14 12:19:23,897 INFO o.a.j.t.JMeterThread: Thread started: Users 1-315
+2026-12-14 12:19:23,953 INFO o.a.j.t.JMeterThread: Thread started: Users 1-316
+2026-12-14 12:19:24,018 INFO o.a.j.t.JMeterThread: Thread started: Users 1-317
+2026-12-14 12:19:24,076 INFO o.a.j.t.JMeterThread: Thread started: Users 1-318
+2026-12-14 12:19:24,137 INFO o.a.j.t.JMeterThread: Thread started: Users 1-319
+2026-12-14 12:19:24,195 INFO o.a.j.t.JMeterThread: Thread started: Users 1-320
+2026-12-14 12:19:24,257 INFO o.a.j.t.JMeterThread: Thread started: Users 1-321
+2026-12-14 12:19:24,318 INFO o.a.j.t.JMeterThread: Thread started: Users 1-322
+2026-12-14 12:19:24,377 INFO o.a.j.t.JMeterThread: Thread started: Users 1-323
+2026-12-14 12:19:24,437 INFO o.a.j.t.JMeterThread: Thread started: Users 1-324
+2026-12-14 12:19:24,499 INFO o.a.j.t.JMeterThread: Thread started: Users 1-325
+2026-12-14 12:19:24,554 INFO o.a.j.t.JMeterThread: Thread started: Users 1-326
+2026-12-14 12:19:24,620 INFO o.a.j.t.JMeterThread: Thread started: Users 1-327
+2026-12-14 12:19:24,677 INFO o.a.j.t.JMeterThread: Thread started: Users 1-328
+2026-12-14 12:19:24,732 INFO o.a.j.t.JMeterThread: Thread started: Users 1-329
+2026-12-14 12:19:24,799 INFO o.a.j.t.JMeterThread: Thread started: Users 1-330
+2026-12-14 12:19:24,858 INFO o.a.j.t.JMeterThread: Thread started: Users 1-331
+2026-12-14 12:19:24,917 INFO o.a.j.t.JMeterThread: Thread started: Users 1-332
+2026-12-14 12:19:24,975 INFO o.a.j.t.JMeterThread: Thread started: Users 1-333
+2026-12-14 12:19:25,038 INFO o.a.j.t.JMeterThread: Thread started: Users 1-334
+2026-12-14 12:19:25,095 INFO o.a.j.t.JMeterThread: Thread started: Users 1-335
+2026-12-14 12:19:25,157 INFO o.a.j.t.JMeterThread: Thread started: Users 1-336
+2026-12-14 12:19:25,216 INFO o.a.j.t.JMeterThread: Thread started: Users 1-337
+2026-12-14 12:19:25,275 INFO o.a.j.t.JMeterThread: Thread started: Users 1-338
+2026-12-14 12:19:25,334 INFO o.a.j.t.JMeterThread: Thread started: Users 1-339
+2026-12-14 12:19:25,397 INFO o.a.j.t.JMeterThread: Thread started: Users 1-340
+2026-12-14 12:19:25,453 INFO o.a.j.t.JMeterThread: Thread started: Users 1-341
+2026-12-14 12:19:25,517 INFO o.a.j.t.JMeterThread: Thread started: Users 1-342
+2026-12-14 12:19:25,574 INFO o.a.j.t.JMeterThread: Thread started: Users 1-343
+2026-12-14 12:19:25,637 INFO o.a.j.t.JMeterThread: Thread started: Users 1-344
+2026-12-14 12:19:25,697 INFO o.a.j.t.JMeterThread: Thread started: Users 1-345
+2026-12-14 12:19:25,757 INFO o.a.j.t.JMeterThread: Thread started: Users 1-346
+2026-12-14 12:19:25,820 INFO o.a.j.t.JMeterThread: Thread started: Users 1-347
+2026-12-14 12:19:25,880 INFO o.a.j.t.JMeterThread: Thread started: Users 1-348
+2026-12-14 12:19:25,935 INFO o.a.j.t.JMeterThread: Thread started: Users 1-349
+2026-12-14 12:19:25,997 INFO o.a.j.t.JMeterThread: Thread started: Users 1-350
+2026-12-14 12:19:26,054 INFO o.a.j.t.JMeterThread: Thread started: Users 1-351
+2026-12-14 12:19:26,117 INFO o.a.j.t.JMeterThread: Thread started: Users 1-352
+2026-12-14 12:19:26,177 INFO o.a.j.t.JMeterThread: Thread started: Users 1-353
+2026-12-14 12:19:26,238 INFO o.a.j.t.JMeterThread: Thread started: Users 1-354
+2026-12-14 12:19:26,298 INFO o.a.j.t.JMeterThread: Thread started: Users 1-355
+2026-12-14 12:19:26,356 INFO o.a.j.t.JMeterThread: Thread started: Users 1-356
+2026-12-14 12:19:26,413 INFO o.a.j.t.JMeterThread: Thread started: Users 1-357
+2026-12-14 12:19:26,479 INFO o.a.j.t.JMeterThread: Thread started: Users 1-358
+2026-12-14 12:19:26,537 INFO o.a.j.t.JMeterThread: Thread started: Users 1-359
+2026-12-14 12:19:26,598 INFO o.a.j.t.JMeterThread: Thread started: Users 1-360
+2026-12-14 12:19:26,657 INFO o.a.j.t.JMeterThread: Thread started: Users 1-361
+2026-12-14 12:19:26,717 INFO o.a.j.t.JMeterThread: Thread started: Users 1-362
+2026-12-14 12:19:26,778 INFO o.a.j.t.JMeterThread: Thread started: Users 1-363
+2026-12-14 12:19:26,848 INFO o.a.j.t.JMeterThread: Thread started: Users 1-364
+2026-12-14 12:19:26,898 INFO o.a.j.t.JMeterThread: Thread started: Users 1-365
+2026-12-14 12:19:26,955 INFO o.a.j.t.JMeterThread: Thread started: Users 1-366
+2026-12-14 12:19:27,019 INFO o.a.j.t.JMeterThread: Thread started: Users 1-367
+2026-12-14 12:19:27,074 INFO o.a.j.t.JMeterThread: Thread started: Users 1-368
+2026-12-14 12:19:27,136 INFO o.a.j.t.JMeterThread: Thread started: Users 1-369
+2026-12-14 12:19:27,193 INFO o.a.j.t.JMeterThread: Thread started: Users 1-370
+2026-12-14 12:19:27,257 INFO o.a.j.t.JMeterThread: Thread started: Users 1-371
+2026-12-14 12:19:27,318 INFO o.a.j.t.JMeterThread: Thread started: Users 1-372
+2026-12-14 12:19:27,377 INFO o.a.j.t.JMeterThread: Thread started: Users 1-373
+2026-12-14 12:19:27,436 INFO o.a.j.t.JMeterThread: Thread started: Users 1-374
+2026-12-14 12:19:27,497 INFO o.a.j.t.JMeterThread: Thread started: Users 1-375
+2026-12-14 12:19:27,557 INFO o.a.j.t.JMeterThread: Thread started: Users 1-376
+2026-12-14 12:19:27,617 INFO o.a.j.t.JMeterThread: Thread started: Users 1-377
+2026-12-14 12:19:27,677 INFO o.a.j.t.JMeterThread: Thread started: Users 1-378
+2026-12-14 12:19:27,736 INFO o.a.j.t.JMeterThread: Thread started: Users 1-379
+2026-12-14 12:19:27,797 INFO o.a.j.t.JMeterThread: Thread started: Users 1-380
+2026-12-14 12:19:27,857 INFO o.a.j.t.JMeterThread: Thread started: Users 1-381
+2026-12-14 12:19:27,917 INFO o.a.j.t.JMeterThread: Thread started: Users 1-382
+2026-12-14 12:19:27,978 INFO o.a.j.t.JMeterThread: Thread started: Users 1-383
+2026-12-14 12:19:28,037 INFO o.a.j.t.JMeterThread: Thread started: Users 1-384
+2026-12-14 12:19:28,098 INFO o.a.j.t.JMeterThread: Thread started: Users 1-385
+2026-12-14 12:19:28,157 INFO o.a.j.t.JMeterThread: Thread started: Users 1-386
+2026-12-14 12:19:28,212 INFO o.a.j.t.JMeterThread: Thread started: Users 1-387
+2026-12-14 12:19:28,276 INFO o.a.j.t.JMeterThread: Thread started: Users 1-388
+2026-12-14 12:19:28,333 INFO o.a.j.t.JMeterThread: Thread started: Users 1-389
+2026-12-14 12:19:28,397 INFO o.a.j.t.JMeterThread: Thread started: Users 1-390
+2026-12-14 12:19:28,454 INFO o.a.j.t.JMeterThread: Thread started: Users 1-391
+2026-12-14 12:19:28,514 INFO o.a.j.t.JMeterThread: Thread started: Users 1-392
+2026-12-14 12:19:28,573 INFO o.a.j.t.JMeterThread: Thread started: Users 1-393
+2026-12-14 12:19:28,636 INFO o.a.j.t.JMeterThread: Thread started: Users 1-394
+2026-12-14 12:19:28,698 INFO o.a.j.t.JMeterThread: Thread started: Users 1-395
+2026-12-14 12:19:28,756 INFO o.a.j.t.JMeterThread: Thread started: Users 1-396
+2026-12-14 12:19:28,817 INFO o.a.j.t.JMeterThread: Thread started: Users 1-397
+2026-12-14 12:19:28,874 INFO o.a.j.t.JMeterThread: Thread started: Users 1-398
+2026-12-14 12:19:28,940 INFO o.a.j.t.JMeterThread: Thread started: Users 1-399
+2026-12-14 12:19:28,994 INFO o.a.j.t.JMeterThread: Thread started: Users 1-400
+2026-12-14 12:19:29,058 INFO o.a.j.t.JMeterThread: Thread started: Users 1-401
+2026-12-14 12:19:29,114 INFO o.a.j.t.JMeterThread: Thread started: Users 1-402
+2026-12-14 12:19:29,174 INFO o.a.j.t.JMeterThread: Thread started: Users 1-403
+2026-12-14 12:19:29,235 INFO o.a.j.t.JMeterThread: Thread started: Users 1-404
+2026-12-14 12:19:29,297 INFO o.a.j.t.JMeterThread: Thread started: Users 1-405
+2026-12-14 12:19:29,358 INFO o.a.j.t.JMeterThread: Thread started: Users 1-406
+2026-12-14 12:19:29,413 INFO o.a.j.t.JMeterThread: Thread started: Users 1-407
+2026-12-14 12:19:29,477 INFO o.a.j.t.JMeterThread: Thread started: Users 1-408
+2026-12-14 12:19:29,537 INFO o.a.j.t.JMeterThread: Thread started: Users 1-409
+2026-12-14 12:19:29,594 INFO o.a.j.t.JMeterThread: Thread started: Users 1-410
+2026-12-14 12:19:29,653 INFO o.a.j.t.JMeterThread: Thread started: Users 1-411
+2026-12-14 12:19:29,714 INFO o.a.j.t.JMeterThread: Thread started: Users 1-412
+2026-12-14 12:19:29,777 INFO o.a.j.t.JMeterThread: Thread started: Users 1-413
+2026-12-14 12:19:29,838 INFO o.a.j.t.JMeterThread: Thread started: Users 1-414
+2026-12-14 12:19:29,896 INFO o.a.j.t.JMeterThread: Thread started: Users 1-415
+2026-12-14 12:19:29,952 INFO o.a.j.t.JMeterThread: Thread started: Users 1-416
+2026-12-14 12:19:30,000 INFO o.a.j.r.Summariser: summary +  85241 in 00:00:10 = 8525.0/s Avg:    38 Min:    16 Max:   212 Err:     0 (0.00%) Active: 416 Started: 416 Finished: 0
+2026-12-14 12:19:30,000 INFO o.a.j.r.Summariser: summary = 137745 in 00:00:25 = 5519.1/s Avg:    37 Min:    14 Max:   212 Err:     0 (0.00%)
+2026-12-14 12:19:30,016 INFO o.a.j.t.JMeterThread: Thread started: Users 1-417
+2026-12-14 12:19:30,073 INFO o.a.j.t.JMeterThread: Thread started: Users 1-418
+2026-12-14 12:19:30,137 INFO o.a.j.t.JMeterThread: Thread started: Users 1-419
+2026-12-14 12:19:30,196 INFO o.a.j.t.JMeterThread: Thread started: Users 1-420
+2026-12-14 12:19:30,258 INFO o.a.j.t.JMeterThread: Thread started: Users 1-421
+2026-12-14 12:19:30,314 INFO o.a.j.t.JMeterThread: Thread started: Users 1-422
+2026-12-14 12:19:30,374 INFO o.a.j.t.JMeterThread: Thread started: Users 1-423
+2026-12-14 12:19:30,437 INFO o.a.j.t.JMeterThread: Thread started: Users 1-424
+2026-12-14 12:19:30,494 INFO o.a.j.t.JMeterThread: Thread started: Users 1-425
+2026-12-14 12:19:30,556 INFO o.a.j.t.JMeterThread: Thread started: Users 1-426
+2026-12-14 12:19:30,614 INFO o.a.j.t.JMeterThread: Thread started: Users 1-427
+2026-12-14 12:19:30,672 INFO o.a.j.t.JMeterThread: Thread started: Users 1-428
+2026-12-14 12:19:30,736 INFO o.a.j.t.JMeterThread: Thread started: Users 1-429
+2026-12-14 12:19:30,796 INFO o.a.j.t.JMeterThread: Thread started: Users 1-430
+2026-12-14 12:19:30,858 INFO o.a.j.t.JMeterThread: Thread started: Users 1-431
+2026-12-14 12:19:30,919 INFO o.a.j.t.JMeterThread: Thread started: Users 1-432
+2026-12-14 12:19:30,976 INFO o.a.j.t.JMeterThread: Thread started: Users 1-433
+2026-12-14 12:19:31,037 INFO o.a.j.t.JMeterThread: Thread started: Users 1-434
+2026-12-14 12:19:31,093 INFO o.a.j.t.JMeterThread: Thread started: Users 1-435
+2026-12-14 12:19:31,155 INFO o.a.j.t.JMeterThread: Thread started: Users 1-436
+2026-12-14 12:19:31,214 INFO o.a.j.t.JMeterThread: Thread started: Users 1-437
+2026-12-14 12:19:31,275 INFO o.a.j.t.JMeterThread: Thread started: Users 1-438
+2026-12-14 12:19:31,333 INFO o.a.j.t.JMeterThread: Thread started: Users 1-439
+2026-12-14 12:19:31,397 INFO o.a.j.t.JMeterThread: Thread started: Users 1-440
+2026-12-14 12:19:31,453 INFO o.a.j.t.JMeterThread: Thread started: Users 1-441
+2026-12-14 12:19:31,512 INFO o.a.j.t.JMeterThread: Thread started: Users 1-442
+2026-12-14 12:19:31,578 INFO o.a.j.t.JMeterThread: Thread started: Users 1-443
+2026-12-14 12:19:31,635 INFO o.a.j.t.JMeterThread: Thread started: Users 1-444
+2026-12-14 12:19:31,698 INFO o.a.j.t.JMeterThread: Thread started: Users 1-445
+2026-12-14 12:19:31,755 INFO o.a.j.t.JMeterThread: Thread started: Users 1-446
+2026-12-14 12:19:31,817 INFO o.a.j.t.JMeterThread: Thread started: Users 1-447
+2026-12-14 12:19:31,874 INFO o.a.j.t.JMeterThread: Thread started: Users 1-448
+2026-12-14 12:19:31,937 INFO o.a.j.t.JMeterThread: Thread started: Users 1-449
+2026-12-14 12:19:31,997 INFO o.a.j.t.JMeterThread: Thread started: Users 1-450
+2026-12-14 12:19:32,057 INFO o.a.j.t.JMeterThread: Thread started: Users 1-451
+2026-12-14 12:19:32,118 INFO o.a.j.t.JMeterThread: Thread started: Users 1-452
+2026-12-14 12:19:32,179 INFO o.a.j.t.JMeterThread: Thread started: Users 1-453
+2026-12-14 12:19:32,234 INFO o.a.j.t.JMeterThread: Thread started: Users 1-454
+2026-12-14 12:19:32,295 INFO o.a.j.t.JMeterThread: Thread started: Users 1-455
+2026-12-14 12:19:32,352 INFO o.a.j.t.JMeterThread: Thread started: Users 1-456
+2026-12-14 12:19:32,416 INFO o.a.j.t.JMeterThread: Thread started: Users 1-457
+2026-12-14 12:19:32,477 INFO o.a.j.t.JMeterThread: Thread started: Users 1-458
+2026-12-14 12:19:32,534 INFO o.a.j.t.JMeterThread: Thread started: Users 1-459
+2026-12-14 12:19:32,594 INFO o.a.j.t.JMeterThread: Thread started: Users 1-460
+2026-12-14 12:19:32,654 INFO o.a.j.t.JMeterThread: Thread started: Users 1-461
+2026-12-14 12:19:32,717 INFO o.a.j.t.JMeterThread: Thread started: Users 1-462
+2026-12-14 12:19:32,775 INFO o.a.j.t.JMeterThread: Thread started: Users 1-463
+2026-12-14 12:19:32,837 INFO o.a.j.t.JMeterThread: Thread started: Users 1-464
+2026-12-14 12:19:32,893 INFO o.a.j.t.JMeterThread: Thread started: Users 1-465
+2026-12-14 12:19:32,957 INFO o.a.j.t.JMeterThread: Thread started: Users 1-466
+2026-12-14 12:19:33,015 INFO o.a.j.t.JMeterThread: Thread started: Users 1-467
+2026-12-14 12:19:33,077 INFO o.a.j.t.JMeterThread: Thread started: Users 1-468
+2026-12-14 12:19:33,134 INFO o.a.j.t.JMeterThread: Thread started: Users 1-469
+2026-12-14 12:19:33,194 INFO o.a.j.t.JMeterThread: Thread started: Users 1-470
+2026-12-14 12:19:33,257 INFO o.a.j.t.JMeterThread: Thread started: Users 1-471
+2026-12-14 12:19:33,315 INFO o.a.j.t.JMeterThread: Thread started: Users 1-472
+2026-12-14 12:19:33,377 INFO o.a.j.t.JMeterThread: Thread started: Users 1-473
+2026-12-14 12:19:33,436 INFO o.a.j.t.JMeterThread: Thread started: Users 1-474
+2026-12-14 12:19:33,498 INFO o.a.j.t.JMeterThread: Thread started: Users 1-475
+2026-12-14 12:19:33,555 INFO o.a.j.t.JMeterThread: Thread started: Users 1-476
+2026-12-14 12:19:33,616 INFO o.a.j.t.JMeterThread: Thread started: Users 1-477
+2026-12-14 12:19:33,677 INFO o.a.j.t.JMeterThread: Thread started: Users 1-478
+2026-12-14 12:19:33,734 INFO o.a.j.t.JMeterThread: Thread started: Users 1-479
+2026-12-14 12:19:33,797 INFO o.a.j.t.JMeterThread: Thread started: Users 1-480
+2026-12-14 12:19:33,858 INFO o.a.j.t.JMeterThread: Thread started: Users 1-481
+2026-12-14 12:19:33,917 INFO o.a.j.t.JMeterThread: Thread started: Users 1-482
+2026-12-14 12:19:33,977 INFO o.a.j.t.JMeterThread: Thread started: Users 1-483
+2026-12-14 12:19:34,038 INFO o.a.j.t.JMeterThread: Thread started: Users 1-484
+2026-12-14 12:19:34,097 INFO o.a.j.t.JMeterThread: Thread started: Users 1-485
+2026-12-14 12:19:34,155 INFO o.a.j.t.JMeterThread: Thread started: Users 1-486
+2026-12-14 12:19:34,216 INFO o.a.j.t.JMeterThread: Thread started: Users 1-487
+2026-12-14 12:19:34,275 INFO o.a.j.t.JMeterThread: Thread started: Users 1-488
+2026-12-14 12:19:34,333 INFO o.a.j.t.JMeterThread: Thread started: Users 1-489
+2026-12-14 12:19:34,393 INFO o.a.j.t.JMeterThread: Thread started: Users 1-490
+2026-12-14 12:19:34,457 INFO o.a.j.t.JMeterThread: Thread started: Users 1-491
+2026-12-14 12:19:34,519 INFO o.a.j.t.JMeterThread: Thread started: Users 1-492
+2026-12-14 12:19:34,574 INFO o.a.j.t.JMeterThread: Thread started: Users 1-493
+2026-12-14 12:19:34,635 INFO o.a.j.t.JMeterThread: Thread started: Users 1-494
+2026-12-14 12:19:34,694 INFO o.a.j.t.JMeterThread: Thread started: Users 1-495
+2026-12-14 12:19:34,754 INFO o.a.j.t.JMeterThread: Thread started: Users 1-496
+2026-12-14 12:19:34,817 INFO o.a.j.t.JMeterThread: Thread started: Users 1-497
+2026-12-14 12:19:34,873 INFO o.a.j.t.JMeterThread: Thread started: Users 1-498
+2026-12-14 12:19:34,938 INFO o.a.j.t.JMeterThread: Thread started: Users 1-499
+2026-12-14 12:19:34,999 INFO o.a.j.t.JMeterThread: Thread started: Users 1-500
+2026-12-14 12:19:40,000 INFO o.a.j.r.Summariser: summary +  94054 in 00:00:10 = 9405.4/s Avg:    50 Min:    16 Max:   315 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+2026-12-14 12:19:40,001 INFO o.a.j.r.Summariser: summary = 231799 in 00:00:35 = 6630.8/s Avg:    42 Min:    14 Max:   315 Err:     0 (0.00%)
+2026-12-14 12:19:50,002 INFO o.a.j.r.Summariser: summary +  93762 in 00:00:10 = 9375.3/s Avg:    52 Min:    18 Max:   477 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+2026-12-14 12:19:50,003 INFO o.a.j.r.Summariser: summary = 325561 in 00:00:45 = 7241.3/s Avg:    45 Min:    14 Max:   477 Err:     0 (0.00%)
+2026-12-14 12:20:00,002 INFO o.a.j.r.Summariser: summary +  94399 in 00:00:10 = 9439.0/s Avg:    53 Min:    19 Max:   669 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+2026-12-14 12:20:00,004 INFO o.a.j.r.Summariser: summary = 419960 in 00:00:55 = 7641.2/s Avg:    47 Min:    14 Max:   669 Err:     0 (0.00%)
+2026-12-14 12:20:10,002 INFO o.a.j.r.Summariser: summary +  73272 in 00:00:10 = 7327.9/s Avg:    68 Min:    16 Max:  1446 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+2026-12-14 12:20:10,003 INFO o.a.j.r.Summariser: summary = 493232 in 00:01:05 = 7593.0/s Avg:    50 Min:    14 Max:  1446 Err:     0 (0.00%)
+2026-12-14 12:20:20,005 INFO o.a.j.r.Summariser: summary +  86324 in 00:00:10 = 8632.4/s Avg:    57 Min:    15 Max:   772 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+2026-12-14 12:20:20,009 INFO o.a.j.r.Summariser: summary = 579556 in 00:01:15 = 7731.6/s Avg:    51 Min:    14 Max:  1446 Err:     0 (0.00%)
+2026-12-14 12:20:30,002 INFO o.a.j.r.Summariser: summary +  85796 in 00:00:10 = 8580.5/s Avg:    57 Min:    16 Max:   992 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+2026-12-14 12:20:30,003 INFO o.a.j.r.Summariser: summary = 665352 in 00:01:25 = 7831.4/s Avg:    52 Min:    14 Max:  1446 Err:     0 (0.00%)
+2026-12-14 12:20:40,001 INFO o.a.j.r.Summariser: summary +  77951 in 00:00:10 = 7795.9/s Avg:    63 Min:    15 Max:  1110 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+2026-12-14 12:20:40,003 INFO o.a.j.r.Summariser: summary = 743303 in 00:01:35 = 7827.7/s Avg:    53 Min:    14 Max:  1446 Err:     0 (0.00%)
+2026-12-14 12:20:50,002 INFO o.a.j.r.Summariser: summary +  74794 in 00:00:10 = 7479.4/s Avg:    66 Min:    18 Max:  1041 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+2026-12-14 12:20:50,004 INFO o.a.j.r.Summariser: summary = 818097 in 00:01:45 = 7794.5/s Avg:    54 Min:    14 Max:  1446 Err:     0 (0.00%)
+2026-12-14 12:21:00,006 INFO o.a.j.r.Summariser: summary +  87615 in 00:00:10 = 8759.7/s Avg:    56 Min:    18 Max:   946 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+2026-12-14 12:21:00,009 INFO o.a.j.r.Summariser: summary = 905712 in 00:01:55 = 7878.4/s Avg:    54 Min:    14 Max:  1446 Err:     0 (0.00%)
+2026-12-14 12:21:10,003 INFO o.a.j.r.Summariser: summary +  81359 in 00:00:10 = 8137.5/s Avg:    61 Min:    16 Max:  1504 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+2026-12-14 12:21:10,005 INFO o.a.j.r.Summariser: summary = 987071 in 00:02:05 = 7899.1/s Avg:    55 Min:    14 Max:  1504 Err:     0 (0.00%)
+2026-12-14 12:21:20,002 INFO o.a.j.r.Summariser: summary +  90956 in 00:00:10 = 9097.4/s Avg:    54 Min:    15 Max:   577 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+2026-12-14 12:21:20,004 INFO o.a.j.r.Summariser: summary = 1078027 in 00:02:15 = 7987.8/s Avg:    55 Min:    14 Max:  1504 Err:     0 (0.00%)
+2026-12-14 12:21:30,001 INFO o.a.j.r.Summariser: summary +  84042 in 00:00:10 = 8405.0/s Avg:    51 Min:    15 Max:   582 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+2026-12-14 12:21:30,002 INFO o.a.j.r.Summariser: summary = 1162069 in 00:02:25 = 8016.6/s Avg:    55 Min:    14 Max:  1504 Err:     0 (0.00%)
+2026-12-14 12:21:40,002 INFO o.a.j.r.Summariser: summary +  79911 in 00:00:10 = 7990.3/s Avg:    36 Min:    15 Max:   269 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+2026-12-14 12:21:40,003 INFO o.a.j.r.Summariser: summary = 1241980 in 00:02:35 = 8014.9/s Avg:    53 Min:    14 Max:  1504 Err:     0 (0.00%)
+2026-12-14 12:21:50,001 INFO o.a.j.r.Summariser: summary +  79996 in 00:00:10 = 8000.4/s Avg:    35 Min:    19 Max:   110 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+2026-12-14 12:21:50,003 INFO o.a.j.r.Summariser: summary = 1321976 in 00:02:45 = 8014.0/s Avg:    52 Min:    14 Max:  1504 Err:     0 (0.00%)
+2026-12-14 12:22:00,003 INFO o.a.j.r.Summariser: summary +  79295 in 00:00:10 = 7929.5/s Avg:    35 Min:    19 Max:   238 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+2026-12-14 12:22:00,004 INFO o.a.j.r.Summariser: summary = 1401271 in 00:02:55 = 8009.1/s Avg:    51 Min:    14 Max:  1504 Err:     0 (0.00%)
+2026-12-14 12:22:10,004 INFO o.a.j.r.Summariser: summary +  77890 in 00:00:10 = 7789.8/s Avg:    60 Min:    16 Max:  1019 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+2026-12-14 12:22:10,005 INFO o.a.j.r.Summariser: summary = 1479161 in 00:03:05 = 7997.2/s Avg:    52 Min:    14 Max:  1504 Err:     0 (0.00%)
+2026-12-14 12:22:20,006 INFO o.a.j.r.Summariser: summary +  82140 in 00:00:10 = 8215.6/s Avg:    40 Min:    15 Max:   412 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+2026-12-14 12:22:20,009 INFO o.a.j.r.Summariser: summary = 1561301 in 00:03:15 = 8008.3/s Avg:    51 Min:    14 Max:  1504 Err:     0 (0.00%)
+2026-12-14 12:22:30,002 INFO o.a.j.r.Summariser: summary +  79704 in 00:00:10 = 7971.2/s Avg:    35 Min:    14 Max:   137 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+2026-12-14 12:22:30,004 INFO o.a.j.r.Summariser: summary = 1641005 in 00:03:25 = 8006.5/s Avg:    50 Min:    14 Max:  1504 Err:     0 (0.00%)
+2026-12-14 12:22:40,005 INFO o.a.j.r.Summariser: summary +  79922 in 00:00:10 = 7991.4/s Avg:    37 Min:    15 Max:   467 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+2026-12-14 12:22:40,009 INFO o.a.j.r.Summariser: summary = 1720927 in 00:03:35 = 8005.8/s Avg:    50 Min:    14 Max:  1504 Err:     0 (0.00%)
+2026-12-14 12:22:50,001 INFO o.a.j.r.Summariser: summary +  80011 in 00:00:10 = 8003.5/s Avg:    35 Min:    20 Max:   255 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+2026-12-14 12:22:50,002 INFO o.a.j.r.Summariser: summary = 1800938 in 00:03:45 = 8005.7/s Avg:    49 Min:    14 Max:  1504 Err:     0 (0.00%)
+2026-12-14 12:23:00,003 INFO o.a.j.r.Summariser: summary +  79415 in 00:00:10 = 7941.5/s Avg:    35 Min:    19 Max:   257 Err:     0 (0.00%) Active: 500 Started: 500 Finished: 0
+2026-12-14 12:23:00,006 INFO o.a.j.r.Summariser: summary = 1880353 in 00:03:55 = 8002.9/s Avg:    48 Min:    14 Max:  1504 Err:     0 (0.00%)
+2026-12-14 12:23:05,058 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-10
+2026-12-14 12:23:05,061 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-10
+2026-12-14 12:23:05,062 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-1
+2026-12-14 12:23:05,062 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-1
+2026-12-14 12:23:05,068 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-38
+2026-12-14 12:23:05,068 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-38
+2026-12-14 12:23:05,069 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-4
+2026-12-14 12:23:05,069 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-4
+2026-12-14 12:23:05,070 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-3
+2026-12-14 12:23:05,070 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-44
+2026-12-14 12:23:05,071 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-18
+2026-12-14 12:23:05,071 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-3
+2026-12-14 12:23:05,071 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-18
+2026-12-14 12:23:05,071 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-44
+2026-12-14 12:23:05,071 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-40
+2026-12-14 12:23:05,072 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-40
+2026-12-14 12:23:05,072 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-20
+2026-12-14 12:23:05,072 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-14
+2026-12-14 12:23:05,072 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-20
+2026-12-14 12:23:05,073 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-14
+2026-12-14 12:23:05,074 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-59
+2026-12-14 12:23:05,075 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-59
+2026-12-14 12:23:05,075 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-49
+2026-12-14 12:23:05,075 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-49
+2026-12-14 12:23:05,076 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-26
+2026-12-14 12:23:05,076 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-26
+2026-12-14 12:23:05,076 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-31
+2026-12-14 12:23:05,076 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-31
+2026-12-14 12:23:05,076 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-13
+2026-12-14 12:23:05,076 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-13
+2026-12-14 12:23:05,076 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-2
+2026-12-14 12:23:05,076 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-2
+2026-12-14 12:23:05,076 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-48
+2026-12-14 12:23:05,076 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-48
+2026-12-14 12:23:05,077 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-16
+2026-12-14 12:23:05,077 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-16
+2026-12-14 12:23:05,084 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-56
+2026-12-14 12:23:05,084 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-56
+2026-12-14 12:23:05,084 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-7
+2026-12-14 12:23:05,084 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-7
+2026-12-14 12:23:05,085 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-41
+2026-12-14 12:23:05,085 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-41
+2026-12-14 12:23:05,085 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-37
+2026-12-14 12:23:05,085 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-37
+2026-12-14 12:23:05,085 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-81
+2026-12-14 12:23:05,085 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-51
+2026-12-14 12:23:05,085 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-51
+2026-12-14 12:23:05,085 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-83
+2026-12-14 12:23:05,085 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-83
+2026-12-14 12:23:05,085 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-99
+2026-12-14 12:23:05,085 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-99
+2026-12-14 12:23:05,085 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-9
+2026-12-14 12:23:05,085 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-9
+2026-12-14 12:23:05,085 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-81
+2026-12-14 12:23:05,086 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-32
+2026-12-14 12:23:05,086 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-32
+2026-12-14 12:23:05,086 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-72
+2026-12-14 12:23:05,086 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-23
+2026-12-14 12:23:05,086 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-72
+2026-12-14 12:23:05,086 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-71
+2026-12-14 12:23:05,086 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-71
+2026-12-14 12:23:05,086 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-66
+2026-12-14 12:23:05,086 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-66
+2026-12-14 12:23:05,086 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-58
+2026-12-14 12:23:05,086 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-58
+2026-12-14 12:23:05,086 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-23
+2026-12-14 12:23:05,087 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-25
+2026-12-14 12:23:05,087 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-43
+2026-12-14 12:23:05,087 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-43
+2026-12-14 12:23:05,087 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-25
+2026-12-14 12:23:05,087 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-80
+2026-12-14 12:23:05,087 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-80
+2026-12-14 12:23:05,091 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-95
+2026-12-14 12:23:05,091 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-95
+2026-12-14 12:23:05,091 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-112
+2026-12-14 12:23:05,091 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-96
+2026-12-14 12:23:05,091 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-96
+2026-12-14 12:23:05,091 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-69
+2026-12-14 12:23:05,091 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-69
+2026-12-14 12:23:05,091 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-117
+2026-12-14 12:23:05,091 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-117
+2026-12-14 12:23:05,091 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-112
+2026-12-14 12:23:05,092 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-45
+2026-12-14 12:23:05,092 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-45
+2026-12-14 12:23:05,092 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-86
+2026-12-14 12:23:05,092 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-86
+2026-12-14 12:23:05,092 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-12
+2026-12-14 12:23:05,092 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-12
+2026-12-14 12:23:05,092 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-47
+2026-12-14 12:23:05,092 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-47
+2026-12-14 12:23:05,095 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-120
+2026-12-14 12:23:05,095 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-120
+2026-12-14 12:23:05,095 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-74
+2026-12-14 12:23:05,095 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-107
+2026-12-14 12:23:05,095 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-74
+2026-12-14 12:23:05,095 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-107
+2026-12-14 12:23:05,095 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-108
+2026-12-14 12:23:05,095 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-108
+2026-12-14 12:23:05,095 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-75
+2026-12-14 12:23:05,095 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-75
+2026-12-14 12:23:05,099 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-149
+2026-12-14 12:23:05,099 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-149
+2026-12-14 12:23:05,099 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-129
+2026-12-14 12:23:05,099 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-129
+2026-12-14 12:23:05,099 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-28
+2026-12-14 12:23:05,099 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-28
+2026-12-14 12:23:05,099 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-24
+2026-12-14 12:23:05,099 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-24
+2026-12-14 12:23:05,099 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-5
+2026-12-14 12:23:05,100 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-5
+2026-12-14 12:23:05,101 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-116
+2026-12-14 12:23:05,101 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-116
+2026-12-14 12:23:05,101 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-170
+2026-12-14 12:23:05,101 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-170
+2026-12-14 12:23:05,101 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-132
+2026-12-14 12:23:05,102 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-132
+2026-12-14 12:23:05,101 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-62
+2026-12-14 12:23:05,102 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-62
+2026-12-14 12:23:05,102 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-100
+2026-12-14 12:23:05,102 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-100
+2026-12-14 12:23:05,102 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-113
+2026-12-14 12:23:05,103 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-113
+2026-12-14 12:23:05,103 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-172
+2026-12-14 12:23:05,103 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-172
+2026-12-14 12:23:05,103 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-53
+2026-12-14 12:23:05,103 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-53
+2026-12-14 12:23:05,103 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-68
+2026-12-14 12:23:05,103 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-151
+2026-12-14 12:23:05,104 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-68
+2026-12-14 12:23:05,103 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-142
+2026-12-14 12:23:05,104 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-142
+2026-12-14 12:23:05,104 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-151
+2026-12-14 12:23:05,105 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-77
+2026-12-14 12:23:05,105 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-77
+2026-12-14 12:23:05,107 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-115
+2026-12-14 12:23:05,107 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-181
+2026-12-14 12:23:05,107 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-70
+2026-12-14 12:23:05,107 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-70
+2026-12-14 12:23:05,107 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-115
+2026-12-14 12:23:05,107 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-181
+2026-12-14 12:23:05,107 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-176
+2026-12-14 12:23:05,107 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-176
+2026-12-14 12:23:05,108 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-168
+2026-12-14 12:23:05,108 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-168
+2026-12-14 12:23:05,108 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-88
+2026-12-14 12:23:05,108 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-88
+2026-12-14 12:23:05,110 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-145
+2026-12-14 12:23:05,110 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-145
+2026-12-14 12:23:05,110 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-110
+2026-12-14 12:23:05,110 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-110
+2026-12-14 12:23:05,110 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-19
+2026-12-14 12:23:05,110 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-19
+2026-12-14 12:23:05,110 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-206
+2026-12-14 12:23:05,110 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-101
+2026-12-14 12:23:05,110 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-91
+2026-12-14 12:23:05,110 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-133
+2026-12-14 12:23:05,110 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-101
+2026-12-14 12:23:05,110 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-133
+2026-12-14 12:23:05,110 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-206
+2026-12-14 12:23:05,110 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-91
+2026-12-14 12:23:05,111 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-227
+2026-12-14 12:23:05,111 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-227
+2026-12-14 12:23:05,111 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-144
+2026-12-14 12:23:05,112 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-144
+2026-12-14 12:23:05,112 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-202
+2026-12-14 12:23:05,112 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-202
+2026-12-14 12:23:05,112 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-141
+2026-12-14 12:23:05,112 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-141
+2026-12-14 12:23:05,112 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-94
+2026-12-14 12:23:05,112 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-94
+2026-12-14 12:23:05,112 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-36
+2026-12-14 12:23:05,112 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-36
+2026-12-14 12:23:05,115 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-109
+2026-12-14 12:23:05,115 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-109
+2026-12-14 12:23:05,115 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-146
+2026-12-14 12:23:05,115 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-139
+2026-12-14 12:23:05,115 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-146
+2026-12-14 12:23:05,115 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-230
+2026-12-14 12:23:05,115 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-121
+2026-12-14 12:23:05,115 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-244
+2026-12-14 12:23:05,115 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-139
+2026-12-14 12:23:05,115 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-230
+2026-12-14 12:23:05,115 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-244
+2026-12-14 12:23:05,115 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-121
+2026-12-14 12:23:05,117 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-175
+2026-12-14 12:23:05,117 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-175
+2026-12-14 12:23:05,118 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-60
+2026-12-14 12:23:05,118 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-60
+2026-12-14 12:23:05,118 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-259
+2026-12-14 12:23:05,118 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-259
+2026-12-14 12:23:05,118 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-211
+2026-12-14 12:23:05,118 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-211
+2026-12-14 12:23:05,118 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-87
+2026-12-14 12:23:05,118 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-87
+2026-12-14 12:23:05,118 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-263
+2026-12-14 12:23:05,118 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-263
+2026-12-14 12:23:05,118 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-199
+2026-12-14 12:23:05,118 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-199
+2026-12-14 12:23:05,118 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-246
+2026-12-14 12:23:05,118 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-246
+2026-12-14 12:23:05,118 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-185
+2026-12-14 12:23:05,118 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-185
+2026-12-14 12:23:05,119 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-11
+2026-12-14 12:23:05,119 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-11
+2026-12-14 12:23:05,119 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-280
+2026-12-14 12:23:05,119 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-280
+2026-12-14 12:23:05,119 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-187
+2026-12-14 12:23:05,119 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-187
+2026-12-14 12:23:05,118 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-33
+2026-12-14 12:23:05,119 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-33
+2026-12-14 12:23:05,119 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-283
+2026-12-14 12:23:05,119 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-234
+2026-12-14 12:23:05,119 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-235
+2026-12-14 12:23:05,119 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-235
+2026-12-14 12:23:05,119 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-179
+2026-12-14 12:23:05,119 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-27
+2026-12-14 12:23:05,119 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-27
+2026-12-14 12:23:05,119 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-217
+2026-12-14 12:23:05,119 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-179
+2026-12-14 12:23:05,119 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-277
+2026-12-14 12:23:05,119 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-234
+2026-12-14 12:23:05,119 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-277
+2026-12-14 12:23:05,119 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-153
+2026-12-14 12:23:05,119 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-153
+2026-12-14 12:23:05,119 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-283
+2026-12-14 12:23:05,119 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-191
+2026-12-14 12:23:05,119 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-240
+2026-12-14 12:23:05,119 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-240
+2026-12-14 12:23:05,119 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-217
+2026-12-14 12:23:05,119 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-191
+2026-12-14 12:23:05,120 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-140
+2026-12-14 12:23:05,120 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-140
+2026-12-14 12:23:05,120 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-225
+2026-12-14 12:23:05,120 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-225
+2026-12-14 12:23:05,121 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-256
+2026-12-14 12:23:05,121 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-256
+2026-12-14 12:23:05,121 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-82
+2026-12-14 12:23:05,121 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-82
+2026-12-14 12:23:05,121 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-249
+2026-12-14 12:23:05,121 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-271
+2026-12-14 12:23:05,121 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-249
+2026-12-14 12:23:05,121 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-203
+2026-12-14 12:23:05,121 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-291
+2026-12-14 12:23:05,121 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-203
+2026-12-14 12:23:05,121 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-271
+2026-12-14 12:23:05,121 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-285
+2026-12-14 12:23:05,121 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-291
+2026-12-14 12:23:05,121 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-285
+2026-12-14 12:23:05,123 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-157
+2026-12-14 12:23:05,123 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-239
+2026-12-14 12:23:05,123 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-157
+2026-12-14 12:23:05,123 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-190
+2026-12-14 12:23:05,123 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-239
+2026-12-14 12:23:05,123 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-190
+2026-12-14 12:23:05,124 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-178
+2026-12-14 12:23:05,125 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-178
+2026-12-14 12:23:05,125 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-93
+2026-12-14 12:23:05,125 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-93
+2026-12-14 12:23:05,125 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-173
+2026-12-14 12:23:05,125 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-173
+2026-12-14 12:23:05,131 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-128
+2026-12-14 12:23:05,131 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-325
+2026-12-14 12:23:05,131 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-325
+2026-12-14 12:23:05,131 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-128
+2026-12-14 12:23:05,131 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-29
+2026-12-14 12:23:05,131 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-29
+2026-12-14 12:23:05,131 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-155
+2026-12-14 12:23:05,131 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-167
+2026-12-14 12:23:05,131 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-155
+2026-12-14 12:23:05,131 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-359
+2026-12-14 12:23:05,131 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-257
+2026-12-14 12:23:05,131 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-167
+2026-12-14 12:23:05,131 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-257
+2026-12-14 12:23:05,131 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-359
+2026-12-14 12:23:05,132 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-220
+2026-12-14 12:23:05,132 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-220
+2026-12-14 12:23:05,133 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-84
+2026-12-14 12:23:05,133 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-84
+2026-12-14 12:23:05,133 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-355
+2026-12-14 12:23:05,133 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-355
+2026-12-14 12:23:05,133 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-286
+2026-12-14 12:23:05,134 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-281
+2026-12-14 12:23:05,133 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-122
+2026-12-14 12:23:05,134 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-122
+2026-12-14 12:23:05,134 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-286
+2026-12-14 12:23:05,134 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-281
+2026-12-14 12:23:05,135 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-279
+2026-12-14 12:23:05,136 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-279
+2026-12-14 12:23:05,136 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-245
+2026-12-14 12:23:05,136 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-245
+2026-12-14 12:23:05,136 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-304
+2026-12-14 12:23:05,137 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-268
+2026-12-14 12:23:05,135 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-261
+2026-12-14 12:23:05,138 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-346
+2026-12-14 12:23:05,138 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-258
+2026-12-14 12:23:05,138 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-412
+2026-12-14 12:23:05,138 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-135
+2026-12-14 12:23:05,138 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-412
+2026-12-14 12:23:05,138 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-135
+2026-12-14 12:23:05,138 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-346
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-414
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-384
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-270
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-270
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-223
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-223
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-134
+2026-12-14 12:23:05,138 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-345
+2026-12-14 12:23:05,138 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-302
+2026-12-14 12:23:05,138 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-293
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-236
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-293
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-387
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-387
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-265
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-265
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-302
+2026-12-14 12:23:05,138 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-350
+2026-12-14 12:23:05,138 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-368
+2026-12-14 12:23:05,138 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-316
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-316
+2026-12-14 12:23:05,137 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-403
+2026-12-14 12:23:05,137 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-248
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-403
+2026-12-14 12:23:05,137 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-327
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-327
+2026-12-14 12:23:05,137 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-260
+2026-12-14 12:23:05,137 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-222
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-222
+2026-12-14 12:23:05,137 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-67
+2026-12-14 12:23:05,137 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-269
+2026-12-14 12:23:05,137 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-193
+2026-12-14 12:23:05,137 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-377
+2026-12-14 12:23:05,136 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-344
+2026-12-14 12:23:05,136 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-297
+2026-12-14 12:23:05,140 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-377
+2026-12-14 12:23:05,140 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-193
+2026-12-14 12:23:05,140 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-269
+2026-12-14 12:23:05,140 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-67
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-260
+2026-12-14 12:23:05,140 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-248
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-368
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-350
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-236
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-322
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-267
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-134
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-233
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-262
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-345
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-289
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-42
+2026-12-14 12:23:05,140 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-289
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-123
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-215
+2026-12-14 12:23:05,140 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-123
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-250
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-195
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-210
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-209
+2026-12-14 12:23:05,140 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-210
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-384
+2026-12-14 12:23:05,139 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-414
+2026-12-14 12:23:05,138 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-258
+2026-12-14 12:23:05,138 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-65
+2026-12-14 12:23:05,138 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-261
+2026-12-14 12:23:05,138 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-304
+2026-12-14 12:23:05,138 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-268
+2026-12-14 12:23:05,140 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-65
+2026-12-14 12:23:05,140 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-195
+2026-12-14 12:23:05,140 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-209
+2026-12-14 12:23:05,140 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-250
+2026-12-14 12:23:05,140 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-215
+2026-12-14 12:23:05,140 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-262
+2026-12-14 12:23:05,140 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-233
+2026-12-14 12:23:05,140 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-267
+2026-12-14 12:23:05,140 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-322
+2026-12-14 12:23:05,140 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-297
+2026-12-14 12:23:05,140 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-344
+2026-12-14 12:23:05,140 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-42
+2026-12-14 12:23:05,141 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-439
+2026-12-14 12:23:05,141 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-361
+2026-12-14 12:23:05,141 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-361
+2026-12-14 12:23:05,141 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-232
+2026-12-14 12:23:05,141 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-232
+2026-12-14 12:23:05,141 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-365
+2026-12-14 12:23:05,141 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-365
+2026-12-14 12:23:05,141 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-410
+2026-12-14 12:23:05,141 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-410
+2026-12-14 12:23:05,141 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-333
+2026-12-14 12:23:05,141 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-333
+2026-12-14 12:23:05,141 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-439
+2026-12-14 12:23:05,141 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-188
+2026-12-14 12:23:05,141 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-188
+2026-12-14 12:23:05,141 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-386
+2026-12-14 12:23:05,141 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-89
+2026-12-14 12:23:05,141 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-148
+2026-12-14 12:23:05,141 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-386
+2026-12-14 12:23:05,141 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-375
+2026-12-14 12:23:05,141 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-294
+2026-12-14 12:23:05,141 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-148
+2026-12-14 12:23:05,141 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-89
+2026-12-14 12:23:05,141 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-294
+2026-12-14 12:23:05,141 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-375
+2026-12-14 12:23:05,141 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-405
+2026-12-14 12:23:05,141 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-405
+2026-12-14 12:23:05,142 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-433
+2026-12-14 12:23:05,142 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-433
+2026-12-14 12:23:05,142 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-312
+2026-12-14 12:23:05,142 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-324
+2026-12-14 12:23:05,142 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-324
+2026-12-14 12:23:05,142 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-394
+2026-12-14 12:23:05,142 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-394
+2026-12-14 12:23:05,142 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-450
+2026-12-14 12:23:05,142 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-204
+2026-12-14 12:23:05,142 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-278
+2026-12-14 12:23:05,142 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-204
+2026-12-14 12:23:05,142 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-278
+2026-12-14 12:23:05,142 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-312
+2026-12-14 12:23:05,142 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-450
+2026-12-14 12:23:05,142 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-347
+2026-12-14 12:23:05,142 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-347
+2026-12-14 12:23:05,144 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-226
+2026-12-14 12:23:05,144 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-335
+2026-12-14 12:23:05,144 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-310
+2026-12-14 12:23:05,144 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-226
+2026-12-14 12:23:05,144 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-310
+2026-12-14 12:23:05,144 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-335
+2026-12-14 12:23:05,144 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-180
+2026-12-14 12:23:05,144 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-238
+2026-12-14 12:23:05,144 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-438
+2026-12-14 12:23:05,144 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-238
+2026-12-14 12:23:05,144 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-466
+2026-12-14 12:23:05,144 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-180
+2026-12-14 12:23:05,144 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-438
+2026-12-14 12:23:05,144 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-466
+2026-12-14 12:23:05,144 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-402
+2026-12-14 12:23:05,144 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-402
+2026-12-14 12:23:05,151 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-408
+2026-12-14 12:23:05,151 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-408
+2026-12-14 12:23:05,151 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-448
+2026-12-14 12:23:05,151 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-448
+2026-12-14 12:23:05,151 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-214
+2026-12-14 12:23:05,151 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-214
+2026-12-14 12:23:05,151 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-464
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-464
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-426
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-426
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-164
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-331
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-331
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-390
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-183
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-15
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-349
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-15
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-198
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-224
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-224
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-409
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-468
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-468
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-485
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-340
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-428
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-485
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-409
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-374
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-428
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-282
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-251
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-429
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-50
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-429
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-348
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-198
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-349
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-348
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-97
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-97
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-159
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-98
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-98
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-183
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-390
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-164
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-159
+2026-12-14 12:23:05,153 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-369
+2026-12-14 12:23:05,153 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-369
+2026-12-14 12:23:05,153 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-61
+2026-12-14 12:23:05,153 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-61
+2026-12-14 12:23:05,153 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-50
+2026-12-14 12:23:05,153 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-200
+2026-12-14 12:23:05,153 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-200
+2026-12-14 12:23:05,153 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-413
+2026-12-14 12:23:05,153 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-251
+2026-12-14 12:23:05,153 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-309
+2026-12-14 12:23:05,153 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-282
+2026-12-14 12:23:05,153 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-323
+2026-12-14 12:23:05,153 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-323
+2026-12-14 12:23:05,153 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-184
+2026-12-14 12:23:05,153 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-184
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-340
+2026-12-14 12:23:05,152 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-55
+2026-12-14 12:23:05,153 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-374
+2026-12-14 12:23:05,153 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-309
+2026-12-14 12:23:05,153 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-276
+2026-12-14 12:23:05,153 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-276
+2026-12-14 12:23:05,153 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-321
+2026-12-14 12:23:05,153 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-385
+2026-12-14 12:23:05,153 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-489
+2026-12-14 12:23:05,153 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-385
+2026-12-14 12:23:05,153 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-413
+2026-12-14 12:23:05,153 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-489
+2026-12-14 12:23:05,153 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-321
+2026-12-14 12:23:05,153 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-55
+2026-12-14 12:23:05,155 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-295
+2026-12-14 12:23:05,155 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-295
+2026-12-14 12:23:05,155 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-500
+2026-12-14 12:23:05,155 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-500
+2026-12-14 12:23:05,155 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-459
+2026-12-14 12:23:05,155 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-419
+2026-12-14 12:23:05,155 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-395
+2026-12-14 12:23:05,155 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-395
+2026-12-14 12:23:05,155 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-381
+2026-12-14 12:23:05,155 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-444
+2026-12-14 12:23:05,155 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-419
+2026-12-14 12:23:05,155 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-459
+2026-12-14 12:23:05,155 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-444
+2026-12-14 12:23:05,155 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-351
+2026-12-14 12:23:05,155 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-381
+2026-12-14 12:23:05,155 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-127
+2026-12-14 12:23:05,155 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-351
+2026-12-14 12:23:05,155 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-127
+2026-12-14 12:23:05,155 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-483
+2026-12-14 12:23:05,155 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-483
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-378
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-378
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-478
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-298
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-458
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-478
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-458
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-298
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-284
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-341
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-300
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-305
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-300
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-341
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-329
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-493
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-493
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-417
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-247
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-247
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-284
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-379
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-417
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-329
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-379
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-305
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-370
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-380
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-343
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-370
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-406
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-343
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-380
+2026-12-14 12:23:05,159 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-406
+2026-12-14 12:23:05,160 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-494
+2026-12-14 12:23:05,160 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-494
+2026-12-14 12:23:05,160 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-404
+2026-12-14 12:23:05,160 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-404
+2026-12-14 12:23:05,160 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-400
+2026-12-14 12:23:05,160 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-400
+2026-12-14 12:23:05,160 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-469
+2026-12-14 12:23:05,160 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-469
+2026-12-14 12:23:05,160 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-30
+2026-12-14 12:23:05,160 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-30
+2026-12-14 12:23:05,161 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-313
+2026-12-14 12:23:05,161 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-313
+2026-12-14 12:23:05,161 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-393
+2026-12-14 12:23:05,161 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-480
+2026-12-14 12:23:05,161 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-393
+2026-12-14 12:23:05,161 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-480
+2026-12-14 12:23:05,161 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-336
+2026-12-14 12:23:05,161 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-336
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-388
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-137
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-320
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-137
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-388
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-320
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-308
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-308
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-156
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-156
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-463
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-463
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-17
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-314
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-372
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-17
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-372
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-353
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-315
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-376
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-434
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-352
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-467
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-434
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-467
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-376
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-314
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-315
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-353
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-78
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-303
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-78
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-352
+2026-12-14 12:23:05,163 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-303
+2026-12-14 12:23:05,164 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-407
+2026-12-14 12:23:05,164 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-407
+2026-12-14 12:23:05,164 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-399
+2026-12-14 12:23:05,164 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-399
+2026-12-14 12:23:05,164 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-481
+2026-12-14 12:23:05,164 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-229
+2026-12-14 12:23:05,164 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-481
+2026-12-14 12:23:05,164 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-229
+2026-12-14 12:23:05,164 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-488
+2026-12-14 12:23:05,164 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-382
+2026-12-14 12:23:05,164 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-6
+2026-12-14 12:23:05,164 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-382
+2026-12-14 12:23:05,164 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-488
+2026-12-14 12:23:05,164 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-6
+2026-12-14 12:23:05,167 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-287
+2026-12-14 12:23:05,167 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-487
+2026-12-14 12:23:05,167 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-461
+2026-12-14 12:23:05,167 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-196
+2026-12-14 12:23:05,167 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-487
+2026-12-14 12:23:05,167 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-196
+2026-12-14 12:23:05,167 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-287
+2026-12-14 12:23:05,167 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-160
+2026-12-14 12:23:05,167 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-398
+2026-12-14 12:23:05,167 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-160
+2026-12-14 12:23:05,167 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-398
+2026-12-14 12:23:05,167 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-461
+2026-12-14 12:23:05,167 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-197
+2026-12-14 12:23:05,167 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-354
+2026-12-14 12:23:05,167 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-275
+2026-12-14 12:23:05,167 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-197
+2026-12-14 12:23:05,167 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-275
+2026-12-14 12:23:05,167 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-354
+2026-12-14 12:23:05,168 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-318
+2026-12-14 12:23:05,168 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-447
+2026-12-14 12:23:05,168 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-318
+2026-12-14 12:23:05,168 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-447
+2026-12-14 12:23:05,168 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-397
+2026-12-14 12:23:05,168 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-397
+2026-12-14 12:23:05,170 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-425
+2026-12-14 12:23:05,170 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-425
+2026-12-14 12:23:05,170 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-364
+2026-12-14 12:23:05,170 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-364
+2026-12-14 12:23:05,170 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-436
+2026-12-14 12:23:05,170 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-436
+2026-12-14 12:23:05,173 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-326
+2026-12-14 12:23:05,173 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-326
+2026-12-14 12:23:05,173 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-57
+2026-12-14 12:23:05,173 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-57
+2026-12-14 12:23:05,173 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-330
+2026-12-14 12:23:05,173 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-330
+2026-12-14 12:23:05,173 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-475
+2026-12-14 12:23:05,173 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-475
+2026-12-14 12:23:05,173 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-492
+2026-12-14 12:23:05,173 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-492
+2026-12-14 12:23:05,173 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-255
+2026-12-14 12:23:05,173 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-491
+2026-12-14 12:23:05,173 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-491
+2026-12-14 12:23:05,173 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-255
+2026-12-14 12:23:05,173 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-455
+2026-12-14 12:23:05,173 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-253
+2026-12-14 12:23:05,173 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-243
+2026-12-14 12:23:05,173 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-484
+2026-12-14 12:23:05,173 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-495
+2026-12-14 12:23:05,173 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-484
+2026-12-14 12:23:05,173 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-455
+2026-12-14 12:23:05,173 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-253
+2026-12-14 12:23:05,173 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-495
+2026-12-14 12:23:05,173 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-243
+2026-12-14 12:23:05,174 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-54
+2026-12-14 12:23:05,174 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-54
+2026-12-14 12:23:05,174 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-35
+2026-12-14 12:23:05,174 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-35
+2026-12-14 12:23:05,176 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-411
+2026-12-14 12:23:05,176 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-264
+2026-12-14 12:23:05,176 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-411
+2026-12-14 12:23:05,176 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-192
+2026-12-14 12:23:05,176 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-192
+2026-12-14 12:23:05,176 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-264
+2026-12-14 12:23:05,176 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-46
+2026-12-14 12:23:05,176 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-46
+2026-12-14 12:23:05,177 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-169
+2026-12-14 12:23:05,177 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-169
+2026-12-14 12:23:05,177 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-319
+2026-12-14 12:23:05,177 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-319
+2026-12-14 12:23:05,180 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-396
+2026-12-14 12:23:05,180 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-396
+2026-12-14 12:23:05,180 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-118
+2026-12-14 12:23:05,180 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-118
+2026-12-14 12:23:05,180 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-401
+2026-12-14 12:23:05,180 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-401
+2026-12-14 12:23:05,186 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-490
+2026-12-14 12:23:05,186 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-490
+2026-12-14 12:23:05,186 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-208
+2026-12-14 12:23:05,186 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-152
+2026-12-14 12:23:05,186 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-363
+2026-12-14 12:23:05,186 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-208
+2026-12-14 12:23:05,186 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-152
+2026-12-14 12:23:05,186 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-363
+2026-12-14 12:23:05,187 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-274
+2026-12-14 12:23:05,187 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-274
+2026-12-14 12:23:05,187 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-194
+2026-12-14 12:23:05,187 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-194
+2026-12-14 12:23:05,187 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-166
+2026-12-14 12:23:05,187 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-166
+2026-12-14 12:23:05,187 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-301
+2026-12-14 12:23:05,187 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-272
+2026-12-14 12:23:05,187 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-301
+2026-12-14 12:23:05,187 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-272
+2026-12-14 12:23:05,187 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-177
+2026-12-14 12:23:05,187 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-177
+2026-12-14 12:23:05,190 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-499
+2026-12-14 12:23:05,190 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-499
+2026-12-14 12:23:05,190 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-437
+2026-12-14 12:23:05,190 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-437
+2026-12-14 12:23:05,190 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-228
+2026-12-14 12:23:05,190 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-228
+2026-12-14 12:23:05,190 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-138
+2026-12-14 12:23:05,190 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-252
+2026-12-14 12:23:05,190 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-138
+2026-12-14 12:23:05,190 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-252
+2026-12-14 12:23:05,193 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-186
+2026-12-14 12:23:05,193 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-186
+2026-12-14 12:23:05,194 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-328
+2026-12-14 12:23:05,194 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-328
+2026-12-14 12:23:05,194 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-150
+2026-12-14 12:23:05,194 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-150
+2026-12-14 12:23:05,194 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-373
+2026-12-14 12:23:05,194 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-373
+2026-12-14 12:23:05,195 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-21
+2026-12-14 12:23:05,195 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-21
+2026-12-14 12:23:05,197 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-207
+2026-12-14 12:23:05,197 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-207
+2026-12-14 12:23:05,197 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-143
+2026-12-14 12:23:05,197 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-143
+2026-12-14 12:23:05,197 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-182
+2026-12-14 12:23:05,197 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-182
+2026-12-14 12:23:05,197 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-254
+2026-12-14 12:23:05,197 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-254
+2026-12-14 12:23:05,197 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-317
+2026-12-14 12:23:05,197 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-317
+2026-12-14 12:23:05,197 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-383
+2026-12-14 12:23:05,197 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-383
+2026-12-14 12:23:05,198 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-427
+2026-12-14 12:23:05,198 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-90
+2026-12-14 12:23:05,198 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-427
+2026-12-14 12:23:05,198 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-90
+2026-12-14 12:23:05,201 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-392
+2026-12-14 12:23:05,201 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-422
+2026-12-14 12:23:05,201 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-392
+2026-12-14 12:23:05,201 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-422
+2026-12-14 12:23:05,201 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-219
+2026-12-14 12:23:05,201 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-219
+2026-12-14 12:23:05,201 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-125
+2026-12-14 12:23:05,201 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-125
+2026-12-14 12:23:05,205 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-213
+2026-12-14 12:23:05,205 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-213
+2026-12-14 12:23:05,205 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-171
+2026-12-14 12:23:05,205 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-171
+2026-12-14 12:23:05,205 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-189
+2026-12-14 12:23:05,206 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-189
+2026-12-14 12:23:05,206 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-231
+2026-12-14 12:23:05,206 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-231
+2026-12-14 12:23:05,208 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-103
+2026-12-14 12:23:05,208 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-103
+2026-12-14 12:23:05,208 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-92
+2026-12-14 12:23:05,208 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-92
+2026-12-14 12:23:05,209 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-158
+2026-12-14 12:23:05,209 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-158
+2026-12-14 12:23:05,209 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-165
+2026-12-14 12:23:05,209 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-165
+2026-12-14 12:23:05,209 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-477
+2026-12-14 12:23:05,209 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-415
+2026-12-14 12:23:05,209 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-477
+2026-12-14 12:23:05,209 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-415
+2026-12-14 12:23:05,209 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-358
+2026-12-14 12:23:05,209 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-358
+2026-12-14 12:23:05,209 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-76
+2026-12-14 12:23:05,209 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-76
+2026-12-14 12:23:05,209 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-306
+2026-12-14 12:23:05,209 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-306
+2026-12-14 12:23:05,210 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-430
+2026-12-14 12:23:05,210 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-497
+2026-12-14 12:23:05,210 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-430
+2026-12-14 12:23:05,210 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-497
+2026-12-14 12:23:05,212 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-440
+2026-12-14 12:23:05,212 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-440
+2026-12-14 12:23:05,212 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-8
+2026-12-14 12:23:05,212 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-8
+2026-12-14 12:23:05,216 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-273
+2026-12-14 12:23:05,216 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-273
+2026-12-14 12:23:05,216 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-201
+2026-12-14 12:23:05,216 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-201
+2026-12-14 12:23:05,216 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-218
+2026-12-14 12:23:05,216 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-218
+2026-12-14 12:23:05,216 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-435
+2026-12-14 12:23:05,216 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-435
+2026-12-14 12:23:05,216 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-242
+2026-12-14 12:23:05,216 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-242
+2026-12-14 12:23:05,218 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-472
+2026-12-14 12:23:05,218 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-472
+2026-12-14 12:23:05,219 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-22
+2026-12-14 12:23:05,219 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-114
+2026-12-14 12:23:05,219 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-22
+2026-12-14 12:23:05,219 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-114
+2026-12-14 12:23:05,219 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-111
+2026-12-14 12:23:05,219 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-111
+2026-12-14 12:23:05,219 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-371
+2026-12-14 12:23:05,219 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-299
+2026-12-14 12:23:05,219 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-371
+2026-12-14 12:23:05,219 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-299
+2026-12-14 12:23:05,220 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-474
+2026-12-14 12:23:05,220 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-474
+2026-12-14 12:23:05,224 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-105
+2026-12-14 12:23:05,224 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-105
+2026-12-14 12:23:05,224 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-131
+2026-12-14 12:23:05,224 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-332
+2026-12-14 12:23:05,224 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-131
+2026-12-14 12:23:05,224 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-332
+2026-12-14 12:23:05,224 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-360
+2026-12-14 12:23:05,224 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-360
+2026-12-14 12:23:05,225 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-362
+2026-12-14 12:23:05,225 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-476
+2026-12-14 12:23:05,225 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-362
+2026-12-14 12:23:05,225 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-476
+2026-12-14 12:23:05,225 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-39
+2026-12-14 12:23:05,226 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-39
+2026-12-14 12:23:05,226 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-462
+2026-12-14 12:23:05,226 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-462
+2026-12-14 12:23:05,226 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-52
+2026-12-14 12:23:05,226 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-52
+2026-12-14 12:23:05,226 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-482
+2026-12-14 12:23:05,226 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-482
+2026-12-14 12:23:05,228 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-431
+2026-12-14 12:23:05,228 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-431
+2026-12-14 12:23:05,232 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-389
+2026-12-14 12:23:05,232 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-63
+2026-12-14 12:23:05,232 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-63
+2026-12-14 12:23:05,232 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-479
+2026-12-14 12:23:05,232 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-454
+2026-12-14 12:23:05,232 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-389
+2026-12-14 12:23:05,232 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-212
+2026-12-14 12:23:05,232 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-212
+2026-12-14 12:23:05,232 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-471
+2026-12-14 12:23:05,232 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-106
+2026-12-14 12:23:05,232 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-356
+2026-12-14 12:23:05,232 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-356
+2026-12-14 12:23:05,232 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-106
+2026-12-14 12:23:05,232 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-471
+2026-12-14 12:23:05,232 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-479
+2026-12-14 12:23:05,232 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-454
+2026-12-14 12:23:05,234 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-124
+2026-12-14 12:23:05,234 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-124
+2026-12-14 12:23:05,234 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-64
+2026-12-14 12:23:05,234 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-104
+2026-12-14 12:23:05,234 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-64
+2026-12-14 12:23:05,234 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-104
+2026-12-14 12:23:05,235 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-334
+2026-12-14 12:23:05,235 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-334
+2026-12-14 12:23:05,235 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-102
+2026-12-14 12:23:05,235 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-102
+2026-12-14 12:23:05,236 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-445
+2026-12-14 12:23:05,236 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-445
+2026-12-14 12:23:05,236 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-342
+2026-12-14 12:23:05,236 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-342
+2026-12-14 12:23:05,238 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-449
+2026-12-14 12:23:05,238 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-449
+2026-12-14 12:23:05,238 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-205
+2026-12-14 12:23:05,238 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-205
+2026-12-14 12:23:05,243 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-416
+2026-12-14 12:23:05,243 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-290
+2026-12-14 12:23:05,243 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-416
+2026-12-14 12:23:05,243 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-290
+2026-12-14 12:23:05,243 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-162
+2026-12-14 12:23:05,243 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-174
+2026-12-14 12:23:05,243 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-451
+2026-12-14 12:23:05,243 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-292
+2026-12-14 12:23:05,243 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-292
+2026-12-14 12:23:05,243 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-174
+2026-12-14 12:23:05,243 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-162
+2026-12-14 12:23:05,243 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-418
+2026-12-14 12:23:05,243 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-418
+2026-12-14 12:23:05,243 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-34
+2026-12-14 12:23:05,243 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-237
+2026-12-14 12:23:05,243 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-154
+2026-12-14 12:23:05,243 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-237
+2026-12-14 12:23:05,243 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-442
+2026-12-14 12:23:05,243 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-442
+2026-12-14 12:23:05,243 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-161
+2026-12-14 12:23:05,243 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-451
+2026-12-14 12:23:05,243 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-154
+2026-12-14 12:23:05,243 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-34
+2026-12-14 12:23:05,243 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-161
+2026-12-14 12:23:05,246 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-367
+2026-12-14 12:23:05,246 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-367
+2026-12-14 12:23:05,248 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-446
+2026-12-14 12:23:05,248 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-337
+2026-12-14 12:23:05,248 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-147
+2026-12-14 12:23:05,248 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-446
+2026-12-14 12:23:05,248 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-337
+2026-12-14 12:23:05,248 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-147
+2026-12-14 12:23:05,249 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-119
+2026-12-14 12:23:05,249 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-119
+2026-12-14 12:23:05,251 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-443
+2026-12-14 12:23:05,251 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-421
+2026-12-14 12:23:05,251 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-443
+2026-12-14 12:23:05,251 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-421
+2026-12-14 12:23:05,251 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-420
+2026-12-14 12:23:05,251 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-420
+2026-12-14 12:23:05,253 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-453
+2026-12-14 12:23:05,253 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-453
+2026-12-14 12:23:05,253 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-241
+2026-12-14 12:23:05,253 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-241
+2026-12-14 12:23:05,253 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-357
+2026-12-14 12:23:05,253 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-163
+2026-12-14 12:23:05,253 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-357
+2026-12-14 12:23:05,253 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-163
+2026-12-14 12:23:05,253 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-216
+2026-12-14 12:23:05,253 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-216
+2026-12-14 12:23:05,255 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-130
+2026-12-14 12:23:05,256 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-130
+2026-12-14 12:23:05,256 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-266
+2026-12-14 12:23:05,256 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-85
+2026-12-14 12:23:05,256 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-266
+2026-12-14 12:23:05,256 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-498
+2026-12-14 12:23:05,256 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-498
+2026-12-14 12:23:05,256 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-85
+2026-12-14 12:23:05,256 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-432
+2026-12-14 12:23:05,256 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-486
+2026-12-14 12:23:05,256 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-73
+2026-12-14 12:23:05,256 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-432
+2026-12-14 12:23:05,256 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-486
+2026-12-14 12:23:05,256 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-73
+2026-12-14 12:23:05,257 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-307
+2026-12-14 12:23:05,257 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-307
+2026-12-14 12:23:05,259 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-460
+2026-12-14 12:23:05,259 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-460
+2026-12-14 12:23:05,260 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-473
+2026-12-14 12:23:05,260 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-473
+2026-12-14 12:23:05,262 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-339
+2026-12-14 12:23:05,262 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-339
+2026-12-14 12:23:05,265 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-366
+2026-12-14 12:23:05,265 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-366
+2026-12-14 12:23:05,265 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-221
+2026-12-14 12:23:05,265 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-424
+2026-12-14 12:23:05,265 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-221
+2026-12-14 12:23:05,265 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-424
+2026-12-14 12:23:05,266 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-338
+2026-12-14 12:23:05,266 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-338
+2026-12-14 12:23:05,266 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-126
+2026-12-14 12:23:05,266 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-126
+2026-12-14 12:23:05,266 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-296
+2026-12-14 12:23:05,267 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-296
+2026-12-14 12:23:05,269 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-457
+2026-12-14 12:23:05,269 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-311
+2026-12-14 12:23:05,269 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-457
+2026-12-14 12:23:05,269 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-311
+2026-12-14 12:23:05,269 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-288
+2026-12-14 12:23:05,269 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-288
+2026-12-14 12:23:05,269 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-470
+2026-12-14 12:23:05,269 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-391
+2026-12-14 12:23:05,269 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-470
+2026-12-14 12:23:05,269 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-391
+2026-12-14 12:23:05,270 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-79
+2026-12-14 12:23:05,270 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-79
+2026-12-14 12:23:05,270 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-465
+2026-12-14 12:23:05,270 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-465
+2026-12-14 12:23:05,272 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-423
+2026-12-14 12:23:05,272 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-423
+2026-12-14 12:23:05,272 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-456
+2026-12-14 12:23:05,272 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-456
+2026-12-14 12:23:05,272 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-496
+2026-12-14 12:23:05,272 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-496
+2026-12-14 12:23:05,272 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-441
+2026-12-14 12:23:05,272 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-441
+2026-12-14 12:23:05,273 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-136
+2026-12-14 12:23:05,273 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-136
+2026-12-14 12:23:05,276 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-452
+2026-12-14 12:23:05,276 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-452
+2026-12-14 12:23:05,277 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-12-14 12:23:05,278 INFO o.a.j.s.FileServer: Close: /var/folders/bt/6xjw95ks2fn1yntw355mf_rr0000gn/T/tmp.2CMX6wp069/requests.csv
+2026-12-14 12:23:05,297 INFO o.a.j.r.Summariser: summary +  35699 in 00:00:05 = 6742.0/s Avg:    67 Min:    18 Max:  1294 Err:     0 (0.00%) Active: 0 Started: 500 Finished: 500
+2026-12-14 12:23:05,297 INFO o.a.j.r.Summariser: summary = 1916052 in 00:04:00 = 7975.1/s Avg:    49 Min:    14 Max:  1504 Err:     0 (0.00%)
+2026-12-14 12:23:05,297 INFO o.a.j.JMeter: Generating Dashboard
+2026-12-14 12:23:05,297 INFO o.a.j.r.d.ReportGenerator: Flushing result collector before report Generation
+2026-12-14 12:23:05,312 INFO o.a.j.r.p.NormalizerSampleConsumer: Using format, 'ms', to parse timeStamp field
+2026-12-14 12:23:19,650 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.AggregateConsumer#stopProducing(): beginDate produced 0 samples
+2026-12-14 12:23:19,650 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.AggregateConsumer#stopProducing(): endDate produced 0 samples
+2026-12-14 12:23:19,654 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.ApdexSummaryConsumer#stopProducing(): apdexSummary produced 0 samples
+2026-12-14 12:23:19,654 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.RequestsSummaryConsumer#stopProducing(): requestsSummary produced 0 samples
+2026-12-14 12:23:19,668 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.StatisticsSummaryConsumer#stopProducing(): statisticsSummary produced 0 samples
+2026-12-14 12:23:19,678 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.Top5ErrorsBySamplerConsumer#stopProducing(): top5ErrorsBySampler produced 0 samples
+2026-12-14 12:23:19,678 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.ErrorsSummaryConsumer#stopProducing(): errorsSummary produced 0 samples
+2026-12-14 12:23:19,678 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.HitsPerSecondGraphConsumer#stopProducing(): hitsPerSecond produced 0 samples
+2026-12-14 12:23:23,302 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.LatencyVSRequestGraphConsumer#stopProducing(): latencyVsRequest produced 0 samples
+2026-12-14 12:23:23,323 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.SyntheticResponseTimeDistributionGraphConsumer#stopProducing(): syntheticResponseTimeDistribution produced 0 samples
+2026-12-14 12:23:23,324 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.BytesThroughputGraphConsumer#stopProducing(): bytesThroughputOverTime produced 0 samples
+2026-12-14 12:23:23,324 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.CodesPerSecondGraphConsumer#stopProducing(): codesPerSecond produced 0 samples
+2026-12-14 12:23:26,309 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeVSRequestGraphConsumer#stopProducing(): responseTimeVsRequest produced 0 samples
+2026-12-14 12:23:26,325 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): startIntervalControlerFilter produced 13412364 samples
+2026-12-14 12:23:26,325 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TotalTPSGraphConsumer#stopProducing(): totalTPS produced 0 samples
+2026-12-14 12:23:26,325 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ActiveThreadsGraphConsumer#stopProducing(): activeThreadsOverTime produced 0 samples
+2026-12-14 12:23:26,325 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TimeVSThreadGraphConsumer#stopProducing(): timeVsThreads produced 0 samples
+2026-12-14 12:23:26,326 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeDistributionGraphConsumer#stopProducing(): responseTimeDistribution produced 0 samples
+2026-12-14 12:23:26,326 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TransactionsPerSecondGraphConsumer#stopProducing(): transactionsPerSecond produced 0 samples
+2026-12-14 12:23:26,326 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimePercentilesGraphConsumer#stopProducing(): responseTimePercentiles produced 0 samples
+2026-12-14 12:23:26,327 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimePercentilesOverTimeGraphConsumer#stopProducing(): responseTimePercentilesOverTime produced 0 samples
+2026-12-14 12:23:26,329 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeOverTimeGraphConsumer#stopProducing(): responseTimesOverTime produced 0 samples
+2026-12-14 12:23:26,329 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ConnectTimeOverTimeGraphConsumer#stopProducing(): connectTimeOverTime produced 0 samples
+2026-12-14 12:23:26,329 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.LatencyOverTimeGraphConsumer#stopProducing(): latenciesOverTime produced 0 samples
+2026-12-14 12:23:26,330 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): nameFilter produced 28740780 samples
+2026-12-14 12:23:26,330 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): dateRangeFilter produced 5748156 samples
+2026-12-14 12:23:26,330 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.NormalizerSampleConsumer#stopProducing(): normalizer produced 1916052 samples
+2026-12-14 12:23:26,330 INFO o.a.j.r.p.CsvFileSampleSource: produce(): 1916052 samples produced in 21s 8 ms on channel 0
+2026-12-14 12:23:26,330 INFO o.a.j.r.d.ReportGenerator: Exporting data using exporter:'json' of className:'org.apache.jmeter.report.dashboard.JsonExporter'
+2026-12-14 12:23:26,364 INFO o.a.j.r.d.JsonExporter: Found data for consumer statisticsSummary in context
+2026-12-14 12:23:26,364 INFO o.a.j.r.d.JsonExporter: Creating statistics for overall
+2026-12-14 12:23:26,364 INFO o.a.j.r.d.JsonExporter: Creating statistics for other transactions
+2026-12-14 12:23:26,364 INFO o.a.j.r.d.JsonExporter: Checking output folder
+2026-12-14 12:23:26,364 INFO o.a.j.r.d.JsonExporter: Writing statistics JSON to /Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter/results/steps_20261214T201408Z/step_8000/report/statistics.json
+2026-12-14 12:23:26,385 INFO o.a.j.r.d.ReportGenerator: Exporting data using exporter:'html' of className:'org.apache.jmeter.report.dashboard.HtmlTemplateExporter'
+2026-12-14 12:23:26,386 INFO o.a.j.r.d.HtmlTemplateExporter: Will generate dashboard in folder: /Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter/results/steps_20261214T201408Z/step_8000/report
+2026-12-14 12:23:26,434 INFO o.a.j.r.d.HtmlTemplateExporter: Report will be generated in: /Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter/results/steps_20261214T201408Z/step_8000/report, creating folder structure
+2026-12-14 12:23:26,434 INFO o.a.j.r.d.TemplateVisitor: Copying folder from '/opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/report-template' to '/Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter/results/steps_20261214T201408Z/step_8000/report', got message: /Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter/results/steps_20261214T201408Z/step_8000/report, found non empty folder with following content [/Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter/results/steps_20261214T201408Z/step_8000/report/statistics.json], will be ignored
+2026-12-14 12:23:26,548 INFO o.a.j.JMeter: Dashboard generated
