@@ -6,7 +6,7 @@ from __future__ import annotations
 import json
 from typing import Any, Dict, List
 
-from ski_agent.recap.recap_facts import RecapFacts
+from ski_agent.recap_service.recap_facts import RecapFacts
 
 SYSTEM_PROMPT = ("You write a skier's end-of-day recap in 2-3 upbeat sentences. "
                  "Use only the numbers given; do not invent or change any number.")
