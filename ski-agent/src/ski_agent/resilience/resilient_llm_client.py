@@ -1,8 +1,11 @@
 """The only way the agents call the model: breaker + per-call timeout + retry + cost metering around ONE send_chat.
 
-    agent (A's agent_loop, recap_handler)
-        -> ResilientLlmClient.chat(messages, deadline, meter, tools=None)
-            -> send_chat(messages, tools, timeout_s)     # A's llm_api: one attempt, no retry, no fallback
+    agent (concierge agent loop, recap_handler)
+        -> await ResilientLlmClient.chat(messages, deadline, meter, tools=None)
+            -> await send_chat(messages, tools, timeout_s)     # llm_api: one attempt, no retry, no fallback
+
+Async, like the rest of the job path: retry waits use asyncio.sleep, so a waiting job never blocks the event loop.
+The breaker keeps its threading.Lock (nothing awaits while holding it), so it can still be shared across threads.
 
 Mock LLM facts this relies on (course tools/mock-llm/mock_llm.py):
 - response: choices[0].message {content, tool_calls}, usage {prompt_tokens, completion_tokens, estimated_cost_usd}
@@ -11,12 +14,12 @@ Mock LLM facts this relies on (course tools/mock-llm/mock_llm.py):
 """
 from __future__ import annotations
 
+import asyncio
 import logging
 import threading
-import time
 from collections import Counter
 from dataclasses import dataclass
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Awaitable, Callable, Dict, List, Optional
 
 from ski_agent.contracts.errors import (CallTimeout, LlmUnavailable, RateLimited, ServerError, TransientError)
 from ski_agent.contracts.job import UsageMeter
@@ -39,7 +42,7 @@ class LlmReply:
 
 class ResilientLlmClient:
     def __init__(self, send_chat: SendChat, breaker: CircuitBreaker, retry: RetryPolicy = RetryPolicy(),
-                 per_call_timeout_s: float = 3.0, sleep: Callable[[float], None] = time.sleep):
+                 per_call_timeout_s: float = 3.0, sleep: Callable[[float], Awaitable[None]] = asyncio.sleep):
         self._send = send_chat
         self._breaker = breaker
         self._retry = retry
@@ -53,7 +56,7 @@ class ResilientLlmClient:
     def breaker(self) -> CircuitBreaker:
         return self._breaker
 
-    def chat(self, messages: List[Dict[str, Any]], deadline: Deadline, meter: UsageMeter,
+    async def chat(self, messages: List[Dict[str, Any]], deadline: Deadline, meter: UsageMeter,
              tools: Optional[List[Dict[str, Any]]] = None) -> LlmReply:
         """One logical model call: a reply, or LlmUnavailable(reason). Never raises a transport error."""
         attempt = 0
@@ -66,7 +69,7 @@ class ResilientLlmClient:
                 self._breaker.release()
                 raise self._give_up("deadline")
 
-            outcome = self._attempt(messages, tools, timeout)
+            outcome = await self._attempt(messages, tools, timeout)
             if isinstance(outcome, _Success):
                 meter.llm_calls += 1
                 meter.tokens_in += int(outcome.usage.get("prompt_tokens") or 0)
@@ -78,7 +81,7 @@ class ResilientLlmClient:
             if delay is None:
                 raise self._give_up(outcome.reason)
             meter.retries += 1
-            self._sleep(delay)
+            await self._sleep(delay)
 
     def stats(self) -> Dict[str, Any]:
         """For metrics: attempt outcomes, give-up reasons and the breaker state."""
@@ -87,10 +90,10 @@ class ResilientLlmClient:
                     "breaker": self._breaker.snapshot()}
 
     # ---- internals ----
-    def _attempt(self, messages, tools, timeout) -> "_Success | _Failure":
+    async def _attempt(self, messages, tools, timeout) -> "_Success | _Failure":
         """One send. The breaker is always told the outcome (success, failure, or release for a 429 that does not count)."""
         try:
-            resp = self._send(messages, tools, timeout)
+            resp = await self._send(messages, tools, timeout)
             reply, usage = _parse(resp)
         except CallTimeout as e:
             self._breaker.record_failure()
@@ -108,8 +111,10 @@ class ResilientLlmClient:
             self._breaker.record_failure()
             log.warning("unreadable model response: %r", e)
             return _Failure(self._count("llm_error"), ServerError(200))
-        except Exception:
-            self._breaker.release()   # a bug in send_chat: do not leave a half-open probe slot taken
+        except BaseException:
+            # A bug in send_chat, or the job was cancelled (CancelledError is not an Exception): either way, do not
+            # leave a half-open probe slot taken, or the breaker would stay open for good.
+            self._breaker.release()
             raise
         self._breaker.record_success()
         self._count("ok")

@@ -1,7 +1,9 @@
 """The end-of-day recap agent (kind = "recap"). Implements JobHandler.
 
 The inputs are fixed (one skier, one day), so the model does not choose tools: the flow is fixed and makes at most
-one model call. That keeps a recap's latency and cost predictable (a tradeoff to state against A's free agent loop).
+one model call. That keeps a recap's latency and cost predictable (a tradeoff to state against the concierge's free
+agent loop). handle() is async, like the shared ToolRegistry and ResilientLlmClient; the store is blocking (psycopg2),
+so its calls run in a worker thread.
 
   1. tool get_skier_stats(job.skier_id)
        not found        -> done, "no rides yet" text, cost 0
@@ -18,6 +20,7 @@ The worker (jobs/, later) does the SLA check, the concierge_job write, the answe
 """
 from __future__ import annotations
 
+import asyncio
 import logging
 from typing import Optional
 
@@ -42,12 +45,12 @@ class RecapHandler:
         self._store = store
         self._lift_namer = lift_namer
 
-    def handle(self, job: Job, deadline: Deadline) -> JobResult:
+    async def handle(self, job: Job, deadline: Deadline) -> JobResult:
         meter = UsageMeter()
         ctx = ToolContext(job=job, deadline=deadline)
 
         # 1. facts
-        stats = self._tools.execute(GET_SKIER_STATS, {"skierID": job.skier_id}, ctx)
+        stats = await self._tools.execute(GET_SKIER_STATS, {"skierID": job.skier_id}, ctx)
         if not stats.ok:
             return JobResult(status="failed", error=f"stats_unavailable:{stats.error}", usage=meter)
         day = None if stats.not_found else pick_day(stats.data or {}, job.day_id)
@@ -55,7 +58,7 @@ class RecapHandler:
             return JobResult(status="done", answer=no_rides_text(job.skier_id), usage=meter)
 
         # 2. already done?
-        stored = self._safe_get(job.skier_id, day)
+        stored = await self._safe_get(job.skier_id, day)
         if stored is not None and not stored.degraded:
             return JobResult(status="done", answer=stored.answer, usage=meter)
 
@@ -64,7 +67,7 @@ class RecapHandler:
         base = facts_sentence(facts)
         degraded, reason = False, None
         try:
-            reply = self._llm.chat(llm_messages(facts), deadline, meter)
+            reply = await self._llm.chat(llm_messages(facts), deadline, meter)
             narrative = (reply.content or "").strip()
             if not narrative:
                 degraded, reason = True, "empty_llm_reply"
@@ -74,15 +77,15 @@ class RecapHandler:
 
         # 5. save once
         try:
-            self._store.save(StoredRecap(job.skier_id, day, answer, degraded, reason), meter)
+            await asyncio.to_thread(self._store.save, StoredRecap(job.skier_id, day, answer, degraded, reason), meter)
         except Exception:
             log.exception("job %s: saving the recap of skier %s day %s failed", job.job_id, job.skier_id, day)
 
         return JobResult(status="done", answer=answer, degraded=degraded, fallback_reason=reason, usage=meter)
 
-    def _safe_get(self, skier_id: int, day: int) -> Optional[StoredRecap]:
+    async def _safe_get(self, skier_id: int, day: int) -> Optional[StoredRecap]:
         try:
-            return self._store.get(skier_id, day)
+            return await asyncio.to_thread(self._store.get, skier_id, day)
         except Exception:
             log.exception("reading the stored recap of skier %s day %s failed; recomputing", skier_id, day)
             return None

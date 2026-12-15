@@ -5,7 +5,7 @@ Numbers are computed here, never by the model: the mock returns canned text, and
 Data limits (ski-server StatsDao.skierStatsFresh):
 - perResortDay has runs and vertical per (resort, day); a skier can ride two resorts on one day, so sum per day
 - favoriteLift is over ALL days (the API has no per-day lift), so the text says "favorite lift", not "today's"
-- lift names are not in lift_vertical.json: a LiftNamer (e.g. from A's resort corpus) gives them, else "Lift 12"
+- lift names are not in lift_vertical.json: a LiftNamer (e.g. from the concierge's resort corpus) gives them, else "Lift 12"
 """
 from __future__ import annotations
 
