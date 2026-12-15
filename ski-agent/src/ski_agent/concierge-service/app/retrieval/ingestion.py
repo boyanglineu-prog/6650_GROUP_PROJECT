@@ -57,13 +57,14 @@ class IngestReport:
 
 
 UPSERT_SQL = f"""
-INSERT INTO {TABLE} AS t (document_id, resort_id, document_type, lift_id, title, content, source,
-                          content_hash, embedding_model, embedding, updated_at)
-VALUES (%(document_id)s, %(resort_id)s, %(document_type)s, %(lift_id)s, %(title)s, %(content)s,
-        %(source)s, %(content_hash)s, %(embedding_model)s, %(embedding)s::vector, NOW())
+INSERT INTO {TABLE} AS t (document_id, resort_id, document_type, lift_id, lift_ids, title, content,
+                          source, content_hash, embedding_model, embedding, updated_at)
+VALUES (%(document_id)s, %(resort_id)s, %(document_type)s, %(lift_id)s, %(lift_ids)s, %(title)s,
+        %(content)s, %(source)s, %(content_hash)s, %(embedding_model)s, %(embedding)s::vector, NOW())
 ON CONFLICT (document_id) DO UPDATE SET
     resort_id = EXCLUDED.resort_id, document_type = EXCLUDED.document_type,
-    lift_id = EXCLUDED.lift_id, title = EXCLUDED.title, content = EXCLUDED.content,
+    lift_id = EXCLUDED.lift_id, lift_ids = EXCLUDED.lift_ids, title = EXCLUDED.title,
+    content = EXCLUDED.content,
     source = EXCLUDED.source, content_hash = EXCLUDED.content_hash,
     embedding_model = EXCLUDED.embedding_model, embedding = EXCLUDED.embedding, updated_at = NOW()
 WHERE t.content_hash IS DISTINCT FROM EXCLUDED.content_hash

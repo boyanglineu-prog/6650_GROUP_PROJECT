@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS concierge.resort_documents (
     document_id     TEXT        PRIMARY KEY,           -- stable id from the corpus file
     resort_id       INT,                               -- 1..10 like the Java backend; NULL = global
     document_type   VARCHAR(20) NOT NULL,
-    lift_id         INT,                               -- 1..40 like the Java backend
+    lift_id         INT,                               -- 1..40 like the Java backend; lift rows only (NULL for trails, which use lift_ids)
     title           TEXT        NOT NULL,
     content         TEXT        NOT NULL,
     source          TEXT        NOT NULL,              -- provenance, e.g. synthetic-sample:resort_1.json
@@ -32,6 +32,13 @@ CREATE TABLE IF NOT EXISTS concierge.resort_documents (
     CONSTRAINT resort_documents_lift_needs_lift_id
         CHECK (document_type <> 'lift' OR lift_id IS NOT NULL)
 );
+
+-- Trails can be served by several lifts. Added by ALTER (not in CREATE TABLE) so that an existing
+-- table is upgraded in place: a new column with a default; no existing row or column is changed.
+ALTER TABLE concierge.resort_documents
+    ADD COLUMN IF NOT EXISTS lift_ids INT[] NOT NULL DEFAULT '{}'
+        CONSTRAINT resort_documents_lift_ids_range
+        CHECK (array_position(lift_ids, NULL) IS NULL AND 1 <= ALL (lift_ids) AND 40 >= ALL (lift_ids));
 
 -- Scope filter of every query: (resort_id = $1 OR resort_id IS NULL), optionally by type.
 CREATE INDEX IF NOT EXISTS resort_documents_scope

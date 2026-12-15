@@ -48,39 +48,66 @@ def memory():
 
 # sample corpus ------------------------------------------------------------------
 ALL_RESORTS = range(1, 11)   # the Java backend's resortID 1..10
+ALL_LIFTS = list(range(1, 41))   # the Java backend's liftID 1..40, at every resort
+# ski-server/src/main/resources/lift_vertical.json (feet per ride), keyed by lift ID only
+LIFT_VERTICAL_FT = {1: 167, 2: 74, 3: 344, 4: 273, 5: 383, 6: 397, 7: 104, 8: 88, 9: 288, 10: 183,
+                    11: 204, 12: 214, 13: 222, 14: 104, 15: 364, 16: 357, 17: 213, 18: 336, 19: 173, 20: 223,
+                    21: 267, 22: 315, 23: 250, 24: 200, 25: 368, 26: 181, 27: 223, 28: 88, 29: 138, 30: 99,
+                    31: 262, 32: 213, 33: 70, 34: 125, 35: 340, 36: 63, 37: 296, 38: 103, 39: 374, 40: 269}
 
 
 def test_sample_corpus_shape_and_provenance():
-    assert len(CORPUS) == 148
+    assert len(CORPUS) == 508
     for resort in (1, 2):
         types = [d.document_type for d in CORPUS if d.resort_id == resort]
-        assert {t: types.count(t) for t in set(types)} == {"lift": 5, "trail": 8, "hours": 2, "general": 2}
+        assert {t: types.count(t) for t in set(types)} == {"lift": 40, "trail": 8, "hours": 2, "general": 2}
     assert [d.document_id for d in CORPUS if d.resort_id is None] == ["global-sample-corpus-notice"]
     assert all(d.source.startswith("synthetic-sample:") for d in CORPUS)   # every doc is labelled
     for path in DEFAULT_CORPUS_DIR.glob("*.json"):
         raw = json.loads(path.read_text())
         assert raw["synthetic"] is True and "SYNTHETIC" in raw["provenance"]
+        for item in raw["documents"]:            # trails: lift_ids only; other types keep lift_id
+            if item["document_type"] == "trail":
+                assert "lift_id" not in item and item["lift_ids"], item["document_id"]
+            else:
+                assert "lift_id" in item and "lift_ids" not in item, item["document_id"]
     assert all(d.lift_id for d in CORPUS if d.document_type == "lift")
 
 
 def test_every_resort_has_a_complete_internally_consistent_corpus():
     import re
     assert sorted({d.resort_id for d in CORPUS if d.resort_id is not None}) == list(ALL_RESORTS)
-    lift_owner = {}
     for resort in ALL_RESORTS:
         docs = [d for d in CORPUS if d.resort_id == resort]
         types = [d.document_type for d in docs]
-        assert types.count("lift") >= 3 and types.count("trail") >= 5, resort
+        assert types.count("lift") == 40 and 5 <= types.count("trail") <= 8, resort   # named trails only
         assert types.count("hours") == 2 and types.count("general") == 2, resort
         assert all(d.document_id.startswith(f"r{resort}-") for d in docs)
         assert all(d.source == f"synthetic-sample:resort_{resort}.json" for d in docs)
         lifts = {d.lift_id: d for d in docs if d.document_type == "lift"}
+        assert sorted(lifts) == ALL_LIFTS, resort        # every resort has lift IDs 1..40, once each
+        assert len({d.title for d in lifts.values()}) == 40, resort
         for lift_id, d in lifts.items():
+            assert d.document_id == f"r{resort}-lift-{lift_id:02d}"
             assert f"(SkiTrak lift ID {lift_id})" in d.content
-            assert lift_owner.setdefault(lift_id, resort) == resort, f"lift {lift_id} in two resorts"
+            # the backend's vertical is per lift ID, so it is the same at every resort
+            assert f"Vertical per ride: {LIFT_VERTICAL_FT[lift_id]} ft " in d.content, d.document_id
+        hours = next(d for d in docs if d.document_id == f"r{resort}-hours-lifts")
+        assert hours.content.startswith("All 40 lifts open ")
+        for d in lifts.values():                          # the hours list names every lift with its hours
+            span = re.search(r"Operating hours: (.+?) to (.+?)\.", d.content).groups()
+            group = re.search(rf"{re.escape(span[0])} to {re.escape(span[1])}: ([^.]+)\.", hours.content)
+            assert group and d.title in group.group(1), (d.document_id, span)
         trails = [d for d in docs if d.document_type == "trail"]
-        for t in trails:                     # every trail is served by a lift of the same resort
-            assert t.lift_id in lifts and f"served by {lifts[t.lift_id].title} (lift ID {t.lift_id})" in t.content
+        for t in trails:                     # every trail is served by 1-3 lifts of the same resort
+            assert t.lift_id is None and 1 <= len(t.lift_ids) <= 3, t.document_id
+            assert t.lift_ids == sorted(set(t.lift_ids)) and set(t.lift_ids) <= set(lifts), t.document_id
+            assert " trail served by " in t.content
+            for i in t.lift_ids:
+                assert f"{lifts[i].title} (lift ID {i})" in t.content, (t.document_id, i)
+            if any("magic carpet" in lifts[i].content for i in t.lift_ids):   # learning slopes
+                assert len(t.lift_ids) == 1 and "(beginner)" in t.content, t.document_id
+        assert any(len(t.lift_ids) > 1 for t in trails), resort   # trails can share lifts
         overview = next(d for d in docs if d.document_id == f"r{resort}-general-overview")
         assert f"(SkiTrak resort ID {resort}) has {len(lifts)} lifts" in overview.content
         assert f" {len(trails)} trails: " in overview.content
@@ -110,6 +137,16 @@ def test_new_resorts_are_distinct_not_copies():
     (dict(document_type="faq"), "document_type"),
     (dict(document_type="lift", lift_id=None), "lift_id"),
     (dict(document_type="lift", lift_id=41), "lift_id"),
+    (dict(document_type="trail"), "trail documents need lift_ids"),
+    (dict(document_type="trail", lift_ids=[3], lift_id=3), "only lift documents have a lift_id"),
+    (dict(document_type="trail", lift_ids=[3, 3]), "must not repeat"),
+    (dict(document_type="trail", lift_ids=[0]), "lift IDs 1..40"),
+    (dict(document_type="trail", lift_ids=[41]), "lift IDs 1..40"),
+    (dict(document_type="trail", lift_ids=[True]), "valid integer"),       # strict: no bool / "3"
+    (dict(document_type="trail", lift_ids=["3"]), "valid integer"),
+    (dict(document_type="lift", lift_id=3, lift_ids=[3]), "only trail documents have lift_ids"),
+    (dict(lift_ids=[1]), "only trail documents have lift_ids"),
+    (dict(lift_id=2), "only lift documents have a lift_id"),
     (dict(resort_id=None, document_type="trail"), "global"),
     (dict(title="   "), "blank"),
     (dict(content=""), "content"),
@@ -118,6 +155,12 @@ def test_new_resorts_are_distinct_not_copies():
 def test_document_validation_rejects(bad, message):
     with pytest.raises(ValueError, match=message):
         doc(**bad)
+
+
+def test_trail_lift_ids_are_stored_sorted_and_hashed():
+    trail = doc(document_type="trail", lift_ids=[12, 3])
+    assert trail.lift_ids == [3, 12] and trail.lift_id is None
+    assert trail.content_hash() != doc(document_type="trail", lift_ids=[3]).content_hash()  # re-embed on change
 
 
 def test_global_general_document_is_allowed():
@@ -136,6 +179,23 @@ def test_corpus_file_requires_synthetic_flag_and_derives_source(tmp_path):
         load_corpus_file(write(tmp_path / "x.json", {"documents": [item]}))
     docs = load_corpus_file(write(tmp_path / "x.json", {"synthetic": True, "documents": [item]}))
     assert docs[0].source == "synthetic-sample:x.json"
+
+
+def test_trail_documents_must_not_carry_lift_id(tmp_path):
+    trail = {"document_id": "r1-t", "resort_id": 1, "document_type": "trail", "lift_ids": [4, 1],
+             "title": "T", "content": "C"}
+    for lift_id in (None, 1):                          # even an explicit null is redundant
+        with pytest.raises(CorpusError, match="trail documents use lift_ids only"):
+            load_corpus_file(write(tmp_path / "x.json", {"synthetic": True,
+                                                         "documents": [{**trail, "lift_id": lift_id}]}))
+    (loaded,) = load_corpus_file(write(tmp_path / "x.json", {"synthetic": True, "documents": [trail]}))
+    assert loaded.lift_ids == [1, 4] and loaded.lift_id is None
+    # the hash is the same as for a trail stored with lift_id null, so stored rows are not re-embedded
+    assert loaded.content_hash() == ResortDocument(**{**trail, "lift_id": None, "source": loaded.source}
+                                                   ).content_hash()
+    general = {"document_id": "r1-g", "resort_id": 1, "document_type": "general", "lift_id": None,
+               "title": "T", "content": "C"}            # other types keep their lift_id key
+    assert load_corpus_file(write(tmp_path / "x.json", {"synthetic": True, "documents": [general]}))
 
 
 def test_corpus_rejects_duplicate_ids_across_files_and_bad_json(tmp_path):
@@ -160,7 +220,7 @@ def test_normalization_and_deterministic_hash():
     assert len(a.content_hash()) == 64
     assert a.content_hash() != doc(title="Summit Express", content="Line one. Line 2.").content_hash()
     assert a.content_hash() != doc(title="Summit Express", content="Line one. Line two.",
-                                   lift_id=3).content_hash()   # metadata changes count too
+                                   resort_id=2).content_hash()   # metadata changes count too
 
 
 # hybrid ranking ------------------------------------------------------------------
@@ -211,7 +271,7 @@ async def test_exact_lift_name_question_finds_the_lift_of_the_trusted_resort(mem
 async def test_exact_trail_name(memory):
     for q in ("Tell me about Green Valley Trail.", "Is Green Valley good for kids?"):
         top = (await memory.search(q, 3, resort_id=1))[0]
-        assert top.doc_id == "r1-trail-green-valley" and top.lift_id == 1
+        assert top.doc_id == "r1-trail-green-valley" and top.lift_id is None and 1 in top.lift_ids
 
 
 QUESTIONS = ["What time does Summit Express close?", "Which trails are good for beginners?",
@@ -241,6 +301,7 @@ async def test_each_resort_finds_its_own_facts(memory, resort):
         if d.document_type in ("lift", "trail"):      # an exact lift/trail name finds that document
             top = (await memory.search(f"Tell me about {d.title}", 1, resort_id=resort))[0]
             assert top.doc_id == d.document_id and top.lift_id == d.lift_id
+            assert top.lift_ids == d.lift_ids
 
 
 async def test_naming_another_resorts_lift_or_trail_returns_nothing_of_that_resort(memory):
@@ -252,8 +313,10 @@ async def test_naming_another_resorts_lift_or_trail_returns_nothing_of_that_reso
         assert all(x.resort_id in (other, None) for x in found), (d.document_id, other)
 
 async def test_global_documents_and_unknown_or_missing_resort(memory):
+    # a resort-scoped search also sees global documents (the bag-of-words test embedder cannot judge
+    # "real or synthetic?" against 400 lift texts that say "synthetic"; the FastEmbed test checks that)
     assert "global-sample-corpus-notice" in {
-        d.doc_id for d in await memory.search("Is this data real or synthetic?", 10, resort_id=1)}
+        d.doc_id for d in await memory.search("About the SkiTrak sample resort corpus", 3, resort_id=1)}
     assert [d.doc_id for d in await memory.search("Summit Express", 5, resort_id=None)] == [
         "global-sample-corpus-notice"]
     # resort 3 has no Summit Express: naming it never returns resort 1's or 2's lift
@@ -324,6 +387,8 @@ async def test_fastembed_semantic_retrieval_in_memory(fastembed):
     assert any(d.document_type == "trail" and "beginner" in d.content for d in top)
     hours = await retriever.search("When do the lifts stop running?", 3, resort_id=2)
     assert "r2-hours-lifts" in [d.doc_id for d in hours]
+    notice = await retriever.search("Is this data real or synthetic?", 3, resort_id=1)
+    assert notice[0].doc_id == "global-sample-corpus-notice"
 
 
 # configuration: explicit backend, no silent fallback ---------------------------------
@@ -382,8 +447,13 @@ async def test_search_tool_uses_trusted_resort_and_returns_metadata(memory):
     docs = result.data["documents"]
     assert len(docs) == 3                                           # capped by max_documents
     assert docs[0]["doc_id"] == "r2-lift-15" and docs[0]["lift_id"] == 15
-    assert set(docs[0]) == {"doc_id", "title", "content", "source", "score", "resort_id",
-                            "document_type", "lift_id"}
+    base = {"doc_id", "title", "content", "source", "score", "resort_id", "document_type"}
+    assert set(docs[0]) == base | {"lift_id"}                      # a lift: lift_id, no lift_ids
+    trail = (await registry.execute(SEARCH, {"query": "Tell me about Granite Face"}, ctx)).data["documents"][0]
+    assert trail["doc_id"] == "r2-trail-granite-face"
+    assert set(trail) == base | {"lift_ids"} and 15 in trail["lift_ids"]   # a trail: lift_ids only
+    hours = (await registry.execute(SEARCH, {"query": "Lift operating hours"}, ctx)).data["documents"][0]
+    assert hours["document_type"] == "hours" and set(hours) == base | {"lift_id"}   # unchanged
     assert all(d["resort_id"] in (2, None) for d in docs)
     json.loads(result.to_model_content())
 

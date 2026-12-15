@@ -4,28 +4,84 @@
   "provenance": "SYNTHETIC SAMPLE DATA: invented for testing the SkiTrak Concierge; not verified resort information.",
   "documents": [
     {
-      "document_id": "r2-lift-15",
+      "document_id": "r2-lift-01",
       "resort_id": 2,
       "document_type": "lift",
-      "lift_id": 15,
-      "title": "Summit Express",
-      "content": "Summit Express is a high-speed six-person chair (SkiTrak lift ID 15). It runs from the main base to the top of Granite Peak and serves the advanced terrain. Operating hours: 9:00 AM to 3:30 PM. Vertical per ride: 364 ft (value for lift ID 15 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+      "lift_id": 1,
+      "title": "Basalt Double",
+      "content": "Basalt Double is a fixed-grip double chair (SkiTrak lift ID 1). It serves easy intermediate runs and a tree-lined cat track on the shaded north-facing slopes. Operating hours: 9:00 AM to 3:30 PM. Vertical per ride: 167 ft (value for lift ID 1 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
     },
     {
-      "document_id": "r2-lift-13",
+      "document_id": "r2-lift-02",
       "resort_id": 2,
       "document_type": "lift",
-      "lift_id": 13,
-      "title": "Granite Gondola",
-      "content": "Granite Gondola is a eight-person gondola (SkiTrak lift ID 13). It carries skiers and sightseers from the village to the mid-mountain lodge. Operating hours: 8:30 AM to 4:00 PM. Vertical per ride: 222 ft (value for lift ID 13 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+      "lift_id": 2,
+      "title": "Feldspar Tow",
+      "content": "Feldspar Tow is a rope tow (SkiTrak lift ID 2). It pulls skiers up a short novice slope from the base area to mid-mountain. Operating hours: 9:00 AM to 3:45 PM. Vertical per ride: 74 ft (value for lift ID 2 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
     },
     {
-      "document_id": "r2-lift-12",
+      "document_id": "r2-lift-03",
       "resort_id": 2,
       "document_type": "lift",
-      "lift_id": 12,
-      "title": "Eagle Triple",
-      "content": "Eagle Triple is a triple chair (SkiTrak lift ID 12). It serves the intermediate runs of Eagle Bowl. Operating hours: 9:00 AM to 3:45 PM. Vertical per ride: 214 ft (value for lift ID 12 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+      "lift_id": 3,
+      "title": "Obsidian Six",
+      "content": "Obsidian Six is a high-speed six-person chair (SkiTrak lift ID 3). It serves the busiest upper-mountain runs in the sheltered lower woods. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 344 ft (value for lift ID 3 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-04",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 4,
+      "title": "Flint Quad",
+      "content": "Flint Quad is a fixed-grip quad (SkiTrak lift ID 4). It serves groomed intermediate runs and gladed tree skiing along the skier's-right boundary. Operating hours: 9:00 AM to 3:30 PM. Vertical per ride: 273 ft (value for lift ID 4 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-05",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 5,
+      "title": "Slate Express",
+      "content": "Slate Express is a high-speed detachable quad (SkiTrak lift ID 5). It serves advanced runs and the upper bowls in the south bowl. Operating hours: 9:00 AM to 3:45 PM. Vertical per ride: 383 ft (value for lift ID 5 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-06",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 6,
+      "title": "Shale Six",
+      "content": "Shale Six is a high-speed six-person chair (SkiTrak lift ID 6). It serves the main intermediate and advanced runs on the sunny south-facing slopes. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 397 ft (value for lift ID 6 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-07",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 7,
+      "title": "Marble Platter",
+      "content": "Marble Platter is a platter surface lift (SkiTrak lift ID 7). It serves short beginner runs beside the lodge on the east ridge. Operating hours: 9:00 AM to 3:30 PM. Vertical per ride: 104 ft (value for lift ID 7 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-08",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 8,
+      "title": "Bedrock Tow",
+      "content": "Bedrock Tow is a rope tow (SkiTrak lift ID 8). It pulls skiers up a short novice slope along the skier's-left boundary. Operating hours: 9:00 AM to 3:45 PM. Vertical per ride: 88 ft (value for lift ID 8 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-09",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 9,
+      "title": "Boulder Quad",
+      "content": "Boulder Quad is a fixed-grip quad (SkiTrak lift ID 9). It serves long intermediate cruisers next to the terrain park. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 288 ft (value for lift ID 9 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-10",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 10,
+      "title": "Talus Double",
+      "content": "Talus Double is a fixed-grip double chair (SkiTrak lift ID 10). It serves quiet beginner and easy intermediate runs near the base lodge. Operating hours: 9:00 AM to 3:30 PM. Vertical per ride: 183 ft (value for lift ID 10 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
     },
     {
       "document_id": "r2-lift-11",
@@ -36,6 +92,22 @@
       "content": "Foxglove Double is a fixed-grip double chair (SkiTrak lift ID 11). It serves the beginner area above the village. Operating hours: 9:00 AM to 3:30 PM. Vertical per ride: 204 ft (value for lift ID 11 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
     },
     {
+      "document_id": "r2-lift-12",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 12,
+      "title": "Eagle Triple",
+      "content": "Eagle Triple is a triple chair (SkiTrak lift ID 12). It serves the intermediate runs of Eagle Bowl. Operating hours: 9:00 AM to 3:45 PM. Vertical per ride: 214 ft (value for lift ID 12 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-13",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 13,
+      "title": "Granite Gondola",
+      "content": "Granite Gondola is a eight-person gondola (SkiTrak lift ID 13). It carries skiers and sightseers from the village to the mid-mountain lodge. Operating hours: 8:30 AM to 4:00 PM. Vertical per ride: 222 ft (value for lift ID 13 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
       "document_id": "r2-lift-14",
       "resort_id": 2,
       "document_type": "lift",
@@ -44,18 +116,231 @@
       "content": "Learning Carpet is a surface lift (magic carpet) (SkiTrak lift ID 14). It is the conveyor in the children's learning area. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 104 ft (value for lift ID 14 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
     },
     {
+      "document_id": "r2-lift-15",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 15,
+      "title": "Summit Express",
+      "content": "Summit Express is a high-speed six-person chair (SkiTrak lift ID 15). It runs from the main base to the top of Granite Peak and serves the advanced terrain. Operating hours: 9:00 AM to 3:30 PM. Vertical per ride: 364 ft (value for lift ID 15 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-16",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 16,
+      "title": "Pinnacle Express",
+      "content": "Pinnacle Express is a high-speed detachable quad (SkiTrak lift ID 16). It serves long intermediate and advanced runs on the far east flank. Operating hours: 9:00 AM to 3:30 PM. Vertical per ride: 357 ft (value for lift ID 16 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-17",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 17,
+      "title": "Crag Triple",
+      "content": "Crag Triple is a triple chair (SkiTrak lift ID 17). It serves intermediate runs and a mogul line on the lower west flank. Operating hours: 9:00 AM to 3:45 PM. Vertical per ride: 213 ft (value for lift ID 17 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-18",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 18,
+      "title": "Bighorn Express",
+      "content": "Bighorn Express is a high-speed detachable quad (SkiTrak lift ID 18). It serves long intermediate and advanced runs above the main parking area. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 336 ft (value for lift ID 18 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-19",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 19,
+      "title": "Ptarmigan Double",
+      "content": "Ptarmigan Double is a fixed-grip double chair (SkiTrak lift ID 19). It serves easy intermediate runs and a tree-lined cat track on the shaded north-facing slopes. Operating hours: 9:00 AM to 3:30 PM. Vertical per ride: 173 ft (value for lift ID 19 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-20",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 20,
+      "title": "Cirque Triple",
+      "content": "Cirque Triple is a triple chair (SkiTrak lift ID 20). It serves groomed intermediate cruisers from the base area to mid-mountain. Operating hours: 9:00 AM to 3:45 PM. Vertical per ride: 223 ft (value for lift ID 20 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-21",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 21,
+      "title": "Arete Quad",
+      "content": "Arete Quad is a fixed-grip quad (SkiTrak lift ID 21). It serves long intermediate cruisers in the sheltered lower woods. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 267 ft (value for lift ID 21 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-22",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 22,
+      "title": "Tor Quad",
+      "content": "Tor Quad is a fixed-grip quad (SkiTrak lift ID 22). It serves groomed intermediate runs and gladed tree skiing along the skier's-right boundary. Operating hours: 9:00 AM to 3:30 PM. Vertical per ride: 315 ft (value for lift ID 22 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-23",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 23,
+      "title": "Outcrop Triple",
+      "content": "Outcrop Triple is a triple chair (SkiTrak lift ID 23). It serves intermediate runs and a mogul line in the south bowl. Operating hours: 9:00 AM to 3:45 PM. Vertical per ride: 250 ft (value for lift ID 23 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-24",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 24,
+      "title": "Mica Double",
+      "content": "Mica Double is a fixed-grip double chair (SkiTrak lift ID 24). It serves quiet beginner and easy intermediate runs on the sunny south-facing slopes. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 200 ft (value for lift ID 24 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-25",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 25,
+      "title": "Jasper Express",
+      "content": "Jasper Express is a high-speed detachable quad (SkiTrak lift ID 25). It serves advanced runs and the upper bowls on the east ridge. Operating hours: 9:00 AM to 3:30 PM. Vertical per ride: 368 ft (value for lift ID 25 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-26",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 26,
+      "title": "Garnet Double",
+      "content": "Garnet Double is a fixed-grip double chair (SkiTrak lift ID 26). It serves quiet beginner and easy intermediate runs along the skier's-left boundary. Operating hours: 9:00 AM to 3:45 PM. Vertical per ride: 181 ft (value for lift ID 26 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-27",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 27,
+      "title": "Onyx Triple",
+      "content": "Onyx Triple is a triple chair (SkiTrak lift ID 27). It serves intermediate runs and a mogul line next to the terrain park. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 223 ft (value for lift ID 27 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-28",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 28,
+      "title": "Agate Tow",
+      "content": "Agate Tow is a rope tow (SkiTrak lift ID 28). It pulls skiers up a short novice slope near the base lodge. Operating hours: 9:00 AM to 3:30 PM. Vertical per ride: 88 ft (value for lift ID 28 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-29",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 29,
+      "title": "Cliffside Double",
+      "content": "Cliffside Double is a fixed-grip double chair (SkiTrak lift ID 29). It serves easy intermediate runs and a tree-lined cat track out of the mid-mountain lodge. Operating hours: 9:00 AM to 3:45 PM. Vertical per ride: 138 ft (value for lift ID 29 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-30",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 30,
+      "title": "Rimrock T-Bar",
+      "content": "Rimrock T-Bar is a T-bar surface lift (SkiTrak lift ID 30). It serves short beginner runs and a small terrain park on the north side. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 99 ft (value for lift ID 30 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-31",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 31,
+      "title": "Ironstone Quad",
+      "content": "Ironstone Quad is a fixed-grip quad (SkiTrak lift ID 31). It serves long intermediate cruisers from mid-mountain to the upper ridge. Operating hours: 9:00 AM to 3:30 PM. Vertical per ride: 262 ft (value for lift ID 31 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-32",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 32,
+      "title": "Cobble Triple",
+      "content": "Cobble Triple is a triple chair (SkiTrak lift ID 32). It serves groomed intermediate cruisers in the upper basin. Operating hours: 9:00 AM to 3:45 PM. Vertical per ride: 213 ft (value for lift ID 32 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-33",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 33,
+      "title": "Keystone Carpet",
+      "content": "Keystone Carpet is a surface lift (magic carpet) (SkiTrak lift ID 33). It serves the children's practice area on the west face. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 70 ft (value for lift ID 33 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-34",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 34,
+      "title": "Quarry T-Bar",
+      "content": "Quarry T-Bar is a T-bar surface lift (SkiTrak lift ID 34). It serves short beginner runs and a small terrain park on the far east flank. Operating hours: 9:00 AM to 3:30 PM. Vertical per ride: 125 ft (value for lift ID 34 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-35",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 35,
+      "title": "Mineshaft Express",
+      "content": "Mineshaft Express is a high-speed detachable quad (SkiTrak lift ID 35). It serves advanced runs and the upper bowls on the lower west flank. Operating hours: 9:00 AM to 3:45 PM. Vertical per ride: 340 ft (value for lift ID 35 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-36",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 36,
+      "title": "Pickaxe Tow",
+      "content": "Pickaxe Tow is a rope tow (SkiTrak lift ID 36). It pulls skiers up a short novice slope above the main parking area. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 63 ft (value for lift ID 36 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-37",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 37,
+      "title": "Prospector Quad",
+      "content": "Prospector Quad is a fixed-grip quad (SkiTrak lift ID 37). It serves long intermediate cruisers on the shaded north-facing slopes. Operating hours: 9:00 AM to 3:30 PM. Vertical per ride: 296 ft (value for lift ID 37 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-38",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 38,
+      "title": "Lodestone T-Bar",
+      "content": "Lodestone T-Bar is a T-bar surface lift (SkiTrak lift ID 38). It serves short beginner runs and a small terrain park from the base area to mid-mountain. Operating hours: 9:00 AM to 3:45 PM. Vertical per ride: 103 ft (value for lift ID 38 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-39",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 39,
+      "title": "Highline Express",
+      "content": "Highline Express is a high-speed detachable quad (SkiTrak lift ID 39). It serves advanced runs and the upper bowls in the sheltered lower woods. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 374 ft (value for lift ID 39 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r2-lift-40",
+      "resort_id": 2,
+      "document_type": "lift",
+      "lift_id": 40,
+      "title": "Stonewall Quad",
+      "content": "Stonewall Quad is a fixed-grip quad (SkiTrak lift ID 40). It serves groomed intermediate runs and gladed tree skiing along the skier's-right boundary. Operating hours: 9:00 AM to 3:30 PM. Vertical per ride: 269 ft (value for lift ID 40 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
       "document_id": "r2-trail-lower-granite",
       "resort_id": 2,
       "document_type": "trail",
-      "lift_id": 11,
+      "lift_ids": [
+        10,
+        11
+      ],
       "title": "Lower Granite",
-      "content": "Lower Granite is a green (beginner) trail served by Foxglove Double (lift ID 11). A wide groomed beginner slope above the village."
+      "content": "Lower Granite is a green (beginner) trail served by Foxglove Double (lift ID 11) and Talus Double (lift ID 10). A wide groomed beginner slope above the village."
     },
     {
       "document_id": "r2-trail-pika-path",
       "resort_id": 2,
       "document_type": "trail",
-      "lift_id": 14,
+      "lift_ids": [
+        14
+      ],
       "title": "Pika Path",
       "content": "Pika Path is a green (beginner) trail served by Learning Carpet (lift ID 14). A short, flat slope in the children's learning area."
     },
@@ -63,23 +348,31 @@
       "document_id": "r2-trail-sunny-side",
       "resort_id": 2,
       "document_type": "trail",
-      "lift_id": 13,
+      "lift_ids": [
+        9,
+        13
+      ],
       "title": "Sunny Side",
-      "content": "Sunny Side is a green (beginner) trail served by Granite Gondola (lift ID 13). A long, gentle catwalk from the mid-mountain lodge back to the village."
+      "content": "Sunny Side is a green (beginner) trail served by Granite Gondola (lift ID 13) and Boulder Quad (lift ID 9). A long, gentle catwalk from the mid-mountain lodge back to the village."
     },
     {
       "document_id": "r2-trail-eagle-bowl",
       "resort_id": 2,
       "document_type": "trail",
-      "lift_id": 12,
+      "lift_ids": [
+        12,
+        16
+      ],
       "title": "Eagle Bowl",
-      "content": "Eagle Bowl is a blue (intermediate) trail served by Eagle Triple (lift ID 12). An open, groomed bowl, good for practicing turns."
+      "content": "Eagle Bowl is a blue (intermediate) trail served by Eagle Triple (lift ID 12) and Pinnacle Express (lift ID 16). An open, groomed bowl, good for practicing turns."
     },
     {
       "document_id": "r2-trail-timberline-traverse",
       "resort_id": 2,
       "document_type": "trail",
-      "lift_id": 12,
+      "lift_ids": [
+        12
+      ],
       "title": "Timberline Traverse",
       "content": "Timberline Traverse is a blue (intermediate) trail served by Eagle Triple (lift ID 12). A traverse along the tree line with several short pitches."
     },
@@ -87,7 +380,9 @@
       "document_id": "r2-trail-quartz-run",
       "resort_id": 2,
       "document_type": "trail",
-      "lift_id": 15,
+      "lift_ids": [
+        15
+      ],
       "title": "Quartz Run",
       "content": "Quartz Run is a blue (intermediate) trail served by Summit Express (lift ID 15). A long intermediate descent from the summit."
     },
@@ -95,17 +390,24 @@
       "document_id": "r2-trail-granite-face",
       "resort_id": 2,
       "document_type": "trail",
-      "lift_id": 15,
+      "lift_ids": [
+        15,
+        18,
+        21
+      ],
       "title": "Granite Face",
-      "content": "Granite Face is a black diamond (advanced) trail served by Summit Express (lift ID 15). A steep, often icy face directly below the summit."
+      "content": "Granite Face is a black diamond (advanced) trail served by Summit Express (lift ID 15), Bighorn Express (lift ID 18) and Arete Quad (lift ID 21). A steep, often icy face directly below the summit."
     },
     {
       "document_id": "r2-trail-the-couloir",
       "resort_id": 2,
       "document_type": "trail",
-      "lift_id": 15,
+      "lift_ids": [
+        6,
+        15
+      ],
       "title": "The Couloir",
-      "content": "The Couloir is a double black diamond (expert) trail served by Summit Express (lift ID 15). A narrow rock-lined couloir; experts only, avalanche gear recommended."
+      "content": "The Couloir is a double black diamond (expert) trail served by Summit Express (lift ID 15) and Shale Six (lift ID 6). A narrow rock-lined couloir; experts only, avalanche gear recommended."
     },
     {
       "document_id": "r2-hours-lifts",
@@ -113,7 +415,7 @@
       "document_type": "hours",
       "lift_id": null,
       "title": "Lift operating hours",
-      "content": "Granite Gondola opens at 8:30 AM; all other lifts open at 9:00 AM. Summit Express and Foxglove Double close at 3:30 PM, Eagle Triple at 3:45 PM, Granite Gondola and Learning Carpet at 4:00 PM."
+      "content": "All 40 lifts open between 8:30 AM and 9:00 AM and close between 3:30 PM and 4:00 PM. 8:30 AM to 4:00 PM: Granite Gondola. 9:00 AM to 3:30 PM: Basalt Double, Flint Quad, Marble Platter, Talus Double, Foxglove Double, Summit Express, Pinnacle Express, Ptarmigan Double, Tor Quad, Jasper Express, Agate Tow, Ironstone Quad, Quarry T-Bar, Prospector Quad and Stonewall Quad. 9:00 AM to 3:45 PM: Feldspar Tow, Slate Express, Bedrock Tow, Eagle Triple, Crag Triple, Cirque Triple, Outcrop Triple, Garnet Double, Cliffside Double, Cobble Triple, Mineshaft Express and Lodestone T-Bar. 9:00 AM to 4:00 PM: Obsidian Six, Shale Six, Boulder Quad, Learning Carpet, Bighorn Express, Arete Quad, Mica Double, Onyx Triple, Rimrock T-Bar, Keystone Carpet, Pickaxe Tow and Highline Express. Granite Gondola is the only lift that opens at 8:30 AM."
     },
     {
       "document_id": "r2-hours-night-holiday",
@@ -129,7 +431,7 @@
       "document_type": "general",
       "lift_id": null,
       "title": "Granite Peak resort overview",
-      "content": "Granite Peak (SkiTrak resort ID 2) has 5 lifts, including the Granite Gondola, and 8 trails: 3 beginner, 3 intermediate, 1 advanced and 1 expert."
+      "content": "Granite Peak (SkiTrak resort ID 2) has 40 lifts (SkiTrak lift IDs 1 to 40), including the Granite Gondola, and 8 trails: 3 beginner, 3 intermediate, 1 advanced and 1 expert."
     },
     {
       "document_id": "r2-general-tickets",

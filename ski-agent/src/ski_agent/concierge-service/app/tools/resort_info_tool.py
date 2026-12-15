@@ -19,6 +19,7 @@ from typing import Any, Dict
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from app.models.schemas import RetrievedDoc
 from app.retrieval.resort_rag import ResortRetriever, RetrievalError, parse_resort_id
 from ski_agent.tools.tool_registry import ToolContext, ToolFn, ToolResult
 
@@ -27,8 +28,14 @@ log = logging.getLogger(__name__)
 SEARCH_RESORT_INFO = "search_resort_info"
 # identity / scope keys the model must not set, in both naming styles used by the tools
 UNTRUSTED_ARGS = frozenset({"resort_id", "resortID", "skier_id", "skierID"})
-_DOC_FIELDS = {"doc_id", "title", "content", "source", "score", "resort_id", "document_type",
-               "lift_id"}
+_DOC_FIELDS = {"doc_id", "title", "content", "source", "score", "resort_id", "document_type"}
+
+
+def _document(doc: RetrievedDoc) -> dict[str, Any]:
+    """A document for the model. Trails carry ``lift_ids`` (the lifts serving them) and no
+    ``lift_id``; every other type keeps ``lift_id`` (null except for lifts), as before."""
+    lift_field = "lift_ids" if doc.document_type == "trail" else "lift_id"
+    return doc.model_dump(include=_DOC_FIELDS | {lift_field})
 
 
 class SearchArgs(BaseModel):
@@ -85,7 +92,7 @@ def make_search_resort_info(retriever: ResortRetriever, *, max_documents: int = 
             return ToolResult(ok=False, error="server_error", attempts=1, note=note)
         if not docs:
             return ToolResult(ok=True, not_found=True, attempts=1, note=note)
-        return ToolResult(ok=True, data={"documents": [d.model_dump(include=_DOC_FIELDS) for d in docs]},
+        return ToolResult(ok=True, data={"documents": [_document(d) for d in docs]},
                           attempts=1, note=note)
 
     return search_resort_info

@@ -40,7 +40,7 @@ for _url in (URL, PLAIN_URL):
         raise RuntimeError("integration test databases must be local")
 
 CORPUS = load_corpus(DEFAULT_CORPUS_DIR)
-N = len(CORPUS)                     # 148: resorts 1..10 + the global notice
+N = len(CORPUS)                     # 508: resorts 1..10 (40 lifts, 5-8 trails each) + the global notice
 
 
 def run_ingest(docs=CORPUS, embedder=None, **kw):
@@ -104,6 +104,17 @@ def test_all_ten_resorts_are_ingested_once():
     run_ingest()                                                # re-run: still one row per document
     assert sql("SELECT count(*) FROM concierge.resort_documents") == [(N,)]
 
+
+def test_trail_rows_keep_the_lift_id_column_null():
+    run_ingest()
+    by_type = dict(sql("SELECT document_type, count(*) FILTER (WHERE lift_id IS NOT NULL) "
+                       "FROM concierge.resort_documents GROUP BY document_type"))
+    assert by_type == {"lift": 400, "trail": 0, "hours": 0, "general": 0}   # the column stays, for lifts
+    assert sql("SELECT count(*) FROM concierge.resort_documents WHERE document_type = 'trail' "
+               "AND cardinality(lift_ids) BETWEEN 1 AND 3") == [(sum(d.document_type == "trail" for d in CORPUS),)]
+    assert sql("SELECT count(*) FROM concierge.resort_documents WHERE document_type <> 'trail' "
+               "AND cardinality(lift_ids) > 0") == [(0,)]
+
 def test_changed_document_is_updated_and_reembedded():
     run_ingest()
     (before,), = sql("SELECT updated_at FROM concierge.resort_documents WHERE document_id = 'r1-lift-03'")
@@ -159,6 +170,41 @@ def test_schema_constraints():
     ]:
         with pytest.raises(error):
             sql(insert, row)
+    with_lifts = ("INSERT INTO concierge.resort_documents (document_id, resort_id, document_type, lift_ids, "
+                  "title, content, source, content_hash, embedding_model, embedding) "
+                  "VALUES (%s, 1, 'trail', %s, 't', 'c', 's', repeat('0', 64), 'm', %s::vector)")
+    for doc_id, lift_ids in [("y1", [0]), ("y2", [3, 41]), ("y3", [3, None])]:
+        with pytest.raises(psycopg.errors.CheckViolation):          # lift_ids: lift IDs 1..40
+            sql(with_lifts, (doc_id, lift_ids, vec))
+
+
+OLD_TABLE = """CREATE SCHEMA IF NOT EXISTS concierge;
+CREATE TABLE concierge.resort_documents (
+    document_id TEXT PRIMARY KEY, resort_id INT, document_type VARCHAR(20) NOT NULL, lift_id INT,
+    title TEXT NOT NULL, content TEXT NOT NULL, source TEXT NOT NULL, content_hash CHAR(64) NOT NULL,
+    embedding_model TEXT NOT NULL, embedding VECTOR(384) NOT NULL,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())"""
+
+
+async def test_table_without_lift_ids_is_upgraded_in_place(history):
+    # a table created before lift_ids existed (like the shared database's), holding one old trail row
+    sql(OLD_TABLE)
+    vec = "[" + ",".join(["0"] * 383 + ["1"]) + "]"
+    sql("INSERT INTO concierge.resort_documents (document_id, resort_id, document_type, lift_id, title, "
+        "content, source, content_hash, embedding_model, embedding) VALUES ('r9-old-row', 9, 'trail', 35, "
+        "'Old', 'old', 's', repeat('0', 64), %s, %s::vector)", (HashingEmbedder.model_name, vec))
+    retriever = PgVectorResortRetriever(history.pool, HashingEmbedder())
+    with pytest.raises(RetrievalUnavailableError, match="lift_ids"):  # clear message, not a query error
+        await retriever.verify()
+    with pytest.raises(RetrievalUnavailableError):
+        await retriever.search("Summit Express", 3, resort_id=1)
+
+    report, _ = run_ingest()                                         # adds the column, then upserts
+    assert len(report.inserted) == N and report.stale == ["r9-old-row"]   # the old row is kept
+    assert sql("SELECT lift_id, lift_ids FROM concierge.resort_documents WHERE document_id = 'r9-old-row'") \
+        == [(35, [])]
+    trail = (await retriever.search("Tell me about Granite Face", 1, resort_id=2))[0]
+    assert trail.doc_id == "r2-trail-granite-face" and trail.lift_id is None and 15 in trail.lift_ids
 
 
 @pytest.mark.skipif(not PLAIN_URL, reason="CONCIERGE_TEST_DB_URL (postgres:16 without pgvector) not set")

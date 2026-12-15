@@ -134,11 +134,11 @@ async def test_cancellation_propagates_and_is_not_cached(registry, ctx):
 
 
 # search_resort_info: registration --------------------------------------------------------
-def test_rag_tool_is_registered_after_the_builtins(registry):
-    register_resort_info_tool(registry, SpyRetriever())
+def test_rag_tool_is_registered_after_the_builtins(registry, corpus_retriever):
+    register_resort_info_tool(registry, SpyRetriever(corpus_retriever))
     assert [s["function"]["name"] for s in registry.specs()] == [STATS, LEADERBOARD, SEARCH_RESORT_INFO]
     with pytest.raises(ValueError, match="already registered"):
-        register_resort_info_tool(registry, SpyRetriever())
+        register_resort_info_tool(registry, SpyRetriever(corpus_retriever))
 
 
 def test_rag_definition_matches_the_validation_model():
@@ -157,8 +157,8 @@ def test_rag_definition_matches_the_validation_model():
 
 # search_resort_info: execution through the registry ----------------------------------
 @pytest.fixture
-def rag(registry):
-    retriever = SpyRetriever()
+def rag(registry, corpus_retriever):
+    retriever = SpyRetriever(corpus_retriever)
     register_resort_info_tool(registry, retriever, max_documents=2)
     return registry, retriever
 
@@ -208,7 +208,11 @@ async def test_rag_bad_args(rag, ctx, args, field):
 
 
 async def test_rag_empty_result_is_not_found(rag, ctx):
-    registry, _ = rag
+    registry, retriever = rag
+
+    async def nothing(query, top_k, *, resort_id=None):    # a retriever that finds no documents
+        return []
+    retriever.search = nothing
     result = await registry.execute(SEARCH_RESORT_INFO, {"query": "zzzz qqqq"}, ctx)
     assert result.ok and result.not_found and result.data is None
     assert json.loads(result.to_model_content()) == {"ok": True, "not_found": True}

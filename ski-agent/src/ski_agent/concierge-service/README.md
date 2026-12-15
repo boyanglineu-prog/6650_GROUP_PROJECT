@@ -206,10 +206,14 @@ docker rm -f concierge-pg-test
 
 > **Synthetic data disclaimer.** No verified resort corpus exists in this project or the Java project.
 > `data/resort_corpus/` is a **synthetic sample** for all ten resorts (IDs 1-10, one `resort_<id>.json` each,
-> 12-17 documents per resort, 148 with the global notice): resort names, lift names, resort-to-lift
-> assignments, trails, difficulty levels and hours are **invented** for testing. Only the per-lift vertical
-> values are copied from the group's `lift_vertical.json`; each of the 40 lift IDs is assigned to exactly one
-> resort, but that lift-to-resort assignment is not taken from the backend (where any resort can log any lift). Every corpus file has `"synthetic": true`, and every
+> 49-52 documents per resort, 508 with the global notice): resort names, lift names, lift types, trails,
+> lift-to-trail links, difficulty levels and hours are **invented** for testing. Like the SkiTrak client, which
+> picks resortID 1-10 and liftID 1-40 independently, every resort has all 40 lifts (lift IDs 1-40, document
+> `r<resort>-lift-<NN>`). Each resort has 5-8 named trails; a trail is served by 1-3 lifts of its resort, listed
+> in `lift_ids` (sorted), their only lift field: trail documents have no `lift_id` key, and the tool output gives
+> trails `lift_ids` and every other document `lift_id`. Most lifts serve no named
+> trail; their documents describe the terrain they serve. Only the per-lift vertical values are copied from the group's `lift_vertical.json`, which is
+> keyed by lift ID alone, so lift N has the same vertical at every resort. Every corpus file has `"synthetic": true`, and every
 > retrieved document carries `source: "synthetic-sample:<file>"`, so the LLM and the reader can see it.
 > A global document (`global-sample-corpus-notice`) states this too. Replace the files with a verified
 > corpus before presenting answers as real.
@@ -231,7 +235,7 @@ online:   search_resort_info(query, top_k) -> trusted job resort_id (int)
 | `app/retrieval/corpus.py` | Document schema, validation, normalization, SHA-256 content hash |
 | `app/retrieval/hybrid.py` | Name matching and ranking shared by both retrievers (and its SQL twin) |
 | `app/retrieval/pg_resort_rag.py` | `PgVectorResortRetriever` (production): uses the shared pool |
-| `app/retrieval/resort_rag.py` | `ResortRetriever` Protocol, errors, `parse_resort_id`, `InMemoryResortRetriever`, old stub |
+| `app/retrieval/resort_rag.py` | `ResortRetriever` Protocol, errors, `parse_resort_id`, `InMemoryResortRetriever` |
 | `app/retrieval/resort_documents_schema.sql` | `concierge.resort_documents` (VECTOR(384), constraints, scope index) |
 | `app/retrieval/ingestion.py`, `scripts/ingest_resort_docs.py` | Offline incremental ingestion |
 | `app/retrieval/config.py` | `RAG_BACKEND` selection, `create_resort_retriever` |
@@ -296,6 +300,12 @@ python scripts/ingest_resort_docs.py --full-sync     # also delete documents rem
 A document is re-embedded only when its content hash (all fields) or the embedding model changed. Removed
 documents are reported as "stale" and kept unless `--full-sync`. Exit codes: 0 ok, 1 corpus/config error,
 2 database/bootstrap error (e.g. pgvector missing).
+
+**Upgrading a table created before `lift_ids`:** the schema file adds the column with
+`ALTER TABLE ... ADD COLUMN IF NOT EXISTS lift_ids INT[] NOT NULL DEFAULT '{}'`; no existing row or column is
+changed or deleted. Until the ingestion script has run once, `verify()` and searches report the knowledge base
+as unavailable ("no lift_ids column") instead of failing with a query error. The first run re-embeds every
+document once, because the content hash covers the new field.
 
 **EC2 deployment (agent node).** `pip install -r requirements.txt` (FastEmbed + ONNX Runtime, CPU only; no
 PyTorch). The first model load downloads ~90 MB from Hugging Face into `RAG_EMBEDDING_CACHE_DIR`; point it at
