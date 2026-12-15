@@ -88,7 +88,19 @@ public class LeaderboardBackplane implements ServletContextListener {
             throw e;
         }
 
-        connection = conn;
+        // the store and the check of "stopped" are one step, under the same lock as contextDestroyed(): otherwise the application
+        // could be destroyed while connect() was still running, find no connection to close, and leave this one open for good
+        synchronized (this) {
+            if (!stopped) {
+                connection = conn;
+                return;
+            }
+        }
+        try {
+            conn.close(); // the application was destroyed while we were connecting
+        } catch (Exception ignored) {
+            // already closing
+        }
     }
 
     // runs on the AMQP library's thread; messages arrive one at a time, in order
@@ -107,10 +119,14 @@ public class LeaderboardBackplane implements ServletContextListener {
 
     @Override
     public void contextDestroyed(ServletContextEvent event) {
-        stopped = true;
+        Connection conn;
+        synchronized (this) {
+            stopped = true;
+            conn = connection;
+        }
         try {
-            if (connection != null) {
-                connection.close();
+            if (conn != null) {
+                conn.close();
             }
         } catch (Exception ignored) {
             // shutting down anyway

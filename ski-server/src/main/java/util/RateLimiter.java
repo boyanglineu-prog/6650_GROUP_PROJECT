@@ -17,6 +17,7 @@ public class RateLimiter {
     private final double ratePerSec;
     private final double burst;
     private final ConcurrentHashMap<String, Bucket> buckets = new ConcurrentHashMap<>();
+    private final AtomicLong lastSweepMs = new AtomicLong();
     private final AtomicLong allowed = new AtomicLong();
     private final AtomicLong rejected = new AtomicLong();
 
@@ -28,8 +29,11 @@ public class RateLimiter {
     /** True if the client may proceed; false means answer 429. */
     public boolean tryAcquire(String client) {
         long now = System.currentTimeMillis();
-        if (buckets.size() > 10_000) {
-            buckets.entrySet().removeIf(e -> now - e.getValue().lastMs > 60_000); // forget idle clients
+        if (buckets.size() > 10_000) { // forget idle clients, and scan at most every 10 s, not on every request
+            long last = lastSweepMs.get();
+            if (now - last > 10_000 && lastSweepMs.compareAndSet(last, now)) {
+                buckets.entrySet().removeIf(e -> now - e.getValue().lastMs > 60_000);
+            }
         }
         Bucket bucket = buckets.computeIfAbsent(client, k -> {
             Bucket b = new Bucket();

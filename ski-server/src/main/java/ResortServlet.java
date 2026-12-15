@@ -52,7 +52,7 @@ public class ResortServlet extends HttpServlet {
             return;
         }
         try {
-            int day = param(req, "day", dao.busiestDay(resortId));
+            int day = resolveDay(req.getParameter("day"), () -> dao.busiestDay(resortId));
             int top = Math.max(1, Math.min(param(req, "top", 10), 100));
             List<Map<String, Object>> rows = dao.leaderboard(resortId, day, 100); // one cached query for any top-N
             Map<String, Object> out = new LinkedHashMap<>();
@@ -68,6 +68,27 @@ public class ResortServlet extends HttpServlet {
         } catch (Exception e) {
             send(res, 500, new ResponseMsg("error"));
         }
+    }
+
+    /**
+     * The day to show. The busiest-day query (a GROUP BY over the resort's rows, not cached) runs ONLY when the caller gave no day:
+     * passing it as the default argument of param() would run it on every request, even with ?day=, and defeat the leaderboard cache.
+     * A day that is not a number, or is outside 1 to 366, is a bad parameter (400).
+     */
+    static int resolveDay(String value, java.util.concurrent.Callable<Integer> busiestDay) throws Exception {
+        if (value == null || value.isEmpty()) {
+            return busiestDay.call();
+        }
+        int day;
+        try {
+            day = Integer.parseInt(value);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("invalid day");
+        }
+        if (day < 1 || day > 366) {
+            throw new IllegalArgumentException("day must be 1 to 366");
+        }
+        return day;
     }
 
     private static int param(HttpServletRequest req, String name, int fallback) {
@@ -88,8 +109,7 @@ public class ResortServlet extends HttpServlet {
     }
 
     private static String client(HttpServletRequest req) {
-        String f = req.getHeader("X-Forwarded-For");
-        return f == null || f.isEmpty() ? req.getRemoteAddr() : f.split(",")[0].trim();
+        return util.ClientAddress.of(java.util.Collections.list(req.getHeaders("X-Forwarded-For")), req.getRemoteAddr());
     }
 
     private static String env(String name, String fallback) {

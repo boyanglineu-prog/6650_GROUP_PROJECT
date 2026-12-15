@@ -67,8 +67,13 @@ public class JobWaiterCheck {
             return row;
         }
 
+        volatile boolean blow; // findFinished() throws an unchecked exception
+
         @Override
         public Map<String, Map<String, Object>> findFinished(Collection<String> jobIds) {
+            if (blow) {
+                throw new IllegalStateException("driver trouble");
+            }
             return Collections.emptyMap();
         }
     }
@@ -178,6 +183,23 @@ public class JobWaiterCheck {
         waitFor(p1, 3000);
         check(p1.count() == 1 && p1.first().startsWith("504 ") && store2.gets.get() == 0, "on: deadline -> 504 without the single-row read (the poll is the safety net)");
         on.close();
+
+        // ---- the poller must survive an unchecked exception from the store (it is the only thread that answers or expires)
+        StubStore store3 = new StubStore();
+        store3.blow = true;
+        JobWaiter boom = new JobWaiter(store3, 400, 50, 100, true);
+        Rec b1 = new Rec();
+        boom.register("b1", b1);
+        waitFor(b1, 3000);
+        check(b1.count() == 1 && b1.first().startsWith("504 "), "poller survives a RuntimeException from the store: the question still gets its 504 at the deadline");
+        check(stat(boom, "pollErrors") >= 1, "poller: the unchecked exception is counted as pollErrors");
+        store3.blow = false;
+        Rec b2 = new Rec();
+        boom.register("b2", b2);
+        boom.complete("b2", 200, "{\"jobId\":\"b2\"}");
+        check(b2.count() == 1 && b2.first().startsWith("200 "), "poller: still serving after the exception");
+        boom.close();
+        store3.close();
 
         store.close();
         store2.close();

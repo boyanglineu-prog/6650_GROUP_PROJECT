@@ -1,3 +1,4 @@
+import javax.websocket.CloseReason;
 import javax.websocket.OnClose;
 import javax.websocket.OnError;
 import javax.websocket.OnOpen;
@@ -43,8 +44,32 @@ public class LeaderboardEndpoint {
         }
     }
 
+    // the resorts are 1..10 (as in the REST servlets); every other path value would add a permanent map entry
+    static final int MAX_RESORT = 10;
+
+    /** True for "1" to "10" written exactly like that: the board keys are the consumer's plain numbers, so "07" could never match. */
+    static boolean validResort(String resortID) {
+        if (resortID == null || resortID.isEmpty() || resortID.length() > 2) {
+            return false;
+        }
+        try {
+            int id = Integer.parseInt(resortID);
+            return id >= 1 && id <= MAX_RESORT && Integer.toString(id).equals(resortID);
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+
     @OnOpen
     public void onOpen(Session session, @PathParam("resortID") String resortID) {
+        if (!validResort(resortID)) {
+            try {
+                session.close(new CloseReason(CloseReason.CloseCodes.VIOLATED_POLICY, "resortID must be 1 to " + MAX_RESORT));
+            } catch (IOException | IllegalStateException e) {
+                // the client is already gone
+            }
+            return;
+        }
         // the stored boards go out BEFORE the session is registered: a board that arrives meanwhile cannot be overtaken by an
         // older stored one, and one that arrives in this short window is simply replaced by the next update
         for (String json : snapshot(resortID)) {
