@@ -11,6 +11,9 @@ PyYAML==6.0.4
 
 # ---- Storage / messaging ----
 psycopg2-binary>=2.9        # PostgresRecapRepository (daily_recap); tests do not need it
+psycopg[binary]>=3.2        # async PostgreSQL: worker job store (concierge_job)
+psycopg-pool>=3.2
+aio-pika>=9.4,<11            # async RabbitMQ: the worker (10.x needs Python 3.11+, 9.x runs on 3.9)
 pika>=1.3                   # RabbitMQ: worker + recap scheduler
 
 # ---- Observability (keep only if the code actually imports it) ----
