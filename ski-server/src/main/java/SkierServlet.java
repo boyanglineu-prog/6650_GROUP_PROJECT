@@ -331,10 +331,9 @@ public class SkierServlet extends HttpServlet {
     }
 
     // 429 with Retry-After when this client used up its tokens. Behind the load balancer the client is the first
-    // address of X-Forwarded-For, otherwise the connection's address.
+    // address of X-Forwarded-For (the LAST entry: the one the load balancer appended), otherwise the connection's address.
     private boolean tooManyRequests(RateLimiter limiter, HttpServletRequest req, HttpServletResponse res) throws IOException {
-        String client = req.getHeader("X-Forwarded-For");
-        client = client == null || client.isEmpty() ? req.getRemoteAddr() : client.split(",")[0].trim();
+        String client = util.ClientAddress.of(java.util.Collections.list(req.getHeaders("X-Forwarded-For")), req.getRemoteAddr());
         if (limiter.tryAcquire(client)) {
             return false;
         }
@@ -418,10 +417,12 @@ public class SkierServlet extends HttpServlet {
             // Extract URL parameters, for HTTP response
             // resortID is rebuilt from the number, so "07" or "+7" become "7": it is part of the routing key
             // (resort.7), and a key with no matching queue would drop the message while the client sees 201
+            // dayID and skierID are rebuilt from the number too ("007" and "7" are the same skier): the consumer keys its totals and
+            // the live leaderboard on these strings, while PostgreSQL stores numbers, so a raw "007" would be a second row on the board
             String resortID = Integer.toString(Integer.parseInt(urlParts[1]));
             String seasonID = urlParts[3];
-            String dayID = urlParts[5];
-            String skierID = urlParts[7];
+            String dayID = Integer.toString(Integer.parseInt(urlParts[5]));
+            String skierID = Integer.toString(Integer.parseInt(urlParts[7]));
             String liftRideTime = Integer.toString(liftRide.getTime());
             String liftRideID = Integer.toString(liftRide.getLiftID());
 
@@ -511,7 +512,10 @@ public class SkierServlet extends HttpServlet {
             }
 
             Integer.parseInt(urlParts[3]); // seasonID
-            Integer.parseInt(urlParts[5]); // dayID
+            int dayID = Integer.parseInt(urlParts[5]); // dayID: 1 to 366, as the concierge already requires
+            if (dayID < 1 || dayID > 366) {
+                return false;
+            }
 
             int skierID = Integer.parseInt(urlParts[7]); // skierID
             if (skierID < 1 || skierID > 100_000) {

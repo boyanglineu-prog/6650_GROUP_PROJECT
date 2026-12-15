@@ -9,6 +9,8 @@ import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
  * GET  /health  returns 200 when the consumer is connected and all workers are running, 503 otherwise.
@@ -19,10 +21,12 @@ import java.util.Map;
  */
 public class HealthServer {
     private final HttpServer server;
+    private final ExecutorService executor = Executors.newFixedThreadPool(4); // the default is ONE thread: a long replay would block /health
     private final Gson gson = new Gson();
 
     public HealthServer(ConsumerPool pool, int port) throws IOException {
         this.server = HttpServer.create(new InetSocketAddress(port), 0);
+        server.setExecutor(executor);
 
         server.createContext("/health", exchange -> {
             Map<String, Object> status = pool.status();
@@ -97,5 +101,6 @@ public class HealthServer {
 
     public void stop() {
         server.stop(0);
+        executor.shutdownNow();
     }
 }

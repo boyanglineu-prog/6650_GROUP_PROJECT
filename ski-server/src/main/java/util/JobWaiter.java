@@ -163,28 +163,40 @@ public class JobWaiter {
             } catch (InterruptedException e) {
                 return;
             }
-            long keepAfter = System.currentTimeMillis() - EARLY_KEEP_MS;
-            early.values().removeIf(e -> e.atMs < keepAfter);
-            if (waiting.isEmpty()) {
-                continue;
+            try {
+                pollOnce();
+            } catch (RuntimeException e) {
+                // this thread is the only one that answers or expires the waiting questions: one bad iteration
+                // (a driver or cast error, for example) must not end it, or every held question would hang
+                pollErrors++;
             }
-            if (dbPoll) try {
-                List<String> ids = new ArrayList<>(waiting.keySet());
-                for (Map.Entry<String, Map<String, Object>> e : store.findFinished(ids).entrySet()) {
-                    Waiting w = waiting.remove(e.getKey());
-                    if (w != null) {
-                        completed++;
-                        respond(w, "done".equals(e.getValue().get("status")) ? 200 : 502, gson.toJson(e.getValue()));
-                    }
+        }
+    }
+
+    private void pollOnce() {
+        long keepAfter = System.currentTimeMillis() - EARLY_KEEP_MS;
+        early.values().removeIf(e -> e.atMs < keepAfter);
+        if (waiting.isEmpty()) {
+            return;
+        }
+        if (dbPoll) try {
+            List<String> ids = new ArrayList<>(waiting.keySet());
+            for (Map.Entry<String, Map<String, Object>> e : store.findFinished(ids).entrySet()) {
+                Waiting w = waiting.remove(e.getKey());
+                if (w != null) {
+                    completed++;
+                    respond(w, "done".equals(e.getValue().get("status")) ? 200 : 502, gson.toJson(e.getValue()));
                 }
-            } catch (SQLException e) {
-                pollErrors++; // database trouble: the waiting requests run into their deadline and get 504
             }
-            long now = System.currentTimeMillis();
-            for (Waiting w : new ArrayList<>(waiting.values())) {
-                if (now >= w.deadlineMs && waiting.remove(w.jobId) != null) {
-                    expire(w);
-                }
+        } catch (SQLException | RuntimeException e) {
+            // database or driver trouble: the waiting requests run into their deadline and get 504.
+            // Caught here, not only in pollLoop(), so that the expiry below still runs when every poll fails.
+            pollErrors++;
+        }
+        long now = System.currentTimeMillis();
+        for (Waiting w : new ArrayList<>(waiting.values())) {
+            if (now >= w.deadlineMs && waiting.remove(w.jobId) != null) {
+                expire(w);
             }
         }
     }

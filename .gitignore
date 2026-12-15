@@ -12,6 +12,12 @@ __pycache__/
 ski-client/load-tests/nodes.env
 *.pem
 
+# JMeter tests: personal settings and generated data stay on the laptop
+ski-client/jmeter/bench.env
+ski-client/jmeter/data/
+# the run results are committed, but not the raw per-request files (results.jtl: up to 1.5 GB, GitHub refuses files over 100 MB)
+ski-client/jmeter/results/**/*.jtl
+
 # backup settings and local restore results stay on the machine
 ski-database/backup/backup.env
 ski-database/backup/restore-results/

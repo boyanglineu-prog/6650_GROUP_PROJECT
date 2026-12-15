@@ -1,0 +1,414 @@
+{
+  "corpus": "Juniper Mesa (resort 9)",
+  "synthetic": true,
+  "provenance": "SYNTHETIC SAMPLE DATA: invented for testing the SkiTrak Concierge; not verified resort information.",
+  "documents": [
+    {
+      "document_id": "r9-lift-01",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 1,
+      "title": "Mesquite Double",
+      "content": "Mesquite Double is a fixed-grip double chair (SkiTrak lift ID 1). It serves quiet beginner and easy intermediate runs along the skier's-right boundary. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 167 ft (value for lift ID 1 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-02",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 2,
+      "title": "Yucca Carpet",
+      "content": "Yucca Carpet is a surface lift (magic carpet) (SkiTrak lift ID 2). It serves the children's practice area in the south bowl. Operating hours: 9:30 AM to 3:30 PM. Vertical per ride: 74 ft (value for lift ID 2 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-03",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 3,
+      "title": "Cholla Triple",
+      "content": "Cholla Triple is a triple chair (SkiTrak lift ID 3). It serves groomed intermediate cruisers on the sunny south-facing slopes. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 344 ft (value for lift ID 3 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-04",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 4,
+      "title": "Ocotillo Quad",
+      "content": "Ocotillo Quad is a fixed-grip quad (SkiTrak lift ID 4). It serves long intermediate cruisers on the east ridge. Operating hours: 9:30 AM to 3:30 PM. Vertical per ride: 273 ft (value for lift ID 4 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-05",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 5,
+      "title": "Agave Triple",
+      "content": "Agave Triple is a triple chair (SkiTrak lift ID 5). It serves groomed intermediate cruisers along the skier's-left boundary. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 383 ft (value for lift ID 5 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-06",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 6,
+      "title": "Saguaro Quad",
+      "content": "Saguaro Quad is a fixed-grip quad (SkiTrak lift ID 6). It serves long intermediate cruisers next to the terrain park. Operating hours: 9:30 AM to 3:30 PM. Vertical per ride: 397 ft (value for lift ID 6 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-07",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 7,
+      "title": "Tumbleweed Platter",
+      "content": "Tumbleweed Platter is a platter surface lift (SkiTrak lift ID 7). It serves a gentle beginner slope near the base lodge. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 104 ft (value for lift ID 7 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-08",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 8,
+      "title": "Roadrunner Carpet",
+      "content": "Roadrunner Carpet is a surface lift (magic carpet) (SkiTrak lift ID 8). It serves the children's practice area out of the mid-mountain lodge. Operating hours: 9:30 AM to 3:30 PM. Vertical per ride: 88 ft (value for lift ID 8 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-09",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 9,
+      "title": "Javelina Quad",
+      "content": "Javelina Quad is a fixed-grip quad (SkiTrak lift ID 9). It serves groomed intermediate runs and gladed tree skiing on the north side. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 288 ft (value for lift ID 9 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-10",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 10,
+      "title": "Gila Double",
+      "content": "Gila Double is a fixed-grip double chair (SkiTrak lift ID 10). It serves easy intermediate runs and a tree-lined cat track from mid-mountain to the upper ridge. Operating hours: 9:30 AM to 3:30 PM. Vertical per ride: 183 ft (value for lift ID 10 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-11",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 11,
+      "title": "Rattler Triple",
+      "content": "Rattler Triple is a triple chair (SkiTrak lift ID 11). It serves groomed intermediate cruisers in the upper basin. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 204 ft (value for lift ID 11 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-12",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 12,
+      "title": "Arroyo Triple",
+      "content": "Arroyo Triple is a triple chair (SkiTrak lift ID 12). It serves intermediate runs and a mogul line on the west face. Operating hours: 9:30 AM to 3:30 PM. Vertical per ride: 214 ft (value for lift ID 12 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-13",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 13,
+      "title": "Butte Triple",
+      "content": "Butte Triple is a triple chair (SkiTrak lift ID 13). It serves groomed intermediate cruisers on the far east flank. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 222 ft (value for lift ID 13 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-14",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 14,
+      "title": "Adobe T-Bar",
+      "content": "Adobe T-Bar is a T-bar surface lift (SkiTrak lift ID 14). It serves a wide novice slope and a cross-over route on the lower west flank. Operating hours: 9:30 AM to 3:30 PM. Vertical per ride: 104 ft (value for lift ID 14 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-15",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 15,
+      "title": "Pueblo Triple",
+      "content": "Pueblo Triple is a triple chair (SkiTrak lift ID 15). It serves groomed intermediate cruisers above the main parking area. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 364 ft (value for lift ID 15 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-16",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 16,
+      "title": "Sandstone Quad",
+      "content": "Sandstone Quad is a fixed-grip quad (SkiTrak lift ID 16). It serves long intermediate cruisers on the shaded north-facing slopes. Operating hours: 9:30 AM to 3:30 PM. Vertical per ride: 357 ft (value for lift ID 16 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-17",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 17,
+      "title": "Slickrock Triple",
+      "content": "Slickrock Triple is a triple chair (SkiTrak lift ID 17). It serves groomed intermediate cruisers from the base area to mid-mountain. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 213 ft (value for lift ID 17 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-18",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 18,
+      "title": "Redrock Quad",
+      "content": "Redrock Quad is a fixed-grip quad (SkiTrak lift ID 18). It serves long intermediate cruisers in the sheltered lower woods. Operating hours: 9:30 AM to 3:30 PM. Vertical per ride: 336 ft (value for lift ID 18 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-19",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 19,
+      "title": "Hoodoo Double",
+      "content": "Hoodoo Double is a fixed-grip double chair (SkiTrak lift ID 19). It serves quiet beginner and easy intermediate runs along the skier's-right boundary. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 173 ft (value for lift ID 19 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-20",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 20,
+      "title": "Kiva Triple",
+      "content": "Kiva Triple is a triple chair (SkiTrak lift ID 20). It serves intermediate runs and a mogul line in the south bowl. Operating hours: 9:30 AM to 3:30 PM. Vertical per ride: 223 ft (value for lift ID 20 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-21",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 21,
+      "title": "Turquoise Quad",
+      "content": "Turquoise Quad is a fixed-grip quad (SkiTrak lift ID 21). It serves groomed intermediate runs and gladed tree skiing on the sunny south-facing slopes. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 267 ft (value for lift ID 21 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-22",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 22,
+      "title": "Chaparral Quad",
+      "content": "Chaparral Quad is a fixed-grip quad (SkiTrak lift ID 22). It serves long intermediate cruisers on the east ridge. Operating hours: 9:30 AM to 3:30 PM. Vertical per ride: 315 ft (value for lift ID 22 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-23",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 23,
+      "title": "Sundance Triple",
+      "content": "Sundance Triple is a triple chair (SkiTrak lift ID 23). It serves groomed intermediate cruisers along the skier's-left boundary. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 250 ft (value for lift ID 23 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-24",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 24,
+      "title": "Sunbeam Double",
+      "content": "Sunbeam Double is a fixed-grip double chair (SkiTrak lift ID 24). It serves easy intermediate runs and a tree-lined cat track next to the terrain park. Operating hours: 9:30 AM to 3:30 PM. Vertical per ride: 200 ft (value for lift ID 24 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-25",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 25,
+      "title": "Mirage Triple",
+      "content": "Mirage Triple is a triple chair (SkiTrak lift ID 25). It serves groomed intermediate cruisers near the base lodge. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 368 ft (value for lift ID 25 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-26",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 26,
+      "title": "Oasis Double",
+      "content": "Oasis Double is a fixed-grip double chair (SkiTrak lift ID 26). It serves easy intermediate runs and a tree-lined cat track out of the mid-mountain lodge. Operating hours: 9:30 AM to 3:30 PM. Vertical per ride: 181 ft (value for lift ID 26 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-27",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 27,
+      "title": "Quail Triple",
+      "content": "Quail Triple is a triple chair (SkiTrak lift ID 27). It serves groomed intermediate cruisers on the north side. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 223 ft (value for lift ID 27 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-28",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 28,
+      "title": "Burro Carpet",
+      "content": "Burro Carpet is a surface lift (magic carpet) (SkiTrak lift ID 28). It serves the children's practice area from mid-mountain to the upper ridge. Operating hours: 9:30 AM to 3:30 PM. Vertical per ride: 88 ft (value for lift ID 28 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-29",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 29,
+      "title": "Sidewinder Double",
+      "content": "Sidewinder Double is a fixed-grip double chair (SkiTrak lift ID 29). It serves quiet beginner and easy intermediate runs in the upper basin. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 138 ft (value for lift ID 29 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-30",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 30,
+      "title": "Bluff Tow",
+      "content": "Bluff Tow is a rope tow (SkiTrak lift ID 30). It serves a short beginner run and the race-training lane on the west face. Operating hours: 9:30 AM to 3:30 PM. Vertical per ride: 99 ft (value for lift ID 30 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-31",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 31,
+      "title": "Caliche Quad",
+      "content": "Caliche Quad is a fixed-grip quad (SkiTrak lift ID 31). It serves groomed intermediate runs and gladed tree skiing on the far east flank. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 262 ft (value for lift ID 31 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-32",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 32,
+      "title": "Ponderosa Triple",
+      "content": "Ponderosa Triple is a triple chair (SkiTrak lift ID 32). It serves intermediate runs and a mogul line on the lower west flank. Operating hours: 9:30 AM to 3:30 PM. Vertical per ride: 213 ft (value for lift ID 32 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-33",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 33,
+      "title": "Lizard Carpet",
+      "content": "Lizard Carpet is a surface lift (magic carpet) (SkiTrak lift ID 33). It carries first-time skiers up the learning slope above the main parking area. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 70 ft (value for lift ID 33 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-34",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 34,
+      "title": "Prickly Pear Platter",
+      "content": "Prickly Pear Platter is a platter surface lift (SkiTrak lift ID 34). It serves short beginner runs beside the lodge on the shaded north-facing slopes. Operating hours: 9:30 AM to 3:30 PM. Vertical per ride: 125 ft (value for lift ID 34 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-35",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 35,
+      "title": "Juniper Quad",
+      "content": "Juniper Quad is a fixed-grip quad (SkiTrak lift ID 35). It runs from the base to the top of the mesa. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 340 ft (value for lift ID 35 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-36",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 36,
+      "title": "Jackrabbit Carpet",
+      "content": "Jackrabbit Carpet is a surface lift (magic carpet) (SkiTrak lift ID 36). It is the conveyor in the learning area. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 63 ft (value for lift ID 36 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-37",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 37,
+      "title": "Sagebrush Triple",
+      "content": "Sagebrush Triple is a triple chair (SkiTrak lift ID 37). It serves the sunny south side of the mesa and the canyon run. Operating hours: 9:30 AM to 3:30 PM. Vertical per ride: 296 ft (value for lift ID 37 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-38",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 38,
+      "title": "Horned Toad T-Bar",
+      "content": "Horned Toad T-Bar is a T-bar surface lift (SkiTrak lift ID 38). It serves a wide novice slope and a cross-over route in the south bowl. Operating hours: 9:30 AM to 3:30 PM. Vertical per ride: 103 ft (value for lift ID 38 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-39",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 39,
+      "title": "Dust Devil Triple",
+      "content": "Dust Devil Triple is a triple chair (SkiTrak lift ID 39). It serves groomed intermediate cruisers on the sunny south-facing slopes. Operating hours: 9:00 AM to 4:00 PM. Vertical per ride: 374 ft (value for lift ID 39 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-lift-40",
+      "resort_id": 9,
+      "document_type": "lift",
+      "lift_id": 40,
+      "title": "Cactus Wren Quad",
+      "content": "Cactus Wren Quad is a fixed-grip quad (SkiTrak lift ID 40). It serves long intermediate cruisers on the east ridge. Operating hours: 9:30 AM to 3:30 PM. Vertical per ride: 269 ft (value for lift ID 40 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r9-trail-jackrabbit-flats",
+      "resort_id": 9,
+      "document_type": "trail",
+      "lift_ids": [
+        36
+      ],
+      "title": "Jackrabbit Flats",
+      "content": "Jackrabbit Flats is a green (beginner) trail served by Jackrabbit Carpet (lift ID 36). A flat learning area next to the base."
+    },
+    {
+      "document_id": "r9-trail-pinon-path",
+      "resort_id": 9,
+      "document_type": "trail",
+      "lift_ids": [
+        31,
+        32,
+        35
+      ],
+      "title": "Pinon Path",
+      "content": "Pinon Path is a green (beginner) trail served by Juniper Quad (lift ID 35), Caliche Quad (lift ID 31) and Ponderosa Triple (lift ID 32). A gentle run from the top of the mesa through pinon pines."
+    },
+    {
+      "document_id": "r9-trail-juniper-jaunt",
+      "resort_id": 9,
+      "document_type": "trail",
+      "lift_ids": [
+        35,
+        39
+      ],
+      "title": "Juniper Jaunt",
+      "content": "Juniper Jaunt is a blue (intermediate) trail served by Juniper Quad (lift ID 35) and Dust Devil Triple (lift ID 39). A wide intermediate run down the mesa face."
+    },
+    {
+      "document_id": "r9-trail-mesa-top",
+      "resort_id": 9,
+      "document_type": "trail",
+      "lift_ids": [
+        37,
+        40
+      ],
+      "title": "Mesa Top",
+      "content": "Mesa Top is a blue (intermediate) trail served by Sagebrush Triple (lift ID 37) and Cactus Wren Quad (lift ID 40). An intermediate run along the sunny south rim."
+    },
+    {
+      "document_id": "r9-trail-coyote-canyon",
+      "resort_id": 9,
+      "document_type": "trail",
+      "lift_ids": [
+        22,
+        37
+      ],
+      "title": "Coyote Canyon",
+      "content": "Coyote Canyon is a black diamond (advanced) trail served by Sagebrush Triple (lift ID 37) and Chaparral Quad (lift ID 22). A steep run into a narrow canyon; snow softens in the afternoon."
+    },
+    {
+      "document_id": "r9-hours-lifts",
+      "resort_id": 9,
+      "document_type": "hours",
+      "lift_id": null,
+      "title": "Lift operating hours",
+      "content": "All 40 lifts open between 9:00 AM and 9:30 AM and close between 3:30 PM and 4:00 PM. 9:00 AM to 4:00 PM: Mesquite Double, Cholla Triple, Agave Triple, Tumbleweed Platter, Javelina Quad, Rattler Triple, Butte Triple, Pueblo Triple, Slickrock Triple, Hoodoo Double, Turquoise Quad, Sundance Triple, Mirage Triple, Quail Triple, Sidewinder Double, Caliche Quad, Lizard Carpet, Juniper Quad, Jackrabbit Carpet and Dust Devil Triple. 9:30 AM to 3:30 PM: Yucca Carpet, Ocotillo Quad, Saguaro Quad, Roadrunner Carpet, Gila Double, Arroyo Triple, Adobe T-Bar, Sandstone Quad, Redrock Quad, Kiva Triple, Chaparral Quad, Sunbeam Double, Oasis Double, Burro Carpet, Bluff Tow, Ponderosa Triple, Prickly Pear Platter, Sagebrush Triple, Horned Toad T-Bar and Cactus Wren Quad. From March 1 all lifts run 8:30 AM to 3:00 PM."
+    },
+    {
+      "document_id": "r9-hours-night-holiday",
+      "resort_id": 9,
+      "document_type": "hours",
+      "lift_id": null,
+      "title": "Night skiing and holiday hours",
+      "content": "There is no night skiing. From March 1 (spring hours) all lifts run from 8:30 AM to 3:00 PM because the sunny slopes soften early in the afternoon."
+    },
+    {
+      "document_id": "r9-general-overview",
+      "resort_id": 9,
+      "document_type": "general",
+      "lift_id": null,
+      "title": "Juniper Mesa resort overview",
+      "content": "Juniper Mesa (SkiTrak resort ID 9) has 40 lifts (SkiTrak lift IDs 1 to 40) and 5 trails: 2 beginner, 2 intermediate, 1 advanced and 0 expert. It is a sunny, low-key resort known for spring skiing."
+    },
+    {
+      "document_id": "r9-general-tickets",
+      "resort_id": 9,
+      "document_type": "general",
+      "lift_id": null,
+      "title": "Juniper Mesa tickets, lessons and rentals",
+      "content": "Lift tickets are sold at the mesa base cabin. Morning lessons start at 9:30 AM. Rentals are in the base cabin; sunscreen is sold at the ticket window."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "jtl": "/Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter/results/spec_baseline_20261214T200717Z/results.jtl",
+  "warmup_s": 60.0,
+  "target_rps": 333.0,
+  "bad_rows": 0,
+  "run_s": 360.1,
+  "whole_run": {
+    "GET stats": {
+      "samples": 84032,
+      "failures": 0,
+      "codes": {
+        "200": 84032
+      }
+    },
+    "POST swipe": {
+      "samples": 35913,
+      "failures": 0,
+      "codes": {
+        "201": 35913
+      }
+    }
+  },
+  "total_samples": 119945,
+  "total_failures": 0,
+  "accepted_swipes": 35913,
+  "http_429": 0,
+  "wrong_data": 0,
+  "wrong_data_examples": [],
+  "other_failure_examples": [],
+  "steady": {
+    "GET stats": {
+      "samples": 70015,
+      "errors": 0,
+      "error_pct": 0.0,
+      "rps": 233.4,
+      "mean_ms": 39.3,
+      "p50_ms": 37,
+      "p95_ms": 63,
+      "p99_ms": 82,
+      "max_ms": 274,
+      "codes": {
+        "200": 70015
+      }
+    },
+    "POST swipe": {
+      "samples": 29863,
+      "errors": 0,
+      "error_pct": 0.0,
+      "rps": 99.5,
+      "mean_ms": 36.6,
+      "p50_ms": 35,
+      "p95_ms": 61,
+      "p99_ms": 79,
+      "max_ms": 287,
+      "codes": {
+        "201": 29863
+      }
+    },
+    "TOTAL": {
+      "samples": 99878,
+      "errors": 0,
+      "error_pct": 0.0,
+      "rps": 332.8,
+      "mean_ms": 38.5,
+      "p50_ms": 37,
+      "p95_ms": 62,
+      "p99_ms": 81,
+      "max_ms": 287,
+      "codes": {
+        "200": 70015,
+        "201": 29863
+      }
+    }
+  },
+  "achieved_rps": 332.8
+}

@@ -1,0 +1,411 @@
+{
+  "corpus": "Otter Falls (resort 7)",
+  "synthetic": true,
+  "provenance": "SYNTHETIC SAMPLE DATA: invented for testing the SkiTrak Concierge; not verified resort information.",
+  "documents": [
+    {
+      "document_id": "r7-lift-01",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 1,
+      "title": "Rapids Double",
+      "content": "Rapids Double is a fixed-grip double chair (SkiTrak lift ID 1). It serves quiet beginner and easy intermediate runs on the far east flank. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 167 ft (value for lift ID 1 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-02",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 2,
+      "title": "Eddy Carpet",
+      "content": "Eddy Carpet is a surface lift (magic carpet) (SkiTrak lift ID 2). It serves the children's practice area on the lower west flank. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 74 ft (value for lift ID 2 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-03",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 3,
+      "title": "Ripple Triple",
+      "content": "Ripple Triple is a triple chair (SkiTrak lift ID 3). It serves groomed intermediate cruisers above the main parking area. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 344 ft (value for lift ID 3 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-04",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 4,
+      "title": "Creekside Quad",
+      "content": "Creekside Quad is a fixed-grip quad (SkiTrak lift ID 4). It serves long intermediate cruisers on the shaded north-facing slopes. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 273 ft (value for lift ID 4 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-05",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 5,
+      "title": "Waterwheel Triple",
+      "content": "Waterwheel Triple is a triple chair (SkiTrak lift ID 5). It serves groomed intermediate cruisers from the base area to mid-mountain. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 383 ft (value for lift ID 5 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-06",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 6,
+      "title": "Kayak Quad",
+      "content": "Kayak Quad is a fixed-grip quad (SkiTrak lift ID 6). It serves long intermediate cruisers in the sheltered lower woods. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 397 ft (value for lift ID 6 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-07",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 7,
+      "title": "Raft Platter",
+      "content": "Raft Platter is a platter surface lift (SkiTrak lift ID 7). It serves a gentle beginner slope along the skier's-right boundary. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 104 ft (value for lift ID 7 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-08",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 8,
+      "title": "Riverstone Carpet",
+      "content": "Riverstone Carpet is a surface lift (magic carpet) (SkiTrak lift ID 8). It serves the children's practice area in the south bowl. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 88 ft (value for lift ID 8 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-09",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 9,
+      "title": "Salmon Quad",
+      "content": "Salmon Quad is a fixed-grip quad (SkiTrak lift ID 9). It serves groomed intermediate runs and gladed tree skiing on the sunny south-facing slopes. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 288 ft (value for lift ID 9 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-10",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 10,
+      "title": "Muskrat Double",
+      "content": "Muskrat Double is a fixed-grip double chair (SkiTrak lift ID 10). It serves easy intermediate runs and a tree-lined cat track on the east ridge. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 183 ft (value for lift ID 10 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-11",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 11,
+      "title": "Mink Triple",
+      "content": "Mink Triple is a triple chair (SkiTrak lift ID 11). It serves groomed intermediate cruisers along the skier's-left boundary. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 204 ft (value for lift ID 11 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-12",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 12,
+      "title": "Dipper Triple",
+      "content": "Dipper Triple is a triple chair (SkiTrak lift ID 12). It serves intermediate runs and a mogul line next to the terrain park. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 214 ft (value for lift ID 12 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-13",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 13,
+      "title": "Rainbow Triple",
+      "content": "Rainbow Triple is a triple chair (SkiTrak lift ID 13). It serves groomed intermediate cruisers near the base lodge. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 222 ft (value for lift ID 13 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-14",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 14,
+      "title": "Spray T-Bar",
+      "content": "Spray T-Bar is a T-bar surface lift (SkiTrak lift ID 14). It serves a wide novice slope and a cross-over route out of the mid-mountain lodge. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 104 ft (value for lift ID 14 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-15",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 15,
+      "title": "Torrent Triple",
+      "content": "Torrent Triple is a triple chair (SkiTrak lift ID 15). It serves groomed intermediate cruisers on the north side. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 364 ft (value for lift ID 15 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-16",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 16,
+      "title": "Grayling Quad",
+      "content": "Grayling Quad is a fixed-grip quad (SkiTrak lift ID 16). It serves long intermediate cruisers from mid-mountain to the upper ridge. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 357 ft (value for lift ID 16 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-17",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 17,
+      "title": "Pollywog Triple",
+      "content": "Pollywog Triple is a triple chair (SkiTrak lift ID 17). It serves groomed intermediate cruisers in the upper basin. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 213 ft (value for lift ID 17 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-18",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 18,
+      "title": "Tadpole Quad",
+      "content": "Tadpole Quad is a fixed-grip quad (SkiTrak lift ID 18). It serves long intermediate cruisers on the west face. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 336 ft (value for lift ID 18 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-19",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 19,
+      "title": "Watercress Double",
+      "content": "Watercress Double is a fixed-grip double chair (SkiTrak lift ID 19). It serves quiet beginner and easy intermediate runs on the far east flank. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 173 ft (value for lift ID 19 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-20",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 20,
+      "title": "Sandbar Triple",
+      "content": "Sandbar Triple is a triple chair (SkiTrak lift ID 20). It serves intermediate runs and a mogul line on the lower west flank. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 223 ft (value for lift ID 20 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-21",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 21,
+      "title": "Ferry Quad",
+      "content": "Ferry Quad is a fixed-grip quad (SkiTrak lift ID 21). It serves groomed intermediate runs and gladed tree skiing above the main parking area. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 267 ft (value for lift ID 21 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-22",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 22,
+      "title": "Footbridge Quad",
+      "content": "Footbridge Quad is a fixed-grip quad (SkiTrak lift ID 22). It serves long intermediate cruisers on the shaded north-facing slopes. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 315 ft (value for lift ID 22 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-23",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 23,
+      "title": "Splash Triple",
+      "content": "Splash Triple is a triple chair (SkiTrak lift ID 23). It serves groomed intermediate cruisers from the base area to mid-mountain. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 250 ft (value for lift ID 23 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-24",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 24,
+      "title": "Whirlpool Double",
+      "content": "Whirlpool Double is a fixed-grip double chair (SkiTrak lift ID 24). It serves easy intermediate runs and a tree-lined cat track in the sheltered lower woods. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 200 ft (value for lift ID 24 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-25",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 25,
+      "title": "Riverbank Triple",
+      "content": "Riverbank Triple is a triple chair (SkiTrak lift ID 25). It serves groomed intermediate cruisers along the skier's-right boundary. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 368 ft (value for lift ID 25 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-26",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 26,
+      "title": "Mossrock Double",
+      "content": "Mossrock Double is a fixed-grip double chair (SkiTrak lift ID 26). It serves easy intermediate runs and a tree-lined cat track in the south bowl. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 181 ft (value for lift ID 26 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-27",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 27,
+      "title": "Clearwater Triple",
+      "content": "Clearwater Triple is a triple chair (SkiTrak lift ID 27). It serves groomed intermediate cruisers on the sunny south-facing slopes. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 223 ft (value for lift ID 27 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-28",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 28,
+      "title": "Otter Tow",
+      "content": "Otter Tow is a rope tow (SkiTrak lift ID 28). It serves the short beginner slope beside the base hut. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 88 ft (value for lift ID 28 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-29",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 29,
+      "title": "Falls Chair",
+      "content": "Falls Chair is a fixed-grip double chair (SkiTrak lift ID 29). It is the only chairlift, from the base to the top of the falls ridge. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 138 ft (value for lift ID 29 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-30",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 30,
+      "title": "Mist Carpet",
+      "content": "Mist Carpet is a surface lift (magic carpet) (SkiTrak lift ID 30). It is the conveyor in the beginner meadow. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 99 ft (value for lift ID 30 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-31",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 31,
+      "title": "Shallows Quad",
+      "content": "Shallows Quad is a fixed-grip quad (SkiTrak lift ID 31). It serves groomed intermediate runs and gladed tree skiing near the base lodge. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 262 ft (value for lift ID 31 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-32",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 32,
+      "title": "Brookline Triple",
+      "content": "Brookline Triple is a triple chair (SkiTrak lift ID 32). It serves intermediate runs and a mogul line out of the mid-mountain lodge. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 213 ft (value for lift ID 32 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-33",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 33,
+      "title": "Dewdrop Carpet",
+      "content": "Dewdrop Carpet is a surface lift (magic carpet) (SkiTrak lift ID 33). It carries first-time skiers up the learning slope on the north side. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 70 ft (value for lift ID 33 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-34",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 34,
+      "title": "Reed Platter",
+      "content": "Reed Platter is a platter surface lift (SkiTrak lift ID 34). It serves short beginner runs beside the lodge from mid-mountain to the upper ridge. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 125 ft (value for lift ID 34 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-35",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 35,
+      "title": "Bulrush Triple",
+      "content": "Bulrush Triple is a triple chair (SkiTrak lift ID 35). It serves groomed intermediate cruisers in the upper basin. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 340 ft (value for lift ID 35 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-36",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 36,
+      "title": "River Bend Carpet",
+      "content": "River Bend Carpet is a surface lift (magic carpet) (SkiTrak lift ID 36). It serves the children's practice area on the west face. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 63 ft (value for lift ID 36 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-37",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 37,
+      "title": "Mill Pond Quad",
+      "content": "Mill Pond Quad is a fixed-grip quad (SkiTrak lift ID 37). It serves groomed intermediate runs and gladed tree skiing on the far east flank. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 296 ft (value for lift ID 37 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-38",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 38,
+      "title": "Covered Bridge T-Bar",
+      "content": "Covered Bridge T-Bar is a T-bar surface lift (SkiTrak lift ID 38). It serves a wide novice slope and a cross-over route on the lower west flank. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 103 ft (value for lift ID 38 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-39",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 39,
+      "title": "Millrace Triple",
+      "content": "Millrace Triple is a triple chair (SkiTrak lift ID 39). It serves groomed intermediate cruisers above the main parking area. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 374 ft (value for lift ID 39 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-lift-40",
+      "resort_id": 7,
+      "document_type": "lift",
+      "lift_id": 40,
+      "title": "Weir Quad",
+      "content": "Weir Quad is a fixed-grip quad (SkiTrak lift ID 40). It serves long intermediate cruisers on the shaded north-facing slopes. Operating hours: 9:30 AM to 4:00 PM. Vertical per ride: 269 ft (value for lift ID 40 in SkiTrak lift_vertical.json; the lift name and resort assignment are synthetic)."
+    },
+    {
+      "document_id": "r7-trail-otter-slide",
+      "resort_id": 7,
+      "document_type": "trail",
+      "lift_ids": [
+        28
+      ],
+      "title": "Otter Slide",
+      "content": "Otter Slide is a green (beginner) trail served by Otter Tow (lift ID 28). A short beginner slope beside the base hut."
+    },
+    {
+      "document_id": "r7-trail-mist-meadow",
+      "resort_id": 7,
+      "document_type": "trail",
+      "lift_ids": [
+        30
+      ],
+      "title": "Mist Meadow",
+      "content": "Mist Meadow is a green (beginner) trail served by Mist Carpet (lift ID 30). A flat, sheltered learning meadow."
+    },
+    {
+      "document_id": "r7-trail-fern-trail",
+      "resort_id": 7,
+      "document_type": "trail",
+      "lift_ids": [
+        29
+      ],
+      "title": "Fern Trail",
+      "content": "Fern Trail is a green (beginner) trail served by Falls Chair (lift ID 29). A gentle, winding run from the top of the falls ridge."
+    },
+    {
+      "document_id": "r7-trail-waterfall-run",
+      "resort_id": 7,
+      "document_type": "trail",
+      "lift_ids": [
+        27,
+        29
+      ],
+      "title": "Waterfall Run",
+      "content": "Waterfall Run is a blue (intermediate) trail served by Falls Chair (lift ID 29) and Clearwater Triple (lift ID 27). An intermediate run past the frozen waterfall."
+    },
+    {
+      "document_id": "r7-trail-cascade-park",
+      "resort_id": 7,
+      "document_type": "trail",
+      "lift_ids": [
+        29,
+        31
+      ],
+      "title": "Cascade Park",
+      "content": "Cascade Park is a blue (intermediate) trail served by Falls Chair (lift ID 29) and Shallows Quad (lift ID 31). A small terrain park with rails and small jumps."
+    },
+    {
+      "document_id": "r7-hours-lifts",
+      "resort_id": 7,
+      "document_type": "hours",
+      "lift_id": null,
+      "title": "Lift operating hours",
+      "content": "All 40 lifts open at 9:30 AM and close at 4:00 PM. 9:30 AM to 4:00 PM: Rapids Double, Eddy Carpet, Ripple Triple, Creekside Quad, Waterwheel Triple, Kayak Quad, Raft Platter, Riverstone Carpet, Salmon Quad, Muskrat Double, Mink Triple, Dipper Triple, Rainbow Triple, Spray T-Bar, Torrent Triple, Grayling Quad, Pollywog Triple, Tadpole Quad, Watercress Double, Sandbar Triple, Ferry Quad, Footbridge Quad, Splash Triple, Whirlpool Double, Riverbank Triple, Mossrock Double, Clearwater Triple, Otter Tow, Falls Chair, Mist Carpet, Shallows Quad, Brookline Triple, Dewdrop Carpet, Reed Platter, Bulrush Triple, River Bend Carpet, Mill Pond Quad, Covered Bridge T-Bar, Millrace Triple and Weir Quad. Otter Falls is open Thursday to Sunday only."
+    },
+    {
+      "document_id": "r7-hours-night-holiday",
+      "resort_id": 7,
+      "document_type": "hours",
+      "lift_id": null,
+      "title": "Night skiing and holiday hours",
+      "content": "Otter Falls is closed Monday to Wednesday except during holiday weeks. Night skiing on Friday from 4:00 PM to 7:00 PM on Fern Trail and Mist Meadow, served by Falls Chair and Mist Carpet."
+    },
+    {
+      "document_id": "r7-general-overview",
+      "resort_id": 7,
+      "document_type": "general",
+      "lift_id": null,
+      "title": "Otter Falls resort overview",
+      "content": "Otter Falls (SkiTrak resort ID 7) has 40 lifts (SkiTrak lift IDs 1 to 40) and 5 trails: 3 beginner, 2 intermediate, 0 advanced and 0 expert. It is a small community hill with no advanced or expert terrain."
+    },
+    {
+      "document_id": "r7-general-tickets",
+      "resort_id": 7,
+      "document_type": "general",
+      "lift_id": null,
+      "title": "Otter Falls tickets, lessons and rentals",
+      "content": "Lift tickets are cash or card at the base hut. Free beginner lessons on the Mist Carpet at 10:00 AM on Saturdays. There is no rental shop."
+    }
+  ]
+}

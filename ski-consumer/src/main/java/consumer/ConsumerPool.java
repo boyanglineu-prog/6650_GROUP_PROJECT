@@ -67,6 +67,9 @@ public class ConsumerPool {
 
     private volatile Connection connection;
     private final List<Worker> workers = new ArrayList<>();
+    // read by /health without taking the pool lock: a rebalance holds that lock for up to DRAIN_TIMEOUT_MS
+    private volatile List<Worker> workerView = java.util.Collections.emptyList();
+    private final Object depthLock = new Object(); // guards depthSum and depthSamples
     private Channel monitorChannel;
 
     private volatile int targetWorkers;
@@ -215,8 +218,10 @@ public class ConsumerPool {
         monitorFailures.set(0);
         lastMonitorError = "";
         peakQueueDepth = 0;
-        depthSum = 0;
-        depthSamples = 0;
+        synchronized (depthLock) {
+            depthSum = 0;
+            depthSamples = 0;
+        }
         lastProcessedSample = 0;
         lastSampleMs = 0;
         processedPerSec = 0;
@@ -228,6 +233,7 @@ public class ConsumerPool {
         final int id;
         final List<String> queues = new ArrayList<>();
         Channel channel;
+        volatile boolean consuming; // true once every queue of this worker has its consumer
 
         // batch acknowledgements: the newest processed delivery tag that is not acknowledged yet.
         // Tags on one channel only grow, so one multiple-ack of the newest covers all the older ones.
@@ -239,6 +245,14 @@ public class ConsumerPool {
         }
 
         void start() throws IOException {
+            Channel old = channel;
+            if (old != null && old.isOpen()) { // a retry after a start that stopped half way: drop its channel first
+                try {
+                    old.close();
+                } catch (Exception ignored) {
+                    // already closing
+                }
+            }
             Channel ch = connection.createChannel();
             channel = ch;
             ch.basicQos(config.prefetch); // at most this many unacknowledged messages at once
@@ -247,6 +261,7 @@ public class ConsumerPool {
                         (consumerTag, delivery) -> handle(this, ch, delivery),
                         consumerTag -> { }); // the broker cancelled this consumer (for example the queue was deleted)
             }
+            consuming = true;
         }
 
         // called from this worker's callback thread after a message was fully applied
@@ -308,9 +323,10 @@ public class ConsumerPool {
             try {
                 worker.start();
             } catch (IOException | RuntimeException e) {
-                // this worker is not running; isHealthy() reports it (its channel is missing or closed)
+                // this worker is not running: /health reports it, and the next monitorTick() starts it again
             }
         }
+        workerView = new ArrayList<>(workers);
         lastRebalanceMs = System.currentTimeMillis();
     }
 
@@ -320,6 +336,7 @@ public class ConsumerPool {
             worker.stop();
         }
         workers.clear();
+        workerView = java.util.Collections.emptyList();
         // let handlers that were running finish, so the next owner of a queue never overlaps with the old one
         long deadline = System.currentTimeMillis() + DRAIN_TIMEOUT_MS;
         while (inFlight.get() > 0 && System.currentTimeMillis() < deadline) {
@@ -436,6 +453,16 @@ public class ConsumerPool {
             return;
         }
         try {
+            for (Worker worker : workers) {
+                if (!worker.consuming) { // its start failed (for example a broker blip): its queues have no consumer
+                    try {
+                        worker.start();
+                    } catch (IOException | RuntimeException e) {
+                        monitorFailures.incrementAndGet();
+                        lastMonitorError = "worker " + worker.id + " not started: " + e;
+                    }
+                }
+            }
             sampleRate();
             long depth = sampleQueueDepth();
 
@@ -490,8 +517,10 @@ public class ConsumerPool {
         queueDepths = depths;
         lastQueueDepth = total;
         peakQueueDepth = Math.max(peakQueueDepth, total);
-        depthSum += total;
-        depthSamples++;
+        synchronized (depthLock) {
+            depthSum += total;
+            depthSamples++;
+        }
         return total;
     }
 
@@ -502,14 +531,14 @@ public class ConsumerPool {
         if (conn == null || !conn.isOpen()) {
             return false;
         }
-        synchronized (this) {
-            if (workers.size() != targetWorkers) {
+        List<Worker> view = workerView;
+        if (view.size() != targetWorkers) {
+            return false;
+        }
+        for (Worker worker : view) {
+            Channel ch = worker.channel;
+            if (!worker.consuming || ch == null || !ch.isOpen()) {
                 return false;
-            }
-            for (Worker worker : workers) {
-                if (worker.channel == null || !worker.channel.isOpen()) {
-                    return false;
-                }
             }
         }
         return true;
@@ -538,7 +567,7 @@ public class ConsumerPool {
         status.put("peakQueueDepth", peakQueueDepth);
         long samples;
         double sum;
-        synchronized (this) {
+        synchronized (depthLock) {
             samples = depthSamples;
             sum = depthSum;
         }
