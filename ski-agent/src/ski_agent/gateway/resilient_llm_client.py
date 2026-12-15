@@ -21,12 +21,12 @@ from collections import Counter
 from dataclasses import dataclass
 from typing import Any, Awaitable, Callable, Dict, List, Optional
 
-from ski_agent.contracts.errors import (CallTimeout, LlmUnavailable, RateLimited, ServerError, TransientError)
-from ski_agent.contracts.job import UsageMeter
-from ski_agent.contracts.job_handler import SendChat
-from ski_agent.resilience.circuit_breaker import CircuitBreaker
-from ski_agent.resilience.deadline import Deadline
-from ski_agent.resilience.retry_policy import RetryPolicy
+from ski_agent.shared.errors import (CallTimeout, LlmUnavailable, RateLimited, ServerError, TransientError)
+from ski_agent.shared.job import UsageMeter
+from ski_agent.shared.job_handler import SendChat
+from ski_agent.gateway.circuit_breaker import CircuitBreaker
+from ski_agent.shared.deadline import Deadline
+from ski_agent.shared.retry_policy import RetryPolicy
 
 log = logging.getLogger(__name__)
 

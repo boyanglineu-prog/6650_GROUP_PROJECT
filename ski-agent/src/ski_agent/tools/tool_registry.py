@@ -22,9 +22,9 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Any, Awaitable, Callable, Dict, List, Optional, Set, Tuple
 
-from ski_agent.contracts.errors import ToolError
-from ski_agent.contracts.job import Job
-from ski_agent.resilience.deadline import Deadline
+from ski_agent.shared.errors import ToolError
+from ski_agent.shared.job import Job
+from ski_agent.shared.deadline import Deadline
 from ski_agent.tools.ski_api_client import SkiApiClient
 from ski_agent.tools.tool_specs import (BUILTIN_SPECS, GET_RESORT_LEADERBOARD, GET_SKIER_STATS)
 

@@ -21,9 +21,9 @@ from typing import Any, Callable, Dict, Optional
 
 import requests
 
-from ski_agent.contracts.errors import CallTimeout, RateLimited, ServerError, ToolError, TransientError
-from ski_agent.resilience.deadline import Deadline
-from ski_agent.resilience.retry_policy import RetryPolicy
+from ski_agent.shared.errors import CallTimeout, RateLimited, ServerError, ToolError, TransientError
+from ski_agent.shared.deadline import Deadline
+from ski_agent.shared.retry_policy import RetryPolicy
 
 MIN_USEFUL_TIMEOUT_S = 0.05
 

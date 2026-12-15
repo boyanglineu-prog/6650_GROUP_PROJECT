@@ -15,7 +15,7 @@ from typing import Dict, Optional, Tuple
 
 from typing_extensions import Protocol
 
-from ski_agent.contracts.job import UsageMeter
+from ski_agent.shared.job import UsageMeter
 
 
 @dataclass(frozen=True)
