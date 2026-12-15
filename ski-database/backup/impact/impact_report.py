@@ -60,6 +60,28 @@ def backup_details(run_dir, b):
     return d
 
 
+def validate_run(directory, window, checks):
+    if window.get("run_mixed_exit") != 0 or checks.get("verdict") != "PASS" or checks.get("incomplete"):
+        sys.exit(f"{directory}: JMeter did not finish with passing checks; excluded from comparison")
+    if not window["with_backup"]:
+        return
+    recorded = window["backups"]
+    planned = window["backup_at_s"]
+    names = {b.get("name") for b in recorded}
+    if (not planned or [b["at_s"] for b in recorded] != planned or len(names) != len(planned)
+            or not all(names) or any(b.get("exit") != 0 for b in recorded)):
+        sys.exit(f"{directory}: scheduled backups missing, unidentified or failed")
+    check = window.get("backup_check")
+    if check is not None and check.get("verdict") != "PASS":
+        sys.exit(f"{directory}: backup check did not pass")
+    # Earlier runs recorded individual restore exits before the combined backup_check was added.
+    restores = window.get("restores", [])
+    required = bool(restores) or (check or {}).get("restored_and_passed") is not None
+    if required and (len(restores) != len(names) or {r["backup"] for r in restores} != names
+                     or any(r.get("exit") != 0 for r in restores)):
+        sys.exit(f"{directory}: missing or failed restore check")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("runs", nargs="+")
@@ -74,8 +96,10 @@ def main():
     for d in a.runs:
         w = json.load(open(os.path.join(d, "windows.json")))
         checks = os.path.join(d, "jmeter", "checks.json")
+        result = json.load(open(checks)) if os.path.exists(checks) else {}
+        validate_run(d, w, result)
         runs.append({"dir": d, "w": w, "rows": load_jtl(os.path.join(d, "jmeter", "results.jtl")),
-                     "checks": json.load(open(checks)).get("verdict") if os.path.exists(checks) else None})
+                     "checks": result["verdict"]})
     with_b = [r for r in runs if r["w"]["with_backup"]]
     without = [r for r in runs if not r["w"]["with_backup"]]
 

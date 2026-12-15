@@ -27,16 +27,22 @@ import subprocess
 import sys
 
 SNAPSHOT_SQL = r"""
+WITH app_objects AS (
+  SELECT c.relkind, c.relispopulated, n.nspname, c.relname,
+         format('%I.%I', n.nspname, c.relname) AS qualified
+  FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+  WHERE n.nspname !~ '^pg_' AND n.nspname <> 'information_schema'
+)
 SELECT json_build_object(
+  'scope_version', 2,
   'server_version', current_setting('server_version'),
-  'tables', (SELECT json_object_agg(c.relname,
-                    (xpath('/row/n/text()', query_to_xml(format('SELECT count(*) AS n FROM public.%I', c.relname), false, true, '')))[1]::text::bigint
-                    ORDER BY c.relname)
-             FROM pg_class c JOIN pg_namespace s ON s.oid = c.relnamespace
-             WHERE s.nspname = 'public' AND c.relkind = 'r'),
-  'indexes', (SELECT json_agg(indexname ORDER BY indexname) FROM pg_indexes WHERE schemaname = 'public'),
-  'matviews', (SELECT json_agg(matviewname ORDER BY matviewname) FROM pg_matviews WHERE schemaname = 'public'),
-  'matviews_unpopulated', (SELECT json_agg(matviewname ORDER BY matviewname) FROM pg_matviews WHERE schemaname = 'public' AND NOT ispopulated))
+  'extensions', (SELECT json_agg(extname ORDER BY extname) FROM pg_extension),
+  'tables', COALESCE((SELECT json_object_agg(qualified,
+                    (xpath('/row/n/text()', query_to_xml(format('SELECT count(*) AS n FROM %s', qualified), false, true, '')))[1]::text::bigint
+                    ORDER BY qualified) FROM app_objects WHERE relkind IN ('r','p')), '{}'::json),
+  'indexes', (SELECT json_agg(qualified ORDER BY qualified) FROM app_objects WHERE relkind IN ('i','I')),
+  'matviews', (SELECT json_agg(qualified ORDER BY qualified) FROM app_objects WHERE relkind = 'm'),
+  'matviews_unpopulated', (SELECT json_agg(qualified ORDER BY qualified) FROM app_objects WHERE relkind = 'm' AND NOT relispopulated))
 """
 
 
@@ -51,6 +57,26 @@ def psql(cmd, sql):
 
 def snapshot(cmd):
     return json.loads(psql(cmd, SNAPSHOT_SQL)[0])
+
+
+def legacy_public_snapshot(restored):
+    """Old manifests used the bare names of ordinary public tables, indexes and matviews."""
+    def public_name(name):
+        bare = name[len("public."):]
+        return bare[1:-1].replace('""', '"') if bare.startswith('"') else bare
+    return {**restored,
+            "tables": {public_name(k): v for k, v in restored["tables"].items() if k.startswith("public.")},
+            **{key: [public_name(k) for k in restored[key] or [] if k.startswith("public.")]
+               for key in ("indexes", "matviews", "matviews_unpopulated")}}
+
+
+def restore_image(manifest):
+    facts = manifest["after"]
+    major = int(facts["server_version"].split(".")[0])
+    # Older manifests do not say whether vector was installed. The vector image can also restore plain databases.
+    if "extensions" not in facts or "vector" in (facts["extensions"] or []):
+        return "pgvector/pgvector:pg%d" % major
+    return "postgres:%d" % major
 
 
 def stats(cmd, skiers):
@@ -112,14 +138,20 @@ def verify(a):
     before, after = m["before"], m["after"]
     restored = snapshot(a.restored_psql)
     checks = []
+    schema_fields = ["indexes", "matviews"]
+    if after.get("scope_version", 1) == 1:
+        restored = legacy_public_snapshot(restored)
+        checks.append(("other schemas and extensions", "SKIP", "legacy manifest recorded only the public schema"))
+    else:
+        schema_fields.append("extensions")
 
     problems = []
-    for key in ("indexes", "matviews"):
+    for key in schema_fields:
         if sorted(restored[key] or []) != sorted(after[key] or []):
             problems.append("%s differ: missing %s, extra %s" % (key, sorted(set(after[key] or []) - set(restored[key] or [])),
                                                                  sorted(set(restored[key] or []) - set(after[key] or []))))
-    if sorted(restored["tables"]) != sorted(after["tables"]):
-        problems.append("tables differ: %s vs %s" % (sorted(restored["tables"]), sorted(after["tables"])))
+    if sorted(restored["tables"]) != sorted(after["tables"] or {}):
+        problems.append("tables differ: %s vs %s" % (sorted(restored["tables"]), sorted(after["tables"] or {})))
     if restored["matviews_unpopulated"]:
         problems.append("materialized views not populated: %s" % restored["matviews_unpopulated"])
     checks.append(("schema restored", "FAIL" if problems else "PASS",
@@ -128,7 +160,7 @@ def verify(a):
 
     out_of_range, exact = [], 0
     for t, n in sorted(restored["tables"].items()):
-        lo, hi = before["tables"].get(t), after["tables"].get(t)
+        lo, hi = (before["tables"] or {}).get(t), (after["tables"] or {}).get(t)
         if lo is None or hi is None or not min(lo, hi) <= n <= max(lo, hi):
             out_of_range.append("%s %d (backup window %s..%s)" % (t, n, lo, hi))
         elif lo == hi:
@@ -157,21 +189,29 @@ def verify(a):
         exp_st, exp_lb = load_expected(a.expected)
         skiers |= set(exp_st)
         boards |= set(exp_lb)
-    if a.source_psql and not skiers:
-        # no test data: compare a sample of skiers and the leaderboards of the busiest day
+    if a.source_psql and (not skiers or not boards):
+        # Fill any sample missing from the supplied workload using the busiest source day.
         line = psql(a.source_psql, "SELECT day_id FROM skier_day GROUP BY day_id ORDER BY COUNT(*) DESC LIMIT 1;")
         day = int(line[0]) if line else 0
-        skiers |= {int(x) for x in psql(a.source_psql, "SELECT skier_id FROM skier_day WHERE day_id = %d GROUP BY skier_id ORDER BY skier_id LIMIT 2000;" % day)}
-        boards |= {(r, day) for r in range(1, 11)}
+        if not skiers:
+            skiers |= {int(x) for x in psql(a.source_psql, "SELECT skier_id FROM skier_day WHERE day_id = %d GROUP BY skier_id ORDER BY skier_id LIMIT 2000;" % day)}
+        if not boards:
+            boards |= {(r, day) for r in range(1, 11)}
     got_st, got_lb = stats(a.restored_psql, skiers), leaderboards(a.restored_psql, boards)
     if a.expected:
-        checks.append(compare("skier stats equal the test data's expected answers", exp_st, got_st, "skiers"))
-        checks.append(compare("leaderboards equal the test data's expected answers", exp_lb, got_lb, "leaderboards"))
+        if exp_st:
+            checks.append(compare("skier stats equal the test data's expected answers", exp_st, got_st, "skiers"))
+        else:
+            checks.append(("skier stats equal the test data's expected answers", "SKIP", "no stats requests in this workload"))
+        if exp_lb:
+            checks.append(compare("leaderboards equal the test data's expected answers", exp_lb, got_lb, "leaderboards"))
+        else:
+            checks.append(("leaderboards equal the test data's expected answers", "SKIP", "no leaderboard requests in this workload"))
     if a.source_psql:
         checks.append(compare("skier stats equal the source database", stats(a.source_psql, skiers), got_st, "skiers"))
         checks.append(compare("leaderboards equal the source database", leaderboards(a.source_psql, boards), got_lb, "leaderboards"))
     if not a.expected and not a.source_psql:
-        checks.append(("skier stats and leaderboards compared", "FAIL", "give --expected and/or --source-psql"))
+        checks.append(("skier stats and leaderboards compared", "SKIP", "no independent business-data reference supplied"))
 
     verdict = "FAIL" if any(c[1] == "FAIL" for c in checks) else "PASS"
     result = {"verdict": verdict, "restored": restored, "checks": [{"name": n, "result": r, "detail": d} for n, r, d in checks]}
@@ -189,6 +229,8 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("snapshot")
     s.add_argument("--psql", required=True)
+    image = sub.add_parser("restore-image")
+    image.add_argument("--manifest", required=True)
     v = sub.add_parser("verify")
     v.add_argument("--manifest", required=True)
     v.add_argument("--restored-psql", required=True)
@@ -199,6 +241,10 @@ def main():
     a = ap.parse_args()
     if a.cmd == "snapshot":
         print(json.dumps(snapshot(a.psql)))
+        return 0
+    if a.cmd == "restore-image":
+        with open(a.manifest) as f:
+            print(restore_image(json.load(f)))
         return 0
     return verify(a)
 

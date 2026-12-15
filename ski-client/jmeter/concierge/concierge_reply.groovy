@@ -48,6 +48,10 @@ String code = m.code?.toString()
 vars.put('c_jobid', m.jobId?.toString() ?: '')
 switch (event) {
     case 'answer':
+        if (code != '200' || !(m.answer instanceof String) || m.answer.trim().isEmpty()) {
+            outcome('unexpected', code, false, 'INVALID ANSWER: expected code 200 and nonblank answer text')
+            break
+        }
         boolean degraded = m.degraded == true
         vars.put('c_degraded', degraded.toString())
         outcome('answer', code, true, degraded ? 'answer, degraded: ' + (m.fallbackReason ?: '') : 'answer')

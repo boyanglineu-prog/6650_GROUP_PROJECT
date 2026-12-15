@@ -34,11 +34,15 @@ bash pg_restore_verify.sh ski_20261213T081405Z     # a given backup
 ```
 
 1. **fetch**: the dump and its manifest from `BACKUP_DEST`; the dump's SHA-256 must equal the manifest's.
-2. **start**: a brand-new PostgreSQL, a container from `RESTORE_IMAGE` (`postgres:16`, the same major version as the
-   database node) or a new local cluster; an empty database `ski` owned by role `ski`.
+2. **start**: a fresh PostgreSQL of the source major version. With Docker, `RESTORE_IMAGE=auto` selects
+   `postgres:<major>` for plain PostgreSQL or `pgvector/pgvector:pg<major>` when the manifest lists the vector
+   extension. Legacy manifests have no extension list and use the pgvector image. For other extensions, set a compatible
+   image explicitly. If your existing settings pin `postgres:16`, change that line to `RESTORE_IMAGE=auto` before restoring
+   an Agent database. Local mode uses the extensions installed alongside `RESTORE_PG_BIN`.
 3. **restore**: `pg_restore -j 2 --exit-on-error`.
 4. **verify** (`dbcheck.py`):
-   - the same tables, indexes and materialized views as the source, every view populated;
+   - tables, indexes and materialized views in every application schema (including `concierge`), installed extensions,
+     and populated materialized views. Older manifests only certify the `public` objects they recorded;
    - every table's row count between the manifest's counts before and after the dump (exactly equal when nothing was
      written during the dump);
    - the read day's total runs and vertical equal the test data's preload (`manifest.json` next to `requests.csv`):
@@ -47,9 +51,14 @@ bash pg_restore_verify.sh ski_20261213T081405Z     # a given backup
      (`GET /skiers/{id}/stats`, `GET /resorts/{id}/leaderboard`), and compared with the JMeter test's expected answers
      (`EXPECTED_REQUESTS` = `ski-client/jmeter/data/<profile>/requests.csv`) and, with `COMPARE_SOURCE=yes`, with the
      live database. The test's reads use day 222, which its writes never touch, so this comparison is exact even for a
-     backup taken during a JMeter run.
+     backup taken during a JMeter run. Without either reference the report marks business comparisons SKIP.
+     A default PASS covers the archive checksum, restore and manifest checks. Counts alone cannot detect a changed
+     value that leaves a table the same size.
 
 **Recovery time** = fetch + start + restore: from "the database is gone" to "a new database holds the data".
+For a local regression check, run `bash test_restore_docker.sh` in this folder. It exercises simultaneous restores
+and checks an Agent conversation and vector against the repository schemas. `bash test_s3_paths.sh` exercises the
+AWS CLI against a temporary local S3 emulator.
 The fresh database is removed afterwards (`KEEP_RESTORED=yes` keeps it). Results:
 `RESULTS_DIR/<backup>_restore_<time>/restore_report.md` and `.json`. Exit status 0 only if everything passed.
 
@@ -109,7 +118,7 @@ PG_CONTAINER=skitrak-pg16
 BACKUP_DEST=file://$HOME/skitrak-local/fake-s3/ski-backups-pg16
 LOCAL_DIR=$HOME/skitrak-local/backups-pg16
 RESTORE_MODE=docker
-RESTORE_IMAGE=postgres:16
+RESTORE_IMAGE=auto
 EXPECTED_REQUESTS=$HOME/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/requests.csv
 COMPARE_SOURCE=yes
 RESULTS_DIR=$HOME/skitrak-local/restore-results-pg16
@@ -176,6 +185,7 @@ just after each backup, and the backup is not identified if:
 The store must be listable before the run starts (exit 2 otherwise). A run with `--verify-restores` passes only if every
 scheduled backup was taken and succeeded, was identified, restored and passed its checks; otherwise it exits 1 and
 `windows.json` (`backup_check`) lists each problem; listing errors go to `store_listing.log`.
+The impact report stops before pooling measurements if a supplied run failed its JMeter, backup or requested restore checks.
 `bash impact/test_run_impact.sh` (about 80 s; no database or AWS account needed) checks this with stand-ins, including an
 S3 bucket served from a folder by a stand-in `aws` command: a backup that stores nothing, two backups at once, a failed
 backup, a failed restore, a run that ends before the last backup, a failed listing while an older backup is in the store
@@ -197,7 +207,7 @@ one pair of runs and lower in the other.
 3. One backup now, and its log:
    `sudo systemctl start ski-backup.service && journalctl -u ski-backup -n 20 --no-pager`
 4. The restore check from another machine with the aws CLI and Docker: the same `backup.env` with `RESTORE_MODE=docker`
-   and `RESTORE_IMAGE=postgres:16`, then `bash pg_restore_verify.sh`.
+   and `RESTORE_IMAGE=auto`, then `bash pg_restore_verify.sh`.
 
 **During JMeter runs** the timer must not fire (except in the backup-impact test):
 `sudo systemctl stop ski-backup.timer` before, `sudo systemctl start ski-backup.timer` after;
