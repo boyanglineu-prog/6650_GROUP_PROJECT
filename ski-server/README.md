@@ -15,7 +15,7 @@ The servers that users talk to. One WAR (`ski-servlet`, context path `/ski-servl
 
 **Redis cache:** with `REDIS_HOST` (and `REDIS_PASSWORD`) set, the result caches (stats, leaderboard, active skiers) live in the Redis node (`../ski-redis/`), shared by all four servers; without it each server keeps its own in memory. If Redis is down the server reads PostgreSQL as before.
 
-**Switches:** `STATS_CACHE_TTL_MS` (0 = no cache for `GET /skiers/{id}/stats`, 5000 = answers reused for 5 s), `CONCIERGE_NOTIFY` (`off` = the server polls the job table, `on` = the agent sends the answer to the server that holds the request; the poll becomes a slow fallback, `only` = the same but the server never reads the job table), `CONCIERGE_*` (wait limit, polling interval, caps). Restart Tomcat after changing `setenv.sh`.
+**Switches:** `STATS_CACHE_TTL_MS` (0 = no cache for `GET /skiers/{id}/stats`, 5000 = answers reused for 5 s), `LEADERBOARD_CACHE_TTL_MS` (the leaderboard cache, default 1000, 0 = off) and `ACTIVE_CACHE_TTL_MS` (the active-skiers count in `/metrics`, default 5000, 0 = off), `CONCIERGE_NOTIFY` (`off` = the server polls the job table, `on` = the agent sends the answer to the server that holds the request; the poll becomes a slow fallback, `only` = the same but the server never reads the job table), `CONCIERGE_*` (wait limit, polling interval, caps). Restart Tomcat after changing `setenv.sh`.
 
 ## Deploy
 

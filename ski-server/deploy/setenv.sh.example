@@ -40,6 +40,12 @@ export REDIS_PASSWORD=<password>
 # Set it the same on every ingest node, then restart Tomcat. The counters are in GET /metrics -> cache.skierStatsHits / Misses.
 # export STATS_CACHE_TTL_MS=0
 # export STATS_CACHE_MAX=20000   # entries per node; when full the cache is emptied (about 20,000 x a few KB)
+# The other two result caches have their own switches, in milliseconds, 0 = off (they are on by default):
+#   LEADERBOARD_CACHE_TTL_MS  GET /resorts/{id}/leaderboard (and the leaderboard in /metrics); default 1000
+#   ACTIVE_CACHE_TTL_MS       the "active skiers" count in /metrics; default 5000
+# A longer value means fewer database queries and an answer that is up to that old. Set the same on every ingest node, then restart Tomcat.
+# export LEADERBOARD_CACHE_TTL_MS=1000
+# export ACTIVE_CACHE_TTL_MS=5000
 
 # ---------------------------------------------------------------------------------------------------------
 # The concierge (questions over /concierge-ws; read-only GET /concierge/{jobId}) and the leaderboard tool

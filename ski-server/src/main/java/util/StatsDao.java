@@ -26,9 +26,10 @@ public class StatsDao {
     // after 5 failed connection attempts in a row the reads fail at once for 5 s, instead of each request waiting for the timeout
     private final CircuitBreaker breaker = new CircuitBreaker(5, 5_000);
 
-    // result caches: the leaderboard changes with every flush, so it is cached for 1 s; "active skiers" scans many rows, 5 s
-    private static final long LEADERBOARD_TTL_MS = TimeUnit.SECONDS.toMillis(1);
-    private static final long ACTIVE_SKIERS_TTL_MS = TimeUnit.SECONDS.toMillis(5);
+    // result caches: the leaderboard changes with every flush, so it is cached for 1 s by default; "active skiers" scans many rows, 5 s.
+    // Both can be set in the environment (LEADERBOARD_CACHE_TTL_MS, ACTIVE_CACHE_TTL_MS); 0 = that cache is off
+    private final long leaderboardTtlMs;
+    private final long activeSkiersTtlMs;
     private final ResultCache<String, List<Map<String, Object>>> leaderboardCache;
     private final ResultCache<String, Long> activeSkiersCache;
 
@@ -45,6 +46,8 @@ public class StatsDao {
     public StatsDao(String url, String user, String password, int poolSize, long skierStatsTtlMs, int skierStatsCacheMax,
                     RedisCacheClient redis) {
         this.skierStatsTtlMs = Math.max(0, skierStatsTtlMs);
+        this.leaderboardTtlMs = parseTtlMs(System.getenv("LEADERBOARD_CACHE_TTL_MS"), TimeUnit.SECONDS.toMillis(1));
+        this.activeSkiersTtlMs = parseTtlMs(System.getenv("ACTIVE_CACHE_TTL_MS"), TimeUnit.SECONDS.toMillis(5));
         this.redis = redis;
         if (redis == null) {
             this.skierStatsCache = new TtlCache<>(Math.max(1, skierStatsCacheMax));
@@ -68,6 +71,18 @@ public class StatsDao {
         this.pool = new HikariDataSource(config);
     }
 
+    /** A TTL from the environment: a number of milliseconds; empty or not a number gives the default; negative counts as 0 (off). */
+    public static long parseTtlMs(String value, long fallback) {
+        if (value == null || value.trim().isEmpty()) {
+            return fallback;
+        }
+        try {
+            return Math.max(0, Long.parseLong(value.trim()));
+        } catch (NumberFormatException e) {
+            return fallback;
+        }
+    }
+
     /** Cache counters, shown in /metrics. */
     public Map<String, Object> cacheStats() {
         Map<String, Object> out = new LinkedHashMap<>();
@@ -76,6 +91,8 @@ public class StatsDao {
             out.putAll(redis.stats());
         }
         out.put("skierStatsTtlMs", skierStatsTtlMs);
+        out.put("leaderboardTtlMs", leaderboardTtlMs);
+        out.put("activeSkiersTtlMs", activeSkiersTtlMs);
         out.put("skierStatsHits", skierStatsCache.getHits());
         out.put("skierStatsMisses", skierStatsCache.getMisses());
         out.put("leaderboardHits", leaderboardCache.getHits());
@@ -185,7 +202,10 @@ public class StatsDao {
 
     /** Query 2: top-N skiers of a resort on a day, ordered by vertical. */
     public List<Map<String, Object>> leaderboard(int resortId, int dayId, int n) throws Exception {
-        return leaderboardCache.get(resortId + ":" + dayId + ":" + n, LEADERBOARD_TTL_MS, () -> queryLeaderboard(resortId, dayId, n));
+        if (leaderboardTtlMs <= 0) {
+            return queryLeaderboard(resortId, dayId, n); // cache off: every request reads the database
+        }
+        return leaderboardCache.get(resortId + ":" + dayId + ":" + n, leaderboardTtlMs, () -> queryLeaderboard(resortId, dayId, n));
     }
 
     private List<Map<String, Object>> queryLeaderboard(int resortId, int dayId, int n) throws SQLException {
@@ -235,7 +255,10 @@ public class StatsDao {
     public long activeSkiers(Instant start, Instant end) throws Exception {
         long fromMinute = start.getEpochSecond() / 60;
         long toMinute = end.getEpochSecond() / 60;
-        return activeSkiersCache.get(fromMinute + ":" + toMinute, ACTIVE_SKIERS_TTL_MS, () -> queryActiveSkiers(fromMinute, toMinute));
+        if (activeSkiersTtlMs <= 0) {
+            return queryActiveSkiers(fromMinute, toMinute); // cache off
+        }
+        return activeSkiersCache.get(fromMinute + ":" + toMinute, activeSkiersTtlMs, () -> queryActiveSkiers(fromMinute, toMinute));
     }
 
     private long queryActiveSkiers(long fromMinute, long toMinute) throws SQLException {

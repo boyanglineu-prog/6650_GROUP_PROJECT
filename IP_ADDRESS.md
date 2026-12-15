@@ -1,6 +1,6 @@
 # Node addresses
 
-Current deployment: Assignment 3 version (updated 2026-12-15). The public IPs are for SSH and the load-test scripts from the laptop;
+Current deployment: the new version, with Redis (updated 2026-12-15). The public IPs are for SSH and the load-test scripts from the laptop;
 the nodes talk to each other over the private IPs. The public IPs change after an instance is stopped and started (a reboot keeps them).
 
 **ALB DNS name:** `ski-alb-622641663.us-west-2.elb.amazonaws.com`
@@ -14,3 +14,4 @@ the nodes talk to each other over the private IPs. The public IPs change after a
 | rabbitMQ | `44.251.116.131` | `172.31.43.49` |
 | consumer | `54.202.173.200` | `172.31.40.137` |
 | DB | `52.36.237.202` | `172.31.32.232` |
+| Redis | `44.246.162.16` | `172.31.44.158` |
