@@ -1,0 +1,133 @@
+{
+  "condition": "rate-limited",
+  "model_settings": "EXAMPLE: sample data from example/sample_jobs.py --condition rate-limited (no agent, no model)",
+  "rate_target": 2.0,
+  "rate_sent": 2.0,
+  "measured_s": 70.0,
+  "questions": 140,
+  "outcomes": {
+    "answer": 131,
+    "answer, degraded": 9
+  },
+  "time_to_final_reply_ms": {
+    "all final replies": {
+      "n": 140,
+      "mean": 1897.8,
+      "p50": 1766,
+      "p95": 3467,
+      "p99": 4081,
+      "max": 4985
+    },
+    "answers": {
+      "n": 140,
+      "mean": 1897.8,
+      "p50": 1766,
+      "p95": 3467,
+      "p99": 4081,
+      "max": 4985
+    },
+    "answers, not degraded": {
+      "n": 131,
+      "mean": 1882.7,
+      "p50": 1716,
+      "p95": 3503,
+      "p99": 4081,
+      "max": 4985
+    },
+    "answers, degraded": {
+      "n": 9,
+      "mean": 2116.9,
+      "p50": 2017,
+      "p95": 2596,
+      "p99": 2596,
+      "max": 2596
+    },
+    "timeouts": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+    }
+  },
+  "by_kind": {
+    "ask": {
+      "questions": 104,
+      "answers": 104,
+      "time_ms": {
+        "n": 104,
+        "mean": 1919.5,
+        "p50": 1806,
+        "p95": 3467,
+        "p99": 3759,
+        "max": 4985
+      }
+    },
+    "recap": {
+      "questions": 36,
+      "answers": 36,
+      "time_ms": {
+        "n": 36,
+        "mean": 1835.0,
+        "p50": 1707,
+        "p95": 3546,
+        "p99": 4081,
+        "max": 4081
+      }
+    }
+  },
+  "queue_depth": {
+    "samples": 98,
+    "at_start": 0,
+    "measured_max": 1,
+    "measured_mean": 0.0,
+    "run_max": 1,
+    "at_end": 0,
+    "server_waiting_max": 8
+  },
+  "jobs": {
+    "rows_read": true,
+    "expected": 140,
+    "found": 140,
+    "missing": {
+      "no_job_id": 0,
+      "not_in_job_rows": 0,
+      "total": 0
+    },
+    "unfinished": {
+      "queued": 0,
+      "running": 0,
+      "total": 0
+    },
+    "cost_provisional": false,
+    "rows_read_after_last_reply_s": 6.4,
+    "status": {
+      "done": 140
+    },
+    "degraded": 9,
+    "llm_calls": 210,
+    "retries": 70,
+    "tokens_in": 53314,
+    "tokens_out": 13835,
+    "cost_usd": 0.04741,
+    "cost_per_1000_questions_usd": 0.3386,
+    "queue_wait_ms": {
+      "n": 140,
+      "mean": 71.8,
+      "p50": 66,
+      "p95": 118,
+      "p99": 400,
+      "max": 458
+    },
+    "agent_work_ms": {
+      "n": 140,
+      "mean": 1704.6,
+      "p50": 1568,
+      "p95": 3250,
+      "p99": 3985,
+      "max": 4763
+    }
+  },
+  "bad_rows": 0
+}

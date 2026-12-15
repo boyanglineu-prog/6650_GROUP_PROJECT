@@ -1,0 +1,132 @@
+{
+  "condition": "no-agent",
+  "model_settings": null,
+  "rate_target": 2.0,
+  "rate_sent": 1.8,
+  "measured_s": 30.0,
+  "questions": 54,
+  "outcomes": {
+    "timeout": 54
+  },
+  "time_to_final_reply_ms": {
+    "all final replies": {
+      "n": 54,
+      "mean": 15092.2,
+      "p50": 15086,
+      "p95": 15160,
+      "p99": 15168,
+      "max": 15168
+    },
+    "answers": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+    },
+    "answers, not degraded": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+    },
+    "answers, degraded": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+    },
+    "timeouts": {
+      "n": 54,
+      "mean": 15092.2,
+      "p50": 15086,
+      "p95": 15160,
+      "p99": 15168,
+      "max": 15168
+    }
+  },
+  "by_kind": {
+    "ask": {
+      "questions": 43,
+      "answers": 0,
+      "time_ms": {
+        "n": 43,
+        "mean": 15091.3,
+        "p50": 15076,
+        "p95": 15160,
+        "p99": 15168,
+        "max": 15168
+      }
+    },
+    "recap": {
+      "questions": 11,
+      "answers": 0,
+      "time_ms": {
+        "n": 11,
+        "mean": 15095.8,
+        "p50": 15095,
+        "p95": 15160,
+        "p99": 15160,
+        "max": 15160
+      }
+    }
+  },
+  "queue_depth": {
+    "samples": 72,
+    "at_start": 0,
+    "measured_max": 79,
+    "measured_mean": 55.1,
+    "run_max": 80,
+    "at_end": 80,
+    "server_waiting_max": 40
+  },
+  "jobs": {
+    "rows_read": true,
+    "expected": 54,
+    "found": 54,
+    "missing": {
+      "no_job_id": 0,
+      "not_in_job_rows": 0,
+      "total": 0
+    },
+    "unfinished": {
+      "queued": 54,
+      "running": 0,
+      "total": 54
+    },
+    "cost_provisional": true,
+    "rows_read_after_last_reply_s": null,
+    "status": {
+      "queued": 54
+    },
+    "degraded": 0,
+    "llm_calls": 0,
+    "retries": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0,
+    "cost_per_1000_questions_usd": 0.0,
+    "queue_wait_ms": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+    },
+    "agent_work_ms": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+    }
+  },
+  "bad_rows": 0
+}

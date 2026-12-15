@@ -36,6 +36,7 @@ leaderboard and 30% swipes). Use separate run labels for this workload.
 | `summarize_jtl.py`, `check_run.py`, `summarize_steps.py` | the summary, the checks, the step table (called by the scripts) |
 | `bench.env.example` | the settings: copy to `bench.env` (not committed) |
 | `local/local_stack.sh` | the whole system on one laptop, for trying the test (not for report numbers) |
+| `concierge/` | the concierge test: time from sending a question over the WebSocket to its final reply, per model condition (`concierge/README.md`) |
 
 ## Setup (once per laptop)
 

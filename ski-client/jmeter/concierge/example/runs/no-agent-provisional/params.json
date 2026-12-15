@@ -1,0 +1,12 @@
+{
+  "label": "no_agent_check",
+  "condition": "no-agent",
+  "model_settings": null,
+  "rate": 2.0,
+  "send_s": 40,
+  "warmup_s": 10,
+  "rampup_s": 5,
+  "connections": 50,
+  "read_timeout_ms": 20000,
+  "jmeter_start_ms": 1797227450027
+}
