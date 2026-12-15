@@ -15,8 +15,11 @@ from app.agent.context_builder import ContextBuilder, ContextLimits  # noqa: E40
 from app.agent.orchestrator import AgentLimits, ConciergeOrchestrator  # noqa: E402
 from app.memory.history import InMemoryConversationHistory, parse_skier_id  # noqa: E402
 from app.models.schemas import ConciergeJob  # noqa: E402
-from app.retrieval.resort_rag import StubResortRetriever, parse_resort_id  # noqa: E402
+from app.retrieval.config import DEFAULT_CORPUS_DIR  # noqa: E402
+from app.retrieval.corpus import load_corpus  # noqa: E402
+from app.retrieval.resort_rag import InMemoryResortRetriever, ResortRetriever, parse_resort_id  # noqa: E402
 from app.tools.resort_info_tool import SEARCH_RESORT_INFO, register_resort_info_tool  # noqa: E402
+from tests.fakes import HashingEmbedder  # noqa: E402
 from tests.shared_tool_layer import FakeSkiApi  # noqa: E402
 
 # tool names as the shared registry defines them
@@ -29,15 +32,24 @@ TRUSTED_RESORT = "1"   # as the job/API carries it (string of digits)
 TRUSTED_RESORT_ID = 1  # what tools receive: the shared Job.resort_id, an int 1..10
 
 
-class SpyRetriever(StubResortRetriever):
-    def __init__(self) -> None:
+class SpyRetriever:
+    """Records what the tool asked for, then delegates to a real retriever."""
+
+    def __init__(self, inner: ResortRetriever) -> None:
+        self.inner = inner
         self.queries: list[tuple[str, int]] = []
         self.resort_ids: list[int | None] = []
 
     async def search(self, query, top_k, *, resort_id=None):
         self.queries.append((query, top_k))
         self.resort_ids.append(resort_id)
-        return await super().search(query, top_k, resort_id=resort_id)
+        return await self.inner.search(query, top_k, resort_id=resort_id)
+
+
+@pytest.fixture(scope="session")
+def corpus_retriever() -> InMemoryResortRetriever:
+    """The real corpus files, embedded once per session with the test embedder (no model)."""
+    return InMemoryResortRetriever(load_corpus(DEFAULT_CORPUS_DIR), HashingEmbedder())
 
 
 class SpyHistory(InMemoryConversationHistory):
@@ -65,10 +77,10 @@ def make_tool_context(job: ConciergeJob, deadline_s: float) -> ToolContext:
 
 
 @pytest.fixture
-def stubs():
+def stubs(corpus_retriever):
     s = {
         "api": FakeSkiApi(),            # behind the shared registry's built-in tools
-        "retriever": SpyRetriever(),
+        "retriever": SpyRetriever(corpus_retriever),   # a new spy per test: no leaked records
         "history": SpyHistory(),
         "registry": None,               # the last registry make_orchestrator built
     }

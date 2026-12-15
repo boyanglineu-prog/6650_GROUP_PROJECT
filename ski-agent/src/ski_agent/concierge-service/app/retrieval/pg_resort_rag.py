@@ -35,11 +35,12 @@ MAX_TOP_K = 10  # the search tool's own limit (SearchArgs.top_k <= 10)
 TABLE = "concierge.resort_documents"
 
 _UNINITIALISED = (psycopg.errors.UndefinedTable, psycopg.errors.UndefinedObject,
-                  psycopg.errors.UndefinedFunction)
+                  psycopg.errors.UndefinedFunction,
+                  psycopg.errors.UndefinedColumn)   # e.g. lift_ids before the schema upgrade
 
 SEARCH_SQL = f"""
 WITH scoped AS (
-    SELECT document_id, resort_id, document_type, lift_id, title, content, source,
+    SELECT document_id, resort_id, document_type, lift_id, lift_ids, title, content, source,
            1 - (embedding <=> %(query_vector)s::vector) AS similarity
     FROM {TABLE}
     WHERE (resort_id = %(resort_id)s OR resort_id IS NULL)
@@ -103,6 +104,13 @@ class PgVectorResortRetriever:
             if col[0] != EMBEDDING_DIMENSIONS:
                 raise RetrievalUnavailableError(
                     f"{TABLE}.embedding has {col[0]} dimensions, expected {EMBEDDING_DIMENSIONS}")
+            cur = await conn.execute(
+                "SELECT 1 FROM pg_attribute a "
+                "WHERE a.attrelid = to_regclass(%s) AND a.attname = 'lift_ids'", (TABLE,))
+            if await cur.fetchone() is None:
+                raise RetrievalUnavailableError(
+                    f"{TABLE} has no lift_ids column: run scripts/ingest_resort_docs.py "
+                    "(it adds the column without touching existing rows)")
             cur = await conn.execute(f"SELECT count(*) FROM {TABLE} WHERE embedding_model = %s",
                                      (self.embedder.model_name,))
             (documents,) = await cur.fetchone()
@@ -129,8 +137,9 @@ class PgVectorResortRetriever:
             rows = await cur.fetchall()
         candidates = [
             Candidate(RetrievedDoc(doc_id=d, resort_id=r, document_type=t, lift_id=lift,
-                                   title=title, content=content, source=source),
+                                   lift_ids=list(lifts or ()), title=title, content=content,
+                                   source=source),
                       float(similarity), name_matches(title, query))
-            for d, r, t, lift, title, content, source, similarity in rows
+            for d, r, t, lift, lifts, title, content, source, similarity in rows
         ]
         return rank(candidates, top_k)

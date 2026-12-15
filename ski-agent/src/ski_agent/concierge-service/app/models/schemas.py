@@ -129,7 +129,8 @@ class RetrievedDoc(BaseModel):
     title: str
     content: str
     score: float = 0.0
-    source: str = "unknown"  # provenance, e.g. "stub" or "synthetic-sample:resort_1.json"
+    source: str = "unknown"  # provenance, e.g. "synthetic-sample:resort_1.json"
     resort_id: int | None = None        # None: a global document
     document_type: str | None = None    # lift | trail | hours | general
-    lift_id: int | None = None
+    lift_id: int | None = None          # lift documents (always None for trails)
+    lift_ids: list[int] = Field(default_factory=list)  # trail documents only: the lifts serving it
