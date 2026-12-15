@@ -1,0 +1,11 @@
+[Unit]
+Description=SkiTrak: back up the ski database to S3 (pg_backup.sh)
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+# ec2-user is in the docker group (the database runs in the container "pg") and owns /var/backups/ski
+User=ec2-user
+Environment=BACKUP_ENV=/etc/ski-backup.env
+ExecStart=/opt/ski-backup/pg_backup.sh

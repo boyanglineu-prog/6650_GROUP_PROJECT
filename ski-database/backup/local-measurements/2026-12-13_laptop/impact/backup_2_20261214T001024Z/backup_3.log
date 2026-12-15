@@ -1,0 +1,2 @@
+[2026-12-14T00:16:17Z] backup ski_20261214T001617Z: docker database ski -> file://~/skitrak-local/fake-s3/ski-backups-pg16
+[2026-12-14T00:16:19Z] backup ski_20261214T001617Z done: 20102086 bytes, pg_dump 1.6s, upload 0.0s, sha256 7cdc187c8cb7f226930e0274f466a00145de8ddbd1ab3cb5e434a597579236e2
