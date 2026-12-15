@@ -28,19 +28,31 @@ while [ $# -gt 0 ]; do
   shift
 done
 [ -n "$RATES" ] || die "give the step rates: --rates \"100 200 400\""
+settings="${BENCH_ENV:-$HERE/bench.env}"
+if [ -f "$settings" ]; then source "$settings"; fi
 PARENT="$HERE/results/${LABEL}_$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p "$PARENT" || die "cannot create $PARENT"
 echo "step-up test $LABEL: rates $RATES -> $PARENT"
 
+status=0
 for rate in $RATES; do
   echo; echo "================ step $rate requests/s ================"
   bash "$HERE/run_mixed.sh" "${LABEL}_${rate}" --out "$PARENT/step_$rate" -Jrate="$rate" $RESET ${PASS[@]+"${PASS[@]}"}
   rc=$?
   RESET=""   # the starting data is loaded once, before the first step
-  [ $rc -eq 2 ] && { echo "step $rate could not be run; stopping"; break; }
-  [ $rc -eq 3 ] && { echo "step $rate is incomplete (see its checks.md); stopping"; break; }
+  if [ "$rc" -ne 0 ]; then
+    status=$rc
+    echo "step $rate failed or was incomplete (exit $rc); stopping"
+    break
+  fi
+  if [ ! -s "$PARENT/step_$rate/summary.json" ] || [ ! -s "$PARENT/step_$rate/checks.json" ]; then
+    status=3
+    echo "step $rate is missing its summary or checks; stopping"
+    break
+  fi
   python3 "$HERE/summarize_steps.py" "$PARENT" --max-p99 "${STEP_MAX_P99_MS:-1000}" --quiet --over-capacity "$PARENT/step_$rate" \
     && { echo "step $rate is over capacity; stopping"; break; }
 done
 echo
-python3 "$HERE/summarize_steps.py" "$PARENT" --max-p99 "${STEP_MAX_P99_MS:-1000}"
+python3 "$HERE/summarize_steps.py" "$PARENT" --max-p99 "${STEP_MAX_P99_MS:-1000}" || exit "$?"
+exit "$status"

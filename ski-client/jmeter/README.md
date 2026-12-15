@@ -92,7 +92,8 @@ bash run_steps.sh steps --rates "100 200 400 800" -Jthreads=400 -Jduration=120 -
 Each step is a full checked run (the consumer drains between steps); `steps.md` lists target and achieved rate, errors,
 p50/p95/p99 (and p95 per request type) for every step, and the capacity: the highest step that kept up (achieved at least
 95% of the target, errors at most 1%, p99 at most `STEP_MAX_P99_MS`) with all checks passed. It stops after the first
-step that did not keep up.
+step that did not keep up. A completed step can find the capacity limit and exit normally. If a step fails its
+checks, cannot start, or is interrupted, the runner writes the available summary and returns a nonzero exit status.
 
 ## Formal runs on EC2: baseline version against final version
 

@@ -19,7 +19,7 @@ model condition (healthy, slow, rate-limited) with the same settings, and compar
 |---|---|
 | `make_questions.py` | the questions (fixed seed): about 80% `ask` (half of them about a friend), 20% `recap`, for the skiers of the test data on day 222 |
 | `concierge.jmx` | the JMeter test: one WebSocket connection per user, one open question each, a fixed question rate |
-| `concierge_reply.groovy` | records each final reply: outcome, code, degraded, job id |
+| `concierge_reply.groovy` | records each final reply: outcome, code, degraded, job id. A normal or degraded answer requires code 200 and nonblank text in `answer`. |
 | `sample_status.py` | the queue depth of `concierge.jobs` every second (the server's `GET /concierge/status`), and the agent's health if given |
 | `run_concierge.sh` | one run: JMeter, queue depth, the job rows from PostgreSQL, summary and checks, all in one folder |
 | `summarize_concierge.py` | the summary and the checks (called by the script) |

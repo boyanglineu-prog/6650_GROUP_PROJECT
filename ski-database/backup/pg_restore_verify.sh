@@ -20,7 +20,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 source "$HERE/backup_lib.sh"
 load_env
 : "${BACKUP_DEST:?set BACKUP_DEST}"
-RESTORE_MODE="${RESTORE_MODE:-docker}"; RESTORE_IMAGE="${RESTORE_IMAGE:-postgres:16}"; RESTORE_JOBS="${RESTORE_JOBS:-2}"
+RESTORE_MODE="${RESTORE_MODE:-docker}"; RESTORE_IMAGE="${RESTORE_IMAGE:-auto}"; RESTORE_JOBS="${RESTORE_JOBS:-2}"
 RESTORE_PORT="${RESTORE_PORT:-55433}"; COMPARE_SOURCE="${COMPARE_SOURCE:-no}"
 
 # ---- which backup
@@ -34,7 +34,8 @@ else
   NAME=$(basename "${WANT%.dump}")
 fi
 STAMP=$(date -u +%Y%m%dT%H%M%SZ)
-OUT="${RESULTS_DIR:-./restore-results}/${NAME}_restore_$STAMP"
+mkdir -p "${RESULTS_DIR:-./restore-results}"
+OUT=$(mktemp -d "${RESULTS_DIR:-./restore-results}/${NAME}_restore_${STAMP}_XXXXXX")
 WORK="$OUT/work"
 mkdir -p "$WORK"
 OUT="$(cd "$OUT" && pwd)"; WORK="$OUT/work"
@@ -48,7 +49,9 @@ cleanup() {
     # -v: the image keeps its data in an unnamed volume, which would otherwise stay behind with the restored copy
     [ -n "$CONTAINER" ] && docker rm -f -v "$CONTAINER" > /dev/null 2>&1
     if [ -n "$PGDATA_NEW" ]; then
-      LC_ALL=C "$RESTORE_PG_BIN/pg_ctl" -D "$PGDATA_NEW" stop -m fast > /dev/null 2>&1
+      if [ -f "$PGDATA_NEW/postmaster.pid" ]; then
+        LC_ALL=C "$RESTORE_PG_BIN/pg_ctl" -D "$PGDATA_NEW" stop -m fast > /dev/null 2>&1
+      fi
       rm -rf "$PGDATA_NEW"
     fi
     [ -n "$SOCKDIR" ] && rm -rf "$SOCKDIR"
@@ -78,9 +81,12 @@ log "fetched $SIZE bytes in ${FETCH_S}s; SHA-256 matches the manifest"
 # ---- start a fresh, empty PostgreSQL
 T=$(now)
 if [ "$RESTORE_MODE" = docker ]; then
-  CONTAINER="ski-restore-$STAMP"
+  if [ "$RESTORE_IMAGE" = auto ]; then
+    RESTORE_IMAGE=$(python3 "$HERE/dbcheck.py" restore-image --manifest "$OUT/manifest.json")
+  fi
   # a random superuser password that is never shown: the checks use the container's local socket (docker exec)
-  docker run -d --name "$CONTAINER" -e POSTGRES_PASSWORD="$(openssl rand -hex 16)" "$RESTORE_IMAGE" > /dev/null
+  cid=$(docker run -d -e POSTGRES_PASSWORD="$(openssl rand -hex 16)" "$RESTORE_IMAGE") || die "could not start the restore container"
+  CONTAINER=$cid
   # the image's first start runs a temporary server on the socket only; TCP answers once the real server is up
   for _ in $(seq 1 120); do docker exec "$CONTAINER" pg_isready -q -h 127.0.0.1 -U postgres && break; sleep 0.5; done
   docker exec "$CONTAINER" pg_isready -q -h 127.0.0.1 -U postgres || die "the fresh PostgreSQL container did not start"

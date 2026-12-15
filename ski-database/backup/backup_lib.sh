@@ -16,6 +16,12 @@ load_env() {
   [ -n "$f" ] && [ -f "$f" ] || die "no settings: copy backup.env.example to backup.env (or /etc/ski-backup.env), or set BACKUP_ENV"
   # shellcheck disable=SC1090
   source "$f"
+  if [[ ${BACKUP_DEST:-} == s3://* ]]; then
+    local path=${BACKUP_DEST#s3://}
+    while [[ $path == */ ]]; do path=${path%/}; done
+    [[ -n $path && $path != /* ]] || die "BACKUP_DEST needs an S3 bucket name"
+    BACKUP_DEST="s3://$path"
+  fi
   PG_MODE="${PG_MODE:-docker}"; PG_CONTAINER="${PG_CONTAINER:-pg}"; PG_DB="${PG_DB:-ski}"; PG_USER="${PG_USER:-ski}"
   PG_HOST="${PG_HOST:-localhost}"; PG_PORT="${PG_PORT:-5432}"
   case "$PG_MODE" in
