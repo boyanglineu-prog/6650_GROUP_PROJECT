@@ -25,3 +25,4 @@ ski-database/backup/impact-results/
 # raw JMeter output of the local measurements is large: keep the summaries, checks and reports only
 ski-database/backup/local-measurements/**/results.jtl*
 ski-database/backup/local-measurements/**/report/
+.idea/
