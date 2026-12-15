@@ -1,11 +1,10 @@
 # Shared by run_load_test.sh and run_endurance.sh (source this file; do not run it).
 # Needs nodes.env (CONSUMER_IP, DB_IP, RABBIT_IP) next to the scripts.
 
-KEY=~/CS/NEU_6650/cs6650-lab1-key.pem
-OPTS="-o BatchMode=yes -o StrictHostKeyChecking=accept-new -o LogLevel=ERROR -i $KEY"
-
 if [ ! -f nodes.env ]; then echo "missing nodes.env (copy nodes.env.example and fill in the node IPs)"; exit 1; fi
 source "$(dirname "${BASH_SOURCE[0]}")/alb.sh"   # reads nodes.env, sets ALB_DNS and SKI_HOST (see alb.sh)
+KEY="${SSH_KEY:-$HOME/CS/NEU_6650/cs6650-lab1-key.pem}"   # SSH_KEY in nodes.env; the old key is the default
+OPTS="-o BatchMode=yes -o StrictHostKeyChecking=accept-new -o LogLevel=ERROR -i $KEY"
 : "${CONSUMER_IP:?set CONSUMER_IP in nodes.env}" "${DB_IP:?set DB_IP in nodes.env}" "${RABBIT_IP:?set RABBIT_IP in nodes.env}"
 
 node_ssh() { local ip=$1; shift; ssh -n $OPTS ec2-user@$ip "$@"; }

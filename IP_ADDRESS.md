@@ -1,30 +1,16 @@
-ALB DNS name:
-ski-alb-1106785673.us-west-2.elb.amazonaws.com
+# Node addresses
 
-server1:
-public IP: 35.94.198.88
-private IP: 172.31.38.143
+Current deployment: Assignment 3 version (updated 2026-12-15). The public IPs are for SSH and the load-test scripts from the laptop;
+the nodes talk to each other over the private IPs. The public IPs change after an instance is stopped and started (a reboot keeps them).
 
-server2:
-public IP: 34.214.218.137 
-private IP: 172.31.46.249
+**ALB DNS name:** `ski-alb-622641663.us-west-2.elb.amazonaws.com`
 
-server3:
-public IP: 34.219.188.186
-private IP: 172.31.47.24
-
-server4:
-public IP: 54.188.248.82
-private IP: 172.31.36.106
-
-rabbitMQ:
-public IP: 35.91.34.72
-private IP: 172.31.47.187
-
-consumer:
-public IP: 184.35.0.226
-private IP: 172.31.33.234
-
-DB:
-public IP: 18.236.143.125
-private IP: 172.31.17.53
+| node | public IP | private IP |
+|---|---|---|
+| server1 | `16.146.92.126` | `172.31.36.97` |
+| server2 | `54.244.185.135` | `172.31.35.71` |
+| server3 | `54.200.213.251` | `172.31.35.132` |
+| server4 | `52.12.97.70` | `172.31.45.31` |
+| rabbitMQ | `44.251.116.131` | `172.31.43.49` |
+| consumer | `54.202.173.200` | `172.31.40.137` |
+| DB | `52.36.237.202` | `172.31.32.232` |

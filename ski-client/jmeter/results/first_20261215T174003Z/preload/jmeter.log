@@ -1,0 +1,278 @@
+2026-12-15 09:40:06,610 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-12-15 09:40:06,622 INFO o.a.j.JMeter: Loading user properties from: /opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/user.properties
+2026-12-15 09:40:06,622 INFO o.a.j.JMeter: Loading system properties from: /opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/system.properties
+2026-12-15 09:40:06,623 INFO o.a.j.JMeter: Setting JMeter property: host=ski-alb-622641663.us-west-2.elb.amazonaws.com
+2026-12-15 09:40:06,623 INFO o.a.j.JMeter: Setting JMeter property: port=80
+2026-12-15 09:40:06,623 INFO o.a.j.JMeter: Setting JMeter property: context=/ski-servlet
+2026-12-15 09:40:06,623 INFO o.a.j.JMeter: Setting JMeter property: scriptdir=/Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter
+2026-12-15 09:40:06,623 INFO o.a.j.JMeter: Setting JMeter property: requests=/var/folders/bt/6xjw95ks2fn1yntw355mf_rr0000gn/T/tmp.H1XaoRK1CB/preload.csv
+2026-12-15 09:40:06,623 INFO o.a.j.JMeter: Setting JMeter property: recycle=false
+2026-12-15 09:40:06,623 INFO o.a.j.JMeter: Setting JMeter property: stoponeof=true
+2026-12-15 09:40:06,623 INFO o.a.j.JMeter: Setting JMeter property: threads=20
+2026-12-15 09:40:06,623 INFO o.a.j.JMeter: Setting JMeter property: rate=3000
+2026-12-15 09:40:06,623 INFO o.a.j.JMeter: Setting JMeter property: duration=86400
+2026-12-15 09:40:06,623 INFO o.a.j.JMeter: Setting JMeter property: rampup=1
+2026-12-15 09:40:06,623 INFO o.a.j.JMeter: Setting JMeter property: pacing=167
+2026-12-15 09:40:06,623 INFO o.a.j.JMeter: Setting JMeter property: summariser.interval=10
+2026-12-15 09:40:06,626 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-12-15 09:40:06,626 INFO o.a.j.JMeter: Version 5.6.3
+2026-12-15 09:40:06,626 INFO o.a.j.JMeter: java.version=21.0.13.1
+2026-12-15 09:40:06,626 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-12-15 09:40:06,626 INFO o.a.j.JMeter: os.name=Mac OS X
+2026-12-15 09:40:06,626 INFO o.a.j.JMeter: os.arch=aarch64
+2026-12-15 09:40:06,626 INFO o.a.j.JMeter: os.version=15.6
+2026-12-15 09:40:06,626 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-12-15 09:40:06,626 INFO o.a.j.JMeter: java.awt.headless=true
+2026-12-15 09:40:06,626 INFO o.a.j.JMeter: Max memory     =2147483648
+2026-12-15 09:40:06,626 INFO o.a.j.JMeter: Available Processors =8
+2026-12-15 09:40:06,631 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-12-15 09:40:06,631 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-12-15 09:40:06,631 INFO o.a.j.JMeter: JMeterHome=/opt/homebrew/Cellar/jmeter/5.6.3/libexec
+2026-12-15 09:40:06,631 INFO o.a.j.JMeter: user.dir  =/Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/load-tests
+2026-12-15 09:40:06,631 INFO o.a.j.JMeter: PWD       =/Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/load-tests
+2026-12-15 09:40:06,633 INFO o.a.j.JMeter: IP: 127.0.0.1 Name: BY.local FullName: localhost
+2026-12-15 09:40:06,639 INFO o.a.j.s.FileServer: Default base='/Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/load-tests'
+2026-12-15 09:40:06,640 INFO o.a.j.s.FileServer: Set new base='/Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter'
+2026-12-15 09:40:06,710 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-12-15 09:40:06,726 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-12-15 09:40:06,727 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-12-15 09:40:06,728 INFO o.a.j.s.SaveService: Loading file: /Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter/mixed.jmx
+2026-12-15 09:40:06,754 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-15 09:40:06,754 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-15 09:40:06,755 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-15 09:40:06,755 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-15 09:40:06,755 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-12-15 09:40:06,755 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-15 09:40:06,769 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-12-15 09:40:06,778 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-12-15 09:40:06,778 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-15 09:40:06,778 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-15 09:40:06,780 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-12-15 09:40:06,780 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-12-15 09:40:06,795 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-manager-1.9.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-12-15 09:40:06,924 INFO o.a.j.JMeter: Running test (1797356406924)
+2026-12-15 09:40:06,932 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Users
+2026-12-15 09:40:06,932 INFO o.a.j.e.StandardJMeterEngine: Starting 20 threads for group Users.
+2026-12-15 09:40:06,932 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-15 09:40:06,933 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=20 ramp-up=1 delayedStart=false
+2026-12-15 09:40:06,938 INFO o.a.j.t.JMeterThread: Thread started: Users 1-1
+2026-12-15 09:40:06,939 INFO o.a.j.s.FileServer: Stored: /var/folders/bt/6xjw95ks2fn1yntw355mf_rr0000gn/T/tmp.H1XaoRK1CB/preload.csv
+2026-12-15 09:40:06,941 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-12-15 09:40:06,941 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-12-15 09:40:06,992 INFO o.a.j.t.JMeterThread: Thread started: Users 1-2
+2026-12-15 09:40:07,016 INFO o.a.j.t.p.ConstantPoissonProcessGenerator: Generated 501000 timings (Fixed request rate 501000 required, rate 3000.0, duration 167) in 68 ms. First 15 events will be fired at: 8.344810029647931E-6 (+8.344810029647931E-6), 4.79882884996341E-4 (+4.715380749666931E-4), 6.832289015572535E-4 (+2.0334601656091245E-4), 7.183047689086619E-4 (+3.507586735140844E-5), 0.0010389682291529478 (+3.2066346024428594E-4), 0.0016276827579597697 (+5.887145288068218E-4), 0.0017845213179392694 (+1.568385599794997E-4), 0.0018995437838269513 (+1.1502246588768195E-4), 0.0032707475839401923 (+0.001371203800113241), 0.003817426403142976 (+5.466788192027838E-4), 0.0039437983571143365 (+1.2637195397136036E-4), 0.004234639601647161 (+2.9084124453282456E-4), 0.0042482029893275985 (+1.3563387680437522E-5), 0.006906763344799893 (+0.0026585603554722947), 0.007300210147108577 (+3.9344680230868345E-4)
+2026-12-15 09:40:07,024 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = BY.local
+2026-12-15 09:40:07,026 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-12-15 09:40:07,027 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-12-15 09:40:07,027 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-12-15 09:40:07,027 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-12-15 09:40:07,027 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-12-15 09:40:07,042 INFO o.a.j.t.JMeterThread: Thread started: Users 1-3
+2026-12-15 09:40:07,091 INFO o.a.j.t.JMeterThread: Thread started: Users 1-4
+2026-12-15 09:40:07,142 INFO o.a.j.t.JMeterThread: Thread started: Users 1-5
+2026-12-15 09:40:07,191 INFO o.a.j.t.JMeterThread: Thread started: Users 1-6
+2026-12-15 09:40:07,241 INFO o.a.j.t.JMeterThread: Thread started: Users 1-7
+2026-12-15 09:40:07,290 INFO o.a.j.t.JMeterThread: Thread started: Users 1-8
+2026-12-15 09:40:07,339 INFO o.a.j.t.JMeterThread: Thread started: Users 1-9
+2026-12-15 09:40:07,389 INFO o.a.j.t.JMeterThread: Thread started: Users 1-10
+2026-12-15 09:40:07,440 INFO o.a.j.t.JMeterThread: Thread started: Users 1-11
+2026-12-15 09:40:07,489 INFO o.a.j.t.JMeterThread: Thread started: Users 1-12
+2026-12-15 09:40:07,539 INFO o.a.j.t.JMeterThread: Thread started: Users 1-13
+2026-12-15 09:40:07,589 INFO o.a.j.t.JMeterThread: Thread started: Users 1-14
+2026-12-15 09:40:07,639 INFO o.a.j.t.JMeterThread: Thread started: Users 1-15
+2026-12-15 09:40:07,689 INFO o.a.j.t.JMeterThread: Thread started: Users 1-16
+2026-12-15 09:40:07,738 INFO o.a.j.t.JMeterThread: Thread started: Users 1-17
+2026-12-15 09:40:07,788 INFO o.a.j.t.JMeterThread: Thread started: Users 1-18
+2026-12-15 09:40:07,834 INFO o.a.j.t.JMeterThread: Thread started: Users 1-19
+2026-12-15 09:40:07,885 INFO o.a.j.t.JMeterThread: Thread started: Users 1-20
+2026-12-15 09:40:10,014 INFO o.a.j.r.Summariser: summary +   1594 in 00:00:03 =  516.0/s Avg:    32 Min:    14 Max:   575 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:40:20,007 INFO o.a.j.r.Summariser: summary +   6605 in 00:00:10 =  661.0/s Avg:    30 Min:    16 Max:   101 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:40:20,008 INFO o.a.j.r.Summariser: summary =   8199 in 00:00:13 =  626.7/s Avg:    30 Min:    14 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:40:30,002 INFO o.a.j.r.Summariser: summary +   6852 in 00:00:10 =  685.5/s Avg:    29 Min:    16 Max:    50 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:40:30,009 INFO o.a.j.r.Summariser: summary =  15051 in 00:00:23 =  652.2/s Avg:    29 Min:    14 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:40:40,003 INFO o.a.j.r.Summariser: summary +   6992 in 00:00:10 =  699.2/s Avg:    28 Min:    16 Max:    45 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:40:40,005 INFO o.a.j.r.Summariser: summary =  22043 in 00:00:33 =  666.4/s Avg:    29 Min:    14 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:40:50,001 INFO o.a.j.r.Summariser: summary +   6963 in 00:00:10 =  696.4/s Avg:    28 Min:    16 Max:    51 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:40:50,003 INFO o.a.j.r.Summariser: summary =  29006 in 00:00:43 =  673.4/s Avg:    29 Min:    14 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:41:00,004 INFO o.a.j.r.Summariser: summary +   6912 in 00:00:10 =  691.2/s Avg:    28 Min:    16 Max:    60 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:41:00,011 INFO o.a.j.r.Summariser: summary =  35918 in 00:00:53 =  676.7/s Avg:    29 Min:    14 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:41:10,004 INFO o.a.j.r.Summariser: summary +   6406 in 00:00:10 =  640.5/s Avg:    31 Min:    15 Max:    94 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:41:10,006 INFO o.a.j.r.Summariser: summary =  42324 in 00:01:03 =  671.0/s Avg:    29 Min:    14 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:41:20,007 INFO o.a.j.r.Summariser: summary +   6783 in 00:00:10 =  678.1/s Avg:    29 Min:    15 Max:    46 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:41:20,008 INFO o.a.j.r.Summariser: summary =  49107 in 00:01:13 =  671.9/s Avg:    29 Min:    14 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:41:30,004 INFO o.a.j.r.Summariser: summary +   6935 in 00:00:10 =  693.8/s Avg:    28 Min:    17 Max:    51 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:41:30,006 INFO o.a.j.r.Summariser: summary =  56042 in 00:01:23 =  674.6/s Avg:    29 Min:    14 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:41:40,002 INFO o.a.j.r.Summariser: summary +   7043 in 00:00:10 =  704.4/s Avg:    28 Min:    16 Max:    46 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:41:40,004 INFO o.a.j.r.Summariser: summary =  63085 in 00:01:33 =  677.8/s Avg:    29 Min:    14 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:41:50,007 INFO o.a.j.r.Summariser: summary +   6887 in 00:00:10 =  688.4/s Avg:    28 Min:    17 Max:    43 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:41:50,009 INFO o.a.j.r.Summariser: summary =  69972 in 00:01:43 =  678.8/s Avg:    29 Min:    14 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:42:00,056 INFO o.a.j.r.Summariser: summary +   6731 in 00:00:10 =  670.0/s Avg:    29 Min:    17 Max:   181 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:42:00,059 INFO o.a.j.r.Summariser: summary =  76703 in 00:01:53 =  678.0/s Avg:    29 Min:    14 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:42:10,004 INFO o.a.j.r.Summariser: summary +   5803 in 00:00:10 =  583.3/s Avg:    34 Min:    13 Max:   239 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:42:10,005 INFO o.a.j.r.Summariser: summary =  82506 in 00:02:03 =  670.3/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:42:20,005 INFO o.a.j.r.Summariser: summary +   7067 in 00:00:10 =  706.6/s Avg:    28 Min:    16 Max:    52 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:42:20,007 INFO o.a.j.r.Summariser: summary =  89573 in 00:02:13 =  673.1/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:42:30,021 INFO o.a.j.r.Summariser: summary +   6919 in 00:00:10 =  690.7/s Avg:    28 Min:    16 Max:    47 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:42:30,023 INFO o.a.j.r.Summariser: summary =  96492 in 00:02:23 =  674.3/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:42:40,007 INFO o.a.j.r.Summariser: summary +   6796 in 00:00:10 =  680.6/s Avg:    29 Min:    16 Max:    56 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:42:40,009 INFO o.a.j.r.Summariser: summary = 103288 in 00:02:33 =  674.7/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:42:50,004 INFO o.a.j.r.Summariser: summary +   6942 in 00:00:10 =  694.5/s Avg:    28 Min:    17 Max:    45 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:42:50,006 INFO o.a.j.r.Summariser: summary = 110230 in 00:02:43 =  675.9/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:43:00,003 INFO o.a.j.r.Summariser: summary +   6955 in 00:00:10 =  695.6/s Avg:    28 Min:    16 Max:   192 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:43:00,006 INFO o.a.j.r.Summariser: summary = 117185 in 00:02:53 =  677.1/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:43:10,003 INFO o.a.j.r.Summariser: summary +   6670 in 00:00:10 =  667.1/s Avg:    29 Min:    14 Max:   101 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:43:10,006 INFO o.a.j.r.Summariser: summary = 123855 in 00:03:03 =  676.5/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:43:20,001 INFO o.a.j.r.Summariser: summary +   6916 in 00:00:10 =  691.7/s Avg:    28 Min:    15 Max:    53 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:43:20,003 INFO o.a.j.r.Summariser: summary = 130771 in 00:03:13 =  677.3/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:43:30,009 INFO o.a.j.r.Summariser: summary +   6851 in 00:00:10 =  684.8/s Avg:    29 Min:    16 Max:    59 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:43:30,013 INFO o.a.j.r.Summariser: summary = 137622 in 00:03:23 =  677.7/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:43:40,021 INFO o.a.j.r.Summariser: summary +   6873 in 00:00:10 =  687.0/s Avg:    28 Min:    16 Max:    59 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:43:40,023 INFO o.a.j.r.Summariser: summary = 144495 in 00:03:33 =  678.1/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:43:50,009 INFO o.a.j.r.Summariser: summary +   6974 in 00:00:10 =  697.7/s Avg:    28 Min:    17 Max:    57 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:43:50,011 INFO o.a.j.r.Summariser: summary = 151469 in 00:03:43 =  679.0/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:44:00,017 INFO o.a.j.r.Summariser: summary +   6957 in 00:00:10 =  695.1/s Avg:    28 Min:    16 Max:    86 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:44:00,019 INFO o.a.j.r.Summariser: summary = 158426 in 00:03:53 =  679.7/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:44:10,009 INFO o.a.j.r.Summariser: summary +   6563 in 00:00:10 =  656.8/s Avg:    30 Min:    13 Max:   136 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:44:10,011 INFO o.a.j.r.Summariser: summary = 164989 in 00:04:03 =  678.7/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:44:20,019 INFO o.a.j.r.Summariser: summary +   7061 in 00:00:10 =  705.5/s Avg:    28 Min:    16 Max:    69 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:44:20,020 INFO o.a.j.r.Summariser: summary = 172050 in 00:04:13 =  679.8/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:44:30,002 INFO o.a.j.r.Summariser: summary +   7136 in 00:00:10 =  714.9/s Avg:    27 Min:    16 Max:    47 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:44:30,005 INFO o.a.j.r.Summariser: summary = 179186 in 00:04:23 =  681.1/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:44:40,005 INFO o.a.j.r.Summariser: summary +   6916 in 00:00:10 =  691.4/s Avg:    28 Min:    16 Max:    49 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:44:40,006 INFO o.a.j.r.Summariser: summary = 186102 in 00:04:33 =  681.5/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:44:50,003 INFO o.a.j.r.Summariser: summary +   6736 in 00:00:10 =  673.8/s Avg:    29 Min:    16 Max:    49 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:44:50,004 INFO o.a.j.r.Summariser: summary = 192838 in 00:04:43 =  681.2/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:45:00,021 INFO o.a.j.r.Summariser: summary +   6775 in 00:00:10 =  676.2/s Avg:    29 Min:    16 Max:    91 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:45:00,022 INFO o.a.j.r.Summariser: summary = 199613 in 00:04:53 =  681.0/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:45:10,005 INFO o.a.j.r.Summariser: summary +   6289 in 00:00:10 =  629.9/s Avg:    31 Min:    14 Max:   172 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:45:10,006 INFO o.a.j.r.Summariser: summary = 205902 in 00:05:03 =  679.4/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:45:20,007 INFO o.a.j.r.Summariser: summary +   6789 in 00:00:10 =  678.8/s Avg:    29 Min:    17 Max:    51 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:45:20,008 INFO o.a.j.r.Summariser: summary = 212691 in 00:05:13 =  679.3/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:45:30,011 INFO o.a.j.r.Summariser: summary +   6812 in 00:00:10 =  681.1/s Avg:    29 Min:    16 Max:    57 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:45:30,013 INFO o.a.j.r.Summariser: summary = 219503 in 00:05:23 =  679.4/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:45:40,002 INFO o.a.j.r.Summariser: summary +   6792 in 00:00:10 =  679.8/s Avg:    29 Min:    15 Max:    45 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:45:40,003 INFO o.a.j.r.Summariser: summary = 226295 in 00:05:33 =  679.4/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:45:50,001 INFO o.a.j.r.Summariser: summary +   6856 in 00:00:10 =  685.7/s Avg:    29 Min:    16 Max:    52 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:45:50,003 INFO o.a.j.r.Summariser: summary = 233151 in 00:05:43 =  679.6/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:46:00,025 INFO o.a.j.r.Summariser: summary +   6803 in 00:00:10 =  678.7/s Avg:    29 Min:    15 Max:    89 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:46:00,027 INFO o.a.j.r.Summariser: summary = 239954 in 00:05:53 =  679.6/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:46:10,001 INFO o.a.j.r.Summariser: summary +   6338 in 00:00:10 =  635.3/s Avg:    31 Min:    16 Max:   222 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:46:10,003 INFO o.a.j.r.Summariser: summary = 246292 in 00:06:03 =  678.3/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:46:20,005 INFO o.a.j.r.Summariser: summary +   6508 in 00:00:10 =  650.7/s Avg:    30 Min:    17 Max:   194 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:46:20,007 INFO o.a.j.r.Summariser: summary = 252800 in 00:06:13 =  677.6/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:46:30,002 INFO o.a.j.r.Summariser: summary +   6795 in 00:00:10 =  679.6/s Avg:    29 Min:    16 Max:   196 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:46:30,003 INFO o.a.j.r.Summariser: summary = 259595 in 00:06:23 =  677.7/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:46:40,002 INFO o.a.j.r.Summariser: summary +   6705 in 00:00:10 =  670.6/s Avg:    29 Min:    17 Max:    75 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:46:40,004 INFO o.a.j.r.Summariser: summary = 266300 in 00:06:33 =  677.5/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:46:50,002 INFO o.a.j.r.Summariser: summary +   6569 in 00:00:10 =  656.9/s Avg:    30 Min:    17 Max:   207 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:46:50,003 INFO o.a.j.r.Summariser: summary = 272869 in 00:06:43 =  677.0/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:47:00,014 INFO o.a.j.r.Summariser: summary +   6478 in 00:00:10 =  647.0/s Avg:    30 Min:    16 Max:   200 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:47:00,016 INFO o.a.j.r.Summariser: summary = 279347 in 00:06:53 =  676.2/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:47:10,017 INFO o.a.j.r.Summariser: summary +   5944 in 00:00:10 =  594.3/s Avg:    33 Min:    14 Max:   171 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:47:10,019 INFO o.a.j.r.Summariser: summary = 285291 in 00:07:03 =  674.3/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:47:20,003 INFO o.a.j.r.Summariser: summary +   6336 in 00:00:10 =  634.5/s Avg:    31 Min:    17 Max:    86 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:47:20,004 INFO o.a.j.r.Summariser: summary = 291627 in 00:07:13 =  673.4/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:47:30,002 INFO o.a.j.r.Summariser: summary +   6449 in 00:00:10 =  645.0/s Avg:    30 Min:    17 Max:   194 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:47:30,002 INFO o.a.j.r.Summariser: summary = 298076 in 00:07:23 =  672.7/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:47:40,015 INFO o.a.j.r.Summariser: summary +   6889 in 00:00:10 =  688.0/s Avg:    28 Min:    16 Max:    68 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:47:40,017 INFO o.a.j.r.Summariser: summary = 304965 in 00:07:33 =  673.1/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:47:50,005 INFO o.a.j.r.Summariser: summary +   6746 in 00:00:10 =  675.3/s Avg:    29 Min:    15 Max:    47 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:47:50,007 INFO o.a.j.r.Summariser: summary = 311711 in 00:07:43 =  673.1/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:48:00,020 INFO o.a.j.r.Summariser: summary +   6748 in 00:00:10 =  674.4/s Avg:    29 Min:    17 Max:    92 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:48:00,022 INFO o.a.j.r.Summariser: summary = 318459 in 00:07:53 =  673.2/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:48:10,010 INFO o.a.j.r.Summariser: summary +   6293 in 00:00:10 =  629.5/s Avg:    31 Min:    14 Max:   168 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:48:10,011 INFO o.a.j.r.Summariser: summary = 324752 in 00:08:03 =  672.2/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:48:20,019 INFO o.a.j.r.Summariser: summary +   6774 in 00:00:10 =  676.9/s Avg:    29 Min:    17 Max:    86 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:48:20,020 INFO o.a.j.r.Summariser: summary = 331526 in 00:08:13 =  672.3/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:48:30,001 INFO o.a.j.r.Summariser: summary +   6895 in 00:00:10 =  690.7/s Avg:    28 Min:    16 Max:    71 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:48:30,003 INFO o.a.j.r.Summariser: summary = 338421 in 00:08:23 =  672.7/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:48:40,005 INFO o.a.j.r.Summariser: summary +   6731 in 00:00:10 =  673.0/s Avg:    29 Min:    16 Max:   199 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:48:40,009 INFO o.a.j.r.Summariser: summary = 345152 in 00:08:33 =  672.7/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:48:50,001 INFO o.a.j.r.Summariser: summary +   6628 in 00:00:10 =  662.9/s Avg:    30 Min:    16 Max:   139 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:48:50,004 INFO o.a.j.r.Summariser: summary = 351780 in 00:08:43 =  672.5/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:49:00,011 INFO o.a.j.r.Summariser: summary +   6759 in 00:00:10 =  675.3/s Avg:    29 Min:    16 Max:   140 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:49:00,014 INFO o.a.j.r.Summariser: summary = 358539 in 00:08:53 =  672.6/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:49:10,002 INFO o.a.j.r.Summariser: summary +   6389 in 00:00:10 =  639.5/s Avg:    31 Min:    14 Max:   204 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:49:10,003 INFO o.a.j.r.Summariser: summary = 364928 in 00:09:03 =  672.0/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:49:20,010 INFO o.a.j.r.Summariser: summary +   6756 in 00:00:10 =  675.2/s Avg:    29 Min:    16 Max:   133 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:49:20,011 INFO o.a.j.r.Summariser: summary = 371684 in 00:09:13 =  672.0/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:49:30,009 INFO o.a.j.r.Summariser: summary +   6754 in 00:00:10 =  675.3/s Avg:    29 Min:    17 Max:   138 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:49:30,012 INFO o.a.j.r.Summariser: summary = 378438 in 00:09:23 =  672.1/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:49:40,002 INFO o.a.j.r.Summariser: summary +   6938 in 00:00:10 =  694.2/s Avg:    28 Min:    16 Max:    52 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:49:40,004 INFO o.a.j.r.Summariser: summary = 385376 in 00:09:33 =  672.5/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:49:50,023 INFO o.a.j.r.Summariser: summary +   6967 in 00:00:10 =  695.4/s Avg:    28 Min:    15 Max:    46 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:49:50,027 INFO o.a.j.r.Summariser: summary = 392343 in 00:09:43 =  672.9/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:50:00,048 INFO o.a.j.r.Summariser: summary +   6825 in 00:00:10 =  680.8/s Avg:    29 Min:    17 Max:   103 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:50:00,050 INFO o.a.j.r.Summariser: summary = 399168 in 00:09:53 =  673.0/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:50:10,004 INFO o.a.j.r.Summariser: summary +   6235 in 00:00:10 =  626.4/s Avg:    31 Min:    13 Max:   216 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:50:10,006 INFO o.a.j.r.Summariser: summary = 405403 in 00:10:03 =  672.2/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:50:20,006 INFO o.a.j.r.Summariser: summary +   6990 in 00:00:10 =  698.7/s Avg:    28 Min:    16 Max:    45 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:50:20,007 INFO o.a.j.r.Summariser: summary = 412393 in 00:10:13 =  672.7/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:50:30,001 INFO o.a.j.r.Summariser: summary +   6883 in 00:00:10 =  688.6/s Avg:    28 Min:    15 Max:    56 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:50:30,004 INFO o.a.j.r.Summariser: summary = 419276 in 00:10:23 =  672.9/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:50:40,004 INFO o.a.j.r.Summariser: summary +   6865 in 00:00:10 =  686.4/s Avg:    28 Min:    16 Max:    46 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:50:40,006 INFO o.a.j.r.Summariser: summary = 426141 in 00:10:33 =  673.1/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:50:50,017 INFO o.a.j.r.Summariser: summary +   6843 in 00:00:10 =  683.4/s Avg:    29 Min:    15 Max:   144 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:50:50,019 INFO o.a.j.r.Summariser: summary = 432984 in 00:10:43 =  673.3/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:51:00,003 INFO o.a.j.r.Summariser: summary +   6868 in 00:00:10 =  687.8/s Avg:    28 Min:    16 Max:    57 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:51:00,004 INFO o.a.j.r.Summariser: summary = 439852 in 00:10:53 =  673.5/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:51:10,002 INFO o.a.j.r.Summariser: summary +   6698 in 00:00:10 =  669.8/s Avg:    29 Min:    13 Max:    86 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:51:10,003 INFO o.a.j.r.Summariser: summary = 446550 in 00:11:03 =  673.5/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:51:20,011 INFO o.a.j.r.Summariser: summary +   7019 in 00:00:10 =  701.4/s Avg:    28 Min:    16 Max:    64 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:51:20,014 INFO o.a.j.r.Summariser: summary = 453569 in 00:11:13 =  673.9/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:51:30,002 INFO o.a.j.r.Summariser: summary +   7025 in 00:00:10 =  703.1/s Avg:    28 Min:    16 Max:    46 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:51:30,004 INFO o.a.j.r.Summariser: summary = 460594 in 00:11:23 =  674.3/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:51:40,004 INFO o.a.j.r.Summariser: summary +   6903 in 00:00:10 =  690.2/s Avg:    28 Min:    16 Max:    57 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:51:40,005 INFO o.a.j.r.Summariser: summary = 467497 in 00:11:33 =  674.5/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:51:50,003 INFO o.a.j.r.Summariser: summary +   6942 in 00:00:10 =  694.3/s Avg:    28 Min:    15 Max:    48 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:51:50,005 INFO o.a.j.r.Summariser: summary = 474439 in 00:11:43 =  674.8/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:52:00,001 INFO o.a.j.r.Summariser: summary +   6951 in 00:00:10 =  695.2/s Avg:    28 Min:    16 Max:    64 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:52:00,004 INFO o.a.j.r.Summariser: summary = 481390 in 00:11:53 =  675.1/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:52:10,001 INFO o.a.j.r.Summariser: summary +   6603 in 00:00:10 =  660.2/s Avg:    30 Min:    15 Max:   149 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:52:10,002 INFO o.a.j.r.Summariser: summary = 487993 in 00:12:03 =  674.9/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:52:20,006 INFO o.a.j.r.Summariser: summary +   6859 in 00:00:10 =  685.6/s Avg:    29 Min:    17 Max:    46 Err:     0 (0.00%) Active: 20 Started: 20 Finished: 0
+2026-12-15 09:52:20,006 INFO o.a.j.r.Summariser: summary = 494852 in 00:12:13 =  675.0/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)
+2026-12-15 09:52:27,394 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-17, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:/var/folders/bt/6xjw95ks2fn1yntw355mf_rr0000gn/T/tmp.H1XaoRK1CB/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-15 09:52:27,394 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-3, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:/var/folders/bt/6xjw95ks2fn1yntw355mf_rr0000gn/T/tmp.H1XaoRK1CB/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-15 09:52:27,394 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-18, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:/var/folders/bt/6xjw95ks2fn1yntw355mf_rr0000gn/T/tmp.H1XaoRK1CB/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-15 09:52:27,394 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-1, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:/var/folders/bt/6xjw95ks2fn1yntw355mf_rr0000gn/T/tmp.H1XaoRK1CB/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-15 09:52:27,394 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-9, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:/var/folders/bt/6xjw95ks2fn1yntw355mf_rr0000gn/T/tmp.H1XaoRK1CB/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-15 09:52:27,395 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-9
+2026-12-15 09:52:27,394 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-7, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:/var/folders/bt/6xjw95ks2fn1yntw355mf_rr0000gn/T/tmp.H1XaoRK1CB/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-15 09:52:27,396 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-1
+2026-12-15 09:52:27,396 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-7
+2026-12-15 09:52:27,395 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-17
+2026-12-15 09:52:27,396 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-11, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:/var/folders/bt/6xjw95ks2fn1yntw355mf_rr0000gn/T/tmp.H1XaoRK1CB/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-15 09:52:27,396 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-11
+2026-12-15 09:52:27,395 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-18
+2026-12-15 09:52:27,396 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-14, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:/var/folders/bt/6xjw95ks2fn1yntw355mf_rr0000gn/T/tmp.H1XaoRK1CB/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-15 09:52:27,396 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-14
+2026-12-15 09:52:27,397 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-8, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:/var/folders/bt/6xjw95ks2fn1yntw355mf_rr0000gn/T/tmp.H1XaoRK1CB/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-15 09:52:27,397 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-8
+2026-12-15 09:52:27,397 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-15, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:/var/folders/bt/6xjw95ks2fn1yntw355mf_rr0000gn/T/tmp.H1XaoRK1CB/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-15 09:52:27,397 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-15
+2026-12-15 09:52:27,395 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-3
+2026-12-15 09:52:27,397 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-10, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:/var/folders/bt/6xjw95ks2fn1yntw355mf_rr0000gn/T/tmp.H1XaoRK1CB/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-15 09:52:27,396 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-13, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:/var/folders/bt/6xjw95ks2fn1yntw355mf_rr0000gn/T/tmp.H1XaoRK1CB/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-15 09:52:27,397 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-6, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:/var/folders/bt/6xjw95ks2fn1yntw355mf_rr0000gn/T/tmp.H1XaoRK1CB/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-15 09:52:27,397 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-10
+2026-12-15 09:52:27,398 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-13
+2026-12-15 09:52:27,398 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-6
+2026-12-15 09:52:27,402 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-20, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:/var/folders/bt/6xjw95ks2fn1yntw355mf_rr0000gn/T/tmp.H1XaoRK1CB/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-15 09:52:27,403 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-20
+2026-12-15 09:52:27,403 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-5, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:/var/folders/bt/6xjw95ks2fn1yntw355mf_rr0000gn/T/tmp.H1XaoRK1CB/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-15 09:52:27,403 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-4, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:/var/folders/bt/6xjw95ks2fn1yntw355mf_rr0000gn/T/tmp.H1XaoRK1CB/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-15 09:52:27,403 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-2, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:/var/folders/bt/6xjw95ks2fn1yntw355mf_rr0000gn/T/tmp.H1XaoRK1CB/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-15 09:52:27,403 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-2
+2026-12-15 09:52:27,403 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-19, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:/var/folders/bt/6xjw95ks2fn1yntw355mf_rr0000gn/T/tmp.H1XaoRK1CB/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-15 09:52:27,402 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-12, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:/var/folders/bt/6xjw95ks2fn1yntw355mf_rr0000gn/T/tmp.H1XaoRK1CB/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-15 09:52:27,403 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-4
+2026-12-15 09:52:27,403 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-16, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:/var/folders/bt/6xjw95ks2fn1yntw355mf_rr0000gn/T/tmp.H1XaoRK1CB/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-15 09:52:27,403 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-5
+2026-12-15 09:52:27,403 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-12
+2026-12-15 09:52:27,403 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-19
+2026-12-15 09:52:27,403 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-16
+2026-12-15 09:52:27,407 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-12-15 09:52:27,408 INFO o.a.j.s.FileServer: Close: /var/folders/bt/6xjw95ks2fn1yntw355mf_rr0000gn/T/tmp.H1XaoRK1CB/preload.csv
+2026-12-15 09:52:27,417 INFO o.a.j.r.Summariser: summary +   5148 in 00:00:07 =  694.6/s Avg:    28 Min:    17 Max:    57 Err:     0 (0.00%) Active: 0 Started: 20 Finished: 20
+2026-12-15 09:52:27,417 INFO o.a.j.r.Summariser: summary = 500000 in 00:12:20 =  675.2/s Avg:    29 Min:    13 Max:   575 Err:     0 (0.00%)

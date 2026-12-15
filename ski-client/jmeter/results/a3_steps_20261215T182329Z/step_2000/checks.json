@@ -1,0 +1,46 @@
+{
+  "verdict": "PASS",
+  "incomplete": false,
+  "checks": [
+    {
+      "name": "JMeter run complete",
+      "result": "PASS",
+      "detail": "exit 0, end of run, samples cover 240 of 240 s"
+    },
+    {
+      "name": "starting data in place",
+      "result": "PASS",
+      "detail": "already in the database (no reset); day 222 runs 500000 (expected 500000), vertical 111984406 (expected 111984406)"
+    },
+    {
+      "name": "reads return the expected data",
+      "result": "PASS",
+      "detail": "336548 reads, 0 with wrong data"
+    },
+    {
+      "name": "no rate limiting (429)",
+      "result": "PASS",
+      "detail": "0 answers were 429"
+    },
+    {
+      "name": "errors under 0.1%",
+      "result": "PASS",
+      "detail": "2 of 480586 requests failed (0.000%); most common: HTTP 503 for skier 43711"
+    },
+    {
+      "name": "every accepted swipe reached PostgreSQL",
+      "result": "PASS",
+      "detail": "accepted (201, warm-up included) 144038; stored on day 223: 179821 -> 323859 (+144038) after waiting 0 s"
+    },
+    {
+      "name": "nothing dead-lettered",
+      "result": "PASS",
+      "detail": "dlqEvents +0"
+    },
+    {
+      "name": "target rate reached",
+      "result": "PASS",
+      "detail": "1999.1 of 2000 requests/s in steady state (100%)"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "jtl": "/Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter/results/a3_steps_20261215T182329Z/step_10000/results.jtl",
+  "warmup_s": 60.0,
+  "target_rps": 10000.0,
+  "bad_rows": 0,
+  "run_s": 239.9,
+  "whole_run": {
+    "GET stats": {
+      "samples": 1681521,
+      "failures": 1,
+      "codes": {
+        "200": 1681520,
+        "Non HTTP response code: java.net.SocketTimeoutException": 1
+      }
+    },
+    "POST swipe": {
+      "samples": 720325,
+      "failures": 0,
+      "codes": {
+        "201": 720325
+      }
+    }
+  },
+  "total_samples": 2401846,
+  "total_failures": 1,
+  "accepted_swipes": 720325,
+  "http_429": 0,
+  "wrong_data": 0,
+  "wrong_data_examples": [],
+  "other_failure_examples": [
+    "HTTP Non HTTP response code: java.net.SocketTimeoutException for skier 49430"
+  ],
+  "steady": {
+    "GET stats": {
+      "samples": 1274090,
+      "errors": 1,
+      "error_pct": 0.0,
+      "rps": 7080.4,
+      "mean_ms": 90.5,
+      "p50_ms": 49,
+      "p95_ms": 307,
+      "p99_ms": 457,
+      "max_ms": 20008,
+      "codes": {
+        "200": 1274089,
+        "Non HTTP response code: java.net.SocketTimeoutException": 1
+      }
+    },
+    "POST swipe": {
+      "samples": 545784,
+      "errors": 0,
+      "error_pct": 0.0,
+      "rps": 3033.4,
+      "mean_ms": 56.1,
+      "p50_ms": 37,
+      "p95_ms": 171,
+      "p99_ms": 216,
+      "max_ms": 1197,
+      "codes": {
+        "201": 545784
+      }
+    },
+    "TOTAL": {
+      "samples": 1819874,
+      "errors": 1,
+      "error_pct": 0.0,
+      "rps": 10113.5,
+      "mean_ms": 80.2,
+      "p50_ms": 45,
+      "p95_ms": 274,
+      "p99_ms": 424,
+      "max_ms": 20008,
+      "codes": {
+        "200": 1274089,
+        "201": 545784,
+        "Non HTTP response code: java.net.SocketTimeoutException": 1
+      }
+    }
+  },
+  "achieved_rps": 10113.5
+}
