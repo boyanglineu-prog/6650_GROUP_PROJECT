@@ -1,0 +1,44 @@
+{
+  "label": "nobackup_1",
+  "started_utc": "2026-12-13T23:36:18Z",
+  "ended_utc": "2026-12-13T23:43:18Z",
+  "target": {
+    "label": "laptop, PostgreSQL 16 in Docker (local measurement)",
+    "host": "localhost",
+    "port": 8080,
+    "context": "/ski-servlet"
+  },
+  "app_commit": "local checkout 6198875755ba",
+  "tools_commit": "6198875755ba66c15035737b92e30a12045490fd",
+  "tools_uncommitted_changes": true,
+  "local_builds_sha256": {
+    "ski-servlet war": "d2ed9a18acc21f0d37b4399d78c80d3f69c7d379855fe840d73a87c142fd7249",
+    "ski-consumer jar": "1f09bef8caff7e7f11489830ba7abe8a0e77aa17e4455a5d4f9e83d1c8f62946"
+  },
+  "workload": {
+    "threads": 50,
+    "rate_rps": 1000,
+    "warmup_s": 30,
+    "duration_s": 240,
+    "rampup_s": 10,
+    "reset": true,
+    "extra_jmeter_properties": ""
+  },
+  "data": {
+    "profile": "aws",
+    "requests_sha256": "183a692fab6b16e8cc6fe3b19c80ae393cf6734f859d9c6f04ac0de212055b49",
+    "preload_sha256": "0b0840d80262279e8ffcfbd37b4d89070928b0dde79bd2506362661f16a33c38",
+    "starting_data": "reset, then loaded 500000 swipes"
+  },
+  "jmeter": {
+    "version": "5.6.3",
+    "java": "21.0.9"
+  },
+  "load_generator": {
+    "label": "macbook-local",
+    "os": "Darwin 24.1.0",
+    "cpus": 12,
+    "network_health_median_ms": 0.3
+  },
+  "checks_via": "local"
+}

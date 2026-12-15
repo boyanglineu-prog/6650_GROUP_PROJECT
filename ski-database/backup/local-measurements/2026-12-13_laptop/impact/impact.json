@@ -1,0 +1,802 @@
+{
+  "title": "Backup impact: LOCAL MEASUREMENTS (one laptop, not AWS)",
+  "after_s": 10.0,
+  "typical_backup_windows": {
+    "1": {
+      "start_s": 60.04,
+      "length_s": 2.51
+    },
+    "2": {
+      "start_s": 120.04,
+      "length_s": 2.28
+    },
+    "3": {
+      "start_s": 180.03,
+      "length_s": 2.34
+    }
+  },
+  "runs": [
+    {
+      "label": "nobackup_1",
+      "with_backup": false,
+      "checks": "PASS",
+      "run_mixed_exit": 0,
+      "whole": {
+        "requests": 239973,
+        "seconds": 239.9,
+        "rps": 1000.2,
+        "mean_ms": 4.3,
+        "p50_ms": 1,
+        "p95_ms": 10,
+        "p99_ms": 55,
+        "max_ms": 454,
+        "errors": 0
+      },
+      "during": {
+        "requests": 7227,
+        "seconds": 7.1,
+        "rps": 1014.0,
+        "mean_ms": 2.1,
+        "p50_ms": 1,
+        "p95_ms": 8,
+        "p99_ms": 10,
+        "max_ms": 30,
+        "errors": 0
+      },
+      "after": {
+        "requests": 30000,
+        "seconds": 30.0,
+        "rps": 1000.0,
+        "mean_ms": 4.5,
+        "p50_ms": 1,
+        "p95_ms": 15,
+        "p99_ms": 43,
+        "max_ms": 340,
+        "errors": 0
+      },
+      "rest": {
+        "requests": 202746,
+        "seconds": 202.8,
+        "rps": 999.8,
+        "mean_ms": 4.3,
+        "p50_ms": 1,
+        "p95_ms": 10,
+        "p99_ms": 58,
+        "max_ms": 454,
+        "errors": 0
+      },
+      "by_label": {
+        "GET leaderboard": {
+          "during": {
+            "requests": 1461,
+            "seconds": 7.1,
+            "rps": 205.0,
+            "mean_ms": 6.6,
+            "p50_ms": 6,
+            "p95_ms": 10,
+            "p99_ms": 15,
+            "max_ms": 30,
+            "errors": 0
+          },
+          "same_run_rest": {
+            "requests": 40652,
+            "seconds": 202.8,
+            "rps": 200.5,
+            "mean_ms": 10.1,
+            "p50_ms": 6,
+            "p95_ms": 27,
+            "p99_ms": 102,
+            "max_ms": 454,
+            "errors": 0
+          }
+        },
+        "GET stats": {
+          "during": {
+            "requests": 3630,
+            "seconds": 7.1,
+            "rps": 509.3,
+            "mean_ms": 1.3,
+            "p50_ms": 1,
+            "p95_ms": 3,
+            "p99_ms": 5,
+            "max_ms": 12,
+            "errors": 0
+          },
+          "same_run_rest": {
+            "requests": 101535,
+            "seconds": 202.8,
+            "rps": 500.7,
+            "mean_ms": 4.4,
+            "p50_ms": 1,
+            "p95_ms": 19,
+            "p99_ms": 81,
+            "max_ms": 411,
+            "errors": 0
+          }
+        },
+        "POST swipe": {
+          "during": {
+            "requests": 2136,
+            "seconds": 7.1,
+            "rps": 299.7,
+            "mean_ms": 0.4,
+            "p50_ms": 0,
+            "p95_ms": 1,
+            "p99_ms": 2,
+            "max_ms": 5,
+            "errors": 0
+          },
+          "same_run_rest": {
+            "requests": 60559,
+            "seconds": 202.8,
+            "rps": 298.6,
+            "mean_ms": 0.4,
+            "p50_ms": 0,
+            "p95_ms": 1,
+            "p99_ms": 3,
+            "max_ms": 207,
+            "errors": 0
+          }
+        }
+      },
+      "windows_s_from_measure_start": [
+        [
+          60.04,
+          62.55
+        ],
+        [
+          120.04,
+          122.32
+        ],
+        [
+          180.03,
+          182.37
+        ]
+      ],
+      "backups": []
+    },
+    {
+      "label": "backup_1",
+      "with_backup": true,
+      "checks": "PASS",
+      "run_mixed_exit": 0,
+      "whole": {
+        "requests": 239971,
+        "seconds": 239.9,
+        "rps": 1000.3,
+        "mean_ms": 6.1,
+        "p50_ms": 1,
+        "p95_ms": 31,
+        "p99_ms": 89,
+        "max_ms": 579,
+        "errors": 0
+      },
+      "during": {
+        "requests": 7713,
+        "seconds": 7.6,
+        "rps": 1010.7,
+        "mean_ms": 2.5,
+        "p50_ms": 1,
+        "p95_ms": 10,
+        "p99_ms": 20,
+        "max_ms": 41,
+        "errors": 0
+      },
+      "after": {
+        "requests": 30056,
+        "seconds": 30.0,
+        "rps": 1001.9,
+        "mean_ms": 3.9,
+        "p50_ms": 1,
+        "p95_ms": 10,
+        "p99_ms": 51,
+        "max_ms": 269,
+        "errors": 0
+      },
+      "rest": {
+        "requests": 202202,
+        "seconds": 202.3,
+        "rps": 999.7,
+        "mean_ms": 6.5,
+        "p50_ms": 1,
+        "p95_ms": 34,
+        "p99_ms": 95,
+        "max_ms": 579,
+        "errors": 0
+      },
+      "by_label": {
+        "GET leaderboard": {
+          "during": {
+            "requests": 1559,
+            "seconds": 7.6,
+            "rps": 204.3,
+            "mean_ms": 7.6,
+            "p50_ms": 6,
+            "p95_ms": 14,
+            "p99_ms": 30,
+            "max_ms": 40,
+            "errors": 0
+          },
+          "same_run_rest": {
+            "requests": 40549,
+            "seconds": 202.3,
+            "rps": 200.5,
+            "mean_ms": 13.9,
+            "p50_ms": 6,
+            "p95_ms": 53,
+            "p99_ms": 157,
+            "max_ms": 579,
+            "errors": 0
+          }
+        },
+        "GET stats": {
+          "during": {
+            "requests": 3873,
+            "seconds": 7.6,
+            "rps": 507.5,
+            "mean_ms": 1.8,
+            "p50_ms": 1,
+            "p95_ms": 5,
+            "p99_ms": 20,
+            "max_ms": 41,
+            "errors": 0
+          },
+          "same_run_rest": {
+            "requests": 101268,
+            "seconds": 202.3,
+            "rps": 500.7,
+            "mean_ms": 7.2,
+            "p50_ms": 1,
+            "p95_ms": 40,
+            "p99_ms": 113,
+            "max_ms": 529,
+            "errors": 0
+          }
+        },
+        "POST swipe": {
+          "during": {
+            "requests": 2281,
+            "seconds": 7.6,
+            "rps": 298.9,
+            "mean_ms": 0.3,
+            "p50_ms": 0,
+            "p95_ms": 1,
+            "p99_ms": 1,
+            "max_ms": 6,
+            "errors": 0
+          },
+          "same_run_rest": {
+            "requests": 60385,
+            "seconds": 202.3,
+            "rps": 298.5,
+            "mean_ms": 0.4,
+            "p50_ms": 0,
+            "p95_ms": 1,
+            "p99_ms": 3,
+            "max_ms": 50,
+            "errors": 0
+          }
+        }
+      },
+      "windows_s_from_measure_start": [
+        [
+          60.03,
+          62.86
+        ],
+        [
+          120.03,
+          122.37
+        ],
+        [
+          180.03,
+          182.5
+        ]
+      ],
+      "backups": [
+        {
+          "n": 1,
+          "at_s": 60,
+          "start_ms": 1797205630217,
+          "end_ms": 1797205633038,
+          "exit": 0,
+          "name": "ski_20261213T234710Z",
+          "job_s": 2.8,
+          "dump_s": 1.7,
+          "bytes": 18640369,
+          "restore": "PASS",
+          "recovery_s": 4.9
+        },
+        {
+          "n": 2,
+          "at_s": 120,
+          "start_ms": 1797205690213,
+          "end_ms": 1797205692552,
+          "exit": 0,
+          "name": "ski_20261213T234810Z",
+          "job_s": 2.3,
+          "dump_s": 1.6,
+          "bytes": 19382924,
+          "restore": "PASS",
+          "recovery_s": 5.1
+        },
+        {
+          "n": 3,
+          "at_s": 180,
+          "start_ms": 1797205750212,
+          "end_ms": 1797205752683,
+          "exit": 0,
+          "name": "ski_20261213T234910Z",
+          "job_s": 2.5,
+          "dump_s": 1.7,
+          "bytes": 20112633,
+          "restore": "PASS",
+          "recovery_s": 5.2
+        }
+      ]
+    },
+    {
+      "label": "nobackup_2",
+      "with_backup": false,
+      "checks": "PASS",
+      "run_mixed_exit": 0,
+      "whole": {
+        "requests": 239962,
+        "seconds": 239.9,
+        "rps": 1000.2,
+        "mean_ms": 2.4,
+        "p50_ms": 1,
+        "p95_ms": 6,
+        "p99_ms": 25,
+        "max_ms": 206,
+        "errors": 0
+      },
+      "during": {
+        "requests": 7216,
+        "seconds": 7.1,
+        "rps": 1012.5,
+        "mean_ms": 2.0,
+        "p50_ms": 1,
+        "p95_ms": 6,
+        "p99_ms": 16,
+        "max_ms": 52,
+        "errors": 0
+      },
+      "after": {
+        "requests": 30004,
+        "seconds": 30.0,
+        "rps": 1000.1,
+        "mean_ms": 2.6,
+        "p50_ms": 1,
+        "p95_ms": 6,
+        "p99_ms": 24,
+        "max_ms": 206,
+        "errors": 0
+      },
+      "rest": {
+        "requests": 202742,
+        "seconds": 202.8,
+        "rps": 999.8,
+        "mean_ms": 2.4,
+        "p50_ms": 1,
+        "p95_ms": 6,
+        "p99_ms": 26,
+        "max_ms": 196,
+        "errors": 0
+      },
+      "by_label": {
+        "GET leaderboard": {
+          "during": {
+            "requests": 1461,
+            "seconds": 7.1,
+            "rps": 205.0,
+            "mean_ms": 5.0,
+            "p50_ms": 4,
+            "p95_ms": 7,
+            "p99_ms": 26,
+            "max_ms": 52,
+            "errors": 0
+          },
+          "same_run_rest": {
+            "requests": 40649,
+            "seconds": 202.8,
+            "rps": 200.4,
+            "mean_ms": 5.7,
+            "p50_ms": 5,
+            "p95_ms": 7,
+            "p99_ms": 46,
+            "max_ms": 196,
+            "errors": 0
+          }
+        },
+        "GET stats": {
+          "during": {
+            "requests": 3627,
+            "seconds": 7.1,
+            "rps": 508.9,
+            "mean_ms": 1.8,
+            "p50_ms": 1,
+            "p95_ms": 4,
+            "p99_ms": 16,
+            "max_ms": 43,
+            "errors": 0
+          },
+          "same_run_rest": {
+            "requests": 101530,
+            "seconds": 202.8,
+            "rps": 500.7,
+            "mean_ms": 2.3,
+            "p50_ms": 1,
+            "p95_ms": 3,
+            "p99_ms": 35,
+            "max_ms": 177,
+            "errors": 0
+          }
+        },
+        "POST swipe": {
+          "during": {
+            "requests": 2128,
+            "seconds": 7.1,
+            "rps": 298.6,
+            "mean_ms": 0.4,
+            "p50_ms": 0,
+            "p95_ms": 1,
+            "p99_ms": 3,
+            "max_ms": 7,
+            "errors": 0
+          },
+          "same_run_rest": {
+            "requests": 60563,
+            "seconds": 202.8,
+            "rps": 298.6,
+            "mean_ms": 0.4,
+            "p50_ms": 0,
+            "p95_ms": 1,
+            "p99_ms": 2,
+            "max_ms": 74,
+            "errors": 0
+          }
+        }
+      },
+      "windows_s_from_measure_start": [
+        [
+          60.04,
+          62.55
+        ],
+        [
+          120.04,
+          122.32
+        ],
+        [
+          180.03,
+          182.37
+        ]
+      ],
+      "backups": []
+    },
+    {
+      "label": "backup_2",
+      "with_backup": true,
+      "checks": "PASS",
+      "run_mixed_exit": 0,
+      "whole": {
+        "requests": 239973,
+        "seconds": 239.9,
+        "rps": 1000.3,
+        "mean_ms": 2.4,
+        "p50_ms": 1,
+        "p95_ms": 6,
+        "p99_ms": 21,
+        "max_ms": 221,
+        "errors": 0
+      },
+      "during": {
+        "requests": 6709,
+        "seconds": 6.6,
+        "rps": 1012.8,
+        "mean_ms": 1.8,
+        "p50_ms": 1,
+        "p95_ms": 6,
+        "p99_ms": 7,
+        "max_ms": 29,
+        "errors": 0
+      },
+      "after": {
+        "requests": 30039,
+        "seconds": 30.0,
+        "rps": 1001.3,
+        "mean_ms": 2.3,
+        "p50_ms": 1,
+        "p95_ms": 6,
+        "p99_ms": 19,
+        "max_ms": 137,
+        "errors": 0
+      },
+      "rest": {
+        "requests": 203225,
+        "seconds": 203.3,
+        "rps": 999.7,
+        "mean_ms": 2.5,
+        "p50_ms": 1,
+        "p95_ms": 6,
+        "p99_ms": 22,
+        "max_ms": 221,
+        "errors": 0
+      },
+      "by_label": {
+        "GET leaderboard": {
+          "during": {
+            "requests": 1370,
+            "seconds": 6.6,
+            "rps": 206.8,
+            "mean_ms": 5.4,
+            "p50_ms": 5,
+            "p95_ms": 7,
+            "p99_ms": 10,
+            "max_ms": 29,
+            "errors": 0
+          },
+          "same_run_rest": {
+            "requests": 40752,
+            "seconds": 203.3,
+            "rps": 200.5,
+            "mean_ms": 6.4,
+            "p50_ms": 5,
+            "p95_ms": 7,
+            "p99_ms": 37,
+            "max_ms": 221,
+            "errors": 0
+          }
+        },
+        "GET stats": {
+          "during": {
+            "requests": 3353,
+            "seconds": 6.6,
+            "rps": 506.2,
+            "mean_ms": 1.2,
+            "p50_ms": 1,
+            "p95_ms": 3,
+            "p99_ms": 6,
+            "max_ms": 26,
+            "errors": 0
+          },
+          "same_run_rest": {
+            "requests": 101758,
+            "seconds": 203.3,
+            "rps": 500.6,
+            "mean_ms": 2.2,
+            "p50_ms": 1,
+            "p95_ms": 3,
+            "p99_ms": 28,
+            "max_ms": 215,
+            "errors": 0
+          }
+        },
+        "POST swipe": {
+          "during": {
+            "requests": 1986,
+            "seconds": 6.6,
+            "rps": 299.8,
+            "mean_ms": 0.2,
+            "p50_ms": 0,
+            "p95_ms": 1,
+            "p99_ms": 1,
+            "max_ms": 2,
+            "errors": 0
+          },
+          "same_run_rest": {
+            "requests": 60715,
+            "seconds": 203.3,
+            "rps": 298.7,
+            "mean_ms": 0.3,
+            "p50_ms": 0,
+            "p95_ms": 1,
+            "p99_ms": 2,
+            "max_ms": 50,
+            "errors": 0
+          }
+        }
+      },
+      "windows_s_from_measure_start": [
+        [
+          60.04,
+          62.23
+        ],
+        [
+          120.05,
+          122.27
+        ],
+        [
+          180.03,
+          182.24
+        ]
+      ],
+      "backups": [
+        {
+          "n": 1,
+          "at_s": 60,
+          "start_ms": 1797207257005,
+          "end_ms": 1797207259200,
+          "exit": 0,
+          "name": "ski_20261214T001417Z",
+          "job_s": 2.2,
+          "dump_s": 1.5,
+          "bytes": 18627629,
+          "restore": "PASS",
+          "recovery_s": 2.6
+        },
+        {
+          "n": 2,
+          "at_s": 120,
+          "start_ms": 1797207317015,
+          "end_ms": 1797207319239,
+          "exit": 0,
+          "name": "ski_20261214T001517Z",
+          "job_s": 2.2,
+          "dump_s": 1.5,
+          "bytes": 19371263,
+          "restore": "PASS",
+          "recovery_s": 2.6
+        },
+        {
+          "n": 3,
+          "at_s": 180,
+          "start_ms": 1797207377001,
+          "end_ms": 1797207379206,
+          "exit": 0,
+          "name": "ski_20261214T001617Z",
+          "job_s": 2.2,
+          "dump_s": 1.6,
+          "bytes": 20102086,
+          "restore": "PASS",
+          "recovery_s": 2.6
+        }
+      ]
+    }
+  ],
+  "pooled": {
+    "with": {
+      "during": {
+        "requests": 14422,
+        "seconds": 14.3,
+        "rps": 1011.7,
+        "mean_ms": 2.2,
+        "p50_ms": 1,
+        "p95_ms": 8,
+        "p99_ms": 15,
+        "max_ms": 41,
+        "errors": 0
+      },
+      "after": {
+        "requests": 60095,
+        "seconds": 60.0,
+        "rps": 1001.6,
+        "mean_ms": 3.1,
+        "p50_ms": 1,
+        "p95_ms": 8,
+        "p99_ms": 39,
+        "max_ms": 269,
+        "errors": 0
+      },
+      "rest": {
+        "requests": 405427,
+        "seconds": 405.6,
+        "rps": 999.7,
+        "mean_ms": 4.5,
+        "p50_ms": 1,
+        "p95_ms": 11,
+        "p99_ms": 67,
+        "max_ms": 579,
+        "errors": 0
+      }
+    },
+    "without": {
+      "during": {
+        "requests": 14443,
+        "seconds": 14.3,
+        "rps": 1013.3,
+        "mean_ms": 2.1,
+        "p50_ms": 1,
+        "p95_ms": 7,
+        "p99_ms": 13,
+        "max_ms": 52,
+        "errors": 0
+      },
+      "after": {
+        "requests": 60004,
+        "seconds": 60.0,
+        "rps": 1000.1,
+        "mean_ms": 3.5,
+        "p50_ms": 1,
+        "p95_ms": 8,
+        "p99_ms": 38,
+        "max_ms": 340,
+        "errors": 0
+      },
+      "rest": {
+        "requests": 405488,
+        "seconds": 405.6,
+        "rps": 999.8,
+        "mean_ms": 3.4,
+        "p50_ms": 1,
+        "p95_ms": 8,
+        "p99_ms": 46,
+        "max_ms": 454,
+        "errors": 0
+      }
+    }
+  },
+  "pooled_during_by_label": {
+    "GET leaderboard": {
+      "with": {
+        "requests": 2929,
+        "seconds": 14.3,
+        "rps": 205.5,
+        "mean_ms": 6.6,
+        "p50_ms": 6,
+        "p95_ms": 11,
+        "p99_ms": 24,
+        "max_ms": 40,
+        "errors": 0
+      },
+      "without": {
+        "requests": 2922,
+        "seconds": 14.3,
+        "rps": 205.0,
+        "mean_ms": 5.8,
+        "p50_ms": 5,
+        "p95_ms": 9,
+        "p99_ms": 19,
+        "max_ms": 52,
+        "errors": 0
+      }
+    },
+    "GET stats": {
+      "with": {
+        "requests": 7226,
+        "seconds": 14.3,
+        "rps": 506.9,
+        "mean_ms": 1.5,
+        "p50_ms": 1,
+        "p95_ms": 3,
+        "p99_ms": 15,
+        "max_ms": 41,
+        "errors": 0
+      },
+      "without": {
+        "requests": 7257,
+        "seconds": 14.3,
+        "rps": 509.1,
+        "mean_ms": 1.6,
+        "p50_ms": 1,
+        "p95_ms": 3,
+        "p99_ms": 13,
+        "max_ms": 43,
+        "errors": 0
+      }
+    },
+    "POST swipe": {
+      "with": {
+        "requests": 4267,
+        "seconds": 14.3,
+        "rps": 299.3,
+        "mean_ms": 0.2,
+        "p50_ms": 0,
+        "p95_ms": 1,
+        "p99_ms": 1,
+        "max_ms": 6,
+        "errors": 0
+      },
+      "without": {
+        "requests": 4264,
+        "seconds": 14.3,
+        "rps": 299.1,
+        "mean_ms": 0.4,
+        "p50_ms": 0,
+        "p95_ms": 1,
+        "p99_ms": 3,
+        "max_ms": 7,
+        "errors": 0
+      }
+    }
+  }
+}

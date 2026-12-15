@@ -11,6 +11,7 @@ PostgreSQL 16, self-hosted in a Docker container (`pg`, database and user `ski`)
 | `setup_postgres.sh` | Starts the `postgres:16` container and applies `postgresql_tuning.sql`: `bash setup_postgres.sh '<password>'`. It collects the commands that were run by hand on the node; it is a reference for reproducing the setup. Needs `postgresql_tuning.sql` in the same folder. |
 | `explain_queries.sql` | Read-only diagnostics, run after a full test while the tables are filled: table and index sizes, column selectivity, and `EXPLAIN (ANALYZE, BUFFERS)` for the four core and the analytics queries. The evidence behind the index choices in the design document. Run it before `/reset`: `docker exec -i pg psql -U ski -d ski < explain_queries.sql > explain_with_indexes.txt`. |
 | `backup_restore_test.sh` | The recovery test: records the row counts, runs `pg_dump -Fc`, restores into a scratch database with `pg_restore`, compares the counts, and cleans up. Result on 13.3 million swipes: dump 53.8 s (312 MB), restore 2 min 2 s, counts identical. |
+| `backup/` | Scheduled backups to S3 (systemd timer, every 6 hours) and a restore check into a fresh database that compares skier stats and leaderboards and records the recovery time. See `backup/README.md`. |
 
 The tables hold aggregates (one row per key), not one row per swipe. The database design document in the Assignment 3 report explains the schema, the indexes and the backup policy. The `concierge_job` table (jobs and answers of the concierge) is created by the servlet at startup (`util/JobStore.java`).
 

@@ -1,0 +1,246 @@
+2026-12-13 15:50:41,609 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-12-13 15:50:41,653 INFO o.a.j.JMeter: Loading user properties from: ~/skitrak-local/apache-jmeter-5.6.3/bin/user.properties
+2026-12-13 15:50:41,654 INFO o.a.j.JMeter: Loading system properties from: ~/skitrak-local/apache-jmeter-5.6.3/bin/system.properties
+2026-12-13 15:50:41,657 INFO o.a.j.JMeter: Setting JMeter property: host=localhost
+2026-12-13 15:50:41,657 INFO o.a.j.JMeter: Setting JMeter property: port=8080
+2026-12-13 15:50:41,657 INFO o.a.j.JMeter: Setting JMeter property: context=/ski-servlet
+2026-12-13 15:50:41,657 INFO o.a.j.JMeter: Setting JMeter property: scriptdir=~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter
+2026-12-13 15:50:41,657 INFO o.a.j.JMeter: Setting JMeter property: requests=~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv
+2026-12-13 15:50:41,657 INFO o.a.j.JMeter: Setting JMeter property: recycle=false
+2026-12-13 15:50:41,657 INFO o.a.j.JMeter: Setting JMeter property: stoponeof=true
+2026-12-13 15:50:41,657 INFO o.a.j.JMeter: Setting JMeter property: threads=50
+2026-12-13 15:50:41,657 INFO o.a.j.JMeter: Setting JMeter property: rate=4000
+2026-12-13 15:50:41,657 INFO o.a.j.JMeter: Setting JMeter property: duration=86400
+2026-12-13 15:50:41,657 INFO o.a.j.JMeter: Setting JMeter property: rampup=1
+2026-12-13 15:50:41,657 INFO o.a.j.JMeter: Setting JMeter property: pacing=126
+2026-12-13 15:50:41,657 INFO o.a.j.JMeter: Setting JMeter property: summariser.interval=10
+2026-12-13 15:50:41,664 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-12-13 15:50:41,664 INFO o.a.j.JMeter: Version 5.6.3
+2026-12-13 15:50:41,664 INFO o.a.j.JMeter: java.version=21.0.9
+2026-12-13 15:50:41,664 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-12-13 15:50:41,664 INFO o.a.j.JMeter: os.name=Mac OS X
+2026-12-13 15:50:41,665 INFO o.a.j.JMeter: os.arch=aarch64
+2026-12-13 15:50:41,665 INFO o.a.j.JMeter: os.version=15.1
+2026-12-13 15:50:41,665 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-12-13 15:50:41,665 INFO o.a.j.JMeter: java.awt.headless=true
+2026-12-13 15:50:41,665 INFO o.a.j.JMeter: Max memory     =1073741824
+2026-12-13 15:50:41,665 INFO o.a.j.JMeter: Available Processors =12
+2026-12-13 15:50:41,676 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-12-13 15:50:41,681 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-12-13 15:50:41,682 INFO o.a.j.JMeter: JMeterHome=~/skitrak-local/apache-jmeter-5.6.3
+2026-12-13 15:50:41,682 INFO o.a.j.JMeter: user.dir  =~/Desktop/NEU_CSA/cs6650/Assignment_4-backup/ski-database/backup/impact
+2026-12-13 15:50:41,682 INFO o.a.j.JMeter: PWD       =~/Desktop/NEU_CSA/cs6650/Assignment_4-backup/ski-database/backup/impact
+2026-12-13 15:50:41,733 INFO o.a.j.JMeter: IP: <redacted> Name: MacBook FullName: <redacted>
+2026-12-13 15:50:41,778 INFO o.a.j.s.FileServer: Default base='~/Desktop/NEU_CSA/cs6650/Assignment_4-backup/ski-database/backup/impact'
+2026-12-13 15:50:41,781 INFO o.a.j.s.FileServer: Set new base='~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter'
+2026-12-13 15:50:41,876 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-12-13 15:50:41,907 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-12-13 15:50:41,909 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-12-13 15:50:41,910 INFO o.a.j.s.SaveService: Loading file: ~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/mixed.jmx
+2026-12-13 15:50:41,975 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-13 15:50:41,975 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-13 15:50:41,975 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-13 15:50:41,975 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-13 15:50:41,975 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-12-13 15:50:41,975 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-13 15:50:42,005 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-12-13 15:50:42,024 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-12-13 15:50:42,024 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-13 15:50:42,024 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-13 15:50:42,028 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-12-13 15:50:42,028 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-12-13 15:50:42,367 INFO o.a.j.JMeter: Running test (1797205842366)
+2026-12-13 15:50:42,374 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Users
+2026-12-13 15:50:42,374 INFO o.a.j.e.StandardJMeterEngine: Starting 50 threads for group Users.
+2026-12-13 15:50:42,374 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-13 15:50:42,374 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=50 ramp-up=1 delayedStart=false
+2026-12-13 15:50:42,384 INFO o.a.j.t.JMeterThread: Thread started: Users 1-1
+2026-12-13 15:50:42,385 INFO o.a.j.s.FileServer: Stored: ~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv
+2026-12-13 15:50:42,386 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-12-13 15:50:42,386 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-12-13 15:50:42,407 INFO o.a.j.t.JMeterThread: Thread started: Users 1-2
+2026-12-13 15:50:42,427 INFO o.a.j.t.JMeterThread: Thread started: Users 1-3
+2026-12-13 15:50:42,447 INFO o.a.j.t.JMeterThread: Thread started: Users 1-4
+2026-12-13 15:50:42,467 INFO o.a.j.t.JMeterThread: Thread started: Users 1-5
+2026-12-13 15:50:42,468 INFO o.a.j.t.p.ConstantPoissonProcessGenerator: Generated 504000 timings (Fixed request rate 504000 required, rate 4000.0, duration 126) in 51 ms. First 15 events will be fired at: 6.296084213985864E-6 (+6.296084213985864E-6), 3.6206732640442496E-4 (+3.557712421904391E-4), 5.154900694384068E-4 (+1.5342274303398185E-4), 5.419544963023437E-4 (+2.6464426863936907E-5), 7.838921968459367E-4 (+2.4193770054359298E-4), 0.0012280720209756346 (+4.441798241296979E-4), 0.0013464053057505865 (+1.1833328477495186E-4), 0.0014331887231269214 (+8.678341737633488E-5), 0.0024677496741105642 (+0.0010345609509836429), 0.0028802139329102694 (+4.1246425879970516E-4), 0.00297556043710423 (+9.534650419396051E-5), 0.0031949975437577383 (+2.1943710665350835E-4), 0.003205230997935793 (+1.0233454178054657E-5), 0.005211090906855009 (+0.0020058599089192164), 0.005507942985243597 (+2.968520783885875E-4)
+2026-12-13 15:50:42,485 INFO o.a.j.t.JMeterThread: Thread started: Users 1-6
+2026-12-13 15:50:42,506 INFO o.a.j.t.JMeterThread: Thread started: Users 1-7
+2026-12-13 15:50:42,508 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = MacBook
+2026-12-13 15:50:42,516 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-12-13 15:50:42,517 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-12-13 15:50:42,517 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-12-13 15:50:42,517 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-12-13 15:50:42,517 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-12-13 15:50:42,525 INFO o.a.j.t.JMeterThread: Thread started: Users 1-8
+2026-12-13 15:50:42,546 INFO o.a.j.t.JMeterThread: Thread started: Users 1-9
+2026-12-13 15:50:42,561 INFO o.a.j.t.JMeterThread: Thread started: Users 1-10
+2026-12-13 15:50:42,583 INFO o.a.j.r.Summariser: summary +      1 in 00:00:00 =    4.6/s Avg:    19 Min:    19 Max:    19 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+2026-12-13 15:50:42,583 INFO o.a.j.t.JMeterThread: Thread started: Users 1-11
+2026-12-13 15:50:42,601 INFO o.a.j.t.JMeterThread: Thread started: Users 1-12
+2026-12-13 15:50:42,621 INFO o.a.j.t.JMeterThread: Thread started: Users 1-13
+2026-12-13 15:50:42,641 INFO o.a.j.t.JMeterThread: Thread started: Users 1-14
+2026-12-13 15:50:42,659 INFO o.a.j.t.JMeterThread: Thread started: Users 1-15
+2026-12-13 15:50:42,680 INFO o.a.j.t.JMeterThread: Thread started: Users 1-16
+2026-12-13 15:50:42,699 INFO o.a.j.t.JMeterThread: Thread started: Users 1-17
+2026-12-13 15:50:42,718 INFO o.a.j.t.JMeterThread: Thread started: Users 1-18
+2026-12-13 15:50:42,743 INFO o.a.j.t.JMeterThread: Thread started: Users 1-19
+2026-12-13 15:50:42,758 INFO o.a.j.t.JMeterThread: Thread started: Users 1-20
+2026-12-13 15:50:42,779 INFO o.a.j.t.JMeterThread: Thread started: Users 1-21
+2026-12-13 15:50:42,798 INFO o.a.j.t.JMeterThread: Thread started: Users 1-22
+2026-12-13 15:50:42,819 INFO o.a.j.t.JMeterThread: Thread started: Users 1-23
+2026-12-13 15:50:42,842 INFO o.a.j.t.JMeterThread: Thread started: Users 1-24
+2026-12-13 15:50:42,861 INFO o.a.j.t.JMeterThread: Thread started: Users 1-25
+2026-12-13 15:50:42,879 INFO o.a.j.t.JMeterThread: Thread started: Users 1-26
+2026-12-13 15:50:42,901 INFO o.a.j.t.JMeterThread: Thread started: Users 1-27
+2026-12-13 15:50:42,916 INFO o.a.j.t.JMeterThread: Thread started: Users 1-28
+2026-12-13 15:50:42,939 INFO o.a.j.t.JMeterThread: Thread started: Users 1-29
+2026-12-13 15:50:42,959 INFO o.a.j.t.JMeterThread: Thread started: Users 1-30
+2026-12-13 15:50:42,978 INFO o.a.j.t.JMeterThread: Thread started: Users 1-31
+2026-12-13 15:50:43,001 INFO o.a.j.t.JMeterThread: Thread started: Users 1-32
+2026-12-13 15:50:43,016 INFO o.a.j.t.JMeterThread: Thread started: Users 1-33
+2026-12-13 15:50:43,036 INFO o.a.j.t.JMeterThread: Thread started: Users 1-34
+2026-12-13 15:50:43,056 INFO o.a.j.t.JMeterThread: Thread started: Users 1-35
+2026-12-13 15:50:43,077 INFO o.a.j.t.JMeterThread: Thread started: Users 1-36
+2026-12-13 15:50:43,096 INFO o.a.j.t.JMeterThread: Thread started: Users 1-37
+2026-12-13 15:50:43,117 INFO o.a.j.t.JMeterThread: Thread started: Users 1-38
+2026-12-13 15:50:43,135 INFO o.a.j.t.JMeterThread: Thread started: Users 1-39
+2026-12-13 15:50:43,159 INFO o.a.j.t.JMeterThread: Thread started: Users 1-40
+2026-12-13 15:50:43,175 INFO o.a.j.t.JMeterThread: Thread started: Users 1-41
+2026-12-13 15:50:43,196 INFO o.a.j.t.JMeterThread: Thread started: Users 1-42
+2026-12-13 15:50:43,217 INFO o.a.j.t.JMeterThread: Thread started: Users 1-43
+2026-12-13 15:50:43,235 INFO o.a.j.t.JMeterThread: Thread started: Users 1-44
+2026-12-13 15:50:43,258 INFO o.a.j.t.JMeterThread: Thread started: Users 1-45
+2026-12-13 15:50:43,279 INFO o.a.j.t.JMeterThread: Thread started: Users 1-46
+2026-12-13 15:50:43,294 INFO o.a.j.t.JMeterThread: Thread started: Users 1-47
+2026-12-13 15:50:43,315 INFO o.a.j.t.JMeterThread: Thread started: Users 1-48
+2026-12-13 15:50:43,336 INFO o.a.j.t.JMeterThread: Thread started: Users 1-49
+2026-12-13 15:50:43,357 INFO o.a.j.t.JMeterThread: Thread started: Users 1-50
+2026-12-13 15:50:50,000 INFO o.a.j.r.Summariser: summary +  31800 in 00:00:07 = 4287.4/s Avg:     0 Min:     0 Max:    55 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:50:50,000 INFO o.a.j.r.Summariser: summary =  31801 in 00:00:08 = 4165.7/s Avg:     0 Min:     0 Max:    55 Err:     0 (0.00%)
+2026-12-13 15:51:00,001 INFO o.a.j.r.Summariser: summary +  39887 in 00:00:10 = 3988.7/s Avg:     0 Min:     0 Max:    53 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:51:00,005 INFO o.a.j.r.Summariser: summary =  71688 in 00:00:18 = 4065.3/s Avg:     0 Min:     0 Max:    55 Err:     0 (0.00%)
+2026-12-13 15:51:10,002 INFO o.a.j.r.Summariser: summary +  40162 in 00:00:10 = 4016.2/s Avg:     0 Min:     0 Max:    13 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:51:10,003 INFO o.a.j.r.Summariser: summary = 111850 in 00:00:28 = 4047.4/s Avg:     0 Min:     0 Max:    55 Err:     0 (0.00%)
+2026-12-13 15:51:20,001 INFO o.a.j.r.Summariser: summary +  40014 in 00:00:10 = 4001.8/s Avg:     0 Min:     0 Max:     6 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:51:20,001 INFO o.a.j.r.Summariser: summary = 151864 in 00:00:38 = 4035.3/s Avg:     0 Min:     0 Max:    55 Err:     0 (0.00%)
+2026-12-13 15:51:30,007 INFO o.a.j.r.Summariser: summary +  39820 in 00:00:10 = 3981.6/s Avg:     0 Min:     0 Max:    32 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:51:30,011 INFO o.a.j.r.Summariser: summary = 191684 in 00:00:48 = 4023.8/s Avg:     0 Min:     0 Max:    55 Err:     0 (0.00%)
+2026-12-13 15:51:40,001 INFO o.a.j.r.Summariser: summary +  40164 in 00:00:10 = 4017.6/s Avg:     0 Min:     0 Max:    13 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:51:40,002 INFO o.a.j.r.Summariser: summary = 231848 in 00:00:58 = 4022.8/s Avg:     0 Min:     0 Max:    55 Err:     0 (0.00%)
+2026-12-13 15:51:50,007 INFO o.a.j.r.Summariser: summary +  40106 in 00:00:10 = 4008.2/s Avg:     0 Min:     0 Max:    11 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:51:50,010 INFO o.a.j.r.Summariser: summary = 271954 in 00:01:08 = 4020.6/s Avg:     0 Min:     0 Max:    55 Err:     0 (0.00%)
+2026-12-13 15:52:00,003 INFO o.a.j.r.Summariser: summary +  40369 in 00:00:10 = 4038.9/s Avg:     0 Min:     0 Max:    61 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:52:00,005 INFO o.a.j.r.Summariser: summary = 312323 in 00:01:18 = 4023.0/s Avg:     0 Min:     0 Max:    61 Err:     0 (0.00%)
+2026-12-13 15:52:10,001 INFO o.a.j.r.Summariser: summary +  39872 in 00:00:10 = 3987.6/s Avg:     0 Min:     0 Max:    39 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:52:10,002 INFO o.a.j.r.Summariser: summary = 352195 in 00:01:28 = 4018.9/s Avg:     0 Min:     0 Max:    61 Err:     0 (0.00%)
+2026-12-13 15:52:20,000 INFO o.a.j.r.Summariser: summary +  39623 in 00:00:10 = 3962.3/s Avg:     0 Min:     0 Max:     8 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:52:20,001 INFO o.a.j.r.Summariser: summary = 391818 in 00:01:38 = 4013.1/s Avg:     0 Min:     0 Max:    61 Err:     0 (0.00%)
+2026-12-13 15:52:30,002 INFO o.a.j.r.Summariser: summary +  39916 in 00:00:10 = 3991.6/s Avg:     0 Min:     0 Max:    50 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:52:30,004 INFO o.a.j.r.Summariser: summary = 431734 in 00:01:48 = 4011.1/s Avg:     0 Min:     0 Max:    61 Err:     0 (0.00%)
+2026-12-13 15:52:40,001 INFO o.a.j.r.Summariser: summary +  39969 in 00:00:10 = 3996.9/s Avg:     0 Min:     0 Max:    38 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:52:40,003 INFO o.a.j.r.Summariser: summary = 471703 in 00:01:58 = 4009.9/s Avg:     0 Min:     0 Max:    61 Err:     0 (0.00%)
+2026-12-13 15:52:47,031 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-19, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,031 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-8, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,031 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-5, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,031 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-42, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,031 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-31, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,031 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-39, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,031 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-43, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,031 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-15, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,032 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-5
+2026-12-13 15:52:47,032 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-39
+2026-12-13 15:52:47,031 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-16, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,032 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-15
+2026-12-13 15:52:47,031 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-33, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,032 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-16
+2026-12-13 15:52:47,032 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-33
+2026-12-13 15:52:47,032 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-42
+2026-12-13 15:52:47,032 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-19
+2026-12-13 15:52:47,032 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-43
+2026-12-13 15:52:47,032 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-31
+2026-12-13 15:52:47,032 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-8
+2026-12-13 15:52:47,034 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-10, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,034 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-10
+2026-12-13 15:52:47,035 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-32, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,035 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-32
+2026-12-13 15:52:47,035 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-6, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,035 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-6
+2026-12-13 15:52:47,036 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-46, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-17, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-34, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-4, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-21, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-34
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-4
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-45, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-21
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-22, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-30, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-28, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-20, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-46
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-20
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-40, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-28
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-40
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-22
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-47, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-24, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-17
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-24
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-13, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-38, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-30
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-45
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-47
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-26, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-2, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-13
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-2
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-38
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-26
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-48, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,037 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-48
+2026-12-13 15:52:47,038 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-50, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,038 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-50
+2026-12-13 15:52:47,040 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-12, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,040 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-49, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,040 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-12
+2026-12-13 15:52:47,040 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-27, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,040 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-37, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,040 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-1, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,040 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-3, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,040 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-18, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,040 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-49
+2026-12-13 15:52:47,040 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-1
+2026-12-13 15:52:47,040 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-37
+2026-12-13 15:52:47,040 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-27
+2026-12-13 15:52:47,040 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-3
+2026-12-13 15:52:47,040 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-18
+2026-12-13 15:52:47,040 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-23, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,040 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-23
+2026-12-13 15:52:47,040 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-44, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,040 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-44
+2026-12-13 15:52:47,040 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-36, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,040 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-36
+2026-12-13 15:52:47,040 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-14, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,040 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-41, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,041 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-14
+2026-12-13 15:52:47,041 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-41
+2026-12-13 15:52:47,041 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-29, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,041 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-29
+2026-12-13 15:52:47,041 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-35, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,041 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-7, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,041 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-11, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,041 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-7
+2026-12-13 15:52:47,041 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-35
+2026-12-13 15:52:47,041 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-9, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,041 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-9
+2026-12-13 15:52:47,041 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-11
+2026-12-13 15:52:47,042 INFO o.a.j.t.JMeterThread: Stop Thread seen for thread Users 1-25, reason: org.apache.jorphan.util.JMeterStopThreadException: End of file:~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv detected for CSV DataSet:Request file configured with stopThread:true, recycle:false
+2026-12-13 15:52:47,042 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-25
+2026-12-13 15:52:47,042 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-12-13 15:52:47,042 INFO o.a.j.s.FileServer: Close: ~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/preload.csv
+2026-12-13 15:52:47,060 WARN o.a.j.r.ResultCollector: Problem detected during use of ~/Desktop/NEU_CSA/cs6650/Assignment_4-backup/ski-database/backup/local-measurements/2026-12-13_laptop/impact/nobackup_2_20261213T235039Z/jmeter/preload/results.jtl
+2026-12-13 15:52:47,060 INFO o.a.j.r.Summariser: summary +  28297 in 00:00:07 = 4008.1/s Avg:     0 Min:     0 Max:    15 Err:     0 (0.00%) Active: 0 Started: 50 Finished: 50
+2026-12-13 15:52:47,060 INFO o.a.j.r.Summariser: summary = 500000 in 00:02:05 = 4009.8/s Avg:     0 Min:     0 Max:    61 Err:     0 (0.00%)

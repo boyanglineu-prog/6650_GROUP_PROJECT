@@ -1,0 +1,388 @@
+2026-12-13 15:38:40,978 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-12-13 15:38:40,989 INFO o.a.j.JMeter: Loading user properties from: ~/skitrak-local/apache-jmeter-5.6.3/bin/user.properties
+2026-12-13 15:38:40,990 INFO o.a.j.JMeter: Loading system properties from: ~/skitrak-local/apache-jmeter-5.6.3/bin/system.properties
+2026-12-13 15:38:40,990 INFO o.a.j.JMeter: Setting JMeter property: host=localhost
+2026-12-13 15:38:40,990 INFO o.a.j.JMeter: Setting JMeter property: port=8080
+2026-12-13 15:38:40,990 INFO o.a.j.JMeter: Setting JMeter property: context=/ski-servlet
+2026-12-13 15:38:40,990 INFO o.a.j.JMeter: Setting JMeter property: scriptdir=~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter
+2026-12-13 15:38:40,990 INFO o.a.j.JMeter: Setting JMeter property: requests=~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/requests.csv
+2026-12-13 15:38:40,990 INFO o.a.j.JMeter: Setting JMeter property: recycle=true
+2026-12-13 15:38:40,990 INFO o.a.j.JMeter: Setting JMeter property: stoponeof=false
+2026-12-13 15:38:40,990 INFO o.a.j.JMeter: Setting JMeter property: threads=50
+2026-12-13 15:38:40,990 INFO o.a.j.JMeter: Setting JMeter property: rate=1000
+2026-12-13 15:38:40,990 INFO o.a.j.JMeter: Setting JMeter property: duration=270
+2026-12-13 15:38:40,990 INFO o.a.j.JMeter: Setting JMeter property: rampup=10
+2026-12-13 15:38:40,990 INFO o.a.j.JMeter: Setting JMeter property: pacing=270
+2026-12-13 15:38:40,990 INFO o.a.j.JMeter: Setting JMeter property: summariser.interval=10
+2026-12-13 15:38:40,992 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-12-13 15:38:40,992 INFO o.a.j.JMeter: Version 5.6.3
+2026-12-13 15:38:40,992 INFO o.a.j.JMeter: java.version=21.0.9
+2026-12-13 15:38:40,992 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-12-13 15:38:40,992 INFO o.a.j.JMeter: os.name=Mac OS X
+2026-12-13 15:38:40,992 INFO o.a.j.JMeter: os.arch=aarch64
+2026-12-13 15:38:40,992 INFO o.a.j.JMeter: os.version=15.1
+2026-12-13 15:38:40,992 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-12-13 15:38:40,992 INFO o.a.j.JMeter: java.awt.headless=true
+2026-12-13 15:38:40,992 INFO o.a.j.JMeter: Max memory     =1073741824
+2026-12-13 15:38:40,992 INFO o.a.j.JMeter: Available Processors =12
+2026-12-13 15:38:40,996 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-12-13 15:38:40,996 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-12-13 15:38:40,996 INFO o.a.j.JMeter: JMeterHome=~/skitrak-local/apache-jmeter-5.6.3
+2026-12-13 15:38:40,996 INFO o.a.j.JMeter: user.dir  =~/Desktop/NEU_CSA/cs6650/Assignment_4-backup/ski-database/backup/impact
+2026-12-13 15:38:40,996 INFO o.a.j.JMeter: PWD       =~/Desktop/NEU_CSA/cs6650/Assignment_4-backup/ski-database/backup/impact
+2026-12-13 15:38:40,998 INFO o.a.j.JMeter: IP: <redacted> Name: MacBook FullName: <redacted>
+2026-12-13 15:38:41,005 INFO o.a.j.JMeter: Setting property 'jmeter.reportgenerator.outputdir' to:'~/Desktop/NEU_CSA/cs6650/Assignment_4-backup/ski-database/backup/local-measurements/2026-12-13_laptop/impact/nobackup_1_20261213T233618Z/jmeter/report'
+2026-12-13 15:38:41,007 INFO o.a.j.s.FileServer: Default base='~/Desktop/NEU_CSA/cs6650/Assignment_4-backup/ski-database/backup/impact'
+2026-12-13 15:38:41,007 INFO o.a.j.s.FileServer: Set new base='~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter'
+2026-12-13 15:38:41,074 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-12-13 15:38:41,087 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-12-13 15:38:41,088 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-12-13 15:38:41,089 INFO o.a.j.s.SaveService: Loading file: ~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/mixed.jmx
+2026-12-13 15:38:41,120 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-13 15:38:41,120 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-13 15:38:41,120 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-13 15:38:41,120 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-13 15:38:41,120 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-12-13 15:38:41,121 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-13 15:38:41,135 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-12-13 15:38:41,140 INFO o.a.j.r.d.ReportGenerator: ReportGenerator will use for Parsing the separator: ','
+2026-12-13 15:38:41,140 INFO o.a.j.r.d.ReportGenerator: Will generate report at end of test from  results file: ~/Desktop/NEU_CSA/cs6650/Assignment_4-backup/ski-database/backup/local-measurements/2026-12-13_laptop/impact/nobackup_1_20261213T233618Z/jmeter/results.jtl
+2026-12-13 15:38:41,140 INFO o.a.j.r.d.ReportGenerator: Reading report generator properties from: ~/skitrak-local/apache-jmeter-5.6.3/bin/reportgenerator.properties
+2026-12-13 15:38:41,140 INFO o.a.j.r.d.ReportGenerator: Merging with JMeter properties
+2026-12-13 15:38:41,142 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.temp_dir' not found, using default value 'temp' instead.
+2026-12-13 15:38:41,142 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.apdex_per_transaction' not found, using default value 'null' instead.
+2026-12-13 15:38:41,142 INFO o.a.j.r.c.ReportGeneratorConfiguration: apdex_per_transaction is empty, not APDEX per transaction customization
+2026-12-13 15:38:41,142 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.sample_filter' not found, using default value 'null' instead.
+2026-12-13 15:38:41,143 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.report_title' not found, using default value 'null' instead.
+2026-12-13 15:38:41,143 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.start_date' not found, using default value 'null' instead.
+2026-12-13 15:38:41,143 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.end_date' not found, using default value 'null' instead.
+2026-12-13 15:38:41,143 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.date_format' not found, using default value 'null' instead.
+2026-12-13 15:38:41,143 INFO o.a.j.r.c.ReportGeneratorConfiguration: Will use date range start date: null, end date: null
+2026-12-13 15:38:41,144 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.totalTPS.exclude_controllers' not found, using default value 'false' instead.
+2026-12-13 15:38:41,144 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.activeThreadsOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-13 15:38:41,144 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.timeVsThreads.exclude_controllers' not found, using default value 'false' instead.
+2026-12-13 15:38:41,144 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimeDistribution.exclude_controllers' not found, using default value 'false' instead.
+2026-12-13 15:38:41,144 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.transactionsPerSecond.exclude_controllers' not found, using default value 'false' instead.
+2026-12-13 15:38:41,144 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentiles.exclude_controllers' not found, using default value 'false' instead.
+2026-12-13 15:38:41,144 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentilesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-13 15:38:41,145 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-13 15:38:41,145 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.connectTimeOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-13 15:38:41,145 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.latenciesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-13 15:38:41,145 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.filters_only_sample_series' not found, using default value 'true' instead.
+2026-12-13 15:38:41,145 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.series_filter' not found, using default value '' instead.
+2026-12-13 15:38:41,145 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.show_controllers_only' not found, using default value 'false' instead.
+2026-12-13 15:38:41,145 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.filters_only_sample_series' not found, using default value 'true' instead.
+2026-12-13 15:38:41,145 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.series_filter' not found, using default value '' instead.
+2026-12-13 15:38:41,145 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.show_controllers_only' not found, using default value 'false' instead.
+2026-12-13 15:38:41,149 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-12-13 15:38:41,149 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-13 15:38:41,150 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-13 15:38:41,151 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-12-13 15:38:41,151 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-12-13 15:38:41,258 INFO o.a.j.JMeter: Running test (1797205121258)
+2026-12-13 15:38:41,266 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Users
+2026-12-13 15:38:41,266 INFO o.a.j.e.StandardJMeterEngine: Starting 50 threads for group Users.
+2026-12-13 15:38:41,266 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-13 15:38:41,266 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=50 ramp-up=10 delayedStart=false
+2026-12-13 15:38:41,272 INFO o.a.j.t.JMeterThread: Thread started: Users 1-1
+2026-12-13 15:38:41,273 INFO o.a.j.s.FileServer: Stored: ~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/requests.csv
+2026-12-13 15:38:41,282 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-12-13 15:38:41,282 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-12-13 15:38:41,322 INFO o.a.j.t.p.ConstantPoissonProcessGenerator: Generated 270000 timings (Fixed request rate 270000 required, rate 1000.0, duration 270) in 36 ms. First 15 events will be fired at: 1.3491609029969709E-5 (+1.3491609029969709E-5), 0.0011046215773680146 (+0.0010911299683380449), 0.001679768993241293 (+5.751474158732783E-4), 0.0028851542266083996 (+0.0012053852333671067), 0.0030711186924148315 (+1.859644658064319E-4), 0.005288035015951209 (+0.0022169163235363776), 0.006846423308052296 (+0.0015583882921010872), 0.011166623371832163 (+0.0043202000637798665), 0.01400603292741942 (+0.002839409555587258), 0.014090265526894852 (+8.423259947543116E-5), 0.01451061347525373 (+4.20347948358879E-4), 0.015419351960724859 (+9.087384854711278E-4), 0.015424958792543686 (+5.606831818827374E-6), 0.015935787169402138 (+5.108283768584521E-4), 0.01601871200614946 (+8.292483674732232E-5)
+2026-12-13 15:38:41,330 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = MacBook
+2026-12-13 15:38:41,332 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-12-13 15:38:41,333 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-12-13 15:38:41,333 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-12-13 15:38:41,333 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-12-13 15:38:41,333 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-12-13 15:38:41,473 INFO o.a.j.t.JMeterThread: Thread started: Users 1-2
+2026-12-13 15:38:41,648 INFO o.a.j.r.Summariser: summary +      1 in 00:00:00 =    2.6/s Avg:    10 Min:    10 Max:    10 Err:     0 (0.00%) Active: 2 Started: 2 Finished: 0
+2026-12-13 15:38:41,676 INFO o.a.j.t.JMeterThread: Thread started: Users 1-3
+2026-12-13 15:38:41,871 INFO o.a.j.t.JMeterThread: Thread started: Users 1-4
+2026-12-13 15:38:42,071 INFO o.a.j.t.JMeterThread: Thread started: Users 1-5
+2026-12-13 15:38:42,271 INFO o.a.j.t.JMeterThread: Thread started: Users 1-6
+2026-12-13 15:38:42,475 INFO o.a.j.t.JMeterThread: Thread started: Users 1-7
+2026-12-13 15:38:42,671 INFO o.a.j.t.JMeterThread: Thread started: Users 1-8
+2026-12-13 15:38:42,870 INFO o.a.j.t.JMeterThread: Thread started: Users 1-9
+2026-12-13 15:38:43,071 INFO o.a.j.t.JMeterThread: Thread started: Users 1-10
+2026-12-13 15:38:43,272 INFO o.a.j.t.JMeterThread: Thread started: Users 1-11
+2026-12-13 15:38:43,469 INFO o.a.j.t.JMeterThread: Thread started: Users 1-12
+2026-12-13 15:38:43,668 INFO o.a.j.t.JMeterThread: Thread started: Users 1-13
+2026-12-13 15:38:43,872 INFO o.a.j.t.JMeterThread: Thread started: Users 1-14
+2026-12-13 15:38:44,067 INFO o.a.j.t.JMeterThread: Thread started: Users 1-15
+2026-12-13 15:38:44,270 INFO o.a.j.t.JMeterThread: Thread started: Users 1-16
+2026-12-13 15:38:44,469 INFO o.a.j.t.JMeterThread: Thread started: Users 1-17
+2026-12-13 15:38:44,667 INFO o.a.j.t.JMeterThread: Thread started: Users 1-18
+2026-12-13 15:38:44,868 INFO o.a.j.t.JMeterThread: Thread started: Users 1-19
+2026-12-13 15:38:45,070 INFO o.a.j.t.JMeterThread: Thread started: Users 1-20
+2026-12-13 15:38:45,267 INFO o.a.j.t.JMeterThread: Thread started: Users 1-21
+2026-12-13 15:38:45,471 INFO o.a.j.t.JMeterThread: Thread started: Users 1-22
+2026-12-13 15:38:45,671 INFO o.a.j.t.JMeterThread: Thread started: Users 1-23
+2026-12-13 15:38:45,871 INFO o.a.j.t.JMeterThread: Thread started: Users 1-24
+2026-12-13 15:38:46,066 INFO o.a.j.t.JMeterThread: Thread started: Users 1-25
+2026-12-13 15:38:46,269 INFO o.a.j.t.JMeterThread: Thread started: Users 1-26
+2026-12-13 15:38:46,466 INFO o.a.j.t.JMeterThread: Thread started: Users 1-27
+2026-12-13 15:38:46,669 INFO o.a.j.t.JMeterThread: Thread started: Users 1-28
+2026-12-13 15:38:46,869 INFO o.a.j.t.JMeterThread: Thread started: Users 1-29
+2026-12-13 15:38:47,067 INFO o.a.j.t.JMeterThread: Thread started: Users 1-30
+2026-12-13 15:38:47,267 INFO o.a.j.t.JMeterThread: Thread started: Users 1-31
+2026-12-13 15:38:47,468 INFO o.a.j.t.JMeterThread: Thread started: Users 1-32
+2026-12-13 15:38:47,670 INFO o.a.j.t.JMeterThread: Thread started: Users 1-33
+2026-12-13 15:38:47,866 INFO o.a.j.t.JMeterThread: Thread started: Users 1-34
+2026-12-13 15:38:48,067 INFO o.a.j.t.JMeterThread: Thread started: Users 1-35
+2026-12-13 15:38:48,266 INFO o.a.j.t.JMeterThread: Thread started: Users 1-36
+2026-12-13 15:38:48,471 INFO o.a.j.t.JMeterThread: Thread started: Users 1-37
+2026-12-13 15:38:48,672 INFO o.a.j.t.JMeterThread: Thread started: Users 1-38
+2026-12-13 15:38:48,870 INFO o.a.j.t.JMeterThread: Thread started: Users 1-39
+2026-12-13 15:38:49,071 INFO o.a.j.t.JMeterThread: Thread started: Users 1-40
+2026-12-13 15:38:49,268 INFO o.a.j.t.JMeterThread: Thread started: Users 1-41
+2026-12-13 15:38:49,473 INFO o.a.j.t.JMeterThread: Thread started: Users 1-42
+2026-12-13 15:38:49,667 INFO o.a.j.t.JMeterThread: Thread started: Users 1-43
+2026-12-13 15:38:49,867 INFO o.a.j.t.JMeterThread: Thread started: Users 1-44
+2026-12-13 15:38:50,000 INFO o.a.j.r.Summariser: summary +   8836 in 00:00:08 = 1058.0/s Avg:     1 Min:     0 Max:    20 Err:     0 (0.00%) Active: 44 Started: 44 Finished: 0
+2026-12-13 15:38:50,000 INFO o.a.j.r.Summariser: summary =   8837 in 00:00:09 = 1010.9/s Avg:     1 Min:     0 Max:    20 Err:     0 (0.00%)
+2026-12-13 15:38:50,067 INFO o.a.j.t.JMeterThread: Thread started: Users 1-45
+2026-12-13 15:38:50,273 INFO o.a.j.t.JMeterThread: Thread started: Users 1-46
+2026-12-13 15:38:50,480 INFO o.a.j.t.JMeterThread: Thread started: Users 1-47
+2026-12-13 15:38:50,667 INFO o.a.j.t.JMeterThread: Thread started: Users 1-48
+2026-12-13 15:38:50,870 INFO o.a.j.t.JMeterThread: Thread started: Users 1-49
+2026-12-13 15:38:51,072 INFO o.a.j.t.JMeterThread: Thread started: Users 1-50
+2026-12-13 15:39:00,001 INFO o.a.j.r.Summariser: summary +   9960 in 00:00:10 =  996.0/s Avg:     9 Min:     0 Max:   406 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:39:00,002 INFO o.a.j.r.Summariser: summary =  18797 in 00:00:19 = 1002.9/s Avg:     5 Min:     0 Max:   406 Err:     0 (0.00%)
+2026-12-13 15:39:10,002 INFO o.a.j.r.Summariser: summary +  10000 in 00:00:10 = 1000.0/s Avg:     4 Min:     0 Max:   208 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:39:10,005 INFO o.a.j.r.Summariser: summary =  28797 in 00:00:29 = 1001.9/s Avg:     5 Min:     0 Max:   406 Err:     0 (0.00%)
+2026-12-13 15:39:20,001 INFO o.a.j.r.Summariser: summary +   9893 in 00:00:10 =  989.3/s Avg:     2 Min:     0 Max:    23 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:39:20,003 INFO o.a.j.r.Summariser: summary =  38690 in 00:00:39 =  998.7/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+2026-12-13 15:39:30,003 INFO o.a.j.r.Summariser: summary +   9980 in 00:00:10 =  998.0/s Avg:     6 Min:     0 Max:   292 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:39:30,007 INFO o.a.j.r.Summariser: summary =  48670 in 00:00:49 =  998.5/s Avg:     5 Min:     0 Max:   406 Err:     0 (0.00%)
+2026-12-13 15:39:40,008 INFO o.a.j.r.Summariser: summary +  10155 in 00:00:10 = 1015.0/s Avg:     4 Min:     0 Max:   293 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:39:40,009 INFO o.a.j.r.Summariser: summary =  58825 in 00:00:59 = 1001.3/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+2026-12-13 15:39:50,005 INFO o.a.j.r.Summariser: summary +  10163 in 00:00:10 = 1016.5/s Avg:     2 Min:     0 Max:    32 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:39:50,007 INFO o.a.j.r.Summariser: summary =  68988 in 00:01:09 = 1003.5/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+2026-12-13 15:40:00,009 INFO o.a.j.r.Summariser: summary +  10013 in 00:00:10 = 1001.1/s Avg:     8 Min:     0 Max:   374 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:40:00,010 INFO o.a.j.r.Summariser: summary =  79001 in 00:01:19 = 1003.2/s Avg:     5 Min:     0 Max:   406 Err:     0 (0.00%)
+2026-12-13 15:40:10,011 INFO o.a.j.r.Summariser: summary +  10035 in 00:00:10 = 1004.0/s Avg:     5 Min:     0 Max:   332 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:40:10,016 INFO o.a.j.r.Summariser: summary =  89036 in 00:01:29 = 1003.3/s Avg:     5 Min:     0 Max:   406 Err:     0 (0.00%)
+2026-12-13 15:40:20,001 INFO o.a.j.r.Summariser: summary +   9804 in 00:00:10 =  980.6/s Avg:     2 Min:     0 Max:    42 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:40:20,002 INFO o.a.j.r.Summariser: summary =  98840 in 00:01:39 = 1001.0/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+2026-12-13 15:40:30,007 INFO o.a.j.r.Summariser: summary +  10002 in 00:00:10 = 1000.1/s Avg:     7 Min:     0 Max:   340 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:40:30,009 INFO o.a.j.r.Summariser: summary = 108842 in 00:01:49 = 1000.9/s Avg:     5 Min:     0 Max:   406 Err:     0 (0.00%)
+2026-12-13 15:40:40,004 INFO o.a.j.r.Summariser: summary +   9864 in 00:00:10 =  986.5/s Avg:     3 Min:     0 Max:   200 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:40:40,005 INFO o.a.j.r.Summariser: summary = 118706 in 00:01:59 =  999.7/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+2026-12-13 15:40:50,000 INFO o.a.j.r.Summariser: summary +  10042 in 00:00:10 = 1004.4/s Avg:     1 Min:     0 Max:    13 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:40:50,001 INFO o.a.j.r.Summariser: summary = 128748 in 00:02:09 = 1000.0/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+2026-12-13 15:41:00,010 INFO o.a.j.r.Summariser: summary +   9990 in 00:00:10 =  998.6/s Avg:     6 Min:     0 Max:   363 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:41:00,011 INFO o.a.j.r.Summariser: summary = 138738 in 00:02:19 =  999.9/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+2026-12-13 15:41:10,001 INFO o.a.j.r.Summariser: summary +  10129 in 00:00:10 = 1013.4/s Avg:     3 Min:     0 Max:   179 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:41:10,002 INFO o.a.j.r.Summariser: summary = 148867 in 00:02:29 = 1000.8/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+2026-12-13 15:41:20,000 INFO o.a.j.r.Summariser: summary +  10151 in 00:00:10 = 1015.1/s Avg:     1 Min:     0 Max:    23 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:41:20,001 INFO o.a.j.r.Summariser: summary = 159018 in 00:02:39 = 1001.7/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+2026-12-13 15:41:30,005 INFO o.a.j.r.Summariser: summary +  10120 in 00:00:10 = 1011.7/s Avg:     4 Min:     0 Max:   251 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:41:30,007 INFO o.a.j.r.Summariser: summary = 169138 in 00:02:49 = 1002.3/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+2026-12-13 15:41:40,002 INFO o.a.j.r.Summariser: summary +   9928 in 00:00:10 =  993.2/s Avg:     3 Min:     0 Max:   190 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:41:40,004 INFO o.a.j.r.Summariser: summary = 179066 in 00:02:59 = 1001.8/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+2026-12-13 15:41:50,001 INFO o.a.j.r.Summariser: summary +  10021 in 00:00:10 = 1002.0/s Avg:     1 Min:     0 Max:    56 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:41:50,002 INFO o.a.j.r.Summariser: summary = 189087 in 00:03:09 = 1001.8/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+2026-12-13 15:42:00,011 INFO o.a.j.r.Summariser: summary +   9811 in 00:00:10 =  981.1/s Avg:     6 Min:     0 Max:   310 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:42:00,013 INFO o.a.j.r.Summariser: summary = 198898 in 00:03:19 = 1000.8/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+2026-12-13 15:42:10,004 INFO o.a.j.r.Summariser: summary +  10014 in 00:00:10 = 1001.5/s Avg:     3 Min:     0 Max:   235 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:42:10,005 INFO o.a.j.r.Summariser: summary = 208912 in 00:03:29 = 1000.8/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+2026-12-13 15:42:20,000 INFO o.a.j.r.Summariser: summary +   9911 in 00:00:10 =  991.3/s Avg:     2 Min:     0 Max:    56 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:42:20,000 INFO o.a.j.r.Summariser: summary = 218823 in 00:03:39 = 1000.4/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+2026-12-13 15:42:30,002 INFO o.a.j.r.Summariser: summary +   9996 in 00:00:10 =  999.6/s Avg:     6 Min:     0 Max:   306 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:42:30,004 INFO o.a.j.r.Summariser: summary = 228819 in 00:03:49 = 1000.3/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+2026-12-13 15:42:40,003 INFO o.a.j.r.Summariser: summary +   9869 in 00:00:10 =  987.0/s Avg:     4 Min:     0 Max:   182 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:42:40,005 INFO o.a.j.r.Summariser: summary = 238688 in 00:03:59 =  999.8/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+2026-12-13 15:42:50,001 INFO o.a.j.r.Summariser: summary +  10074 in 00:00:10 = 1007.6/s Avg:     1 Min:     0 Max:    20 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:42:50,001 INFO o.a.j.r.Summariser: summary = 248762 in 00:04:09 = 1000.1/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+2026-12-13 15:43:00,012 INFO o.a.j.r.Summariser: summary +  10017 in 00:00:10 = 1001.8/s Avg:     7 Min:     0 Max:   454 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:43:00,014 INFO o.a.j.r.Summariser: summary = 258779 in 00:04:19 = 1000.1/s Avg:     4 Min:     0 Max:   454 Err:     0 (0.00%)
+2026-12-13 15:43:10,003 INFO o.a.j.r.Summariser: summary +  10039 in 00:00:10 = 1003.7/s Avg:     3 Min:     0 Max:   253 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-13 15:43:10,005 INFO o.a.j.r.Summariser: summary = 268818 in 00:04:29 = 1000.3/s Avg:     4 Min:     0 Max:   454 Err:     0 (0.00%)
+2026-12-13 15:43:11,132 INFO o.a.j.t.p.ConstantPoissonProcessGenerator: Generated 270000 timings (Fixed request rate 270000 required, rate 1000.0, duration 270) in 34 ms. First 15 events will be fired at: 270.0007758585566 (+270.0007758585566), 270.0011613310635 (+3.854725068777043E-4), 270.001942889856 (+7.81558792539272E-4), 270.0026315829021 (+6.886930460723306E-4), 270.0061718869991 (+0.0035403040969868016), 270.00637620093664 (+2.0431393755870886E-4), 270.00686835213844 (+4.921512017972418E-4), 270.0118027349684 (+0.004934382829958395), 270.01213705445787 (+3.3431948946827106E-4), 270.01435471781565 (+0.0022176633577828397), 270.01575643026666 (+0.0014017124510132817), 270.0161516937496 (+3.952634829147428E-4), 270.01775148747726 (+0.001599793727677934), 270.01918089524656 (+0.0014294077693079998), 270.0194363282801 (+2.5543303354425007E-4)
+2026-12-13 15:43:11,223 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 47 ms and the throughput timer generates a delay of 50. Terminating the thread manually.
+2026-12-13 15:43:11,223 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 49 ms and the throughput timer generates a delay of 51. Terminating the thread manually.
+2026-12-13 15:43:11,223 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-7
+2026-12-13 15:43:11,223 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-13
+2026-12-13 15:43:11,223 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-13
+2026-12-13 15:43:11,223 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-7
+2026-12-13 15:43:11,230 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 44 ms and the throughput timer generates a delay of 45. Terminating the thread manually.
+2026-12-13 15:43:11,230 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-23
+2026-12-13 15:43:11,230 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-23
+2026-12-13 15:43:11,231 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 40 ms and the throughput timer generates a delay of 46. Terminating the thread manually.
+2026-12-13 15:43:11,231 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-9
+2026-12-13 15:43:11,231 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-9
+2026-12-13 15:43:11,233 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 43 ms and the throughput timer generates a delay of 44. Terminating the thread manually.
+2026-12-13 15:43:11,233 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-32
+2026-12-13 15:43:11,233 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-32
+2026-12-13 15:43:11,237 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 38 ms and the throughput timer generates a delay of 42. Terminating the thread manually.
+2026-12-13 15:43:11,237 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 31 ms and the throughput timer generates a delay of 42. Terminating the thread manually.
+2026-12-13 15:43:11,237 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-25
+2026-12-13 15:43:11,237 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-5
+2026-12-13 15:43:11,237 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-25
+2026-12-13 15:43:11,237 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-5
+2026-12-13 15:43:11,237 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 31 ms and the throughput timer generates a delay of 43. Terminating the thread manually.
+2026-12-13 15:43:11,237 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-3
+2026-12-13 15:43:11,237 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-3
+2026-12-13 15:43:11,238 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 34 ms and the throughput timer generates a delay of 42. Terminating the thread manually.
+2026-12-13 15:43:11,238 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-17
+2026-12-13 15:43:11,238 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-17
+2026-12-13 15:43:11,239 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 41 ms and the throughput timer generates a delay of 42. Terminating the thread manually.
+2026-12-13 15:43:11,239 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-42
+2026-12-13 15:43:11,239 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-42
+2026-12-13 15:43:11,241 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 38 ms and the throughput timer generates a delay of 40. Terminating the thread manually.
+2026-12-13 15:43:11,241 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 33 ms and the throughput timer generates a delay of 43. Terminating the thread manually.
+2026-12-13 15:43:11,241 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-40
+2026-12-13 15:43:11,241 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-24
+2026-12-13 15:43:11,241 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-40
+2026-12-13 15:43:11,241 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-24
+2026-12-13 15:43:11,244 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 26 ms and the throughput timer generates a delay of 41. Terminating the thread manually.
+2026-12-13 15:43:11,244 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-10
+2026-12-13 15:43:11,244 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-10
+2026-12-13 15:43:11,245 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 31 ms and the throughput timer generates a delay of 42. Terminating the thread manually.
+2026-12-13 15:43:11,245 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-31
+2026-12-13 15:43:11,245 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-31
+2026-12-13 15:43:11,248 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 24 ms and the throughput timer generates a delay of 39. Terminating the thread manually.
+2026-12-13 15:43:11,248 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-16
+2026-12-13 15:43:11,248 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 28 ms and the throughput timer generates a delay of 39. Terminating the thread manually.
+2026-12-13 15:43:11,248 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-16
+2026-12-13 15:43:11,248 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-29
+2026-12-13 15:43:11,248 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-29
+2026-12-13 15:43:11,248 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 27 ms and the throughput timer generates a delay of 40. Terminating the thread manually.
+2026-12-13 15:43:11,248 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-27
+2026-12-13 15:43:11,248 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-27
+2026-12-13 15:43:11,249 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 33 ms and the throughput timer generates a delay of 40. Terminating the thread manually.
+2026-12-13 15:43:11,249 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-49
+2026-12-13 15:43:11,249 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 29 ms and the throughput timer generates a delay of 41. Terminating the thread manually.
+2026-12-13 15:43:11,249 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 18 ms and the throughput timer generates a delay of 41. Terminating the thread manually.
+2026-12-13 15:43:11,249 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-38
+2026-12-13 15:43:11,249 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-38
+2026-12-13 15:43:11,249 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-2
+2026-12-13 15:43:11,249 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-2
+2026-12-13 15:43:11,249 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-49
+2026-12-13 15:43:11,250 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 21 ms and the throughput timer generates a delay of 41. Terminating the thread manually.
+2026-12-13 15:43:11,250 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-12
+2026-12-13 15:43:11,250 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-12
+2026-12-13 15:43:11,252 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 17 ms and the throughput timer generates a delay of 41. Terminating the thread manually.
+2026-12-13 15:43:11,252 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 29 ms and the throughput timer generates a delay of 41. Terminating the thread manually.
+2026-12-13 15:43:11,252 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-6
+2026-12-13 15:43:11,253 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-48
+2026-12-13 15:43:11,253 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-6
+2026-12-13 15:43:11,253 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-48
+2026-12-13 15:43:11,254 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 24 ms and the throughput timer generates a delay of 39. Terminating the thread manually.
+2026-12-13 15:43:11,254 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-39
+2026-12-13 15:43:11,254 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-39
+2026-12-13 15:43:11,255 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 18 ms and the throughput timer generates a delay of 39. Terminating the thread manually.
+2026-12-13 15:43:11,255 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-19
+2026-12-13 15:43:11,255 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-19
+2026-12-13 15:43:11,256 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 14 ms and the throughput timer generates a delay of 39. Terminating the thread manually.
+2026-12-13 15:43:11,256 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-11
+2026-12-13 15:43:11,256 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-11
+2026-12-13 15:43:11,257 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 12 ms and the throughput timer generates a delay of 38. Terminating the thread manually.
+2026-12-13 15:43:11,257 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-8
+2026-12-13 15:43:11,257 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-8
+2026-12-13 15:43:11,258 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 18 ms and the throughput timer generates a delay of 41. Terminating the thread manually.
+2026-12-13 15:43:11,258 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-30
+2026-12-13 15:43:11,258 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-30
+2026-12-13 15:43:11,262 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 15 ms and the throughput timer generates a delay of 38. Terminating the thread manually.
+2026-12-13 15:43:11,262 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-33
+2026-12-13 15:43:11,262 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-33
+2026-12-13 15:43:11,262 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 4 ms and the throughput timer generates a delay of 38. Terminating the thread manually.
+2026-12-13 15:43:11,262 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-1
+2026-12-13 15:43:11,262 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-1
+2026-12-13 15:43:11,263 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 14 ms and the throughput timer generates a delay of 37. Terminating the thread manually.
+2026-12-13 15:43:11,263 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-35
+2026-12-13 15:43:11,263 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-35
+2026-12-13 15:43:11,264 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 16 ms and the throughput timer generates a delay of 36. Terminating the thread manually.
+2026-12-13 15:43:11,264 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-43
+2026-12-13 15:43:11,264 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-43
+2026-12-13 15:43:11,265 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 9 ms and the throughput timer generates a delay of 36. Terminating the thread manually.
+2026-12-13 15:43:11,265 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-22
+2026-12-13 15:43:11,265 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-22
+2026-12-13 15:43:11,267 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 1 ms and the throughput timer generates a delay of 34. Terminating the thread manually.
+2026-12-13 15:43:11,267 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-4
+2026-12-13 15:43:11,267 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-4
+2026-12-13 15:43:11,271 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 3 ms and the throughput timer generates a delay of 31. Terminating the thread manually.
+2026-12-13 15:43:11,271 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-21
+2026-12-13 15:43:11,271 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-21
+2026-12-13 15:43:11,272 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 3 ms and the throughput timer generates a delay of 30. Terminating the thread manually.
+2026-12-13 15:43:11,272 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-26
+2026-12-13 15:43:11,272 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-26
+2026-12-13 15:43:11,273 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-18
+2026-12-13 15:43:11,273 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-18
+2026-12-13 15:43:11,274 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 3 ms and the throughput timer generates a delay of 29. Terminating the thread manually.
+2026-12-13 15:43:11,274 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-34
+2026-12-13 15:43:11,275 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-34
+2026-12-13 15:43:11,275 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-15
+2026-12-13 15:43:11,275 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-15
+2026-12-13 15:43:11,277 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-20
+2026-12-13 15:43:11,277 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-14
+2026-12-13 15:43:11,277 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 4 ms and the throughput timer generates a delay of 27. Terminating the thread manually.
+2026-12-13 15:43:11,277 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-47
+2026-12-13 15:43:11,277 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-20
+2026-12-13 15:43:11,277 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-14
+2026-12-13 15:43:11,277 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-47
+2026-12-13 15:43:11,278 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 3 ms and the throughput timer generates a delay of 31. Terminating the thread manually.
+2026-12-13 15:43:11,278 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-44
+2026-12-13 15:43:11,278 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-44
+2026-12-13 15:43:11,281 INFO o.a.j.t.JMeterThread: Stopping Thread: org.apache.jorphan.util.JMeterStopThreadException: The thread is scheduled to stop in 1 ms and the throughput timer generates a delay of 30. Terminating the thread manually.
+2026-12-13 15:43:11,281 INFO o.a.j.t.JMeterThread: Stop Thread detected by thread: Users 1-46
+2026-12-13 15:43:11,281 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-46
+2026-12-13 15:43:11,282 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-28
+2026-12-13 15:43:11,282 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-28
+2026-12-13 15:43:11,282 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-45
+2026-12-13 15:43:11,282 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-45
+2026-12-13 15:43:11,282 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-37
+2026-12-13 15:43:11,282 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-37
+2026-12-13 15:43:11,284 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-36
+2026-12-13 15:43:11,284 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-41
+2026-12-13 15:43:11,284 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-36
+2026-12-13 15:43:11,284 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-41
+2026-12-13 15:43:11,284 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Users 1-50
+2026-12-13 15:43:11,284 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-50
+2026-12-13 15:43:11,284 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-12-13 15:43:11,285 INFO o.a.j.s.FileServer: Close: ~/Desktop/NEU_CSA/cs6650/Assignment_4/ski-client/jmeter/data/aws/requests.csv
+2026-12-13 15:43:11,301 INFO o.a.j.r.Summariser: summary +   1301 in 00:00:01 = 1001.5/s Avg:     1 Min:     0 Max:    11 Err:     0 (0.00%) Active: 0 Started: 50 Finished: 50
+2026-12-13 15:43:11,301 INFO o.a.j.r.Summariser: summary = 270119 in 00:04:30 = 1000.3/s Avg:     4 Min:     0 Max:   454 Err:     0 (0.00%)
+2026-12-13 15:43:11,301 INFO o.a.j.JMeter: Generating Dashboard
+2026-12-13 15:43:11,302 INFO o.a.j.r.d.ReportGenerator: Flushing result collector before report Generation
+2026-12-13 15:43:11,336 INFO o.a.j.r.p.NormalizerSampleConsumer: Using format, 'ms', to parse timeStamp field
+2026-12-13 15:43:13,614 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.AggregateConsumer#stopProducing(): beginDate produced 0 samples
+2026-12-13 15:43:13,614 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.AggregateConsumer#stopProducing(): endDate produced 0 samples
+2026-12-13 15:43:13,615 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.ApdexSummaryConsumer#stopProducing(): apdexSummary produced 0 samples
+2026-12-13 15:43:13,615 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.RequestsSummaryConsumer#stopProducing(): requestsSummary produced 0 samples
+2026-12-13 15:43:13,621 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.StatisticsSummaryConsumer#stopProducing(): statisticsSummary produced 0 samples
+2026-12-13 15:43:13,622 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.Top5ErrorsBySamplerConsumer#stopProducing(): top5ErrorsBySampler produced 0 samples
+2026-12-13 15:43:13,622 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.ErrorsSummaryConsumer#stopProducing(): errorsSummary produced 0 samples
+2026-12-13 15:43:13,622 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.HitsPerSecondGraphConsumer#stopProducing(): hitsPerSecond produced 0 samples
+2026-12-13 15:43:13,992 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.LatencyVSRequestGraphConsumer#stopProducing(): latencyVsRequest produced 0 samples
+2026-12-13 15:43:13,996 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.SyntheticResponseTimeDistributionGraphConsumer#stopProducing(): syntheticResponseTimeDistribution produced 0 samples
+2026-12-13 15:43:13,996 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.BytesThroughputGraphConsumer#stopProducing(): bytesThroughputOverTime produced 0 samples
+2026-12-13 15:43:13,996 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.CodesPerSecondGraphConsumer#stopProducing(): codesPerSecond produced 0 samples
+2026-12-13 15:43:14,340 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeVSRequestGraphConsumer#stopProducing(): responseTimeVsRequest produced 0 samples
+2026-12-13 15:43:14,342 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): startIntervalControlerFilter produced 1890833 samples
+2026-12-13 15:43:14,342 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TotalTPSGraphConsumer#stopProducing(): totalTPS produced 0 samples
+2026-12-13 15:43:14,342 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ActiveThreadsGraphConsumer#stopProducing(): activeThreadsOverTime produced 0 samples
+2026-12-13 15:43:14,342 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TimeVSThreadGraphConsumer#stopProducing(): timeVsThreads produced 0 samples
+2026-12-13 15:43:14,342 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeDistributionGraphConsumer#stopProducing(): responseTimeDistribution produced 0 samples
+2026-12-13 15:43:14,342 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TransactionsPerSecondGraphConsumer#stopProducing(): transactionsPerSecond produced 0 samples
+2026-12-13 15:43:14,342 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimePercentilesGraphConsumer#stopProducing(): responseTimePercentiles produced 0 samples
+2026-12-13 15:43:14,343 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimePercentilesOverTimeGraphConsumer#stopProducing(): responseTimePercentilesOverTime produced 0 samples
+2026-12-13 15:43:14,345 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeOverTimeGraphConsumer#stopProducing(): responseTimesOverTime produced 0 samples
+2026-12-13 15:43:14,345 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ConnectTimeOverTimeGraphConsumer#stopProducing(): connectTimeOverTime produced 0 samples
+2026-12-13 15:43:14,345 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.LatencyOverTimeGraphConsumer#stopProducing(): latenciesOverTime produced 0 samples
+2026-12-13 15:43:14,346 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): nameFilter produced 4051785 samples
+2026-12-13 15:43:14,346 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): dateRangeFilter produced 810357 samples
+2026-12-13 15:43:14,346 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.NormalizerSampleConsumer#stopProducing(): normalizer produced 270119 samples
+2026-12-13 15:43:14,346 INFO o.a.j.r.p.CsvFileSampleSource: produce(): 270119 samples produced in 2s 996 ms on channel 0
+2026-12-13 15:43:14,346 INFO o.a.j.r.d.ReportGenerator: Exporting data using exporter:'json' of className:'org.apache.jmeter.report.dashboard.JsonExporter'
+2026-12-13 15:43:14,390 INFO o.a.j.r.d.JsonExporter: Found data for consumer statisticsSummary in context
+2026-12-13 15:43:14,390 INFO o.a.j.r.d.JsonExporter: Creating statistics for overall
+2026-12-13 15:43:14,390 INFO o.a.j.r.d.JsonExporter: Creating statistics for other transactions
+2026-12-13 15:43:14,390 INFO o.a.j.r.d.JsonExporter: Checking output folder
+2026-12-13 15:43:14,390 INFO o.a.j.r.d.JsonExporter: Writing statistics JSON to ~/Desktop/NEU_CSA/cs6650/Assignment_4-backup/ski-database/backup/local-measurements/2026-12-13_laptop/impact/nobackup_1_20261213T233618Z/jmeter/report/statistics.json
+2026-12-13 15:43:14,406 INFO o.a.j.r.d.ReportGenerator: Exporting data using exporter:'html' of className:'org.apache.jmeter.report.dashboard.HtmlTemplateExporter'
+2026-12-13 15:43:14,407 INFO o.a.j.r.d.HtmlTemplateExporter: Will generate dashboard in folder: ~/Desktop/NEU_CSA/cs6650/Assignment_4-backup/ski-database/backup/local-measurements/2026-12-13_laptop/impact/nobackup_1_20261213T233618Z/jmeter/report
+2026-12-13 15:43:14,446 INFO o.a.j.r.d.HtmlTemplateExporter: Report will be generated in: ~/Desktop/NEU_CSA/cs6650/Assignment_4-backup/ski-database/backup/local-measurements/2026-12-13_laptop/impact/nobackup_1_20261213T233618Z/jmeter/report, creating folder structure
+2026-12-13 15:43:14,447 INFO o.a.j.r.d.TemplateVisitor: Copying folder from '~/skitrak-local/apache-jmeter-5.6.3/bin/report-template' to '~/Desktop/NEU_CSA/cs6650/Assignment_4-backup/ski-database/backup/local-measurements/2026-12-13_laptop/impact/nobackup_1_20261213T233618Z/jmeter/report', got message: ~/Desktop/NEU_CSA/cs6650/Assignment_4-backup/ski-database/backup/local-measurements/2026-12-13_laptop/impact/nobackup_1_20261213T233618Z/jmeter/report, found non empty folder with following content [~/Desktop/NEU_CSA/cs6650/Assignment_4-backup/ski-database/backup/local-measurements/2026-12-13_laptop/impact/nobackup_1_20261213T233618Z/jmeter/report/statistics.json], will be ignored
+2026-12-13 15:43:14,642 INFO o.a.j.JMeter: Dashboard generated

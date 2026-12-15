@@ -1,0 +1,17 @@
+[15:50:39] run nobackup_2 -> ~/Desktop/NEU_CSA/cs6650/Assignment_4-backup/ski-database/backup/local-measurements/2026-12-13_laptop/impact/nobackup_2_20261213T235039Z/jmeter
+[15:50:40] reset: emptying the swipe tables (consumer POST /reset)
+[15:50:40] preload: sending 500000 swipes at 4000/s with 50 users
+summary =  31801 in 00:00:08 = 4165.7/s Avg:     0 Min:     0 Max:    55 Err:     0 (0.00%)
+summary =  71688 in 00:00:18 = 4065.3/s Avg:     0 Min:     0 Max:    55 Err:     0 (0.00%)
+summary = 111850 in 00:00:28 = 4047.4/s Avg:     0 Min:     0 Max:    55 Err:     0 (0.00%)
+summary = 151864 in 00:00:38 = 4035.3/s Avg:     0 Min:     0 Max:    55 Err:     0 (0.00%)
+summary = 191684 in 00:00:48 = 4023.8/s Avg:     0 Min:     0 Max:    55 Err:     0 (0.00%)
+summary = 231848 in 00:00:58 = 4022.8/s Avg:     0 Min:     0 Max:    55 Err:     0 (0.00%)
+summary = 271954 in 00:01:08 = 4020.6/s Avg:     0 Min:     0 Max:    55 Err:     0 (0.00%)
+summary = 312323 in 00:01:18 = 4023.0/s Avg:     0 Min:     0 Max:    61 Err:     0 (0.00%)
+summary = 352195 in 00:01:28 = 4018.9/s Avg:     0 Min:     0 Max:    61 Err:     0 (0.00%)
+summary = 391818 in 00:01:38 = 4013.1/s Avg:     0 Min:     0 Max:    61 Err:     0 (0.00%)
+summary = 431734 in 00:01:48 = 4011.1/s Avg:     0 Min:     0 Max:    61 Err:     0 (0.00%)
+summary = 471703 in 00:01:58 = 4009.9/s Avg:     0 Min:     0 Max:    61 Err:     0 (0.00%)
+summary = 500000 in 00:02:05 = 4009.8/s Avg:     0 Min:     0 Max:    61 Err:     0 (0.00%)
+ERROR: preload: 499979 of 500000 swipes were accepted (see ~/Desktop/NEU_CSA/cs6650/Assignment_4-backup/ski-database/backup/local-measurements/2026-12-13_laptop/impact/nobackup_2_20261213T235039Z/jmeter/preload/summary.md)

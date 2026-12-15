@@ -36,6 +36,7 @@ leaderboard and 30% swipes). Use separate run labels for this workload.
 | `summarize_jtl.py`, `check_run.py`, `summarize_steps.py` | the summary, the checks, the step table (called by the scripts) |
 | `bench.env.example` | the settings: copy to `bench.env` (not committed) |
 | `local/local_stack.sh` | the whole system on one laptop, for trying the test (not for report numbers) |
+| `concierge/` | the concierge test: time from sending a question over the WebSocket to its final reply, per model condition (`concierge/README.md`) |
 
 ## Setup (once per laptop)
 
@@ -91,7 +92,8 @@ bash run_steps.sh steps --rates "100 200 400 800" -Jthreads=400 -Jduration=120 -
 Each step is a full checked run (the consumer drains between steps); `steps.md` lists target and achieved rate, errors,
 p50/p95/p99 (and p95 per request type) for every step, and the capacity: the highest step that kept up (achieved at least
 95% of the target, errors at most 1%, p99 at most `STEP_MAX_P99_MS`) with all checks passed. It stops after the first
-step that did not keep up.
+step that did not keep up. A completed step can find the capacity limit and exit normally. If a step fails its
+checks, cannot start, or is interrupted, the runner writes the available summary and returns a nonzero exit status.
 
 ## Formal runs on EC2: baseline version against final version
 

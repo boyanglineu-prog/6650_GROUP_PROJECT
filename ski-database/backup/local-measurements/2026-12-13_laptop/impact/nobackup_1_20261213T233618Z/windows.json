@@ -1,0 +1,18 @@
+{
+  "label": "nobackup_1",
+  "with_backup": false,
+  "jmeter_start_ms": 1797205121258,
+  "measure_start_ms": 1797205151258,
+  "warmup_s": 30,
+  "duration_s": 240,
+  "backup_at_s": [
+    60,
+    120,
+    180
+  ],
+  "backup_cmd": "bash \"~/Desktop/NEU_CSA/cs6650/Assignment_4-backup/ski-database/backup/impact/../pg_backup.sh\"",
+  "backups": [],
+  "restores": [],
+  "run_mixed_exit": 0,
+  "bench_env": "<scratch folder>/bench-pg16.env"
+}

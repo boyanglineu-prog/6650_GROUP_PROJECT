@@ -1,0 +1,13 @@
+{
+  "label": "example_rate-limited",
+  "condition": "rate-limited",
+  "model_settings": "EXAMPLE: sample data from example/sample_jobs.py --condition rate-limited (no agent, no model)",
+  "rate": 2.0,
+  "send_s": 90,
+  "warmup_s": 20,
+  "rampup_s": 5,
+  "connections": 50,
+  "read_timeout_ms": 20000,
+  "jmeter_start_ms": 1797229848656,
+  "jobs_read_ms": 1797229946980
+}

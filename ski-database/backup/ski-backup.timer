@@ -1,0 +1,10 @@
+[Unit]
+Description=SkiTrak: back up the ski database every 6 hours
+
+[Timer]
+# 00:00, 06:00, 12:00, 18:00 UTC; a run missed while the node was stopped happens at the next boot
+OnCalendar=*-*-* 00/6:00:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target

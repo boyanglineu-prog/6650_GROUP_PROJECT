@@ -1,0 +1,73 @@
+[15:36:18] run nobackup_1 -> ~/Desktop/NEU_CSA/cs6650/Assignment_4-backup/ski-database/backup/local-measurements/2026-12-13_laptop/impact/nobackup_1_20261213T233618Z/jmeter
+[15:36:18] reset: emptying the swipe tables (consumer POST /reset)
+[15:36:18] preload: sending 500000 swipes at 4000/s with 50 users
+summary =  41537 in 00:00:10 = 4032.7/s Avg:     0 Min:     0 Max:    85 Err:     0 (0.00%)
+summary =  81356 in 00:00:20 = 4007.1/s Avg:     0 Min:     0 Max:    85 Err:     0 (0.00%)
+summary = 121599 in 00:00:30 = 4013.0/s Avg:     0 Min:     0 Max:    85 Err:     0 (0.00%)
+summary = 161518 in 00:00:40 = 4007.8/s Avg:     0 Min:     0 Max:   112 Err:     0 (0.00%)
+summary = 201348 in 00:00:50 = 4002.9/s Avg:     0 Min:     0 Max:   112 Err:     0 (0.00%)
+summary = 241531 in 00:01:00 = 4005.2/s Avg:     0 Min:     0 Max:   112 Err:     0 (0.00%)
+summary = 281692 in 00:01:10 = 4006.9/s Avg:     0 Min:     0 Max:   112 Err:     0 (0.00%)
+summary = 322005 in 00:01:20 = 4010.0/s Avg:     0 Min:     0 Max:   112 Err:     0 (0.00%)
+summary = 361772 in 00:01:30 = 4006.3/s Avg:     0 Min:     0 Max:   112 Err:     0 (0.00%)
+summary = 401596 in 00:01:40 = 4003.9/s Avg:     0 Min:     0 Max:   112 Err:     0 (0.00%)
+summary = 441321 in 00:01:50 = 4001.0/s Avg:     0 Min:     0 Max:   112 Err:     0 (0.00%)
+summary = 481480 in 00:02:00 = 4002.3/s Avg:     0 Min:     0 Max:   112 Err:     0 (0.00%)
+summary = 500000 in 00:02:05 = 4002.6/s Avg:     0 Min:     0 Max:   112 Err:     0 (0.00%)
+[15:38:30] preload accepted; waiting for PostgreSQL to hold all 500000
+[15:38:30] preload stored after 0 s
+[15:38:40] mixed: 50 users, 1000 requests/s, 30s warm-up + 240s (network: GET /health median 0.3 ms)
+summary =   8837 in 00:00:09 = 1010.9/s Avg:     1 Min:     0 Max:    20 Err:     0 (0.00%)
+summary =  18797 in 00:00:19 = 1002.9/s Avg:     5 Min:     0 Max:   406 Err:     0 (0.00%)
+summary =  28797 in 00:00:29 = 1001.9/s Avg:     5 Min:     0 Max:   406 Err:     0 (0.00%)
+summary =  38690 in 00:00:39 =  998.7/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+summary =  48670 in 00:00:49 =  998.5/s Avg:     5 Min:     0 Max:   406 Err:     0 (0.00%)
+summary =  58825 in 00:00:59 = 1001.3/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+summary =  68988 in 00:01:09 = 1003.5/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+summary =  79001 in 00:01:19 = 1003.2/s Avg:     5 Min:     0 Max:   406 Err:     0 (0.00%)
+summary =  89036 in 00:01:29 = 1003.3/s Avg:     5 Min:     0 Max:   406 Err:     0 (0.00%)
+summary =  98840 in 00:01:39 = 1001.0/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+summary = 108842 in 00:01:49 = 1000.9/s Avg:     5 Min:     0 Max:   406 Err:     0 (0.00%)
+summary = 118706 in 00:01:59 =  999.7/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+summary = 128748 in 00:02:09 = 1000.0/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+summary = 138738 in 00:02:19 =  999.9/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+summary = 148867 in 00:02:29 = 1000.8/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+summary = 159018 in 00:02:39 = 1001.7/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+summary = 169138 in 00:02:49 = 1002.3/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+summary = 179066 in 00:02:59 = 1001.8/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+summary = 189087 in 00:03:09 = 1001.8/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+summary = 198898 in 00:03:19 = 1000.8/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+summary = 208912 in 00:03:29 = 1000.8/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+summary = 218823 in 00:03:39 = 1000.4/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+summary = 228819 in 00:03:49 = 1000.3/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+summary = 238688 in 00:03:59 =  999.8/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+summary = 248762 in 00:04:09 = 1000.1/s Avg:     4 Min:     0 Max:   406 Err:     0 (0.00%)
+summary = 258779 in 00:04:19 = 1000.1/s Avg:     4 Min:     0 Max:   454 Err:     0 (0.00%)
+summary = 268818 in 00:04:29 = 1000.3/s Avg:     4 Min:     0 Max:   454 Err:     0 (0.00%)
+summary = 270119 in 00:04:30 = 1000.3/s Avg:     4 Min:     0 Max:   454 Err:     0 (0.00%)
+[15:43:18] JMeter done: 80813 swipes accepted; waiting for PostgreSQL to store them (up to 300s)
+
+Steady state: first 30 s dropped as warm-up. Times in ms; throughput in requests/s, target 1000/s.
+
+| label | samples | errors | req/s | mean | p50 | p95 | p99 | max | codes |
+|---|---|---|---|---|---|---|---|---|---|
+| GET leaderboard | 47980 | 0 (0.00%) | 200.0 | 10.0 | 6 | 26 | 97 | 454 | 200: 47980 |
+| GET stats | 120224 | 0 (0.00%) | 501.1 | 4.3 | 1 | 19 | 78 | 411 | 200: 120224 |
+| POST swipe | 71769 | 0 (0.00%) | 299.1 | 0.4 | 0 | 1 | 3 | 207 | 201: 71769 |
+| **all** | 239973 | 0 (0.00%) | 1000.2 | 4.3 | 1 | 10 | 55 | 454 | 200: 168204, 201: 71769 |
+
+Whole run (warm-up included), 270 s: 270119 samples, 0 failed; accepted swipes (201): 80813; 429 answers: 0; answers with wrong data: 0.
+
+# Checks: PASS
+
+| check | result | detail |
+|---|---|---|
+| JMeter run complete | PASS | exit 0, end of run, samples cover 270 of 270 s |
+| starting data in place | PASS | reset, then loaded 500000 swipes; day 222 runs 500000 (expected 500000), vertical 111984406 (expected 111984406) |
+| reads return the expected data | PASS | 189306 reads, 0 with wrong data |
+| no rate limiting (429) | PASS | 0 answers were 429 |
+| errors under 0.1% | PASS | 0 of 270119 requests failed (0.000%) |
+| every accepted swipe reached PostgreSQL | PASS | accepted (201, warm-up included) 80813; stored on day 223: 0 -> 80813 (+80813) after waiting 0 s |
+| nothing dead-lettered | PASS | dlqEvents +0 |
+| target rate reached | PASS | 1000.2 of 1000 requests/s in steady state (100%) |
+saved: ~/Desktop/NEU_CSA/cs6650/Assignment_4-backup/ski-database/backup/local-measurements/2026-12-13_laptop/impact/nobackup_1_20261213T233618Z/jmeter  (open report/index.html for JMeter's charts)

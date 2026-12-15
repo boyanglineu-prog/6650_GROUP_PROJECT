@@ -1,0 +1,76 @@
+{
+  "verdict": "PASS",
+  "restored": {
+    "server_version": "16.16 (Debian 16.16-1.pgdg13+1)",
+    "tables": {
+      "concierge_job": 0,
+      "processed_event": 563042,
+      "skier_day": 376277,
+      "skier_lift": 505363,
+      "skier_minute": 196464,
+      "skier_resort": 376277,
+      "swipe_second": 337
+    },
+    "indexes": [
+      "concierge_job_created",
+      "concierge_job_pkey",
+      "mv_participation_resorts_pk",
+      "mv_participation_runs_pk",
+      "mv_resort_totals_pk",
+      "mv_skier_totals_pk",
+      "mv_skier_totals_top",
+      "processed_event_pkey",
+      "skier_day_leaderboard",
+      "skier_day_pkey",
+      "skier_day_skier",
+      "skier_lift_pkey",
+      "skier_minute_pkey",
+      "skier_resort_pkey",
+      "swipe_second_pkey"
+    ],
+    "matviews": [
+      "mv_participation_resorts",
+      "mv_participation_runs",
+      "mv_resort_totals",
+      "mv_skier_totals"
+    ],
+    "matviews_unpopulated": null
+  },
+  "checks": [
+    {
+      "name": "schema restored",
+      "result": "PASS",
+      "detail": "7 tables, 15 indexes, 4 materialized views (all populated)"
+    },
+    {
+      "name": "row counts within the backup's window",
+      "result": "PASS",
+      "detail": "7 tables, 2017760 rows; 1 exactly equal (nothing written to them during the dump)"
+    },
+    {
+      "name": "day 222 totals equal the test data's preload",
+      "result": "PASS",
+      "detail": "runs 500000, vertical 111984406 (expected 500000, 111984406)"
+    },
+    {
+      "name": "skier stats equal the test data's expected answers",
+      "result": "PASS",
+      "detail": "22876 skiers, 0 different"
+    },
+    {
+      "name": "leaderboards equal the test data's expected answers",
+      "result": "PASS",
+      "detail": "10 leaderboards, 0 different"
+    },
+    {
+      "name": "skier stats equal the source database",
+      "result": "PASS",
+      "detail": "22876 skiers, 0 different"
+    },
+    {
+      "name": "leaderboards equal the source database",
+      "result": "PASS",
+      "detail": "10 leaderboards, 0 different"
+    }
+  ]
+}
