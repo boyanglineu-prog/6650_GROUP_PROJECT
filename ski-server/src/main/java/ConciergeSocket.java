@@ -56,17 +56,20 @@ public class ConciergeSocket {
     private static final int MAX_OUTBOX = 200;
     private static volatile ScheduledExecutorService pinger;
 
-    /** Remembers the client address (the load balancer's X-Forwarded-For) for the rate limiter. */
+    /** Remembers the client address (the load balancer's X-Forwarded-For) for the rate limiter.
+     *  Safe with concurrent handshakes: Tomcat passes every handshake its own copy of the endpoint config
+     *  (WsPerSessionServerEndpointConfig), so the user properties written here belong to that one connection. */
     public static class Config extends ServerEndpointConfig.Configurator {
         @Override
         public void modifyHandshake(ServerEndpointConfig sec, HandshakeRequest request, HandshakeResponse response) {
             String client = null;
             for (Map.Entry<String, List<String>> h : request.getHeaders().entrySet()) {
                 if ("x-forwarded-for".equalsIgnoreCase(h.getKey()) && !h.getValue().isEmpty()) {
-                    client = h.getValue().get(0).split(",")[0].trim();
+                    // the LAST entry is the one the load balancer appended; the first can be anything the caller sent
+                    client = util.ClientAddress.of(h.getValue(), null);
                 }
             }
-            sec.getUserProperties().put("client", client == null ? "ws-direct" : client);
+            sec.getUserProperties().put("client", client == null || "unknown".equals(client) ? "ws-direct" : client);
         }
     }
 

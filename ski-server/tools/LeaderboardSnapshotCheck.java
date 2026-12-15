@@ -26,6 +26,7 @@ public class LeaderboardSnapshotCheck {
     static class Stub {
         final List<String> got = new ArrayList<>();
         volatile boolean failOnSend;
+        volatile Object closedWith;
         final Session session;
 
         Stub() {
@@ -49,6 +50,7 @@ public class LeaderboardSnapshotCheck {
                     case "getBasicRemote": return basic;
                     case "getAsyncRemote": return async;
                     case "isOpen": return true;
+                    case "close": closedWith = a.length > 0 ? a[0] : "closed"; return null;
                     case "hashCode": return System.identityHashCode(p);
                     case "equals": return p == a[0];
                     default: return null;
@@ -132,6 +134,20 @@ public class LeaderboardSnapshotCheck {
         endpoint.onOpen(viaBroker.session, "7");
         check(viaBroker.got().size() == 1 && viaBroker.got().get(0).contains("\"serverTimestamp\":\"b1\""),
                 "a board from the broker is stored; a malformed one is skipped; one without a day is not stored");
+
+        // the resort in the path must be 1 to 10, written plainly; anything else is closed and never registered
+        for (String bad : new String[]{"0", "11", "07", "-1", "abc", "1000", " 3", ""}) {
+            Stub s = new Stub();
+            endpoint.onOpen(s.session, bad);
+            LeaderboardEndpoint.broadcast(bad, "to-" + bad);
+            check(s.closedWith != null && s.got().isEmpty(), "invalid resort \"" + bad + "\": the connection is closed, not registered");
+        }
+        for (String ok : new String[]{"1", "9", "10"}) {
+            Stub s = new Stub();
+            endpoint.onOpen(s.session, ok);
+            LeaderboardEndpoint.broadcast(ok, "to-" + ok);
+            check(s.closedWith == null && s.got().contains("to-" + ok), "valid resort \"" + ok + "\": registered and receives pushes");
+        }
 
         System.exit(failures);
     }
