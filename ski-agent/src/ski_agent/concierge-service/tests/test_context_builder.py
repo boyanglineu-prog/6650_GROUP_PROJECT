@@ -293,8 +293,7 @@ def test_worst_case_context_stays_within_the_documented_bound():
     builder = ContextBuilder(limits)
     stored = [Message(role="user" if i % 2 == 0 else "assistant", content="x" * 5000) for i in range(20)]
     context = ("Request context (from the request, not from the user's text): skierID=100000 (the asking skier); "
-               "friendID=100000 (the other skier to compare with); resortID=10; dayID=366 (the day the question "
-               "is about).")
+               "resortID=10; dayID=366 (the day the question is about).")
     state = builder.initial(stored, "y" * 500, context)
     tools = [{"type": "function", "function": {"name": f"t{i}", "parameters": {}}} for i in range(3)]
     model_parts = 0

@@ -20,7 +20,7 @@ from tests.fakes import ScriptedLLM, calls, final, tool_call
 
 ME = int(TRUSTED_SKIER)
 QUESTION = "How did I do?"
-CONVERSATION = f"skier-{ME}"     # the adapter's default when the job names no conversation
+CONVERSATION = "6f1c2b9e-4a7d-4e2b-9c3f-8d5e6a7b1c20"   # the conversationId ski-server sends with the job
 
 
 class EventStore:
@@ -62,7 +62,8 @@ def adapter(make_orchestrator, stubs, llm, history_timeout_s=1.0):
 async def process(handler, store, events, job_id="j-1"):
     async def publish(routing_key, body):
         events.append(("publish", body["status"]))
-    body = json.dumps({"jobId": job_id, "kind": "ask", "skierID": ME, "resortID": 1, "question": QUESTION,
+    body = json.dumps({"jobId": job_id, "kind": "ask", "skierID": ME, "conversationId": CONVERSATION, "resortID": 1,
+                       "question": QUESTION,
                        "serverId": "server-1"}).encode()
     return await JobProcessor(store, {"ask": handler}).process(body, publish)
 
@@ -173,7 +174,7 @@ async def test_slow_save_is_bounded_by_the_history_timeout(make_orchestrator, st
 
 async def test_redelivered_job_does_not_duplicate_the_turn(make_orchestrator, stubs):
     handler = adapter(make_orchestrator, stubs, ScriptedLLM(final("A"), final("A")))
-    job = Job(job_id="j-1", kind="ask", skier_id=ME, question=QUESTION)
+    job = Job(job_id="j-1", kind="ask", skier_id=ME, question=QUESTION, conversation_id=CONVERSATION)
     for _ in range(2):
         await handler.after_finish(job, JobResult(status="done", answer="A"))
     assert await history(stubs) == [("user", QUESTION), ("assistant", "A")]
@@ -184,7 +185,8 @@ async def test_redelivered_job_does_not_duplicate_the_turn(make_orchestrator, st
 @pytest.mark.parametrize("result", [JobResult(status="failed", error="llm_error"), JobResult(status="done")])
 async def test_after_finish_ignores_failed_or_empty_results(make_orchestrator, stubs, result):
     handler = adapter(make_orchestrator, stubs, ScriptedLLM(final("A")))
-    await handler.after_finish(Job(job_id="j-1", kind="ask", skier_id=ME, question=QUESTION), result)
+    await handler.after_finish(Job(job_id="j-1", kind="ask", skier_id=ME, question=QUESTION,
+                                   conversation_id=CONVERSATION), result)
     assert await history(stubs) == []
 
 

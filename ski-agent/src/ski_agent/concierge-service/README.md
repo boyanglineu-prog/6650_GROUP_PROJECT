@@ -51,8 +51,8 @@ All tools run through the shared async `ToolRegistry`, which `await`s every tool
 `get_skier_stats(skierID)` and `get_resort_leaderboard(resortID?, dayID?, top?)` are its built-ins;
 `search_resort_info(query, top_k?)` is the Concierge RAG tool, registered with `registry.register()`.
 
-- **Shared rules for the built-ins** (the teammate's): a skier other than the asking skier (or the job's
-  friend) is replaced by the asking skier, with a `note`; the leaderboard defaults to the job's resort.
+- **Shared rules for the built-ins** (the teammate's): a skier other than the asking skier is replaced by the
+  asking skier, with a `note` (ski-server no longer sends `friendID`); the leaderboard defaults to the job's resort.
   Their blocking `SkiApiClient` calls run in a worker thread (`asyncio.to_thread`).
 - **RAG resort only from the job.** `search_resort_info` has no resort parameter; `resort_id`/`resortID`/
   `skier_id`/`skierID` from the LLM are dropped, logged by name only, and mentioned in the result's `note`.
@@ -107,12 +107,12 @@ about 4 characters per token for English text):
 
 | Part | Bound | Largest size |
 |---|---|---|
-| System prompt (instructions + request IDs: skier, friend, resort, day) | fixed text | 313 + 203 = about 525 |
+| System prompt (instructions + request IDs: skier, resort, day) | fixed text | 313 + 152 = about 465 |
 | History | `max_history_messages` × `max_history_message_chars` | 6 × 1,000 = 6,000 |
 | Current question | `max_question_chars`; ski-server already accepts at most 500 characters (`ConciergeService.validate`) | 500 (2,000 if sent directly) |
 | Tool results (stats, leaderboard, `search_resort_info` with at most `max_documents` = 3) | `max_tool_calls` × `max_tool_result_chars` | 6 × 2,000 = 12,000 |
 | Tool definitions (sent with every call) | fixed | about 1,250 |
-| **Total, without the model's own messages** | | **about 20,400 characters (about 5,100 tokens)** |
+| **Total, without the model's own messages** | | **about 20,350 characters (about 5,100 tokens)** |
 
 Plus the model's own messages from this job, in at most `max_llm_rounds − 1` = 3 tool rounds (6 calls): text up
 to `max_assistant_message_chars` (1,000) per round and arguments up to `max_tool_call_args_chars` (1,000) per call,
@@ -143,8 +143,8 @@ breaker; when it gives up it raises `LlmUnavailable(reason)` (`circuit_open`, `l
 
 1. writes a facts-only answer from the tool results this job already has (stats, leaderboard, resort documents);
    successful calls are **not** repeated;
-2. if the model failed in round 1 (no tool results yet), fetches `get_skier_stats` once for the skier (and the
-   friend, if the job names one) through the registry, but only when the worker's deadline leaves at least 0.5 s;
+2. if the model failed in round 1 (no tool results yet), fetches `get_skier_stats` once for the asking skier
+   through the registry, but only when the worker's deadline leaves at least 0.5 s;
    the fetch ends 0.2 s before that deadline;
 3. returns `status = "degraded"`, `answer` = the facts, `error = null`, and `trace.fallback_used = true`,
    `trace.fallback_reason = <reason>`.
@@ -210,8 +210,10 @@ writes nothing. The worker (`worker/job_processor.py`, `JobProcessor.process`) t
    `after_finish(job, result)` hook;
 3. publishes the result to `concierge.results`, then acks the message.
 
-`ConciergeAdapter.after_finish` saves the question and the stored answer with `append_turn` (conversation
-`job.conversation_id`, or `skier-<skierID>` when the job names none). Consequences:
+`ConciergeAdapter.after_finish` saves the question and the stored answer with `append_turn` under the job's
+`conversationId`. ski-server owns that id (a UUID it creates or validates for the skier) and sends it with every
+`ask` job; the Concierge uses it as is and never substitutes one: an `ask` job without it fails with
+`error = "no_conversation_id"` before any model or tool call. Consequences:
 - `done` results are saved, including degraded facts-only answers (`degraded=true`);
 - `failed` results are never saved, and neither is anything when `finish()` returns `False` (an earlier
   delivery already finished the row) or raises (the message is requeued);

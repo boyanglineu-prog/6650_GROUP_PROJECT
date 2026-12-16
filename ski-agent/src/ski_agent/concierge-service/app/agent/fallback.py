@@ -43,19 +43,19 @@ class ToolOutcome:
 
 
 def fallback_answer(job: ConciergeJob, outcomes: list[ToolOutcome]) -> str | None:
-    me, friend = int(job.skier_id), job.friend_id
+    me = int(job.skier_id)
     lines: list[str] = []
     seen_skiers: set[int] = set()
     for o in outcomes:
         if o.name == STATS_TOOL:
-            skier = _stats_skier(o, me, friend)
+            skier = _stats_skier(o, me)
             if skier is not None and skier not in seen_skiers:
-                line = _stats_line(o, skier, me, friend, job.day_id)
+                line = _stats_line(o, skier, me, job.day_id)
                 if line:
                     seen_skiers.add(skier)
                     lines.append(line)
         elif o.name == LEADERBOARD_TOOL and o.data:
-            line = _leaderboard_line(o.data, me, friend)
+            line = _leaderboard_line(o.data, me)
             if line and line not in lines:
                 lines.append(line)
         elif o.name == SEARCH_TOOL and o.data:
@@ -67,25 +67,20 @@ def fallback_answer(job: ConciergeJob, outcomes: list[ToolOutcome]) -> str | Non
 
 # ---- stats ---------------------------------------------------------------------------------------
 
-def _stats_skier(o: ToolOutcome, me: int, friend: int | None) -> int | None:
-    """The skier the result belongs to: its skierID, else (404) the one asked for. The registry reads only the
-    asking skier or the job's friend and answers for the asking skier otherwise, so the same rule applies here."""
+def _stats_skier(o: ToolOutcome, me: int) -> int | None:
+    """The skier the result belongs to: its skierID, else (404) the asking skier, the only skier the registry
+    reads for this job."""
     if o.data is not None:
         return _int(o.data.get("skierID"))
-    asked = _int(o.args.get("skierID"))
-    return asked if asked in (me, friend) else me
+    return me
 
 
-def _who(skier: int, me: int, friend: int | None) -> str:
-    if skier == me:
-        return "You"
-    if friend is not None and skier == friend:
-        return f"Your friend (skier {skier})"
-    return f"Skier {skier}"
+def _who(skier: int, me: int) -> str:
+    return "You" if skier == me else f"Skier {skier}"
 
 
-def _stats_line(o: ToolOutcome, skier: int, me: int, friend: int | None, day: int | None) -> str | None:
-    who = _who(skier, me, friend)
+def _stats_line(o: ToolOutcome, skier: int, me: int, day: int | None) -> str | None:
+    who = _who(skier, me)
     if o.not_found:
         return f"{who}: no rides recorded yet."
     data = o.data or {}
@@ -118,7 +113,7 @@ def _stats_line(o: ToolOutcome, skier: int, me: int, friend: int | None, day: in
 
 # ---- leaderboard ---------------------------------------------------------------------------------
 
-def _leaderboard_line(data: dict[str, Any], me: int, friend: int | None) -> str | None:
+def _leaderboard_line(data: dict[str, Any], me: int) -> str | None:
     top = data.get("top")
     if not isinstance(top, list):
         return None
@@ -132,11 +127,11 @@ def _leaderboard_line(data: dict[str, Any], me: int, friend: int | None) -> str 
 
     def entry(e: dict[str, Any]) -> str:
         skier, vertical = _int(e["skierID"]), _num(e.get("vertical"))
-        name = "you" if skier == me else (f"your friend (skier {skier})" if skier == friend else f"skier {skier}")
+        name = "you" if skier == me else f"skier {skier}"
         return f"#{_int(e['rank'])} {name}" + (f" ({vertical} ft)" if vertical is not None else "")
 
     shown = entries[:MAX_LEADERS]
-    shown += [e for e in entries[MAX_LEADERS:] if _int(e["skierID"]) in (me, friend)]
+    shown += [e for e in entries[MAX_LEADERS:] if _int(e["skierID"]) == me]
     return f"{title}: " + ", ".join(entry(e) for e in shown) + "."
 
 

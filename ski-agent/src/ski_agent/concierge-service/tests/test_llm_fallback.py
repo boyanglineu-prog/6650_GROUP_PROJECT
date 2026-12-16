@@ -22,7 +22,6 @@ from tests.conftest import LEADERBOARD, SEARCH, STATS, TRUSTED_RESORT_ID, TRUSTE
 from tests.fakes import ScriptedLLM, calls, final, tool_call
 
 ME = int(TRUSTED_SKIER)
-FRIEND = 7
 DAY = 45
 
 # ski-server's shapes (StatsDao.skierStats / ResortServlet leaderboard); TEST DATA
@@ -32,11 +31,6 @@ STATS_DATA = {"skierID": ME, "totalRuns": 120, "totalVertical": 54000, "favorite
 LEADERBOARD_DATA = {"resortID": 1, "dayID": DAY, "top": [
     {"rank": 1, "skierID": 9, "vertical": 18000, "runs": 30},
     {"rank": 2, "skierID": ME, "vertical": 4000, "runs": 12}]}
-
-
-def stats_for(skier_id, deadline):
-    """FakeSkiApi.get_skier_stats replacement: each skier's own data, so the skierID in the answer is checked."""
-    return {**STATS_DATA, "skierID": skier_id}
 
 
 async def saved(stubs):
@@ -53,8 +47,7 @@ def real_stats(stubs):
 def with_worker_deadline(orch, seconds):
     """The ToolContext the worker builds: the job's shared Job and the worker's Deadline."""
     def tool_context(job, job_deadline_s):
-        return ToolContext(job=Job(job_id=job.job_id, kind="ask", skier_id=ME, resort_id=1,
-                                   friend_id=job.friend_id, day_id=job.day_id),
+        return ToolContext(job=Job(job_id=job.job_id, kind="ask", skier_id=ME, resort_id=1, day_id=job.day_id),
                            deadline=Deadline.after(seconds))
     orch.tool_context = tool_context
     return orch
@@ -74,22 +67,11 @@ async def test_round_one_failure_fetches_stats_once_and_degrades(make_orchestrat
     assert [r.call_id for r in result.trace.tool_calls] == [f"fallback-stats-{ME}"]
 
 
-async def test_round_one_failure_with_friend_and_day(make_orchestrator, real_stats):
-    real_stats["api"].stats_data = None
-    api = real_stats["api"]
-    real_get = api.get_skier_stats
-
-    def get(skier_id, deadline):
-        response = real_get(skier_id, deadline)
-        response.data = stats_for(skier_id, deadline)
-        return response
-    api.get_skier_stats = get
-    result = await make_orchestrator(ScriptedLLM(LlmUnavailable("circuit_open"))).run(
-        make_job(friend_id=FRIEND, day_id=DAY))
+async def test_round_one_failure_with_day(make_orchestrator, real_stats):
+    result = await make_orchestrator(ScriptedLLM(LlmUnavailable("circuit_open"))).run(make_job(day_id=DAY))
 
     assert result.status == "degraded"
-    assert sorted(api.calls) == [("stats", FRIEND), ("stats", ME)]
-    assert f"Your friend (skier {FRIEND}): 120 runs" in result.answer
+    assert real_stats["api"].calls == [("stats", ME)]                # only the asking skier
     assert "on day 45: 12 runs and 4,000 ft at resort 1" in result.answer
     assert "900" not in result.answer                              # another day is not reported
 
@@ -154,11 +136,9 @@ def test_fallback_leaves_out_missing_and_non_numeric_fields():
 
 
 def test_fallback_for_a_skier_without_rides():
-    text = fallback_answer(make_job(friend_id=FRIEND), [
-        ToolOutcome(STATS, {"skierID": FRIEND}, None, not_found=True),
+    text = fallback_answer(make_job(), [
         ToolOutcome(STATS, {"skierID": 999}, None, not_found=True)])   # substituted by the registry: the asker
-    assert text == (f"{HEADER}\n- Your friend (skier {FRIEND}): no rides recorded yet.\n"
-                    "- You: no rides recorded yet.")
+    assert text == f"{HEADER}\n- You: no rides recorded yet."
 
 
 def test_tool_names_match_the_shared_registry():
@@ -238,7 +218,7 @@ def test_adapter_keeps_completed_and_failed_as_before():
 async def test_worker_adapter_returns_a_degraded_done_end_to_end(make_orchestrator, real_stats):
     orch = make_orchestrator(ScriptedLLM(LlmUnavailable("rate_limited")))
     orch.tool_context = concierge_adapter._tool_context          # the worker's ToolContext (its Job + Deadline)
-    job = Job.from_message({"jobId": "j-9", "kind": "ask", "skierID": ME, "resortID": 1, "question": "How did I do?"})
+    job = Job.from_message({"jobId": "j-9", "kind": "ask", "skierID": ME, "conversationId": "6f1c2b9e-4a7d-4e2b-9c3f-8d5e6a7b1c20", "resortID": 1, "question": "How did I do?"})
     result = await ConciergeAdapter(orch).handle(job, Deadline.after(5))
 
     assert (result.status, result.degraded, result.fallback_reason, result.error) == ("done", True, "rate_limited",
@@ -293,7 +273,7 @@ async def test_non_empty_text_is_still_a_completed_answer(make_orchestrator, rea
 async def test_worker_adapter_sends_empty_reply_as_degraded_done(make_orchestrator, real_stats):
     orch = make_orchestrator(ScriptedLLM(empty_reply()))
     orch.tool_context = concierge_adapter._tool_context
-    job = Job.from_message({"jobId": "j-10", "kind": "ask", "skierID": ME, "resortID": 1, "question": "Hi?"})
+    job = Job.from_message({"jobId": "j-10", "kind": "ask", "skierID": ME, "conversationId": "6f1c2b9e-4a7d-4e2b-9c3f-8d5e6a7b1c20", "resortID": 1, "question": "Hi?"})
     result = await ConciergeAdapter(orch).handle(job, Deadline.after(5))
     assert (result.status, result.degraded, result.fallback_reason) == ("done", True, "empty_llm_reply")
 
@@ -355,6 +335,6 @@ async def test_round_limit_without_facts_keeps_the_failure(make_orchestrator, re
 async def test_worker_adapter_sends_a_limit_fallback_as_degraded_done(make_orchestrator, real_stats):
     orch = make_orchestrator(ScriptedLLM(calls(tool_call(STATS, {"skierID": 12345}, "m")), repeat_last=True))
     orch.tool_context = concierge_adapter._tool_context
-    job = Job.from_message({"jobId": "j-11", "kind": "ask", "skierID": ME, "resortID": 1, "question": "Hi?"})
+    job = Job.from_message({"jobId": "j-11", "kind": "ask", "skierID": ME, "conversationId": "6f1c2b9e-4a7d-4e2b-9c3f-8d5e6a7b1c20", "resortID": 1, "question": "Hi?"})
     result = await ConciergeAdapter(orch).handle(job, Deadline.after(5))
     assert (result.status, result.degraded, result.fallback_reason) == ("done", True, "max_rounds_exceeded")

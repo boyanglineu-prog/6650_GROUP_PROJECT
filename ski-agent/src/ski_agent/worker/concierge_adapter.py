@@ -78,6 +78,8 @@ class ConciergeAdapter:
     async def handle(self, job: Job, deadline: Deadline) -> JobResult:
         if not job.question:
             return JobResult(status="failed", error="no_question")
+        if not job.conversation_id:    # ski-server owns the conversation id; never substitute one
+            return JobResult(status="failed", error="no_conversation_id")
         scope = _JobScope(job, deadline, UsageMeter())
         token = _SCOPE.set(scope)
         try:
@@ -90,12 +92,12 @@ class ConciergeAdapter:
         """Save the question and answer to the conversation history. Called by the worker after JobStore.finish
         stored this result; does nothing unless it is "done" with an answer. A failed or slow save is logged, not
         raised: the job result is already stored."""
-        if self._history is None or result.status != "done" or not result.answer or not job.question:
+        if (self._history is None or result.status != "done" or not result.answer or not job.question
+                or not job.conversation_id):
             return
-        c = to_concierge_job(job)
         try:
             async with asyncio.timeout(self._history_timeout_s):
-                await self._history.append_turn(c.conversation_id, job.skier_id, job.job_id, job.question,
+                await self._history.append_turn(job.conversation_id, job.skier_id, job.job_id, job.question,
                                                 result.answer)
         except TimeoutError:
             log.warning("job %s: history save timed out after %ss; the job result is stored", job.job_id,
@@ -118,11 +120,10 @@ def _tool_context(job: ConciergeJob, job_deadline_s: float) -> ToolContext:
 
 
 def to_concierge_job(job: Job) -> ConciergeJob:
-    """One conversation per skier unless the job names one."""
-    return ConciergeJob(job_id=job.job_id, conversation_id=job.conversation_id or f"skier-{job.skier_id}",
+    """The job's conversationId exactly as ski-server sent it (ski-server owns it); handle() rejects a job without one."""
+    return ConciergeJob(job_id=job.job_id, conversation_id=job.conversation_id,
                         question=job.question or "", skier_id=str(job.skier_id),
-                        resort_id=None if job.resort_id is None else str(job.resort_id),
-                        friend_id=job.friend_id, day_id=job.day_id)
+                        resort_id=None if job.resort_id is None else str(job.resort_id), day_id=job.day_id)
 
 
 def to_job_result(r: ConciergeJobResult, scope: _JobScope) -> JobResult:

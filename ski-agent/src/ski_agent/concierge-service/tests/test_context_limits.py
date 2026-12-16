@@ -189,7 +189,7 @@ def test_largest_context_the_limits_allow_fits_the_default_budget(make_orchestra
     builder = ContextBuilder(limits)
     tools = make_orchestrator(ScriptedLLM()).registry.specs()
     longest_name = max((t["function"]["name"] for t in tools), key=len)
-    job = make_job(skier_id="100000", resort_id="10", friend_id=100000, day_id=366)
+    job = make_job(skier_id="100000", resort_id="10", day_id=366)
     stored = [Message(role="user" if i % 2 == 0 else "assistant", content="x" * 5000) for i in range(12)]
     state = builder.initial(stored, "y" * 5000, job_context(job))
     args = json.dumps({"query": "a" * (limits.max_tool_call_args_chars - len(json.dumps({"query": ""})))})

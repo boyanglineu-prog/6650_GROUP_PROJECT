@@ -243,7 +243,7 @@ async def test_llm_raised_timeout_is_an_llm_error_not_the_job_deadline(make_orch
 
 # 10: identity and scope -------------------------------------------------------
 async def test_stats_for_a_skier_the_job_does_not_allow_uses_the_asking_skier(make_orchestrator, stubs):
-    # the shared registry's rule: only the asking skier (or the job's friend) may be read
+    # the shared registry's rule: only the asking skier may be read
     llm = ScriptedLLM(calls(tool_call(STATS, {"skierID": 12345}, "s")), final("done"))
     result = await make_orchestrator(llm).run(make_job())
 

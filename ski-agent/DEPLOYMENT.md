@@ -183,6 +183,7 @@ throwaway containers, set `CONCIERGE_TEST_DB_URL` and `CONCIERGE_TEST_PGVECTOR_U
 | warning `RAG: no documents for model ...; run scripts/ingest_resort_docs.py` | the RAG table is empty, or the corpus was ingested with another `RAG_EMBEDDING_MODEL` | load the corpus ([`README.md`](README.md)) with the same model |
 | first start is slow or fails offline | embedding model download (about 90 MB) | allow outbound access once, or copy the cache into `RAG_EMBEDDING_CACHE_DIR` |
 | jobs end `failed` with `sla_expired_in_queue` | the job waited more than 12 s in the queue (the SLA counts from job creation) | run more workers or raise `WORKER_PREFETCH`; check the worker is consuming (§6) |
+| `ask` jobs end `failed` with `no_conversation_id` | the job message has no `conversationId` (ski-server sends it with every `ask` job since commit `88c8412`; the Concierge never substitutes one) | check the ski-server version with its owner |
 | recap jobs end `failed` with `unsupported_kind:recap` | `WORKER_KINDS=ask` while recap jobs are being sent | see §5 |
 | answers are all `degraded`, or jobs fail with `llm_unavailable:...` | the LLM is unreachable, slow or rate limiting | check `LLM_BASE_URL` (§6 step 3); ask the LLM's owner how it is configured |
 

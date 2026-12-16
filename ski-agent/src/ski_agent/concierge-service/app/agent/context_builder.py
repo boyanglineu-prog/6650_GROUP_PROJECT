@@ -29,7 +29,7 @@ records it in the trace) and the messages are sent anyway.
 Tool results are bounded structurally (``tool_content``): long strings and
 lists are shortened BEFORE serialization, so the LLM always gets valid JSON.
 
-The job's trusted ids (skier, optional friend, resort and day) are added to the
+The job's trusted ids (skier, optional resort and day) are added to the
 system prompt by ``job_context`` so the model can pass them to the tools; the
 tools still check them against the job, whatever the model sends.
 """
@@ -61,8 +61,6 @@ ARGS_OMITTED = '{"omitted": "arguments too long"}'  # valid JSON put in place of
 def job_context(job: ConciergeJob) -> str:
     """The job's ids as a system-prompt line; fields the request did not send are left out."""
     parts = [f"skierID={job.skier_id} (the asking skier)"]
-    if job.friend_id is not None:
-        parts.append(f"friendID={job.friend_id} (the other skier to compare with)")
     if job.resort_id is not None:
         parts.append(f"resortID={job.resort_id}")
     if job.day_id is not None:

@@ -19,7 +19,7 @@ class Job:
     day_id: Optional[int] = None
     question: Optional[str] = None
     server_id: Optional[str] = None    # routing key for concierge.results; None = do not notify
-    conversation_id: Optional[str] = None  # not sent by ski-server yet
+    conversation_id: Optional[str] = None  # sent by ski-server with every "ask" job (a UUID); absent for "recap"
     created_ms: Optional[int] = None   # not sent by ski-server yet (the worker can read it from concierge_job)
 
     @staticmethod
