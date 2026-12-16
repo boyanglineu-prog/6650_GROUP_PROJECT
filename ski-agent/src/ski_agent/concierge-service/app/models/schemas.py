@@ -28,9 +28,8 @@ class ConciergeJob(BaseModel):
     question: str
     skier_id: str               # trusted context, never taken from the LLM
     resort_id: str | None = None
-    # optional comparison scope, as the Java request sends it (Integer friendID 1..100000, Integer dayID
-    # 1..366, both validated by ski-server); trusted context like skier_id, never taken from the LLM
-    friend_id: int | None = None  # the other skier the question may compare with
+    # optional, as the Java job message sends it (Integer dayID 1..366, validated by ski-server); trusted
+    # context like skier_id, never taken from the LLM
     day_id: int | None = None     # the day the question is about
     submitted_at: datetime = Field(default_factory=_now)
 

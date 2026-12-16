@@ -68,8 +68,7 @@ def make_tool_context(job: ConciergeJob, deadline_s: float) -> ToolContext:
     """TEST wiring of ConciergeJob -> shared ToolContext, built like the worker builds it
     (worker/concierge_adapter.py gives the tools the job's shared Job and Deadline)."""
     return ToolContext(job=Job(job_id=job.job_id, kind="ask", skier_id=parse_skier_id(job.skier_id),
-                               resort_id=parse_resort_id(job.resort_id),
-                               friend_id=job.friend_id, day_id=job.day_id),
+                               resort_id=parse_resort_id(job.resort_id), day_id=job.day_id),
                        deadline=Deadline.after(deadline_s))
 
 

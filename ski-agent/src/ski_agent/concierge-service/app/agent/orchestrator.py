@@ -29,9 +29,8 @@ Fallback: when the Gateway gives up on a model call (it raises ``LlmUnavailable`
 recognised here by its ``reason``: circuit_open, llm_timeout, rate_limited,
 llm_error, deadline), the loop writes a facts-only answer (``app.agent.fallback``)
 from the tool results this job already has; successful calls are not repeated.
-If the model failed in round 1 (no tool results yet), the skier's stats (and the
-friend's, if the job names one) are fetched once through the registry, only when
-the worker's deadline leaves time for it. A reply with neither usable text nor
+If the model failed in round 1 (no tool results yet), the asking skier's stats are
+fetched once through the registry, only when the worker's deadline leaves time for it. A reply with neither usable text nor
 tool calls is handled the same way, with reason ``empty_llm_reply`` (as recap does).
 Hitting an agent limit (``max_rounds_exceeded``, ``max_tool_calls_exceeded``, and
 ``context_over_budget`` when trimming cannot fit ``max_total_size``) uses the collected
@@ -287,7 +286,7 @@ class ConciergeOrchestrator:
         self, job: ConciergeJob, ctx: Any, collected: list[ToolOutcome], trace: ExecutionTrace,
         round_no: int, tool_defs: list[dict[str, Any]],
     ) -> None:
-        """One get_skier_stats per skier of the job, if the registry has it and the worker deadline allows."""
+        """One get_skier_stats for the asking skier, if the registry has it and the worker deadline allows."""
         if not any(t.get("function", {}).get("name") == STATS_TOOL for t in tool_defs):
             return
         remaining = _remaining_fn(ctx)
@@ -299,8 +298,6 @@ class ConciergeOrchestrator:
                 return
             budget = left - FALLBACK_MARGIN_S if budget is None else min(budget, left - FALLBACK_MARGIN_S)
         skiers = [int(job.skier_id)]
-        if job.friend_id is not None and job.friend_id not in skiers:
-            skiers.append(job.friend_id)
         calls = [ToolCall(id=f"fallback-stats-{s}", name=STATS_TOOL, arguments=json.dumps({"skierID": s}))
                  for s in skiers]
         try:

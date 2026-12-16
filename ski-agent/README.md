@@ -17,7 +17,7 @@ database. Everything it creates is in the schema `concierge`, with no foreign ke
 | `concierge.resort_documents` (+ constraints, index `resort_documents_scope`) | `setup_rag_db.sh`; also re-applied (`IF NOT EXISTS`) by the ingestion script | once; then a no-op |
 | documents in `concierge.resort_documents` | `scripts/ingest_resort_docs.py` | when the corpus or the embedding model changes |
 | `concierge.conversations`, `concierge.conversation_messages` (+ keys, constraints, index `conversation_messages_recent`) | `setup_history_db.sh`; also the agent at startup (`IF NOT EXISTS`) | once; then a no-op |
-| conversations and messages | the agent, one turn per completed job | at run time |
+| conversations and messages | the worker, one turn per `done` job, saved after the job result is stored (`ConciergeAdapter.after_finish`) | at run time |
 
 Each schema lives in one file, which the setup script applies as it is, so there is no second copy to keep in sync:
 `src/ski_agent/concierge-service/app/memory/concierge_schema.sql` (history; `setup_history_db.sh` and the agent's
@@ -88,7 +88,8 @@ constraint), it reports `MISSING ...` and exits 4, and the table and its rows st
   script on the database node with `--docker pg` (uses the `psql` inside the `pg` container).
 - Port 5432 open from that node to the database node (`../ski-database/README.md`: open to the agent node).
 
-**Environment** (the same variables as the agent service and the ingestion script):
+**Environment** (the same variables as `setup_history_db.sh` and the ingestion script; the worker itself does not
+read them, it connects with `AGENT_DB_DSN`, see `DEPLOYMENT.md`):
 
 | variable | example | meaning |
 |---|---|---|

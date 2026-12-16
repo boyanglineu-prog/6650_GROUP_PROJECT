@@ -53,7 +53,7 @@ def worker_orchestrator(make_orchestrator, llm, **limits):
 
 async def run_through_worker(orch, age_ms):
     store = MemoryJobStore(age_ms)
-    body = json.dumps({"jobId": "j-1", "kind": "ask", "skierID": int(TRUSTED_SKIER), "resortID": 1,
+    body = json.dumps({"jobId": "j-1", "kind": "ask", "skierID": int(TRUSTED_SKIER), "conversationId": "6f1c2b9e-4a7d-4e2b-9c3f-8d5e6a7b1c20", "resortID": 1,
                        "question": "How did I do?"}).encode()
     loop = asyncio.get_running_loop()
     start = loop.time()
