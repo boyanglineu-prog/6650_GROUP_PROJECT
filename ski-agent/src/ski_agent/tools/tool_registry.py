@@ -63,8 +63,8 @@ class ToolContext:
     cache: Dict[Tuple[str, str], ToolResult] = field(default_factory=dict)
 
     def allowed_skiers(self) -> Set[int]:
-        """A tool may read only the asking skier and the friend named in the job, whatever the model asks for."""
-        return {s for s in (self.job.skier_id, self.job.friend_id) if s is not None}
+        """A tool may read only the asking skier, whatever the model asks for."""
+        return {self.job.skier_id}
 
 
 ToolFn = Callable[[Dict[str, Any], ToolContext], Awaitable[ToolResult]]   # an async def

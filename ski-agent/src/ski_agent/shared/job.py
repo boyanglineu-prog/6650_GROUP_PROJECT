@@ -14,7 +14,6 @@ class Job:
     job_id: str
     kind: str                          # "ask" | "recap"
     skier_id: int
-    friend_id: Optional[int] = None
     resort_id: Optional[int] = None
     day_id: Optional[int] = None
     question: Optional[str] = None
@@ -30,7 +29,6 @@ class Job:
                 job_id=str(body["jobId"]),
                 kind=str(body["kind"]),
                 skier_id=int(body["skierID"]),
-                friend_id=_opt_int(body.get("friendID")),
                 resort_id=_opt_int(body.get("resortID")),
                 day_id=_opt_int(body.get("dayID")),
                 question=body.get("question"),
