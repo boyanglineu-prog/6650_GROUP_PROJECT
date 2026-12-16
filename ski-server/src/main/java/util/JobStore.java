@@ -23,7 +23,7 @@ import java.util.Map;
  * created_ms is taken from the DATABASE clock, so the agent (another node) measures the age of a job on the same clock.
  */
 public class JobStore {
-    private static final String COLUMNS = "job_id, kind, status, skier_id, answer, degraded, fallback_reason, error, "
+    private static final String COLUMNS = "job_id, kind, conversation_id, status, skier_id, answer, degraded, fallback_reason, error, "
             + "llm_calls, retries, tokens_in, tokens_out, cost_usd, created_ms, started_ms, finished_ms";
 
     private final HikariDataSource pool;
@@ -43,30 +43,46 @@ public class JobStore {
     public void ensureSchema() throws SQLException {
         try (Connection c = pool.getConnection(); Statement s = c.createStatement()) {
             s.execute("CREATE TABLE IF NOT EXISTS concierge_job ("
-                    + "job_id TEXT PRIMARY KEY, kind TEXT NOT NULL, skier_id INT NOT NULL, friend_id INT, resort_id INT, day_id INT,"
+                    + "job_id TEXT PRIMARY KEY, kind TEXT NOT NULL, skier_id INT NOT NULL, resort_id INT, day_id INT,"
                     + "question TEXT, status TEXT NOT NULL, answer TEXT, degraded BOOLEAN NOT NULL DEFAULT FALSE,"
                     + "fallback_reason TEXT, error TEXT, llm_calls INT NOT NULL DEFAULT 0, retries INT NOT NULL DEFAULT 0,"
                     + "tokens_in INT NOT NULL DEFAULT 0, tokens_out INT NOT NULL DEFAULT 0, cost_usd DOUBLE PRECISION NOT NULL DEFAULT 0,"
                     + "created_ms BIGINT NOT NULL, started_ms BIGINT, finished_ms BIGINT)");
+            // tables made by an earlier version have no conversation_id (and still have an unused friend_id column: harmless)
+            s.execute("ALTER TABLE concierge_job ADD COLUMN IF NOT EXISTS conversation_id TEXT");
+            s.execute("CREATE INDEX IF NOT EXISTS concierge_job_conversation ON concierge_job (conversation_id, skier_id)");
             s.execute("CREATE INDEX IF NOT EXISTS concierge_job_created ON concierge_job (created_ms)");
         }
     }
 
     /** A new job, status queued. Run BEFORE the message is published, so the agent always finds the row. */
-    public void insert(String jobId, String kind, int skierId, Integer friendId, Integer resortId, Integer dayId, String question)
+    public void insert(String jobId, String kind, String conversationId, int skierId, Integer resortId, Integer dayId, String question)
             throws SQLException {
         try (Connection c = pool.getConnection();
              PreparedStatement ps = c.prepareStatement(
-                     "INSERT INTO concierge_job (job_id, kind, skier_id, friend_id, resort_id, day_id, question, status, created_ms) "
+                     "INSERT INTO concierge_job (job_id, kind, conversation_id, skier_id, resort_id, day_id, question, status, created_ms) "
                              + "VALUES (?,?,?,?,?,?,?,'queued',(EXTRACT(EPOCH FROM clock_timestamp())*1000)::bigint)")) {
             ps.setString(1, jobId);
             ps.setString(2, kind);
-            ps.setInt(3, skierId);
-            setNullableInt(ps, 4, friendId);
+            ps.setString(3, conversationId);
+            ps.setInt(4, skierId);
             setNullableInt(ps, 5, resortId);
             setNullableInt(ps, 6, dayId);
             ps.setString(7, question);
             ps.executeUpdate();
+        }
+    }
+
+    /** Is there a conversation with this id that belongs to this skier? (it exists once its first job does) */
+    public boolean conversationExists(String conversationId, int skierId) throws SQLException {
+        try (Connection c = pool.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "SELECT 1 FROM concierge_job WHERE conversation_id = ? AND skier_id = ? LIMIT 1")) {
+            ps.setString(1, conversationId);
+            ps.setInt(2, skierId);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
         }
     }
 
@@ -130,6 +146,7 @@ public class JobStore {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("jobId", rs.getString("job_id"));
         m.put("kind", rs.getString("kind"));
+        m.put("conversationId", rs.getString("conversation_id"));
         m.put("status", rs.getString("status"));
         m.put("skierID", rs.getInt("skier_id"));
         m.put("answer", rs.getString("answer"));

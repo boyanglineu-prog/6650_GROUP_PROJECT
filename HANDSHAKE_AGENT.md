@@ -28,18 +28,19 @@ Body, JSON (UTF-8):
     {
       "jobId":    "5f0c...-uuid",
       "kind":     "ask",
+      "conversationId": "0b6f...-uuid",
       "skierID":  7,
-      "friendID": 8,
       "resortID": 3,
       "dayID":    12,
-      "question": "How did I do compared to my friend today?",
+      "question": "How did I do today compared to yesterday?",
       "serverId": "ip-10-0-1-5-a1b2c3"
     }
 
 jobId    string, uuid. The key of everything below.
 kind     "ask" (concierge question) or "recap". See section 2b: they are two different jobs.
 skierID  integer 1..100000. Always present.
-friendID integer 1..100000, or null.
+conversationId string, uuid, or null for a recap. All questions of one conversation carry the same id (the server
+         generates it for the first question and checks that a later one belongs to the same skier). History is isolated by it.
 resortID integer 1..10, or null.
 dayID    integer 1..366, or null.
 question string up to 500 characters, or null for a recap.
@@ -54,15 +55,15 @@ A job may be delivered more than once (a crash before the ack). The writes in se
 The field `kind` tells the agent which job it is. They are different jobs with different inputs, tools and answers; handle
 them separately.
 
-Concierge question (`kind` = "ask"): the user asks a free-text question, maybe about a friend.
-  inputs   skierID, question (required); friendID, resortID, dayID (optional)
-  tools    GET /skiers/{skierID}/stats; GET /skiers/{friendID}/stats when friendID is set;
+Concierge question (`kind` = "ask"): the user asks a free-text question.
+  inputs   skierID, question, conversationId (required); resortID, dayID (optional)
+  tools    GET /skiers/{skierID}/stats;
            GET /resorts/{resortID}/leaderboard when resortID is set (or the resort of the skier's chosen day)
-  answer   text that answers the question from those facts (the user's day, rank on the leaderboard, the gap to the friend)
+  answer   text that answers the question from those facts (the user's day, rank on the leaderboard, and the earlier turns of the conversation)
   model    one call, with the question and the facts as context
 
 Recap (`kind` = "recap"): the user asks for a summary of their own skiing. There is no question.
-  inputs   skierID only; question is null, and friendID, resortID and dayID are ignored
+  inputs   skierID only; question is null, and conversationId, resortID and dayID are ignored
   tools    GET /skiers/{skierID}/stats only
   answer   text with the skier's totals (vertical, runs, days), the best recent day and the favorite lift
   model    optional: one call for a short narrative, or none; the facts alone are a valid answer
@@ -109,7 +110,7 @@ These are the only two endpoints the agent needs. Do not call POST /skiers (that
 
 Database `ski`, table `concierge_job` (created by the server at startup; the schema is in `ski-server/.../JobStore.java`):
 
-    job_id TEXT PRIMARY KEY, kind TEXT, skier_id INT, friend_id INT, resort_id INT, day_id INT, question TEXT,
+    job_id TEXT PRIMARY KEY, kind TEXT, conversation_id TEXT, skier_id INT, resort_id INT, day_id INT, question TEXT,
     status TEXT, answer TEXT, degraded BOOLEAN, fallback_reason TEXT, error TEXT,
     llm_calls INT, retries INT, tokens_in INT, tokens_out INT, cost_usd DOUBLE PRECISION,
     created_ms BIGINT, started_ms BIGINT, finished_ms BIGINT
@@ -168,6 +169,7 @@ Body: the job row as the server shows it, with at least these fields:
       "tokensOut": 85,
       "costUsd": 0.0004,
       "kind": "ask",
+      "conversationId": "0b6f...-uuid",
       "skierID": 7
     }
 
@@ -180,6 +182,7 @@ write.
 
 ## 6. What the user sees (for reference)
 
-The user talks to the server over the WebSocket `/ski-servlet/concierge-ws`; events: `connected`, `queued` (jobId), `answer`
-(the body above plus code 200), `timeout` (504 with jobId), `error` (400, 429, 503). The agent does not talk to the user.
+The user talks to the server over the WebSocket `/ski-servlet/concierge-ws`; events: `connected`, `queued` (jobId, conversationId), `answer`
+(the body above plus code 200 and the conversationId), `failed` (the job failed, code 502), `timeout` (504 with jobId), `error` (400, 429, 503).
+The user's client keeps the conversationId from `queued` and sends it with the next question. The agent does not talk to the user.
 

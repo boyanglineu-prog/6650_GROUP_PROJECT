@@ -27,7 +27,7 @@ public class ConciergeService {
         public String requestId;
         public String kind;
         public Integer skierID;
-        public Integer friendID;
+        public String conversationId;   // optional: continue a conversation (an id the server returned earlier); absent = start a new one
         public Integer resortID;
         public Integer dayID;
         public String question;
@@ -38,12 +38,14 @@ public class ConciergeService {
         public final int code;          // 0 = accepted
         public final String message;
         public final String jobId;
+        public final String conversationId; // the conversation this question belongs to (null for a recap)
         public final int retryAfterSec; // for 429 and 503
 
-        private Outcome(int code, String message, String jobId, int retryAfterSec) {
+        private Outcome(int code, String message, String jobId, String conversationId, int retryAfterSec) {
             this.code = code;
             this.message = message;
             this.jobId = jobId;
+            this.conversationId = conversationId;
             this.retryAfterSec = retryAfterSec;
         }
 
@@ -51,12 +53,12 @@ public class ConciergeService {
             return code == 0;
         }
 
-        static Outcome accepted(String jobId) {
-            return new Outcome(0, null, jobId, 0);
+        static Outcome accepted(String jobId, String conversationId) {
+            return new Outcome(0, null, jobId, conversationId, 0);
         }
 
         static Outcome error(int code, String message, int retryAfterSec) {
-            return new Outcome(code, message, null, retryAfterSec);
+            return new Outcome(code, message, null, null, retryAfterSec);
         }
     }
 
@@ -200,8 +202,26 @@ public class ConciergeService {
         }
         String jobId = UUID.randomUUID().toString();
         String kind = r.kind == null ? "ask" : r.kind;
+        // a question belongs to a conversation: a recap does not. The id is a capability (an unguessable UUID that only the
+        // skier's own client received), and it is accepted only for the skier that owns it.
+        String conversationId = null;
+        if (!"recap".equals(kind)) {
+            if (r.conversationId == null) {
+                conversationId = UUID.randomUUID().toString();
+            } else {
+                String id = normalizeConversationId(r.conversationId);
+                try {
+                    if (!store.conversationExists(id, r.skierID)) {
+                        return Outcome.error(400, "unknown conversationId for this skier (leave it out to start a new conversation)", 0);
+                    }
+                } catch (SQLException e) {
+                    return Outcome.error(503, "database unavailable", 2);
+                }
+                conversationId = id;
+            }
+        }
         try {
-            store.insert(jobId, kind, r.skierID, r.friendID, r.resortID, r.dayID, r.question);
+            store.insert(jobId, kind, conversationId, r.skierID, r.resortID, r.dayID, r.question);
         } catch (SQLException e) {
             try {
                 store.ensureSchema(); // the table may not exist yet if the database was down at startup
@@ -210,7 +230,7 @@ public class ConciergeService {
             }
             return Outcome.error(503, "database unavailable", 2);
         }
-        if (!publish(jobId, kind, r)) {
+        if (!publish(jobId, kind, conversationId, r)) {
             try {
                 store.failIfOpen(jobId, "could not publish the job");
             } catch (SQLException ignored) {
@@ -218,7 +238,7 @@ public class ConciergeService {
             }
             return Outcome.error(503, "queue unavailable", 2);
         }
-        return Outcome.accepted(jobId);
+        return Outcome.accepted(jobId, conversationId);
     }
 
     /** GET /concierge/status */
@@ -249,8 +269,8 @@ public class ConciergeService {
         if (r.skierID == null || r.skierID < 1 || r.skierID > 100_000) {
             return "skierID must be 1 to 100000";
         }
-        if (r.friendID != null && (r.friendID < 1 || r.friendID > 100_000)) {
-            return "friendID must be 1 to 100000";
+        if (r.conversationId != null && normalizeConversationId(r.conversationId) == null) {
+            return "conversationId must be a UUID";
         }
         if (r.resortID != null && (r.resortID < 1 || r.resortID > 10)) {
             return "resortID must be 1 to 10";
@@ -268,12 +288,28 @@ public class ConciergeService {
         return null;
     }
 
-    private boolean publish(String jobId, String kind, Req r) {
+    /** The id in its canonical form (lower case UUID), or null if it is not a UUID. */
+    public static String normalizeConversationId(String id) {
+        if (id == null) {
+            return null;
+        }
+        String t = id.trim();
+        if (t.length() != 36) {
+            return null;
+        }
+        try {
+            return UUID.fromString(t).toString().equals(t.toLowerCase()) ? t.toLowerCase() : null;
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    private boolean publish(String jobId, String kind, String conversationId, Req r) {
         Map<String, Object> msg = new LinkedHashMap<>();
         msg.put("jobId", jobId);
         msg.put("kind", kind);
         msg.put("skierID", r.skierID);
-        msg.put("friendID", r.friendID);
+        msg.put("conversationId", conversationId);
         msg.put("resortID", r.resortID);
         msg.put("dayID", r.dayID);
         msg.put("question", r.question);

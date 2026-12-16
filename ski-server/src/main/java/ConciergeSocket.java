@@ -36,11 +36,14 @@ import java.util.concurrent.atomic.AtomicLong;
  * through the JobWaiter, by notification or by polling the job table). Nothing here blocks a thread while the agent works.
  *
  * Messages are JSON text. The client sends one per question:
- *   {"requestId":"q1","skierID":7,"friendID":8,"question":"How did I do today?"}      or  {"requestId":"q2","kind":"recap","skierID":7}
+ *   {"requestId":"q1","skierID":7,"question":"How did I do today?"}      or  {"requestId":"q2","kind":"recap","skierID":7}
+ * The first question of a conversation has no conversationId: the server starts one and returns it (in "queued" and in the
+ * answer). The client sends it back with its next question ({"conversationId":"...","skierID":7,"question":"And yesterday?"}) so the
+ * agent sees the earlier turns. An id the skier does not own is refused (400). A recap has no conversation.
  * The server answers on the same connection, each message carrying that requestId, so questions can overlap
  * (at most CONCIERGE_WS_MAX_INFLIGHT per connection):
  *   {"event":"connected","maxInFlight":5}                                   once, when the connection opens
- *   {"requestId":"q1","event":"queued","jobId":"..."}                       the question was accepted
+ *   {"requestId":"q1","event":"queued","jobId":"...","conversationId":"..."}                       the question was accepted
  *   {"requestId":"q1","event":"answer","code":200,"answer":"...","degraded":false,...}   the answer (the job row)
  *   {"requestId":"q1","event":"timeout","code":504,"jobId":"...","error":"..."}          not finished in time; the job goes on,
  *                                                                           read it later with GET /concierge/{jobId}
@@ -135,10 +138,12 @@ public class ConciergeSocket {
     private static class SocketSink implements JobWaiter.Sink {
         private final State state;
         private final String requestId;
+        private final String conversationId;
 
-        SocketSink(State state, String requestId) {
+        SocketSink(State state, String requestId, String conversationId) {
             this.state = state;
             this.requestId = requestId;
+            this.conversationId = conversationId;
         }
 
         @Override
@@ -152,6 +157,9 @@ public class ConciergeSocket {
                 o.addProperty("message", json);
             }
             o.addProperty("requestId", requestId);
+            if (conversationId != null && !o.has("conversationId")) { // the agent's message may not carry it: the client needs it
+                o.addProperty("conversationId", conversationId);
+            }
             o.addProperty("event", status == 200 ? "answer" : status == 504 ? "timeout" : "failed");
             o.addProperty("code", status);
             state.send(o);
@@ -221,9 +229,12 @@ public class ConciergeSocket {
         queued.addProperty("requestId", rid);
         queued.addProperty("event", "queued");
         queued.addProperty("jobId", o.jobId);
+        if (o.conversationId != null) {
+            queued.addProperty("conversationId", o.conversationId);
+        }
         st.send(queued);
         // the answer may be ready already (the waiter then delivers it at once, after the "queued" message above)
-        svc.waiter().register(o.jobId, new SocketSink(st, rid));
+        svc.waiter().register(o.jobId, new SocketSink(st, rid, o.conversationId));
     }
 
     @OnClose
