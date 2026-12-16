@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from app.main import build_orchestrator
+from app.agent.factory import build_orchestrator
 from app.memory.history import InMemoryConversationHistory
 from app.models.schemas import RetrievedDoc
 from app.retrieval.config import DEFAULT_CORPUS_DIR, RagConfig, RagConfigError, create_resort_retriever

@@ -3,6 +3,7 @@ import json
 import pytest
 
 from app.agent.context_builder import (
+    HISTORY_TRUNCATED_MARKER,
     MIN_TOOL_RESULT_CHARS,
     TRIMMED_MARKER,
     ContextBuilder,
@@ -244,8 +245,9 @@ def test_fit_budget_is_recomputed_each_round():
     assert state.turn[-1].content == "y" * 500   # and it is still not trimmed
 
 
-def test_default_has_no_overall_budget():
-    assert ContextLimits().max_total_size is None
+def test_default_overall_budget_is_32000_characters():
+    assert ContextLimits().max_total_size == 32_000
+    assert ContextLimits(max_total_size=None).max_total_size is None     # can still be turned off
 
 
 def test_limits_reject_an_infeasible_tool_result_size():
@@ -258,3 +260,59 @@ def test_tool_content_at_the_smallest_feasible_limits(limit):
     text = ContextBuilder(ContextLimits(max_tool_result_chars=limit)).tool_content(
         {"x": "y" * 500, "z": list(range(100))})
     assert len(text) <= limit and json.loads(text)["truncated"] is True
+
+
+# per-message history limit ------------------------------------------------------------------------
+def test_long_history_messages_are_cut_to_the_limit_with_a_marker():
+    stored = [Message(role="user", content="q" * 30), Message(role="assistant", content="a" * 5000)]
+    state = ContextBuilder(ContextLimits(max_history_message_chars=100)).initial(stored, "Q?")
+    question, answer = (m.content for m in state.history)
+    assert question == "q" * 30                                          # short: unchanged
+    assert len(answer) == 100 and answer.endswith(HISTORY_TRUNCATED_MARKER)
+    assert answer.startswith("a" * (100 - len(HISTORY_TRUNCATED_MARKER)))
+    assert stored[1].content == "a" * 5000                               # the stored history is not changed
+
+
+def test_history_message_limit_default_and_off():
+    long = [Message(role="user", content="q"), Message(role="assistant", content="a" * 1500)]
+    assert ContextLimits().max_history_message_chars == 1000
+    assert len(ContextBuilder().initial(long, "Q?").history[1].content) == 1000
+    off = ContextBuilder(ContextLimits(max_history_message_chars=None)).initial(long, "Q?")
+    assert off.history[1].content == "a" * 1500
+
+
+def test_history_message_limit_must_leave_room_for_text():
+    with pytest.raises(ValueError, match="max_history_message_chars"):
+        ContextLimits(max_history_message_chars=len(HISTORY_TRUNCATED_MARKER))
+
+
+def test_worst_case_context_stays_within_the_documented_bound():
+    """README "Context bound": system + 6 x 1,000 history + question (500, ski-server's limit) +
+    6 x 2,000 tool results + tool definitions, plus the model's own tool-call messages."""
+    limits = ContextLimits()
+    builder = ContextBuilder(limits)
+    stored = [Message(role="user" if i % 2 == 0 else "assistant", content="x" * 5000) for i in range(20)]
+    context = ("Request context (from the request, not from the user's text): skierID=100000 (the asking skier); "
+               "friendID=100000 (the other skier to compare with); resortID=10; dayID=366 (the day the question "
+               "is about).")
+    state = builder.initial(stored, "y" * 500, context)
+    tools = [{"type": "function", "function": {"name": f"t{i}", "parameters": {}}} for i in range(3)]
+    model_parts = 0
+    for r in range(3):                                   # 3 tool rounds x 2 calls = max_tool_calls (6)
+        call_msg = ChatMessage(role="assistant", content=None,
+                               tool_calls=[ToolCall(id=f"c{r}{k}", name="t0", arguments="{}") for k in range(2)])
+        state.turn.append(call_msg)
+        model_parts += builder.size([call_msg]) + 1
+        for k in range(2):
+            content = builder.tool_content({"rows": ["z" * 900] * 50})      # far above 2,000 chars
+            assert len(content) <= limits.max_tool_result_chars
+            state.turn.append(builder.tool_message(f"c{r}{k}", content))
+
+    system_part = builder.size([state.system]) + 1
+    history_part = limits.max_history_messages * (len("assistant: ") + limits.max_history_message_chars + 1)
+    question_part = len("user: ") + 500 + 1
+    tool_part = 6 * (len("tool: ") + limits.max_tool_result_chars + 1)
+    tools_part = builder.size([], tools)
+    bound = system_part + history_part + question_part + tool_part + tools_part + model_parts
+    assert builder.size(state.all(), tools) <= bound
+    assert history_part <= 6_072 and sum(len(m.content) for m in state.history) <= 6 * 1000

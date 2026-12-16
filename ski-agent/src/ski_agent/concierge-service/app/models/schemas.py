@@ -1,4 +1,4 @@
-"""Concierge data contracts (API, jobs, module I/O, execution trace).
+"""Concierge data contracts (jobs, module I/O, execution trace).
 
 These are Concierge-internal models. They deliberately do NOT mirror the Java
 Stats / Leaderboard response schemas, which have not been provided yet: tool
@@ -7,36 +7,14 @@ payloads are carried as an opaque ``data`` dict until those contracts exist.
 
 from __future__ import annotations
 
-import uuid
 from datetime import datetime, timezone
 from typing import Literal
 
 from pydantic import BaseModel, Field
 
 
-def _new_id() -> str:
-    return uuid.uuid4().hex
-
-
 def _now() -> datetime:
     return datetime.now(timezone.utc)
-
-
-# --------------------------------------------------------------------- API in
-
-
-class ConciergeRequest(BaseModel):
-    """A skier's question to the Concierge."""
-
-    question: str = Field(min_length=1, max_length=2000)
-    # ASSUMPTION: authentication happens upstream; the skier_id in the request is
-    # treated as trusted and is the ONLY source of skier identity for tools.
-    skier_id: str = Field(min_length=1)
-    resort_id: str | None = None
-    # Omit to start a new conversation; reuse to continue one (multi-turn).
-    conversation_id: str | None = None
-    # Becomes the job id. Lets the queue de-duplicate resubmissions (queue-side).
-    request_id: str = Field(default_factory=_new_id)
 
 
 # ------------------------------------------------------------------------ jobs
@@ -50,6 +28,10 @@ class ConciergeJob(BaseModel):
     question: str
     skier_id: str               # trusted context, never taken from the LLM
     resort_id: str | None = None
+    # optional comparison scope, as the Java request sends it (Integer friendID 1..100000, Integer dayID
+    # 1..366, both validated by ski-server); trusted context like skier_id, never taken from the LLM
+    friend_id: int | None = None  # the other skier the question may compare with
+    day_id: int | None = None     # the day the question is about
     submitted_at: datetime = Field(default_factory=_now)
 
 
@@ -72,15 +54,24 @@ class ExecutionTrace(BaseModel):
     prompt_tokens: int = 0      # summed from LLM usage, when reported
     completion_tokens: int = 0
     total_latency_ms: float = 0.0
-    history_saved: bool = False  # user-facing history is written only on "completed"
     history_degraded: bool = False  # history store unreachable: job ran without past turns
     context_over_budget: bool = False  # context still above max_total_size after all trimming
+    # set with status "degraded": the answer is the facts-only fallback (the model was unavailable, its reply
+    # was empty, or an agent or context limit was reached)
+    fallback_used: bool = False
+    # the Gateway's reason (circuit_open, llm_timeout, ...), empty_llm_reply, or the limit reached:
+    # max_rounds_exceeded, max_tool_calls_exceeded or context_over_budget
+    fallback_reason: str | None = None
 
 
 JobOutcome = Literal[
     "completed",
+    "degraded",         # no model answer (model unavailable, empty reply, an agent or context limit);
+                        # answer = facts-only fallback
     "max_rounds_exceeded",
     "max_tool_calls_exceeded",
+    "context_over_budget",   # still above ContextLimits.max_total_size after trimming (the protected content or
+                             # the latest round's tool traffic); nothing sent, no facts for a fallback
     "deadline_exceeded",
     "llm_error",
     "internal_error",   # unexpected Concierge-side failure; trace is still returned
@@ -91,24 +82,9 @@ class ConciergeJobResult(BaseModel):
     job_id: str
     conversation_id: str
     status: JobOutcome
-    answer: str | None = None   # only set when status == "completed"
+    answer: str | None = None   # only set when status is "completed" or "degraded"
     error: str | None = None
     trace: ExecutionTrace = Field(default_factory=ExecutionTrace)
-
-
-# -------------------------------------------------------------------- API out
-
-
-class JobAccepted(BaseModel):
-    job_id: str
-    conversation_id: str
-    state: Literal["queued"] = "queued"
-
-
-class JobStatus(BaseModel):
-    job_id: str
-    state: Literal["queued", "running", "finished"]
-    result: ConciergeJobResult | None = None
 
 
 # ------------------------------------------------------------------ module I/O

@@ -5,7 +5,8 @@
   3. SLA check      older than sla_s         -> failed "sla_expired_in_queue"
   4. run handler    by kind, within the time left; overrun or crash -> failed
   5. finish         write the row once; skip the rest if it was already finished
-  6. publish        the answer, if the job has a serverId
+  6. after finish   a "done" row just written: the handler's optional after_finish (ask: conversation history)
+  7. publish        the answer, if the job has a serverId
 
 Returns RETRY when the database failed, ACK otherwise.
 """
@@ -98,8 +99,20 @@ class JobProcessor:
             log.info("job %s: finished by an earlier delivery; not publishing", job.job_id)
             return Processed(Verdict.ACK, "duplicate", job, result, time.monotonic() - start, row.age_ms)
 
+        if result.status == "done":
+            await self._after_finish(job, result)
         await self._publish(job, result, publish)
         return Processed(Verdict.ACK, result.status, job, result, time.monotonic() - start, row.age_ms)
+
+    async def _after_finish(self, job: Job, result: JobResult) -> None:
+        """Only after this delivery stored a "done" row; an error is logged, the row stays the result."""
+        hook = getattr(self._handlers.get(job.kind), "after_finish", None)
+        if hook is None:
+            return
+        try:
+            await hook(job, result)
+        except Exception:
+            log.exception("job %s: after_finish failed (the row is written)", job.job_id)
 
     async def _run(self, job: Job, deadline: Deadline) -> JobResult:
         handler = self._handlers.get(job.kind)

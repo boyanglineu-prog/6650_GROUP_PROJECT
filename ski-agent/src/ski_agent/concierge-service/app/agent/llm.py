@@ -2,8 +2,9 @@
 
 This is NOT an LLM client and NOT the shared Gateway interface. The Gateway, the
 Mock LLM integration, provider selection (Mock / Claude / OpenAI), timeouts,
-retries, Retry-After, the circuit breaker and fallback all belong to another
-teammate. Nothing here does I/O.
+retries, Retry-After and the circuit breaker all belong to another teammate.
+The facts-only fallback answer is the orchestrator's (``app.agent.fallback``).
+Nothing here does I/O.
 
 It only states the Concierge's minimum need: "messages + tool definitions in;
 final text OR structured tool calls (+ token usage) out". When the shared
@@ -53,8 +54,8 @@ class AgentLLM(Protocol):
     async def complete(self, messages: list[ChatMessage], tools: list[dict[str, Any]]) -> LLMReply:
         """One LLM round. Errors raised here end the job as ``llm_error``.
 
-        TODO(integration): map the shared Gateway's error types (timeout,
-        rate-limited after retries, circuit open) and any degraded/fallback
-        signal once that interface is agreed.
+        An error with a ``reason`` string (the Gateway's ``LlmUnavailable``: circuit_open,
+        llm_timeout, rate_limited, llm_error, deadline) means the Gateway gave up; the
+        orchestrator then writes a facts-only fallback answer when it has facts.
         """
         ...

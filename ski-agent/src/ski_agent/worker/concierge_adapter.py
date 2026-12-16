@@ -1,6 +1,11 @@
-"""The "ask" job handler: runs the concierge orchestrator (concierge-service/app) for one job."""
+"""The "ask" job handler: runs the concierge orchestrator (concierge-service/app) for one job.
+
+The conversation history turn is written by after_finish, which the worker calls only after it has stored the
+job result (JobStore.finish returned True) with status "done", so history only holds answers the job row has.
+"""
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import sys
@@ -16,7 +21,7 @@ if _CONCIERGE_DIR not in sys.path:
 
 from app.agent.llm import ChatMessage, LLMReply, TokenUsage, ToolCall  # noqa: E402
 from app.agent.orchestrator import AgentLimits, ConciergeOrchestrator  # noqa: E402
-from app.main import build_orchestrator  # noqa: E402
+from app.agent.factory import build_orchestrator  # noqa: E402
 from app.memory.history import ConversationHistory  # noqa: E402
 from app.models.schemas import ConciergeJob, ConciergeJobResult  # noqa: E402
 from app.retrieval.resort_rag import ResortRetriever  # noqa: E402
@@ -64,8 +69,11 @@ class ResilientAgentLlm:
 
 
 class ConciergeAdapter:
-    def __init__(self, orchestrator: ConciergeOrchestrator):
+    def __init__(self, orchestrator: ConciergeOrchestrator, history: Optional[ConversationHistory] = None,
+                 history_timeout_s: Optional[float] = None):
         self._orchestrator = orchestrator
+        self._history = history
+        self._history_timeout_s = history_timeout_s
 
     async def handle(self, job: Job, deadline: Deadline) -> JobResult:
         if not job.question:
@@ -78,13 +86,30 @@ class ConciergeAdapter:
             _SCOPE.reset(token)
         return to_job_result(result, scope)
 
+    async def after_finish(self, job: Job, result: JobResult) -> None:
+        """Save the question and answer to the conversation history. Called by the worker after JobStore.finish
+        stored this result; does nothing unless it is "done" with an answer. A failed or slow save is logged, not
+        raised: the job result is already stored."""
+        if self._history is None or result.status != "done" or not result.answer or not job.question:
+            return
+        c = to_concierge_job(job)
+        try:
+            async with asyncio.timeout(self._history_timeout_s):
+                await self._history.append_turn(c.conversation_id, job.skier_id, job.job_id, job.question,
+                                                result.answer)
+        except TimeoutError:
+            log.warning("job %s: history save timed out after %ss; the job result is stored", job.job_id,
+                        self._history_timeout_s)
+        except Exception as e:
+            log.warning("job %s: history save failed (%s); the job result is stored", job.job_id, type(e).__name__)
+
 
 def build_concierge_adapter(llm: ResilientLlmClient, tools: ToolRegistry, history: ConversationHistory,
                             retriever: ResortRetriever, sla_s: float = AGENT_SLA_S) -> ConciergeAdapter:
     """Also registers search_resort_info in `tools`."""
     orchestrator = build_orchestrator(ResilientAgentLlm(llm), history=history, retriever=retriever, registry=tools,
                                       tool_context=_tool_context, agent_limits=AgentLimits(job_deadline_s=sla_s))
-    return ConciergeAdapter(orchestrator)
+    return ConciergeAdapter(orchestrator, history, orchestrator.limits.history_timeout_s)
 
 
 def _tool_context(job: ConciergeJob, job_deadline_s: float) -> ToolContext:
@@ -96,7 +121,8 @@ def to_concierge_job(job: Job) -> ConciergeJob:
     """One conversation per skier unless the job names one."""
     return ConciergeJob(job_id=job.job_id, conversation_id=job.conversation_id or f"skier-{job.skier_id}",
                         question=job.question or "", skier_id=str(job.skier_id),
-                        resort_id=None if job.resort_id is None else str(job.resort_id))
+                        resort_id=None if job.resort_id is None else str(job.resort_id),
+                        friend_id=job.friend_id, day_id=job.day_id)
 
 
 def to_job_result(r: ConciergeJobResult, scope: _JobScope) -> JobResult:
@@ -104,6 +130,10 @@ def to_job_result(r: ConciergeJobResult, scope: _JobScope) -> JobResult:
         if r.error:
             log.warning("job %s: %s", r.job_id, r.error)
         return JobResult(status="done", answer=r.answer, usage=scope.meter)
+    if r.status == "degraded":   # facts-only answer: the model was unavailable
+        log.warning("job %s: degraded answer (%s)", r.job_id, r.trace.fallback_reason)
+        return JobResult(status="done", answer=r.answer, degraded=True,
+                         fallback_reason=r.trace.fallback_reason, usage=scope.meter)
     log.warning("job %s: %s: %s", r.job_id, r.status, r.error)
     if r.status == "llm_error" and scope.llm_unavailable:
         return JobResult(status="failed", error=f"llm_unavailable:{scope.llm_unavailable}", usage=scope.meter)
