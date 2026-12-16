@@ -1,18 +1,9 @@
-"""Concierge service entry point and wiring.
+"""Builds the Concierge orchestrator for the worker (ski_agent/worker/concierge_adapter.py).
 
-Run from ``concierge-service/``:  uvicorn app.main:app --reload
-
-Until the shared Queue/Worker and its per-job event log exist, ``app`` has no
-JobQueue / JobEventBus and the job endpoints return 503. Until the shared LLM
-Gateway exists, there is no ``AgentLLM`` to pass to ``build_orchestrator``.
-
-Worker side (shared worker, once integrated), per job:
-    await run_concierge_job(job, orchestrator, job_event_bus)   # app/agent/job_runner.py
+The worker is the only runtime entry point; this module imports no web framework.
 """
 
 from __future__ import annotations
-
-from fastapi import FastAPI
 
 from app.agent.context_builder import ContextBuilder, ContextLimits
 from app.agent.llm import AgentLLM
@@ -22,9 +13,6 @@ from app.agent.orchestrator import (
     ToolContextFactory,
     ToolExecutor,
 )
-from app.api.job_events import JobEventBus
-from app.api.job_queue import JobQueue
-from app.api.routes import router
 from app.memory.history import ConversationHistory
 from app.retrieval.resort_rag import ResortRetriever
 
@@ -41,9 +29,8 @@ def build_orchestrator(
 ) -> ConciergeOrchestrator:
     """Factory for the worker side.
 
-    INTEGRATION POINT: the shared worker calls this with an ``AgentLLM`` adapted
-    from the shared LLM Gateway, then ``run_concierge_job(job, orchestrator,
-    events)`` per job.
+    INTEGRATION POINT: the worker calls this with an ``AgentLLM`` adapted from the
+    shared LLM Gateway (``ResilientAgentLlm``), then ``orchestrator.run(job)`` per job.
 
     Everything is required (no in-memory fallback in production):
 
@@ -58,7 +45,7 @@ def build_orchestrator(
     registering twice raises). ``tool_context(job, job_deadline_s)`` builds the
     shared ``ToolContext`` (its ``Job`` and ``Deadline``) for each job.
     """
-    # imported here so the API process (create_app) does not need the shared package
+    # imported here so that importing this module does not need the shared package (ski_agent.tools)
     from app.tools.resort_info_tool import register_resort_info_tool
 
     context_builder = ContextBuilder(context_limits)
@@ -72,17 +59,3 @@ def build_orchestrator(
         context_builder=context_builder,
         limits=agent_limits,
     )
-
-
-def create_app(
-    job_queue: JobQueue | None = None, job_events: JobEventBus | None = None
-) -> FastAPI:
-    app = FastAPI(title="SkiTrak Concierge Service", version="0.3.0")
-    # None -> 503 until the shared queue / event log are integrated.
-    app.state.job_queue = job_queue
-    app.state.job_events = job_events
-    app.include_router(router)
-    return app
-
-
-app = create_app()

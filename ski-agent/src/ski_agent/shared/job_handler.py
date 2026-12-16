@@ -19,7 +19,10 @@ class JobHandler(Protocol):
         """Run the job to the end and return its result.
 
         - Never raise for an expected failure: return a degraded "done" or a "failed" JobResult.
-        - Persist anything the next job of the same conversation needs (history) BEFORE returning.
+        - Do not save Conversation History here: return the result. The worker saves it only after
+          JobStore.finish() has stored a "done" result, through the handler's optional
+          `async after_finish(job, result)` (the Concierge "ask" handler has one). A handler without
+          after_finish, such as Recap, is unaffected and keeps its own saves (e.g. the recap upsert) in handle().
         - Do not ack, write concierge_job or publish the answer: the worker does that.
         """
         ...

@@ -1,18 +1,19 @@
 """The shared ToolRegistry (async) and the search_resort_info RAG tool registered in it.
 
-Runs the teammate's REAL tool_registry.py / tool_specs.py; only the modules missing from
-the workspace are stand-ins (tests/shared_tool_layer.py). No database.
+Runs the REAL shared tool_registry.py / tool_specs.py; only the ski-server HTTP client is
+a fake (tests/shared_tool_layer.py). No database.
 """
 
 import asyncio
+import dataclasses
 import inspect
 import json
 import logging
 import threading
 
 import pytest
-from ski_agent.contracts.errors import ToolError
-from ski_agent.tools.tool_registry import ToolRegistry, ToolResult
+from ski_agent.shared.errors import ToolError
+from ski_agent.tools.tool_registry import ToolContext, ToolRegistry, ToolResult
 
 from app.retrieval.resort_rag import RetrievalUnavailableError
 from app.tools.resort_info_tool import (
@@ -230,8 +231,9 @@ async def test_rag_backend_unavailable_is_a_server_error(registry, ctx):
 
 async def test_rag_invalid_job_resort_is_a_tool_bug(rag):
     registry, retriever = rag
-    ctx = make_tool_context(make_job(), 30.0)
-    ctx.job.resort_id = "resort-1"          # a broken Job from the wiring, not from the model
+    good = make_tool_context(make_job(), 30.0)
+    # a broken Job from the wiring, not from the model (Job is frozen: build a copy)
+    ctx = ToolContext(job=dataclasses.replace(good.job, resort_id="resort-1"), deadline=good.deadline)
     result = await registry.execute(SEARCH_RESORT_INFO, {"query": "hours"}, ctx)
     assert (result.ok, result.error) == (False, "tool_bug") and retriever.queries == []
 

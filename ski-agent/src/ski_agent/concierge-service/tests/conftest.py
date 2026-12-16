@@ -2,25 +2,21 @@ from __future__ import annotations
 
 import pytest
 
-from tests import shared_tool_layer
+from ski_agent.shared.deadline import Deadline
+from ski_agent.shared.job import Job
+from ski_agent.tools.tool_registry import ToolContext, ToolRegistry
+from ski_agent.tools.tool_specs import GET_RESORT_LEADERBOARD, GET_SKIER_STATS
 
-shared_tool_layer.install()  # before anything imports ski_agent.* (see the module docstring)
-
-from ski_agent.contracts.job import Job  # noqa: E402
-from ski_agent.resilience.deadline import Deadline  # noqa: E402
-from ski_agent.tools.tool_registry import ToolContext, ToolRegistry  # noqa: E402
-from ski_agent.tools.tool_specs import GET_RESORT_LEADERBOARD, GET_SKIER_STATS  # noqa: E402
-
-from app.agent.context_builder import ContextBuilder, ContextLimits  # noqa: E402
-from app.agent.orchestrator import AgentLimits, ConciergeOrchestrator  # noqa: E402
-from app.memory.history import InMemoryConversationHistory, parse_skier_id  # noqa: E402
-from app.models.schemas import ConciergeJob  # noqa: E402
-from app.retrieval.config import DEFAULT_CORPUS_DIR  # noqa: E402
-from app.retrieval.corpus import load_corpus  # noqa: E402
-from app.retrieval.resort_rag import InMemoryResortRetriever, ResortRetriever, parse_resort_id  # noqa: E402
-from app.tools.resort_info_tool import SEARCH_RESORT_INFO, register_resort_info_tool  # noqa: E402
-from tests.fakes import HashingEmbedder  # noqa: E402
-from tests.shared_tool_layer import FakeSkiApi  # noqa: E402
+from app.agent.context_builder import ContextBuilder, ContextLimits
+from app.agent.orchestrator import AgentLimits, ConciergeOrchestrator
+from app.memory.history import InMemoryConversationHistory, parse_skier_id
+from app.models.schemas import ConciergeJob
+from app.retrieval.config import DEFAULT_CORPUS_DIR
+from app.retrieval.corpus import load_corpus
+from app.retrieval.resort_rag import InMemoryResortRetriever, ResortRetriever, parse_resort_id
+from app.tools.resort_info_tool import SEARCH_RESORT_INFO, register_resort_info_tool
+from tests.fakes import HashingEmbedder
+from tests.shared_tool_layer import FakeSkiApi
 
 # tool names as the shared registry defines them
 STATS = GET_SKIER_STATS
@@ -69,11 +65,12 @@ def make_job(question: str = "Which trail should I try next?", **kw) -> Concierg
 
 
 def make_tool_context(job: ConciergeJob, deadline_s: float) -> ToolContext:
-    """TEST wiring of ConciergeJob -> shared ToolContext (the real factory belongs to the
-    integration that owns the shared Job / Deadline types)."""
-    return ToolContext(job=Job(job_id=job.job_id, skier_id=parse_skier_id(job.skier_id),
-                               resort_id=parse_resort_id(job.resort_id)),
-                       deadline=Deadline(deadline_s))
+    """TEST wiring of ConciergeJob -> shared ToolContext, built like the worker builds it
+    (worker/concierge_adapter.py gives the tools the job's shared Job and Deadline)."""
+    return ToolContext(job=Job(job_id=job.job_id, kind="ask", skier_id=parse_skier_id(job.skier_id),
+                               resort_id=parse_resort_id(job.resort_id),
+                               friend_id=job.friend_id, day_id=job.day_id),
+                       deadline=Deadline.after(deadline_s))
 
 
 @pytest.fixture
