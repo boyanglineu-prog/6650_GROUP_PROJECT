@@ -202,26 +202,38 @@ async def test_partial_existing_turn_is_rejected_and_left_unchanged(history, exi
 
 
 # 12: orchestrator end to end --------------------------------------------------
+async def run_and_save(orch, history, job):
+    """The orchestrator's run, then the save the worker makes after JobStore.finish stored a "done" result."""
+    from ski_agent.shared.job import Job, JobResult
+    from ski_agent.worker.concierge_adapter import ConciergeAdapter
+    result = await orch.run(job)
+    if result.status in ("completed", "degraded"):
+        await ConciergeAdapter(orch, history, 3.0).after_finish(
+            Job(job_id=job.job_id, kind="ask", skier_id=int(job.skier_id), question=job.question,
+                conversation_id=job.conversation_id), JobResult(status="done", answer=result.answer))
+    return result
+
+
 async def test_orchestrator_end_to_end_with_postgres(history, make_orchestrator, stubs):
     stubs["history"] = history
-    first = await make_orchestrator(ScriptedLLM(final("Try Ridgeline."))).run(
-        make_job("Which trail next?", job_id="job-1"))
-    assert first.status == "completed" and first.trace.history_saved
+    first = await run_and_save(make_orchestrator(ScriptedLLM(final("Try Ridgeline."))), history,
+                               make_job("Which trail next?", job_id="job-1"))
+    assert first.status == "completed"
 
     llm = ScriptedLLM(final("Then Summit Bowl."))
-    second = await make_orchestrator(llm).run(make_job("And after that?", job_id="job-2"))
-    assert second.trace.history_saved and not second.trace.history_degraded
+    second = await run_and_save(make_orchestrator(llm), history, make_job("And after that?", job_id="job-2"))
+    assert second.status == "completed" and not second.trace.history_degraded
     assert [(m.role, m.content) for m in llm.received[0][1:]] == [
         ("user", "Which trail next?"), ("assistant", "Try Ridgeline."),
         ("user", "And after that?")]
 
-    retry = await make_orchestrator(ScriptedLLM(final("Then Summit Bowl."))).run(
-        make_job("And after that?", job_id="job-2"))
-    assert retry.trace.history_saved
+    retry = await run_and_save(make_orchestrator(ScriptedLLM(final("Then Summit Bowl."))), history,
+                               make_job("And after that?", job_id="job-2"))
+    assert retry.status == "completed"
     assert [j for j, _, _ in await rows("conv-1")] == ["job-1", "job-1", "job-2", "job-2"]
 
-    stranger = await make_orchestrator(ScriptedLLM(final())).run(make_job(skier_id="7"))
-    assert stranger.status == "internal_error" and not stranger.trace.history_saved
+    stranger = await run_and_save(make_orchestrator(ScriptedLLM(final())), history, make_job(skier_id="7"))
+    assert stranger.status == "internal_error"
     assert len(await rows("conv-1")) == 4
 
 
@@ -305,9 +317,9 @@ async def test_orchestrator_with_locked_database_degrades_and_keeps_answer(
     async with PostgresConversationHistory(config(pool_size=2, lock_timeout_ms=200)) as h:
         stubs["history"] = h
         async with holding(TABLE_LOCK):
-            result = await make_orchestrator(
+            result = await run_and_save(make_orchestrator(
                 ScriptedLLM(final("Still here.")),
-                agent_limits=AgentLimits(history_timeout_s=3)).run(make_job())
+                agent_limits=AgentLimits(history_timeout_s=3)), h, make_job())
         assert result.status == "completed" and result.answer == "Still here."
-        assert result.trace.history_degraded and not result.trace.history_saved
-        assert result.error.startswith("history save failed: HistoryUnavailableError")
+        assert result.trace.history_degraded and result.error is None
+        assert await rows("conv-1") == []     # the worker's save failed (logged); the answer is kept

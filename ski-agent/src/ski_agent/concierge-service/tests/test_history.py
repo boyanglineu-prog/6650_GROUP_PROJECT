@@ -5,11 +5,10 @@ import time
 
 import pytest
 
-from app.main import build_orchestrator
+from app.agent.factory import build_orchestrator
 from app.memory.history import (
     ConversationOwnershipError,
     HistoryConflictError,
-    HistoryError,
     HistoryUnavailableError,
     InMemoryConversationHistory,
     InvalidSkierIdError,
@@ -85,7 +84,7 @@ def test_config_overrides():
 @pytest.mark.parametrize("env, message", [
     ({}, "not set"),
     ({"DB_URL": "jdbc:postgresql://h:5432/ski"}, "JDBC"),
-    ({"DB_URL": "mysql://h/ski"}, "postgresql://"),
+    ({"DB_URL": "mysql://h/ski"}, "unsupported"),
     ({"DB_URL": "postgresql://h/ski", "HISTORY_DB_POOL_SIZE": "0"}, ">= 1"),
     ({"DB_URL": "postgresql://h/ski", "HISTORY_DB_POOL_SIZE": "three"}, "invalid"),
     ({"DB_URL": "postgresql://h/ski", "HISTORY_DB_LOCK_TIMEOUT_MS": "-1"}, ">= 0"),
@@ -94,6 +93,43 @@ def test_config_overrides():
 def test_config_rejects_bad_settings(env, message):
     with pytest.raises(HistoryConfigError, match=message):
         PostgresHistoryConfig.from_env(env)
+
+
+@pytest.mark.parametrize("url", [
+    "postgresql://db.internal:5432/ski",
+    "postgres://ski:pw-x@db.internal:5432/ski?sslmode=disable",
+    "host=db.internal port=5432 dbname=ski user=ski password=pw-x",   # keyword form (JobStore, recap)
+    "host=db.internal dbname=ski",
+])
+def test_config_accepts_url_and_keyword_conninfo(url):
+    cfg = PostgresHistoryConfig(url=url, user="ski")
+    info = cfg.conninfo()
+    assert "host=db.internal" in info and "dbname=ski" in info
+    assert "statement_timeout=2000" in info and "connect_timeout=2" in info
+
+
+def test_keyword_conninfo_from_env_keeps_db_user_and_password():
+    cfg = PostgresHistoryConfig.from_env({"DB_URL": "host=db.internal dbname=ski",
+                                          "DB_USER": "ski", "DB_PASSWORD": "pw-x"})
+    info = cfg.conninfo()
+    assert "user=ski" in info and "password=pw-x" in info and "host=db.internal" in info
+
+
+@pytest.mark.parametrize("url, message", [
+    ("jdbc:postgresql://h:5432/ski", "JDBC"),
+    ("JDBC:postgresql://h:5432/ski", "JDBC"),
+    ("mysql://ski:pw-x@h/ski", "unsupported"),
+    ("http://h/ski", "unsupported"),
+    ("host=h dbname=ski password=pw-x bogus", "invalid"),   # not key=value
+    ("host=h nosuchkey=pw-x", "invalid"),                   # unknown libpq keyword
+    ("   ", "empty"),
+])
+def test_config_rejects_unsupported_conninfo(url, message):
+    with pytest.raises(HistoryConfigError, match=message) as err:
+        PostgresHistoryConfig(url=url)
+    text = str(err.value)
+    assert "DB_URL" not in text            # the value may come from AGENT_DB_DSN as well
+    assert "pw-x" not in text              # never echoes the connection string
 
 
 def test_build_orchestrator_requires_an_explicit_history():
@@ -128,13 +164,11 @@ async def test_read_and_write_raise_unavailable_when_database_is_down():
 
 
 # orchestrator integration -------------------------------------------------
-async def test_orchestrator_saves_turn_with_trusted_int_skier_and_job_id(make_orchestrator, stubs):
+async def test_orchestrator_does_not_save_the_turn_itself(make_orchestrator, stubs):
+    # the worker saves it after JobStore.finish (tests/test_history_after_finish.py)
     result = await make_orchestrator(ScriptedLLM(final("A1"))).run(make_job("Q1", job_id="j-9"))
-    assert result.status == "completed" and result.trace.history_saved
-    turns = stubs["history"]._turns["conv-1"]
-    assert [(j, m.role, m.content) for j, m in turns] == [
-        ("j-9", "user", "Q1"), ("j-9", "assistant", "A1")]
-    assert stubs["history"]._owners["conv-1"] == 42
+    assert result.status == "completed" and result.answer == "A1"
+    assert "conv-1" not in stubs["history"]._turns
 
 
 async def test_orchestrator_continues_without_history_when_store_unavailable(make_orchestrator, stubs):
@@ -146,7 +180,6 @@ async def test_orchestrator_continues_without_history_when_store_unavailable(mak
     assert result.status == "completed" and result.answer == "Still answering."
     assert result.trace.history_degraded and result.error is None
     assert [m.role for m in llm.received[0]] == ["system", "user"]   # no past turns
-    assert result.trace.history_saved                                # write path still worked
 
 
 async def test_orchestrator_rejects_another_skiers_conversation(make_orchestrator, stubs):
@@ -155,7 +188,6 @@ async def test_orchestrator_rejects_another_skiers_conversation(make_orchestrato
     result = await make_orchestrator(llm).run(make_job())
     assert result.status == "internal_error" and "ConversationOwnershipError" in result.error
     assert llm.received == []                      # no LLM call, nothing leaked
-    assert not result.trace.history_saved
     assert len(stubs["history"]._turns["conv-1"]) == 2
 
 
@@ -166,26 +198,7 @@ async def test_orchestrator_rejects_non_numeric_skier_id(make_orchestrator):
     assert llm.received == []
 
 
-@pytest.mark.parametrize("exc", [HistoryUnavailableError("down"), HistoryError("db error"),
-                                 HistoryConflictError("partial")])
-async def test_orchestrator_save_failure_keeps_answer_but_not_history_saved(
-        make_orchestrator, stubs, exc):
-    async def broken(*args):
-        raise exc
-    stubs["history"].append_turn = broken
-    result = await make_orchestrator(ScriptedLLM(final("A"))).run(make_job())
-    assert result.status == "completed" and result.answer == "A"
-    assert not result.trace.history_saved and "history save failed" in result.error
-
-
-async def test_orchestrator_retry_of_same_job_does_not_duplicate(make_orchestrator, stubs):
-    for _ in range(2):
-        result = await make_orchestrator(ScriptedLLM(final("A"))).run(make_job("Q"))
-        assert result.trace.history_saved
-    assert [m.content for m in await stubs["history"].get_recent("conv-1", 42, 10)] == ["Q", "A"]
-
-
 async def test_orchestrator_does_not_save_failed_jobs(make_orchestrator, stubs):
     result = await make_orchestrator(ScriptedLLM(RuntimeError("gateway down"))).run(make_job())
-    assert result.status == "llm_error" and not result.trace.history_saved
+    assert result.status == "llm_error"
     assert await stubs["history"].get_recent("conv-1", 42, 10) == []

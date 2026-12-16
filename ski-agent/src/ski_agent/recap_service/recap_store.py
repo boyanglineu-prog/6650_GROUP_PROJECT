@@ -11,11 +11,12 @@ from __future__ import annotations
 import threading
 import time
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Dict, Optional, Tuple
 
 from typing_extensions import Protocol
 
-from ski_agent.contracts.job import UsageMeter
+from ski_agent.shared.job import UsageMeter
 
 
 @dataclass(frozen=True)
@@ -69,6 +70,8 @@ ON CONFLICT (skier_id, day_id) DO UPDATE
 
 _SELECT = "SELECT answer, degraded, fallback_reason FROM daily_recap WHERE skier_id = %s AND day_id = %s"
 
+DAILY_RECAP_SQL = Path(__file__).resolve().parents[3] / "sql" / "daily_recap.sql"
+
 
 class PostgresRecapStore:
     """psycopg2 with a small thread-safe pool. dsn like "host=10.0.1.9 dbname=ski user=... password=..."."""
@@ -76,6 +79,18 @@ class PostgresRecapStore:
     def __init__(self, dsn: str, max_conn: int = 4):
         from psycopg2.pool import ThreadedConnectionPool   # imported here so tests do not need psycopg2
         self._pool = ThreadedConnectionPool(1, max_conn, dsn)
+
+    def create_table(self) -> None:
+        """Create daily_recap if it does not exist (sql/daily_recap.sql)."""
+        from psycopg2 import IntegrityError
+        conn = self._pool.getconn()
+        try:
+            with conn, conn.cursor() as cur:
+                cur.execute(DAILY_RECAP_SQL.read_text())
+        except IntegrityError:
+            pass                               # created at the same moment by another worker
+        finally:
+            self._pool.putconn(conn)
 
     def get(self, skier_id: int, day_id: int) -> Optional[StoredRecap]:
         conn = self._pool.getconn()

@@ -1,7 +1,8 @@
 """Tool execution: what the agent loop calls when the model returns a tool_call. Layer 2 of the tool layer.
 
-    A's agent_loop:  tools=registry.specs() -> model -> tool_call(name, arguments) -> await registry.execute(name, arguments, ctx)
-    recap:           await registry.execute("get_skier_stats", {"skierID": job.skier_id}, ctx)   (no model in between)
+    concierge agent loop:  tools=registry.specs() -> model -> tool_call(name, arguments)
+                           -> await registry.execute(name, arguments, ctx)
+    recap:                 await registry.execute("get_skier_stats", {"skierID": job.skier_id}, ctx)   (no model in between)
 
 Async only: execute() is a coroutine and every tool fn is an async def. The built-in tools run the (blocking)
 SkiApiClient calls in a worker thread (asyncio.to_thread), so they never block the event loop.
@@ -21,9 +22,9 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Any, Awaitable, Callable, Dict, List, Optional, Set, Tuple
 
-from ski_agent.contracts.errors import ToolError
-from ski_agent.contracts.job import Job
-from ski_agent.resilience.deadline import Deadline
+from ski_agent.shared.errors import ToolError
+from ski_agent.shared.job import Job
+from ski_agent.shared.deadline import Deadline
 from ski_agent.tools.ski_api_client import SkiApiClient
 from ski_agent.tools.tool_specs import (BUILTIN_SPECS, GET_RESORT_LEADERBOARD, GET_SKIER_STATS)
 
@@ -83,7 +84,8 @@ class ToolRegistry:
         return list(self._specs)
 
     def register(self, spec: Dict[str, Any], fn: ToolFn) -> None:
-        """For A: register search_resort_info (RAG). Appended after the built-ins, so get_skier_stats stays first."""
+        """Register an extra tool, e.g. the concierge's search_resort_info (RAG).
+        Appended after the built-ins, so get_skier_stats stays first."""
         name = spec["function"]["name"]
         if name in self._fns:
             raise ValueError(f"tool {name} already registered")

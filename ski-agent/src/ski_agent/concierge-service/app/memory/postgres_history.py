@@ -2,7 +2,8 @@
 
 Configuration (environment, the group's names; never hardcoded):
 
-    DB_URL                     postgresql://<host>:5432/ski   (native URL; a jdbc: URL is rejected)
+    DB_URL                     postgresql://<host>:5432/ski, or keyword form "host=<host> dbname=ski"
+                               (anything libpq accepts; a jdbc: URL or another scheme is rejected)
     DB_USER, DB_PASSWORD       optional if already in DB_URL
     HISTORY_DB_POOL_SIZE       max connections, default 3
     HISTORY_DB_TIMEOUT_S       wait for a connection / connect timeout, default 2.0
@@ -37,7 +38,7 @@ from pathlib import Path
 from typing import AsyncIterator, Mapping
 
 import psycopg
-from psycopg.conninfo import make_conninfo
+from psycopg.conninfo import conninfo_to_dict, make_conninfo
 from psycopg_pool import AsyncConnectionPool, PoolTimeout
 
 from app.memory.history import (
@@ -70,11 +71,7 @@ class PostgresHistoryConfig:
     lock_timeout_ms: int = 1000
 
     def __post_init__(self) -> None:
-        if self.url.lower().startswith("jdbc:"):
-            raise HistoryConfigError(
-                "DB_URL is a JDBC URL; the Python service needs postgresql://<host>:5432/ski")
-        if not self.url.startswith(("postgresql://", "postgres://")):
-            raise HistoryConfigError("DB_URL must start with postgresql://")
+        _check_conninfo(self.url)
         if self.pool_size < 1 or self.timeout_s <= 0 or self.max_messages < 1:
             raise HistoryConfigError(
                 "pool_size and max_messages must be >= 1 and timeout_s > 0")
@@ -112,6 +109,28 @@ class PostgresHistoryConfig:
         # libpq takes whole seconds and treats 1 as 2
         return make_conninfo(self.url, connect_timeout=max(2, math.ceil(self.timeout_s)),
                              options=options, **extra)
+
+
+_CONNINFO_FORMS = 'postgresql://<host>:5432/ski or "host=<host> dbname=ski"'
+
+
+def _check_conninfo(url: str) -> None:
+    """Accept what libpq accepts: a postgresql:// (or postgres://) URL or a keyword string.
+
+    The messages never echo the value: it may contain a password.
+    """
+    text = url.strip()
+    if not text:
+        raise HistoryConfigError(f"database connection string is empty (use {_CONNINFO_FORMS})")
+    if text.lower().startswith("jdbc:"):
+        raise HistoryConfigError("database connection string is a JDBC URL; "
+                                 f"the Python service needs {_CONNINFO_FORMS}")
+    if "://" in text.split("=", 1)[0] and not text.startswith(("postgresql://", "postgres://")):
+        raise HistoryConfigError(f"unsupported database URL scheme (use {_CONNINFO_FORMS})")
+    try:
+        conninfo_to_dict(text)
+    except psycopg.ProgrammingError:     # the driver's message quotes the string: not passed on
+        raise HistoryConfigError(f"invalid database connection string (use {_CONNINFO_FORMS})") from None
 
 
 class PostgresConversationHistory:

@@ -9,7 +9,7 @@ import random
 from dataclasses import dataclass, field
 from typing import Optional
 
-from ski_agent.contracts.errors import TransientError
+from ski_agent.shared.errors import TransientError
 
 
 @dataclass(frozen=True)

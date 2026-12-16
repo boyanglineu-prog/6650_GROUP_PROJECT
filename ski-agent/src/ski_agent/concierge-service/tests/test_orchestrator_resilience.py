@@ -38,7 +38,6 @@ async def test_slow_history_read_degrades_instead_of_failing(make_orchestrator, 
     assert result.status == "completed" and result.error is None   # not deadline_exceeded
     assert result.trace.history_degraded
     assert [m.role for m in llm.received[0]] == ["system", "user"]
-    assert result.trace.history_saved
 
 
 async def test_job_deadline_still_wins_over_a_longer_history_timeout(make_orchestrator, stubs):
@@ -52,22 +51,10 @@ async def test_job_deadline_still_wins_over_a_longer_history_timeout(make_orches
     assert result.status == "deadline_exceeded" and not result.trace.history_degraded
 
 
-async def test_slow_history_save_keeps_the_answer(make_orchestrator, stubs):
-    async def slow_save(*args):
-        await asyncio.sleep(5)
-    stubs["history"].append_turn = slow_save
-    orch = make_orchestrator(ScriptedLLM(final("A")), agent_limits=AgentLimits(history_timeout_s=0.1))
-    result, took = await elapsed(orch.run(make_job()))
-    assert took < 1.0
-    assert result.status == "completed" and result.answer == "A"
-    assert not result.trace.history_saved
-    assert result.error.startswith("history save failed: TimeoutError")
-
-
 async def test_history_timeout_can_be_disabled(make_orchestrator, stubs):
     orch = make_orchestrator(ScriptedLLM(final("A")), agent_limits=AgentLimits(history_timeout_s=None))
     result = await orch.run(make_job())
-    assert result.status == "completed" and result.trace.history_saved
+    assert result.status == "completed" and not result.trace.history_degraded
 
 
 # C: per-tool timeout ----------------------------------------------------------
@@ -188,10 +175,13 @@ async def test_large_tool_result_reaches_the_llm_as_bounded_valid_json(make_orch
     assert parsed["truncated"] is True and parsed["result"]["ok"] is True
 
 
-async def test_over_budget_context_is_recorded_in_trace(make_orchestrator):
-    tight = make_orchestrator(ScriptedLLM(final()), context_limits=ContextLimits(max_total_size=10))
+async def test_over_budget_context_is_not_sent_and_is_recorded_in_trace(make_orchestrator):
+    llm = ScriptedLLM(final())
+    tight = make_orchestrator(llm, context_limits=ContextLimits(max_total_size=10))
     result = await tight.run(make_job())
-    assert result.status == "completed" and result.trace.context_over_budget
+    assert result.status == "context_over_budget" and result.answer is None
+    assert result.trace.context_over_budget and "exceeds max_total_size 10" in result.error
+    assert llm.received == [] and result.trace.llm_rounds == 0      # nothing over budget reaches the model
 
     default = await make_orchestrator(ScriptedLLM(final())).run(make_job(job_id="j2"))
     assert not default.trace.context_over_budget
@@ -226,13 +216,14 @@ async def test_fit_runs_before_every_round_with_the_tool_definitions_sent(make_o
 
 
 async def test_over_budget_in_a_later_round_is_recorded(make_orchestrator):
-    from app.agent.context_builder import ContextBuilder
+    from app.agent.context_builder import ContextBuilder, job_context
     builder = ContextBuilder()
-    first_round = builder.size(builder.initial([], "Which trail should I try next?").all(),
+    first_round = builder.size(builder.initial([], "Which trail should I try next?", job_context(make_job())).all(),
                                make_orchestrator(ScriptedLLM()).registry.specs())
     llm = ScriptedLLM(calls(tool_call(LEADERBOARD, {}, "l")), final("x"))
     orch = make_orchestrator(llm, context_limits=ContextLimits(max_total_size=first_round + 60))
     result = await orch.run(make_job())
-    assert result.status == "completed" and result.trace.context_over_budget
-    assert len(llm.received) == 2
-    assert json.loads(tool_messages(llm.received[1])[0].content)["data"]   # latest result intact
+    # round 1 fits; round 2 (call + latest result, both protected) does not: it is not sent
+    assert result.status == "context_over_budget" and result.trace.context_over_budget
+    assert len(llm.received) == 1 and result.trace.llm_rounds == 1
+    assert [r.status for r in result.trace.tool_calls] == ["ok"]

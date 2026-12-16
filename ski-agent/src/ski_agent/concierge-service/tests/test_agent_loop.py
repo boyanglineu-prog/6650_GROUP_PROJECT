@@ -45,12 +45,8 @@ async def test_direct_final_answer_without_tool_calls(make_orchestrator, stubs):
     # LLM got system + question and the registry's tools: built-ins first, then the RAG tool
     assert [m.role for m in llm.received[0]] == ["system", "user"]
     assert [t["function"]["name"] for t in llm.tools_received[0]] == [STATS, LEADERBOARD, SEARCH]
-    # User-facing history: only question + final answer.
-    assert [(m.role, m.content) for m in await saved(stubs)] == [
-        ("user", "Which trail should I try next?"),
-        ("assistant", "Ridgeline is a good next step."),
-    ]
-    assert result.trace.history_saved
+    # The loop never writes history: the worker saves question + answer after storing the job result.
+    assert await saved(stubs) == []
 
 
 # 2 ------------------------------------------------------------------------
@@ -67,8 +63,8 @@ async def test_one_tool_call_then_final_answer(make_orchestrator, stubs):
     assert body(second[3]) == {"ok": True, "data": {"skierID": 42, "runs": 12, "vertical": 14400,
                                                     "note": "TEST DATA"}}
     assert [(r.round, r.name, r.status) for r in result.trace.tool_calls] == [(1, STATS, "ok")]
-    # Tool traffic stays in the trace, not in conversation history.
-    assert [m.role for m in await saved(stubs)] == ["user", "assistant"]
+    # Tool traffic stays in the trace; the loop writes no history.
+    assert await saved(stubs) == []
 
 
 # 3 ------------------------------------------------------------------------
@@ -181,7 +177,7 @@ async def test_max_round_limit(make_orchestrator, stubs):
     # Repeated identical calls are served from the registry's per-job cache after the first.
     assert [r.status for r in result.trace.tool_calls] == ["ok", "cached", "cached"]
     assert len(stubs["api"].calls) == 1
-    assert await saved(stubs) == [] and not result.trace.history_saved
+    assert await saved(stubs) == []
 
 
 async def test_tool_cache_is_per_job(make_orchestrator, stubs):
@@ -292,7 +288,7 @@ async def test_empty_llm_reply_is_an_error(make_orchestrator):
 
 
 async def test_tool_failure_is_reported_to_llm_and_loop_continues(make_orchestrator, stubs):
-    from ski_agent.contracts.errors import ToolError
+    from ski_agent.shared.errors import ToolError
     stubs["api"].fail["get_resort_leaderboard"] = ToolError(LEADERBOARD, "server_error")
     llm = ScriptedLLM(calls(tool_call(LEADERBOARD, {}, "l")), final("Leaderboard unavailable."))
     result = await make_orchestrator(llm).run(make_job())
@@ -308,7 +304,7 @@ async def test_unexpected_internal_failure_keeps_trace(make_orchestrator, stubs)
     stubs["history"].get_recent = broken_history
     result = await make_orchestrator(ScriptedLLM(final())).run(make_job())
     assert result.status == "internal_error" and "history store" in result.error
-    assert result.trace.total_latency_ms >= 0 and not result.trace.history_saved
+    assert result.trace.total_latency_ms >= 0
 
 
 async def test_previous_turns_are_loaded_into_first_round(make_orchestrator, stubs):
