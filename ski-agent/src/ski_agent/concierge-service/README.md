@@ -29,9 +29,9 @@ ski-server ─► RabbitMQ concierge.jobs ─► worker MqJobConsumer ─► Job
                       + tool-result msgs → next round
    any outcome → ConciergeJobResult {status, answer, error, trace}  ─► adapter → JobResult   (the loop writes no history)
 JobProcessor ─► JobStore.finish(): concierge_job row (done/failed)
+             ─► concierge.results (routing key serverId) ─► ski-server
              ─► only if finish() returned True and status is "done": ConciergeAdapter.after_finish(job, result)
                     └─ save (question, answer) to Conversation History (≤ history_timeout_s = 3 s)
-             ─► concierge.results (routing key serverId) ─► ski-server
 ```
 
 | Module | File | Responsibility |
@@ -70,8 +70,8 @@ All tools run through the shared async `ToolRegistry`, which `await`s every tool
     cached. A cancelled built-in tool's blocking request still finishes in its worker thread (result unused).
     A backstop: once the shared Tool Layer has its own timeout, set this slightly above it, or `None`.
   - `history_timeout_s`: per history read, and the bound for the worker's history save after `finish()`. A slow
-    read means the job runs without history (`history_degraded`); a slow save is logged and the stored result is
-    still published (see *Conversation History*).
+    read means the job runs without history (`history_degraded`); a slow save is logged; the stored result has
+    already been published (see *Conversation History*).
   - The job deadline stays the upper bound: when it expires first, the job is `deadline_exceeded`.
   - Per-call LLM timeouts belong to the shared Gateway, and must be shorter than `job_deadline_s`.
 - `ContextLimits(max_history_messages=6, max_documents=3, max_tool_result_chars=2000,
@@ -206,9 +206,11 @@ silent in-memory fallback.
 **Save order.** The agent loop (`ConciergeOrchestrator.run`) only *reads* history; it returns the result and
 writes nothing. The worker (`worker/job_processor.py`, `JobProcessor.process`) then:
 1. persists the result with `JobStore.finish()` (the `concierge_job` row);
-2. only when `finish()` returned `True` **and** the result status is `done`, calls the handler's optional
-   `after_finish(job, result)` hook;
-3. publishes the result to `concierge.results`, then acks the message.
+2. publishes the result to `concierge.results` (only when `finish()` returned `True`), so a slow history save
+   never delays the answer;
+3. only when `finish()` returned `True` **and** the result status is `done`, calls the handler's optional
+   `after_finish(job, result)` hook (the Conversation History save);
+4. acks the message.
 
 `ConciergeAdapter.after_finish` saves the question and the stored answer with `append_turn` under the job's
 `conversationId`. ski-server owns that id (a UUID it creates or validates for the skier) and sends it with every
@@ -218,7 +220,7 @@ writes nothing. The worker (`worker/job_processor.py`, `JobProcessor.process`) t
 - `failed` results are never saved, and neither is anything when `finish()` returns `False` (an earlier
   delivery already finished the row) or raises (the message is requeued);
 - the save is bounded by `history_timeout_s` (3 s). A failed or timed-out save is logged (job id and error
-  type only) and does not change the stored result, which is still published;
+  type only) and does not change the stored result, which has already been published;
 - handlers without `after_finish` (Recap) are unaffected.
 
 **Known limitation.** If the worker crashes after `finish()` and before the history save, the job result is stored

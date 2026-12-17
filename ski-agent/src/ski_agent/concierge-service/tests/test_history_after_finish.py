@@ -1,4 +1,5 @@
-"""Conversation history is written by the worker only AFTER JobStore.finish stored a "done" result.
+"""Conversation history is written by the worker only AFTER JobStore.finish stored a "done" result,
+and after the answer was published (a slow save never delays the answer).
 
 The REAL JobProcessor and ConciergeAdapter with an in-memory job store and the stub history; no database, no model.
 """
@@ -74,7 +75,7 @@ async def history(stubs):
 
 # ---- written only after a successful finish() of a "done" result -----------------------------------------------
 
-async def test_done_result_is_saved_after_finish_and_before_publish(make_orchestrator, stubs):
+async def test_done_result_is_saved_after_finish_and_publish(make_orchestrator, stubs):
     events = []
     log_saves(stubs["history"], events)
     processed = await process(adapter(make_orchestrator, stubs, ScriptedLLM(final("You did 12 runs."))),
@@ -82,8 +83,8 @@ async def test_done_result_is_saved_after_finish_and_before_publish(make_orchest
 
     assert processed.verdict is Verdict.ACK and processed.outcome == "done"
     assert events == [("finish", "done"),
-                      ("append_turn", (CONVERSATION, ME, "j-1", QUESTION, "You did 12 runs.")),
-                      ("publish", "done")]
+                      ("publish", "done"),
+                      ("append_turn", (CONVERSATION, ME, "j-1", QUESTION, "You did 12 runs."))]
     assert await history(stubs) == [("user", QUESTION), ("assistant", "You did 12 runs.")]
 
 
@@ -155,7 +156,7 @@ async def test_save_failure_is_logged_and_the_result_still_published(make_orches
     processed = await process(adapter(make_orchestrator, stubs, ScriptedLLM(final("A"))), store, events)
 
     assert (processed.verdict, processed.outcome) == (Verdict.ACK, "done")
-    assert [e[0] for e in events] == ["finish", "append_turn", "publish"]
+    assert [e[0] for e in events] == ["finish", "publish", "append_turn"]
     assert (store.results["j-1"].status, store.results["j-1"].answer) == ("done", "A")
 
 
@@ -168,7 +169,8 @@ async def test_slow_save_is_bounded_by_the_history_timeout(make_orchestrator, st
                               EventStore(events), events)
 
     assert loop.time() - start < 1.0
-    assert processed.outcome == "done" and events[-1] == ("publish", "done")
+    # the answer goes out before the save starts, so the slow save cannot delay it
+    assert processed.outcome == "done" and [e[0] for e in events] == ["finish", "publish", "append_turn"]
     assert await history(stubs) == []
 
 
