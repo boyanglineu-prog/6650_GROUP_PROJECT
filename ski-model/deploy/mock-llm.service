@@ -1,0 +1,19 @@
+[Unit]
+Description=Mock LLM (course mock_llm.py) behind gunicorn with gevent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ec2-user
+WorkingDirectory=/opt/mock-llm
+# MOCK_LLM_* knobs (latency, tail, errors, 429s, prices) go in this file; see mock-llm.env.example
+EnvironmentFile=-/etc/mock-llm.env
+# gevent makes the mock's time.sleep cooperative: thousands of waiting requests cost almost no memory
+# (600 simultaneous calls with 15 s tails: 44 MB in a local test). One worker is enough: the mock only sleeps.
+ExecStart=/opt/mock-llm/.venv/bin/gunicorn -k gevent -w 1 --worker-connections 4000 --timeout 120 -b 0.0.0.0:9000 mock_llm:app
+Restart=on-failure
+RestartSec=3
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
