@@ -6,18 +6,27 @@
 | `setup_rag_db.sh` | Resort RAG database setup: enables pgvector and creates the agent's table `concierge.resort_documents` in the shared database. Idempotent, non-destructive. |
 | `requirements.txt` | Python dependencies of the shared agent code (`src/ski_agent/`). |
 | `src/ski_agent/concierge-service/` | The Concierge (agent loop, Conversation History, Resort RAG). Its own `requirements.txt` and `README.md` (design, configuration, tests). |
-| `src/ski_agent/recap_service/`, `resilience/`, `tools/` | Recap agent, LLM resilience, tool layer (shared). |
+| `src/ski_agent/worker/` | The worker process, `python -m ski_agent.worker` (settings: [`DEPLOYMENT.md`](DEPLOYMENT.md) §4). Consumes `concierge.jobs` from RabbitMQ and runs up to `WORKER_PREFETCH` jobs at once (`mq_job_consumer`), processes each job (`job_processor`: SLA check, handler, row write, publish), writes the `concierge_job` row once (`job_store`), runs `ask` jobs through the Concierge (`concierge_adapter`) and writes the metrics files (`metrics`). |
+| `src/ski_agent/recap/` | Recap agent (`kind = "recap"`): the facts from the stats API, one model call for a short narrative, facts only when the model is unavailable; each (skier, day) recap is stored once in `daily_recap` (table: `daily_recap_schema.sql`, created by the worker at startup if it is missing). |
+| `src/ski_agent/gateway/` | The only path to the model: per-call timeout, retry with backoff, `Retry-After` on 429, circuit breaker, token and cost metering. |
+| `src/ski_agent/tools/` | Tool layer used by recap and the Concierge: stats and leaderboard clients and the tool registry (a tool reads only the asking skier). |
+| `src/ski_agent/shared/` | Job and result types, the job-handler interface, deadlines (12 s SLA) and the retry policy. |
+| `scripts/analyze.py`, `scripts/collect_run.sh` | Load-test analysis (see *Metrics and load-test analysis*). |
+| `tests/` | Tests of the shared agent code, one subfolder per package: `recap/`, `worker/`, `gateway/`, `tools/`, `scripts/` (see *Tests*). |
 
 The agent uses the **shared** PostgreSQL of `../ski-database/` (database `ski`, user `ski`); it does not run its own
-database. Everything it creates is in the schema `concierge`, with no foreign keys to the Java tables:
+database. The Concierge's objects are in the schema `concierge`; `concierge_job` and `daily_recap` are in the default
+schema. None has foreign keys to the Java tables:
 
 | object | created by | when |
 |---|---|---|
+| `concierge_job` | ski-server at startup; the worker only checks that it exists and stops if it does not | once |
+| `daily_recap` | the worker at startup (`recap/daily_recap_schema.sql`, `IF NOT EXISTS`), when it handles `recap` | once; then a no-op |
 | extension `vector` (pgvector) | `setup_rag_db.sh` | once per database |
 | `concierge.resort_documents` (+ constraints, index `resort_documents_scope`) | `setup_rag_db.sh`; also re-applied (`IF NOT EXISTS`) by the ingestion script | once; then a no-op |
 | documents in `concierge.resort_documents` | `scripts/ingest_resort_docs.py` | when the corpus or the embedding model changes |
 | `concierge.conversations`, `concierge.conversation_messages` (+ keys, constraints, index `conversation_messages_recent`) | `setup_history_db.sh`; also the agent at startup (`IF NOT EXISTS`) | once; then a no-op |
-| conversations and messages | the worker, one turn per `done` job, saved after the job result is stored (`ConciergeAdapter.after_finish`) | at run time |
+| conversations and messages | the worker, one turn per `done` job, saved after the job result is stored and the answer published (`ConciergeAdapter.after_finish`) | at run time |
 
 Each schema lives in one file, which the setup script applies as it is, so there is no second copy to keep in sync:
 `src/ski_agent/concierge-service/app/memory/concierge_schema.sql` (history; `setup_history_db.sh` and the agent's
@@ -152,3 +161,43 @@ nothing is ever deleted. Exit codes: 0 ok, 1 corpus/configuration, 2 database (f
 Tests never use the shared database: the setup scripts are tested by `tests/test_history_db_setup.py` and
 `tests/test_rag_db_setup.py` against local containers only (`CONCIERGE_TEST_DB_URL`, `CONCIERGE_TEST_PGVECTOR_URL`;
 see `src/ski_agent/concierge-service/README.md`).
+
+## Metrics and load-test analysis
+
+Each worker process writes two files to `METRICS_DIR` (default `logs/`; empty turns them off), one JSON object per line:
+
+| file | one line per | fields |
+|---|---|---|
+| `jobs-<host>-<pid>.jsonl` | processed job | kind, outcome, degraded and the reason, queue wait, run time, model calls, retries, tokens, cost |
+| `samples-<host>-<pid>.jsonl` | `METRICS_SAMPLE_S` seconds (default 2) | queue depth (messages waiting), jobs in flight, prefetch, breaker state, model-call outcomes so far |
+
+After a JMeter run, on the machine that has its `results.jtl`:
+```bash
+mkdir -p runs/healthy && cp <path>/results.jtl runs/healthy/
+scripts/collect_run.sh runs/healthy <agent-host>     # copies the metrics files over SSH, then runs analyze.py
+python scripts/analyze.py runs/healthy               # or only this, when the files are already in the folder
+```
+`analyze.py` writes `runs/<name>/report/`: `summary.md` and `summary.json` (client p50/p95/p99, throughput and error
+rate per JMeter label; per job kind: latency, queue wait, degraded share and reasons, model calls, cost per 1K;
+queue depth; breaker time share), `timeseries.csv`, and the graphs `latency.png`, `queue_depth.png`, `breaker.png` and
+`jobs.png` when `matplotlib` is installed (`pip install matplotlib`; the worker does not need it).
+
+- Only the time of the JMeter load counts: jobs created before or after it are left out, so the workers need no
+  restart between runs.
+- JMeter rows labelled `post_*` are not load and are left out. A successful `post_recap` row (the sample recap after
+  the load) is required; `--no-post-check` skips that check. A file `sample_recap*` in the run folder is copied into
+  the report.
+- `results.jtl` must be CSV, JMeter's default for `-l`.
+
+## Tests
+
+The tests of the shared agent code are in `tests/`, one subfolder per package (`recap/`, `worker/`, `gateway/`,
+`tools/`, `scripts/`); `tests/conftest.py` puts `src/` on the import path. They need no running services:
+```bash
+.venv/bin/python -m pytest tests -q          # all
+.venv/bin/python -m pytest tests/recap -q    # one package
+```
+They need the venv of [`DEPLOYMENT.md`](DEPLOYMENT.md) §3: Python 3.11 with `requirements.txt` and the Concierge's packages.
+Tests that need a database or a broker are skipped unless these point at local throwaway instances (they drop and
+recreate their tables): `AGENT_TEST_DB_DSN` (PostgreSQL: `tests/worker/test_job_store.py`,
+`tests/recap/test_postgres_recap_store.py`) and `AGENT_TEST_AMQP_URL` (RabbitMQ: `tests/worker/test_mq_job_consumer.py`).
