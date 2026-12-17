@@ -8,13 +8,15 @@ Reads results.jtl (one sample per question: its time from sending to the final r
 concierge_reply.groovy), params.json, jmeter_status.json, status.csv (queue depth over time) and jobs.csv (the job rows
 from PostgreSQL), and writes summary.md/.json and checks.md/.json.
 
-Measured: the questions SENT after the warm-up and before the end of the sending time; their replies may come later.
+Measured: the ask questions SENT after the warm-up and before the end of the sending time; their replies may come later.
+Rows labelled post_* (the two-turn check and the sample recap after the load, check_post_run.py) are never counted.
   outcomes      answer (degraded or not), timeout (504: no answer within the server's wait), failed (502), refused (an
                 error reply: 400, 429, 503), no final reply (none within the read timeout, or the connection broke)
   time          from sending the question to its final reply, in ms: p50/p95/p99 (nearest rank), mean, max
   queue depth   messages waiting in concierge.jobs, sampled every second
   job rows      server-side times (queue wait = started - created, agent work = finished - started) and the cost
-                (cost per 1,000 questions = the cost of the measured questions' jobs / their number x 1,000)
+                (cost per 1,000 questions = the cost of the measured questions' jobs / their number x 1,000), and why
+                answers were degraded and jobs failed
 Checks (is the run valid?): JMeter finished; every question got its final reply; nothing refused by the server's own
 limits (400, 429); the target rate was reached (warn); the queue was empty at the start (warn); every expected job row
 was found (warn) and finished (warn): otherwise the cost is PROVISIONAL (a lower bound), or unknown with no rows at all.
@@ -75,7 +77,7 @@ def main():
             rows.append(r)
     start = P.get("jmeter_start_ms") or (min(int(r["timeStamp"]) for r in rows) if rows else 0)
     w0, w1 = start + P["warmup_s"] * 1000, start + P["send_s"] * 1000
-    questions = [r for r in rows if r["label"] in ("ask", "recap")]
+    questions = [r for r in rows if r["label"] == "ask"]
     measured = [r for r in questions if w0 <= int(r["timeStamp"]) < w1]
 
     def outcome(r):
@@ -99,8 +101,6 @@ def main():
         "answers, degraded": dist(el([r for r in measured if outcome(r) == "answer, degraded"])),
         "timeouts": dist(el([r for r in measured if outcome(r) == "timeout"])),
     }
-    by_kind = {k: {"questions": len(rs), "answers": sum(1 for r in rs if outcome(r).startswith("answer")), "time_ms": dist(el(rs))}
-               for k, rs in (("ask", [r for r in measured if r["label"] == "ask"]), ("recap", [r for r in measured if r["label"] == "recap"]))}
     window_s = (w1 - w0) / 1000
     rate = round(n / window_s, 2) if window_s > 0 else None
 
@@ -133,6 +133,12 @@ def main():
     stat = {}
     for j in mine:
         stat[j["status"]] = stat.get(j["status"], 0) + 1
+    reasons = {}
+    for j in mine:
+        why = "failed: " + (j["error"] or "no reason given") if j["status"] == "failed" else (
+            "degraded: " + (j["fallback_reason"] or "no reason given") if j["degraded"] in ("t", "true") else None)
+        if why:
+            reasons[why] = reasons.get(why, 0) + 1
     unfinished = {s: stat.get(s, 0) for s in ("queued", "running")}
     unfinished["total"] = unfinished["queued"] + unfinished["running"]
     qwait = [num(j["started_ms"]) - num(j["created_ms"]) for j in mine if num(j["started_ms"]) and num(j["created_ms"])]
@@ -143,7 +149,7 @@ def main():
     jobs = {"rows_read": rows_read, "expected": len(expected), "found": len(mine), "missing": missing, "unfinished": unfinished,
             "cost_provisional": bool(missing["total"] or unfinished["total"]),
             "rows_read_after_last_reply_s": round((read_ms - last_reply) / 1000, 1) if rows_read and read_ms and last_reply else None,
-            "status": stat, "degraded": sum(1 for j in mine if j["degraded"] in ("t", "true")),
+            "status": stat, "reasons": reasons, "degraded": sum(1 for j in mine if j["degraded"] in ("t", "true")),
             "llm_calls": sum(int(num(j["llm_calls"]) or 0) for j in mine), "retries": sum(int(num(j["retries"]) or 0) for j in mine),
             "tokens_in": sum(int(num(j["tokens_in"]) or 0) for j in mine), "tokens_out": sum(int(num(j["tokens_out"]) or 0) for j in mine),
             "cost_usd": round(cost, 6) if mine else None,
@@ -152,7 +158,7 @@ def main():
 
     S = {"condition": P["condition"], "model_settings": P.get("model_settings"), "rate_target": P["rate"],
          "rate_sent": rate, "measured_s": window_s, "questions": n, "outcomes": counts, "time_to_final_reply_ms": times,
-         "by_kind": by_kind, "queue_depth": qd, "jobs": jobs, "bad_rows": bad}
+         "queue_depth": qd, "jobs": jobs, "bad_rows": bad}
 
     # ---- checks
     incomplete = []
@@ -207,9 +213,6 @@ def main():
            "| questions | n | mean | p50 | p95 | p99 | max |", "|---|---|---|---|---|---|---|"]
     for k, d in times.items():
         md.append("| %s | %d | %s | %s | %s | %s | %s |" % (k, d["n"], f(d["mean"]), f(d["p50"]), f(d["p95"]), f(d["p99"]), f(d["max"])))
-    for k, d in by_kind.items():
-        t = d["time_ms"]
-        md.append("| %s (%d answered) | %d | %s | %s | %s | %s | %s |" % (k, d["answers"], t["n"], f(t["mean"]), f(t["p50"]), f(t["p95"]), f(t["p99"]), f(t["max"])))
     md += ["", "## Queue depth (concierge.jobs, sampled every second)", "",
            "At the start %s; during the measured window max %s, mean %s; highest in the run %s; at the end %s. Questions the "
            "server held for an answer: at most %s." % (f(qd.get("at_start")), f(qd.get("measured_max")), f(qd.get("measured_mean")),
@@ -228,7 +231,10 @@ def main():
                 jobs["cost_usd"], f(jobs["cost_per_1000_questions_usd"]), jobs["expected"])
         md += ["%d of %d expected job rows found: %s; %d degraded. Model calls %d (retries %d), tokens %d in / %d out, %s." % (
                    jobs["found"], jobs["expected"], ", ".join("%s %d" % kv for kv in sorted(jobs["status"].items())), jobs["degraded"],
-                   jobs["llm_calls"], jobs["retries"], jobs["tokens_in"], jobs["tokens_out"], cost_text), "",
+                   jobs["llm_calls"], jobs["retries"], jobs["tokens_in"], jobs["tokens_out"], cost_text), ""]
+        if reasons:
+            md += ["Why: %s." % ", ".join("%s %d" % kv for kv in sorted(reasons.items(), key=lambda kv: -kv[1])), ""]
+        md += [
                "| server side (ms) | n | mean | p50 | p95 | p99 | max |", "|---|---|---|---|---|---|---|",
                "| queue wait (picked up - created) | %d | %s | %s | %s | %s | %s |" % (qw["n"], f(qw["mean"]), f(qw["p50"]), f(qw["p95"]), f(qw["p99"]), f(qw["max"])),
                "| agent work (finished - picked up) | %d | %s | %s | %s | %s | %s |" % (aw["n"], f(aw["mean"]), f(aw["p50"]), f(aw["p95"]), f(aw["p99"]), f(aw["max"]))]

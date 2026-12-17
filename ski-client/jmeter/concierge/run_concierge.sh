@@ -5,7 +5,12 @@
 #   bash run_concierge.sh healthy_1 --condition healthy
 #   bash run_concierge.sh slow_1 --condition slow --model "MOCK_LLM_TAIL_RATE=0.4 MOCK_LLM_TAIL_LATENCY_MS=15000"
 #   bash run_concierge.sh limited_1 --condition rate-limited --model "MOCK_LLM_RATE_LIMIT_RATE=0.3"
-#   bash run_concierge.sh check --condition no-agent -Jrate=1 -Jsend_s=40 -Jwarmup=10
+#   bash run_concierge.sh check --condition no-agent --no-post -Jrate=1 -Jsend_s=40 -Jwarmup=10
+#
+# The load is ask questions only, the same ones in the same order in every run (make_questions.py is called before each
+# run, so an older questions file is replaced). When the load is over and the queue is empty, one user asks a question and
+# a follow-up in the same conversation, then for one recap (post_checks.jmx, check_post_run.py): not part of the load's
+# numbers. --check-skier N says who asks (a skier with known rides; default 7); --no-post leaves this part out.
 #
 # --condition names how the model behaves (healthy, slow, rate-limited, no-agent, ...); --model says how the mock model
 # was started (its knobs). The test does not start or configure the model or the agent: start them for the condition,
@@ -20,11 +25,12 @@
 #   CONCIERGE_CONNECTIONS [rate x read timeout + 10]   users = WebSocket connections, one open question each: enough to
 #                                       hold the rate even if every reply takes the whole wait
 #   AGENT_COMMIT                        the agent's git commit (into run.json)
-#   AGENT_HEALTH_URL                    the agent's health address, sampled with the queue depth (optional)
 # -Jrate=, -Jsend_s=, -Jwarmup=, -Jrampup=, -Jconnections=, -Jreadtimeout= change them for one run.
 # Needs the JMeter plugin "WebSocket Samplers by Peter Doornbosch" (README.md).
 # Results: ../results/concierge_<label>_<UTC time>/ (or --out DIR): results.jtl, status.csv (queue depth), jobs.csv (the
-# job rows), summary.md, checks.md, run.json. Exit: 0 checks passed, 1 a check failed, 2 could not run, 3 incomplete.
+# job rows), summary.md, checks.md, run.json; and from the part after the load post/, post_checks.md, sample_recap.txt.
+# Exit: 0 all checks passed, 1 a check of the load failed, 2 could not run, 3 the load is incomplete, 4 only the checks
+# after the load failed (the load's numbers are valid).
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 JDIR="$(cd "$HERE/.." && pwd)"
@@ -32,12 +38,12 @@ die() { echo "ERROR: $*" >&2; exit 2; }
 say() { echo "[$(date +%H:%M:%S)] $*"; }
 
 LABEL="${1:-}"; shift || true
-[ -n "$LABEL" ] && [ "${LABEL#-}" = "$LABEL" ] || die "usage: bash run_concierge.sh <label> --condition <name> [--model \"knobs\"] [--out DIR] [-Jname=value ...]"
+[ -n "$LABEL" ] && [ "${LABEL#-}" = "$LABEL" ] || die "usage: bash run_concierge.sh <label> --condition <name> [--model \"knobs\"] [--check-skier N | --no-post] [--out DIR] [-Jname=value ...]"
 ENV_FILE="${BENCH_ENV:-$JDIR/bench.env}"
 [ -f "$ENV_FILE" ] || die "no settings file $ENV_FILE: copy ../bench.env.example to ../bench.env and fill it in"
 # shellcheck disable=SC1090
 source "$ENV_FILE"
-CONDITION=""; MODEL=""; OUT=""
+CONDITION=""; MODEL=""; OUT=""; POST=yes; CHECK_SKIER=7
 RATE="${CONCIERGE_RATE:-2}"; SEND_S="${CONCIERGE_SEND_S:-150}"; WARMUP="${CONCIERGE_WARMUP:-30}"; RAMPUP="${CONCIERGE_RAMPUP:-10}"
 READ_MS="${CONCIERGE_READ_TIMEOUT_MS:-20000}"; CONNECTIONS="${CONCIERGE_CONNECTIONS:-}"
 while [ $# -gt 0 ]; do
@@ -45,6 +51,8 @@ while [ $# -gt 0 ]; do
     --condition) CONDITION="${2:?--condition needs a name}"; shift ;;
     --model) MODEL="${2:?--model needs the knobs}"; shift ;;
     --out) OUT="${2:?--out needs a folder}"; shift ;;
+    --check-skier) CHECK_SKIER="${2:?--check-skier needs a skier id}"; shift ;;
+    --no-post) POST=no ;;
     -Jrate=*) RATE="${1#*=}" ;;
     -Jsend_s=*) SEND_S="${1#*=}" ;;
     -Jwarmup=*) WARMUP="${1#*=}" ;;
@@ -62,6 +70,7 @@ python3 -c 'import sys; r = float(sys.argv[1]); assert r > 0' "$RATE" 2> /dev/nu
 for v in SEND_S WARMUP RAMPUP READ_MS; do
   [ "${!v}" -ge 0 ] 2> /dev/null || die "$v must be a whole number"
 done
+[ "$CHECK_SKIER" -ge 1 ] 2> /dev/null && [ "$CHECK_SKIER" -le 100000 ] || die "--check-skier must be 1 to 100000"
 [ "$WARMUP" -ge "$RAMPUP" ] || die "the warm-up (${WARMUP}s) must be at least the ramp-up (${RAMPUP}s)"
 [ "$SEND_S" -gt "$WARMUP" ] || die "the sending time (${SEND_S}s) must be longer than the warm-up (${WARMUP}s)"
 [ -n "$CONNECTIONS" ] || CONNECTIONS=$(python3 -c 'import math, sys; print(math.ceil(float(sys.argv[1]) * int(sys.argv[2]) / 1000) + 10)' "$RATE" "$READ_MS")
@@ -79,9 +88,10 @@ command -v "$JM" > /dev/null || die "JMeter not found ('$JM'): install it and se
 ls "$(dirname "$(command -v "$JM")")/../lib/ext/" 2> /dev/null | grep -q jmeter-websocket-samplers ||
   die "the JMeter plugin 'WebSocket Samplers by Peter Doornbosch' is not in JMeter's lib/ext (see README.md)"
 
-# ---- the questions: the same file for every run of this profile
+# ---- the questions: made again before every run (a fixed seed: the same file), so a file left by an older version is never used
 QUESTIONS="$JDIR/data/$PROFILE/concierge_questions.csv"
-[ -f "$QUESTIONS" ] || python3 "$HERE/make_questions.py" --profile "$PROFILE" > /dev/null || die "could not write $QUESTIONS"
+QUESTIONS_SAID=$(python3 "$HERE/make_questions.py" --profile "$PROFILE") && [ -s "$QUESTIONS" ] || die "could not write $QUESTIONS"
+say "questions: $QUESTIONS_SAID"
 
 # ---- how the job rows are read: directly (local stack) or over SSH (EC2), as in run_mixed.sh
 if [ "$CHECK_VIA" = ssh ]; then
@@ -126,6 +136,11 @@ interrupted() {
     kill -TERM "$JM_PID" 2> /dev/null
   fi
   stop_sampler
+  if [ "$STAGE" = "checks after the load" ]; then      # the load is finished and summarized: its checks stay
+    printf '# Checks after the measured run: FAIL (INCOMPLETE)\n\nInterrupted. The load test before them was complete: see summary.md and checks.md.\n' > "$OUT/post_checks.md"
+    echo "INTERRUPTED during $STAGE: the load's results in $OUT are complete, post_checks.md is not" >&2
+    exit 4
+  fi
   printf '# Checks: FAIL (INCOMPLETE)\n\nThe run was interrupted during: %s. Its numbers are not valid.\n' "$STAGE" > "$OUT/checks.md"
   printf '{"verdict": "FAIL", "incomplete": true, "checks": [{"name": "JMeter run complete", "result": "FAIL", "detail": "run interrupted during %s"}]}\n' \
     "$STAGE" > "$OUT/checks.json"
@@ -136,16 +151,17 @@ trap interrupted INT TERM
 
 # ---- queue depth during the run, then JMeter (in the background, so an interrupt can stop it)
 STAGE="JMeter run"
-python3 "$HERE/sample_status.py" --server "$BASE" --out "$OUT/status.csv" ${AGENT_HEALTH_URL:+--agent-health "$AGENT_HEALTH_URL"} &
+python3 "$HERE/sample_status.py" --server "$BASE" --out "$OUT/status.csv" &
 SAMPLER_PID=$!
 READ_S=$(( (READ_MS + 999) / 1000 ))
+SAMPLE_VARS=c_event,c_code,c_degraded,c_jobid,c_convid   # the same for both JMeter runs: they write to one results.jtl
 (
   [ -n "${JMETER_JAVA_HOME:-}" ] && export JAVA_HOME="$JMETER_JAVA_HOME"
   export HEAP="${JMETER_HEAP:--Xms1g -Xmx1g}"
   exec "$JM" -n -t "$HERE/concierge.jmx" \
     -Jhost="$TARGET_HOST" -Jport="$TARGET_PORT" -Jcontext="$TARGET_CONTEXT" -Jscriptdir="$HERE" -Jquestions="$QUESTIONS" \
     -Jconnections="$CONNECTIONS" -Jrampup="$RAMPUP" -Jrate="$RATE" -Jsend_s="$SEND_S" -Jreadtimeout="$READ_MS" \
-    -Jstop_s=$((SEND_S + READ_S + 15)) -Jsample_variables=c_event,c_code,c_degraded,c_jobid \
+    -Jstop_s=$((SEND_S + READ_S + 15)) -Jsample_variables="$SAMPLE_VARS" \
     -Jjmeter.save.saveservice.subresults=false -Jsummariser.interval=10 -Jwebsocket.thread.stop.policy=wsClose \
     -l "$OUT/results.jtl" -j "$OUT/jmeter.log"
 ) > "$OUT/jmeter.out" 2>&1 &
@@ -217,7 +233,58 @@ run = {"label": e["LABEL"], "started_utc": e["STARTED"],
 json.dump(run, open(os.path.join(out, "run.json"), "w"), indent=2)
 EOF
 echo
-TARGET_HOST="$TARGET_HOST" python3 "$HERE/summarize_concierge.py" "$OUT"
-rc=$?
+python3 "$HERE/summarize_concierge.py" "$OUT"
+LOAD_RC=$?
+
+# ---- after the load: a two-turn conversation and one sample recap, checked against the skier's stats
+POST_RC=0; POST_SAID="not run"
+if [ "$POST" = yes ] && [ "$LOAD_RC" != 3 ]; then
+  STAGE="checks after the load"
+  mkdir -p "$OUT/post"
+  depth() { curl -s -m 5 "$BASE/concierge/status" | grep -o '"queueDepth":[0-9]*' | cut -d: -f2; }
+  for _ in $(seq 1 60); do [ "$(depth)" = 0 ] && break; sleep 1; done
+  echo
+  say "after the load: two turns and one recap of skier $CHECK_SKIER (queue depth $(depth))"
+  curl -s -m 10 -o "$OUT/post/stats.json" -w '%{http_code}' "$BASE/skiers/$CHECK_SKIER/stats" > "$OUT/post/stats_code"
+  (
+    [ -n "${JMETER_JAVA_HOME:-}" ] && export JAVA_HOME="$JMETER_JAVA_HOME"
+    exec "$JM" -n -t "$HERE/post_checks.jmx" \
+      -Jhost="$TARGET_HOST" -Jport="$TARGET_PORT" -Jcontext="$TARGET_CONTEXT" -Jscriptdir="$HERE" -Joutdir="$OUT" \
+      -Jskier="$CHECK_SKIER" -Jreadtimeout="$READ_MS" -Jsample_variables="$SAMPLE_VARS" \
+      -Jjmeter.save.saveservice.subresults=false -Jwebsocket.thread.stop.policy=wsClose \
+      -l "$OUT/results.jtl" -j "$OUT/post/jmeter.log"
+  ) > "$OUT/post/jmeter.out" 2>&1 &
+  JM_PID=$!
+  wait "$JM_PID" || say "WARNING: JMeter did not finish normally: see $OUT/post/jmeter.out and jmeter.log"
+  JM_PID=""
+  # the conversation as the agent saved it, with the time each job was picked up (one database clock for both). The id
+  # comes from a reply: only a UUID goes into the SQL. The agent saves the last turn after its answer, within 3 s.
+  CONV=$(python3 -c 'import json, re, sys; c = (json.load(open(sys.argv[1]))["reply"] or {}).get("conversationId") or ""; print(c if re.fullmatch(r"[0-9a-f-]{36}", c) else "")' \
+    "$OUT/post/post_first_question.json" 2> /dev/null)
+  if [ -n "$CONV" ] && [ "$DB_OK" = yes ]; then
+    for _ in 1 2 3 4; do
+      [ "$(psql_run "SELECT count(*) FROM concierge.conversation_messages WHERE conversation_id = '$CONV'" 2> /dev/null)" = 4 ] && break
+      sleep 1
+    done
+    psql_run "COPY (SELECT m.id, m.job_id, m.role, m.content, (extract(epoch FROM m.created_at) * 1000)::bigint AS saved_ms, j.started_ms FROM concierge.conversation_messages m LEFT JOIN concierge_job j ON j.job_id = m.job_id WHERE m.conversation_id = '$CONV' ORDER BY m.id) TO STDOUT WITH CSV HEADER" \
+      > "$OUT/post/history.csv" 2> "$OUT/post/history.err" || rm -f "$OUT/post/history.csv"
+    [ -s "$OUT/post/history.err" ] || rm -f "$OUT/post/history.err"
+  fi
+  python3 "$HERE/check_post_run.py" "$OUT"
+  POST_RC=$?
+  [ "$POST_RC" = 0 ] && POST_SAID=PASS || POST_SAID=FAIL
+  WARNED=$(grep -c '| WARN |' "$OUT/post_checks.md")
+  [ "$WARNED" = 0 ] || POST_SAID="$POST_SAID, $WARNED WARN (see post_checks.md)"
+fi
+
+echo
+echo "checks of the load: $([ "$LOAD_RC" = 0 ] && echo PASS || echo FAIL); after the load: $POST_SAID"
+# the agent team's analysis of the same run counts the warm-up too, unless it is given this run's measured window
+python3 -c 'import json, sys
+p = json.load(open(sys.argv[1]))
+s = (p["jmeter_start_ms"] or 0) / 1000
+print("the measured window, for ski-agent/scripts/analyze.py: --since %.3f --until %.3f" % (s + p["warmup_s"], s + p["send_s"]))' "$OUT/params.json"
 echo "saved: $OUT"
-exit $rc
+[ "$LOAD_RC" = 0 ] || exit "$LOAD_RC"
+[ "$POST_RC" = 0 ] || exit 4
+exit 0

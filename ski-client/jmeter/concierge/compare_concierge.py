@@ -81,6 +81,8 @@ def main():
     row("agent work (ms) p50 / p95", lambda r: ms(J(r).get("agent_work_ms"), "p50", "p95") if J(r).get("found") else "-")
     row("job rows: degraded (incl. answers that came after the user's timeout)",
         lambda r: pct(J(r)["degraded"], J(r)["found"]) if J(r).get("found") else "-")
+    row("job rows: reasons of degraded and failed", lambda r: ", ".join("%s %d" % kv for kv in sorted(
+        (J(r).get("reasons") or {}).items(), key=lambda kv: -kv[1])) or "-")
     row("model calls per question (retries)", lambda r: "%.2f (%.2f)" % (J(r)["llm_calls"] / J(r)["found"], J(r)["retries"] / J(r)["found"]) if J(r).get("found") else "-")
 
     def cost(r):

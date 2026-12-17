@@ -22,8 +22,9 @@ START = 1_800_000_000_000          # the run's JMeter start (ms); warm-up 10 s, 
 COST = 0.0004                      # each finished job's cost
 
 
-def make_run(root, name, questions, jobs):
-    """questions: (event, code, jobid) per measured question; jobs: (jobid, status) per row, or None for no jobs.csv"""
+def make_run(root, name, questions, jobs, more_rows=(), reasons=None):
+    """questions: (event, code, jobid) per measured question; jobs: (jobid, status) per row, or None for no jobs.csv;
+    more_rows: (label, start in s, elapsed) of results that are not load questions; reasons: {jobid: (fallback_reason, error)}"""
     d = os.path.join(root, name)
     os.makedirs(d)
     json.dump({"label": name, "condition": "test", "model_settings": None, "rate": 1.0, "send_s": 40, "warmup_s": 10,
@@ -36,6 +37,8 @@ def make_run(root, name, questions, jobs):
         for i, (event, code, jobid) in enumerate(questions):
             w.writerow([START + 15_000 + i * 500, 1500, "ask", code or event, "true" if event == "answer" else "false",
                         event, code, "false" if event == "answer" else "", jobid or ""])
+        for label, at_s, elapsed in more_rows:
+            w.writerow([START + at_s * 1000, elapsed, label, "200", "true", "answer", "200", "false", "job-of-" + label])
     if jobs is not None:
         with open(os.path.join(d, "jobs.csv"), "w", newline="") as f:
             w = csv.writer(f)
@@ -43,7 +46,8 @@ def make_run(root, name, questions, jobs):
                         "tokens_out", "cost_usd", "created_ms", "started_ms", "finished_ms"])
             for jobid, status in jobs:
                 done = status in ("done", "failed")
-                w.writerow([jobid, "ask", status, "f", "", "", 1 if done else 0, 0, 400 if done else 0, 80 if done else 0,
+                why = (reasons or {}).get(jobid, ("", ""))
+                w.writerow([jobid, "ask", status, "t" if why[0] else "f", why[0], why[1], 1 if done else 0, 0, 400 if done else 0, 80 if done else 0,
                             COST if done else 0, START + 15_000, START + 15_100 if status != "queued" else "",
                             START + 16_400 if done else ""])
     return d
@@ -92,7 +96,27 @@ def main():
     ok = "PROVISIONAL" in cost_line and "1 missing" in cost_line and cost_line.count("PROVISIONAL") == 1 and "| 0 | 1 |" in missing_line
     passed += ok
     print("%s  comparison marks it" % ("PASS" if ok else "FAIL"))
-    total = len(cases) + 1
+
+    # rows after the load (post_*) and any recap are not load questions: the numbers must not change
+    d = make_run(root, "with_post_rows", answered, [("job-%d" % i, "done") for i in range(4)],
+                 [("post_first_question", 20, 9000), ("post_followup", 20, 9000), ("post_recap", 20, 9000), ("recap", 20, 9000)])
+    s, _ = summarize(d)
+    same = summarize(dirs["complete"])[0]
+    ok = bool(s) and all(s.get(k) == same.get(k) for k in ("questions", "outcomes", "time_to_final_reply_ms", "jobs"))
+    passed += ok
+    print("%s  post_* and recap rows are not in the load numbers" % ("PASS" if ok else "FAIL"))
+
+    # why answers were degraded and jobs failed, from the job rows
+    d = make_run(root, "reasons", answered, [("job-0", "done"), ("job-1", "done"), ("job-2", "done"), ("job-3", "failed")],
+                 reasons={"job-0": ("llm_timeout", ""), "job-1": ("llm_timeout", ""), "job-3": ("", "sla_expired_in_queue")})
+    s, md = summarize(d)
+    out = subprocess.run([sys.executable, os.path.join(HERE, "compare_concierge.py"), dirs["complete"], d], capture_output=True, text=True).stdout
+    line = next((l for l in out.splitlines() if l.startswith("| job rows: reasons")), "")
+    ok = (s.get("jobs", {}).get("reasons") == {"degraded: llm_timeout": 2, "failed: sla_expired_in_queue": 1}
+          and "degraded: llm_timeout 2" in md and "sla_expired_in_queue 1" in line)
+    passed += ok
+    print("%s  reasons of degraded and failed jobs" % ("PASS" if ok else "FAIL"))
+    total = len(cases) + 3
     print("%d of %d cases passed (test folders in %s)" % (passed, total, root))
     if passed == total:
         subprocess.run(["rm", "-rf", root])
