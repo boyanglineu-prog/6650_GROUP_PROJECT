@@ -10,6 +10,8 @@ Settings (environment):
     BREAKER_COUNT_RATE_LIMIT   1 = a 429 counts as a breaker failure      default 0
     WORKER_KINDS               job kinds handled                          default recap,ask
     RAG_BACKEND, RAG_*         resort search for "ask" (concierge-service/app/retrieval/config.py)
+    METRICS_DIR                where jobs-*.jsonl and samples-*.jsonl go; empty = off   default logs
+    METRICS_SAMPLE_S           seconds between samples                    default 2
 """
 from __future__ import annotations
 
@@ -22,12 +24,13 @@ from contextlib import AsyncExitStack
 from ski_agent.gateway.circuit_breaker import BreakerConfig, CircuitBreaker
 from ski_agent.gateway.llm_api import LlmApi
 from ski_agent.gateway.resilient_llm_client import ResilientLlmClient
-from ski_agent.recap_service.recap_handler import RecapHandler
-from ski_agent.recap_service.recap_store import PostgresRecapStore
+from ski_agent.recap.recap_handler import RecapHandler
+from ski_agent.recap.recap_store import PostgresRecapStore
 from ski_agent.tools.ski_api_client import SkiApiClient
 from ski_agent.tools.tool_registry import ToolRegistry
 from ski_agent.worker.job_processor import JobProcessor
 from ski_agent.worker.job_store import JobStore
+from ski_agent.worker.metrics import JobLog, MetricsFiles, Sampler
 from ski_agent.worker.mq_job_consumer import JOBS_QUEUE, MqJobConsumer
 
 log = logging.getLogger("ski_agent.worker")
@@ -66,15 +69,31 @@ async def main() -> None:
         if "ask" in kinds:
             await add_concierge(handlers, env, llm, tools, exits)
         log.info("handling %s", ", ".join(sorted(handlers)))
+        files = None
+        if env.get("METRICS_DIR", "logs"):
+            files = MetricsFiles(env.get("METRICS_DIR", "logs"))
+            exits.callback(files.close)
+            log.info("metrics: %s, %s", files.jobs_path, files.samples_path)
         consumer = MqJobConsumer(JobProcessor(store, handlers), env["RABBITMQ_URL"],
                                  queue=env.get("JOBS_QUEUE", JOBS_QUEUE),
-                                 prefetch=int(env.get("WORKER_PREFETCH", "8")))
+                                 prefetch=int(env.get("WORKER_PREFETCH", "8")),
+                                 on_processed=JobLog(files).record if files else None)
 
         stop = asyncio.Event()
         loop = asyncio.get_running_loop()
         for sig in (signal.SIGINT, signal.SIGTERM):
             loop.add_signal_handler(sig, stop.set)
-        await consumer.run(stop)
+        async def consume() -> None:
+            try:
+                await consumer.run(stop)
+            finally:
+                stop.set()                       # the sampler stops with the consumer
+
+        tasks = [consume()]
+        if files:
+            tasks.append(Sampler(files, consumer.queue_depth, lambda: consumer.in_flight, llm.stats,
+                                 consumer.prefetch, float(env.get("METRICS_SAMPLE_S", "2"))).run(stop))
+        await asyncio.gather(*tasks)
 
 
 if __name__ == "__main__":

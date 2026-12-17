@@ -8,7 +8,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
-from typing import Any, Dict, Optional, Set
+from typing import Any, Callable, Dict, Optional, Set
 
 import aio_pika
 from aio_pika.abc import AbstractIncomingMessage
@@ -24,8 +24,9 @@ RESULTS_EXCHANGE = "concierge.results"
 class MqJobConsumer:
     def __init__(self, processor: JobProcessor, amqp_url: str, queue: str = JOBS_QUEUE,
                  results_exchange: str = RESULTS_EXCHANGE, prefetch: int = 8, retry_delay_s: float = 1.0,
-                 drain_timeout_s: float = 20.0):
+                 drain_timeout_s: float = 20.0, on_processed: Optional[Callable[[Processed], None]] = None):
         self._processor = processor
+        self._on_processed = on_processed        # called once per message, e.g. JobLog.record
         self._url = amqp_url
         self._queue_name = queue
         self._exchange_name = results_exchange
@@ -33,6 +34,7 @@ class MqJobConsumer:
         self._retry_delay_s = retry_delay_s      # pause before a requeue
         self._drain_timeout_s = drain_timeout_s
         self._exchange: Optional[aio_pika.abc.AbstractExchange] = None
+        self._queue: Optional[aio_pika.abc.AbstractQueue] = None
         self._in_flight: Set[asyncio.Task] = set()
 
     @property
@@ -40,12 +42,22 @@ class MqJobConsumer:
         """Jobs running now."""
         return len(self._in_flight)
 
+    @property
+    def prefetch(self) -> int:
+        return self._prefetch
+
+    async def queue_depth(self) -> Optional[int]:
+        """Messages waiting in the queue (not counting the ones delivered and not yet acked); None before connecting."""
+        if self._queue is None:
+            return None
+        return (await self._queue.declare()).message_count
+
     async def run(self, stop: asyncio.Event) -> None:
         connection = await aio_pika.connect_robust(self._url)     # reconnects after a broker restart
         try:
             channel = await connection.channel()
             await channel.set_qos(prefetch_count=self._prefetch)
-            queue = await channel.declare_queue(self._queue_name, durable=True)
+            queue = self._queue = await channel.declare_queue(self._queue_name, durable=True)
             self._exchange = await channel.declare_exchange(self._exchange_name, aio_pika.ExchangeType.DIRECT,
                                                             durable=False)
             tag = await queue.consume(self._on_message)
@@ -73,6 +85,11 @@ class MqJobConsumer:
             log.exception("processing a message failed")
             p = Processed(Verdict.RETRY, "worker_error")
         _log(p)
+        if self._on_processed is not None:
+            try:
+                self._on_processed(p)
+            except Exception:
+                log.exception("recording the job's metrics failed")
         if p.verdict is Verdict.ACK:
             await message.ack()
         else:

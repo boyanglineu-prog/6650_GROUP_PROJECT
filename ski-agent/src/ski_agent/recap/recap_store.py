@@ -1,4 +1,4 @@
-"""Save each (skier, day) recap once. Table: sql/daily_recap.sql.
+"""Save each (skier, day) recap once. Table: daily_recap_schema.sql.
 
 Why: the batch can be triggered twice and a job can be delivered twice (crash before the ack). The primary key makes
 the save idempotent, and a stored full recap is returned without calling the model again (cost 0).
@@ -70,7 +70,7 @@ ON CONFLICT (skier_id, day_id) DO UPDATE
 
 _SELECT = "SELECT answer, degraded, fallback_reason FROM daily_recap WHERE skier_id = %s AND day_id = %s"
 
-DAILY_RECAP_SQL = Path(__file__).resolve().parents[3] / "sql" / "daily_recap.sql"
+DAILY_RECAP_SQL = Path(__file__).resolve().parent / "daily_recap_schema.sql"
 
 
 class PostgresRecapStore:
@@ -81,7 +81,7 @@ class PostgresRecapStore:
         self._pool = ThreadedConnectionPool(1, max_conn, dsn)
 
     def create_table(self) -> None:
-        """Create daily_recap if it does not exist (sql/daily_recap.sql)."""
+        """Create daily_recap if it does not exist (daily_recap_schema.sql)."""
         from psycopg2 import IntegrityError
         conn = self._pool.getconn()
         try:

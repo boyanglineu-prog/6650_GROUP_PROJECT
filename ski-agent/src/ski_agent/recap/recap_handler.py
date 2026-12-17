@@ -26,9 +26,9 @@ from typing import Optional
 
 from ski_agent.shared.errors import LlmUnavailable
 from ski_agent.shared.job import Job, JobResult, UsageMeter
-from ski_agent.recap_service.recap_facts import LiftNamer, compute_facts, pick_day
-from ski_agent.recap_service.recap_store import RecapStore, StoredRecap
-from ski_agent.recap_service.recap_template import facts_sentence, llm_messages, no_rides_text
+from ski_agent.recap.recap_facts import LiftNamer, compute_facts, pick_day
+from ski_agent.recap.recap_store import RecapStore, StoredRecap
+from ski_agent.recap.recap_template import facts_sentence, llm_messages, no_rides_text
 from ski_agent.shared.deadline import Deadline
 from ski_agent.gateway.resilient_llm_client import ResilientLlmClient
 from ski_agent.tools.tool_registry import ToolContext, ToolRegistry
