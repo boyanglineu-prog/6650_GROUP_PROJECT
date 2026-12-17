@@ -24,8 +24,8 @@ from contextlib import AsyncExitStack
 from ski_agent.gateway.circuit_breaker import BreakerConfig, CircuitBreaker
 from ski_agent.gateway.llm_api import LlmApi
 from ski_agent.gateway.resilient_llm_client import ResilientLlmClient
-from ski_agent.recap_service.recap_handler import RecapHandler
-from ski_agent.recap_service.recap_store import PostgresRecapStore
+from ski_agent.recap.recap_handler import RecapHandler
+from ski_agent.recap.recap_store import PostgresRecapStore
 from ski_agent.tools.ski_api_client import SkiApiClient
 from ski_agent.tools.tool_registry import ToolRegistry
 from ski_agent.worker.job_processor import JobProcessor
