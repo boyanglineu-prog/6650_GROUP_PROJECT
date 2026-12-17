@@ -161,6 +161,7 @@ start_tomcat() {
     echo "# written by local_stack.sh (local values only)"
     app_env | sed 's/^/export /'
     echo "export STATS_RATE_PER_SEC=100000 STATS_RATE_BURST=100000 RESORT_RATE_PER_SEC=100000 RESORT_RATE_BURST=100000"
+    echo "export CONCIERGE_NOTIFY=${CONCIERGE_NOTIFY:-on}"   # as deployed (ski-server/deploy/setenv.sh.example); off: poll the job table
     echo "export CATALINA_PID=\"$SKI_LOCAL/tomcat.pid\""
   } > "$TOMCAT_HOME/bin/setenv.sh")
   # no access log: one line per request filled 587 MB in an afternoon of load tests (and the disk with it)

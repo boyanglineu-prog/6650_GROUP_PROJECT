@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  After a measured concierge run (run_concierge.sh starts it when the load is over and the queue is empty), one user sends:
+    post_first_question   an ask question without a conversationId
+    post_followup         the same skier's next question, with the conversationId of the first reply
+    post_recap            one recap of the same skier
+  Not load: its rows are appended to the run's results.jtl with labels that start with post_, which summarize_concierge.py
+  and the agent team's analyze.py leave out of every number (analyze.py needs a successful post_recap row).
+  Every message and its final reply are saved in <outdir>/post/ (save_exchange.groovy); check_post_run.py checks them.
+  Needs the same plugin as concierge.jmx. Properties (-Jname=value):
+    host, port, context   where the server is (default localhost:8080, /ski-servlet)
+    skier                 who asks: a skier with known rides
+    readtimeout           ms to wait for a final reply (default 20000)
+    scriptdir, outdir     folder of the groovy files; the run's folder
+-->
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="SkiTrak Concierge: after the run">
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+      <boolProp name="TestPlan.serialize_threadgroups">true</boolProp>
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+    </TestPlan>
+    <hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Two turns">
+        <stringProp name="ThreadGroup.num_threads">1</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">0</stringProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <stringProp name="LoopController.loops">1</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <eu.luminis.jmeter.wssampler.PingFrameFilter guiclass="eu.luminis.jmeter.wssampler.PingFrameFilterGui" testclass="eu.luminis.jmeter.wssampler.PingFrameFilter" testname="answer server pings">
+          <boolProp name="replyToPing">true</boolProp>
+        </eu.luminis.jmeter.wssampler.PingFrameFilter>
+        <hashTree/>
+        <eu.luminis.jmeter.wssampler.OpenWebSocketSampler guiclass="eu.luminis.jmeter.wssampler.OpenWebSocketSamplerGui" testclass="eu.luminis.jmeter.wssampler.OpenWebSocketSampler" testname="post_connect">
+          <boolProp name="TLS">false</boolProp>
+          <stringProp name="server">${__P(host,localhost)}</stringProp>
+          <stringProp name="port">${__P(port,8080)}</stringProp>
+          <stringProp name="path">${__P(context,/ski-servlet)}/concierge-ws</stringProp>
+          <stringProp name="connectTimeout">5000</stringProp>
+          <stringProp name="readTimeout">5000</stringProp>
+        </eu.luminis.jmeter.wssampler.OpenWebSocketSampler>
+        <hashTree/>
+        <eu.luminis.jmeter.wssampler.SingleReadWebSocketSampler guiclass="eu.luminis.jmeter.wssampler.SingleReadWebSocketSamplerGui" testclass="eu.luminis.jmeter.wssampler.SingleReadWebSocketSampler" testname="post_connected">
+          <boolProp name="TLS">false</boolProp>
+          <stringProp name="server">${__P(host,localhost)}</stringProp>
+          <stringProp name="port">${__P(port,8080)}</stringProp>
+          <stringProp name="path">${__P(context,/ski-servlet)}/concierge-ws</stringProp>
+          <stringProp name="connectTimeout">5000</stringProp>
+          <stringProp name="dataType">Text</stringProp>
+          <boolProp name="createNewConnection">false</boolProp>
+          <stringProp name="readTimeout">5000</stringProp>
+          <boolProp name="optional">false</boolProp>
+        </eu.luminis.jmeter.wssampler.SingleReadWebSocketSampler>
+        <hashTree/>
+        <!-- no conversationId: the server starts a conversation and names it in the reply -->
+        <eu.luminis.jmeter.wssampler.RequestResponseWebSocketSampler guiclass="eu.luminis.jmeter.wssampler.RequestResponseWebSocketSamplerGui" testclass="eu.luminis.jmeter.wssampler.RequestResponseWebSocketSampler" testname="post_first_question">
+          <boolProp name="TLS">false</boolProp>
+          <stringProp name="server">${__P(host,localhost)}</stringProp>
+          <stringProp name="port">${__P(port,8080)}</stringProp>
+          <stringProp name="path">${__P(context,/ski-servlet)}/concierge-ws</stringProp>
+          <stringProp name="connectTimeout">5000</stringProp>
+          <boolProp name="createNewConnection">false</boolProp>
+          <stringProp name="requestData">${message}</stringProp>
+          <stringProp name="readTimeout">${__P(readtimeout,20000)}</stringProp>
+          <boolProp name="loadDataFromFile">false</boolProp>
+          <boolProp name="binaryPayload">false</boolProp>
+        </eu.luminis.jmeter.wssampler.RequestResponseWebSocketSampler>
+        <hashTree>
+          <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="the message">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="script">vars.put('rid', 'post-first')
+vars.put('message', groovy.json.JsonOutput.toJson([requestId: 'post-first', kind: 'ask', skierID: props.get('skier') as int, dayID: 222,
+    question: 'How many runs did I ski today?']))</stringProp>
+          </JSR223PreProcessor>
+          <hashTree/>
+          <eu.luminis.jmeter.wssampler.TextFrameFilter guiclass="eu.luminis.jmeter.wssampler.TextFrameFilterGui" testclass="eu.luminis.jmeter.wssampler.TextFrameFilter" testname="skip the queued reply">
+            <stringProp name="comparisonType">Contains</stringProp>
+            <stringProp name="matchValue">"event":"queued"</stringProp>
+          </eu.luminis.jmeter.wssampler.TextFrameFilter>
+          <hashTree/>
+          <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="record the outcome">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename">${__P(scriptdir,.)}/concierge_reply.groovy</stringProp>
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="script"></stringProp>
+          </JSR223PostProcessor>
+          <hashTree/>
+          <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="save the message and its reply">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename">${__P(scriptdir,.)}/save_exchange.groovy</stringProp>
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="script"></stringProp>
+          </JSR223PostProcessor>
+          <hashTree/>
+        </hashTree>
+        <IfController guiclass="IfControllerPanel" testclass="IfController" testname="the first question has an answer and a conversation">
+          <stringProp name="IfController.condition">${__groovy(vars.get('c_event') == 'answer' &amp;&amp; vars.get('c_convid'))}</stringProp>
+          <boolProp name="IfController.evaluateAll">false</boolProp>
+          <boolProp name="IfController.useExpression">true</boolProp>
+        </IfController>
+        <hashTree>
+          <!-- the agent sends the answer first and saves the turn after it (at most 3 s later, its history timeout): a follow-up
+               sent at once could be answered without the first turn -->
+          <TestAction guiclass="TestActionGui" testclass="TestAction" testname="read the answer for 4 s">
+            <intProp name="ActionProcessor.action">1</intProp>
+            <intProp name="ActionProcessor.target">0</intProp>
+            <stringProp name="ActionProcessor.duration">4000</stringProp>
+          </TestAction>
+          <hashTree/>
+          <!-- only makes sense with the first turn; c_convid is still the first reply's id here (it is recorded after a reply) -->
+          <eu.luminis.jmeter.wssampler.RequestResponseWebSocketSampler guiclass="eu.luminis.jmeter.wssampler.RequestResponseWebSocketSamplerGui" testclass="eu.luminis.jmeter.wssampler.RequestResponseWebSocketSampler" testname="post_followup">
+            <boolProp name="TLS">false</boolProp>
+            <stringProp name="server">${__P(host,localhost)}</stringProp>
+            <stringProp name="port">${__P(port,8080)}</stringProp>
+            <stringProp name="path">${__P(context,/ski-servlet)}/concierge-ws</stringProp>
+            <stringProp name="connectTimeout">5000</stringProp>
+            <boolProp name="createNewConnection">false</boolProp>
+            <stringProp name="requestData">${message}</stringProp>
+            <stringProp name="readTimeout">${__P(readtimeout,20000)}</stringProp>
+            <boolProp name="loadDataFromFile">false</boolProp>
+            <boolProp name="binaryPayload">false</boolProp>
+          </eu.luminis.jmeter.wssampler.RequestResponseWebSocketSampler>
+          <hashTree>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="the message">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">true</stringProp>
+              <stringProp name="script">vars.put('rid', 'post-followup')
+vars.put('message', groovy.json.JsonOutput.toJson([requestId: 'post-followup', kind: 'ask', skierID: props.get('skier') as int, dayID: 222,
+    conversationId: vars.get('c_convid'), question: 'And how much vertical was that?']))</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+            <eu.luminis.jmeter.wssampler.TextFrameFilter guiclass="eu.luminis.jmeter.wssampler.TextFrameFilterGui" testclass="eu.luminis.jmeter.wssampler.TextFrameFilter" testname="skip the queued reply">
+              <stringProp name="comparisonType">Contains</stringProp>
+              <stringProp name="matchValue">"event":"queued"</stringProp>
+            </eu.luminis.jmeter.wssampler.TextFrameFilter>
+            <hashTree/>
+            <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="record the outcome">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename">${__P(scriptdir,.)}/concierge_reply.groovy</stringProp>
+              <stringProp name="cacheKey">true</stringProp>
+              <stringProp name="script"></stringProp>
+            </JSR223PostProcessor>
+            <hashTree/>
+            <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="save the message and its reply">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename">${__P(scriptdir,.)}/save_exchange.groovy</stringProp>
+              <stringProp name="cacheKey">true</stringProp>
+              <stringProp name="script"></stringProp>
+            </JSR223PostProcessor>
+            <hashTree/>
+          </hashTree>
+        </hashTree>
+      </hashTree>
+
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Sample recap">
+        <stringProp name="ThreadGroup.num_threads">1</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">0</stringProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <stringProp name="LoopController.loops">1</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <eu.luminis.jmeter.wssampler.PingFrameFilter guiclass="eu.luminis.jmeter.wssampler.PingFrameFilterGui" testclass="eu.luminis.jmeter.wssampler.PingFrameFilter" testname="answer server pings">
+          <boolProp name="replyToPing">true</boolProp>
+        </eu.luminis.jmeter.wssampler.PingFrameFilter>
+        <hashTree/>
+        <eu.luminis.jmeter.wssampler.OpenWebSocketSampler guiclass="eu.luminis.jmeter.wssampler.OpenWebSocketSamplerGui" testclass="eu.luminis.jmeter.wssampler.OpenWebSocketSampler" testname="post_connect">
+          <boolProp name="TLS">false</boolProp>
+          <stringProp name="server">${__P(host,localhost)}</stringProp>
+          <stringProp name="port">${__P(port,8080)}</stringProp>
+          <stringProp name="path">${__P(context,/ski-servlet)}/concierge-ws</stringProp>
+          <stringProp name="connectTimeout">5000</stringProp>
+          <stringProp name="readTimeout">5000</stringProp>
+        </eu.luminis.jmeter.wssampler.OpenWebSocketSampler>
+        <hashTree/>
+        <eu.luminis.jmeter.wssampler.SingleReadWebSocketSampler guiclass="eu.luminis.jmeter.wssampler.SingleReadWebSocketSamplerGui" testclass="eu.luminis.jmeter.wssampler.SingleReadWebSocketSampler" testname="post_connected">
+          <boolProp name="TLS">false</boolProp>
+          <stringProp name="server">${__P(host,localhost)}</stringProp>
+          <stringProp name="port">${__P(port,8080)}</stringProp>
+          <stringProp name="path">${__P(context,/ski-servlet)}/concierge-ws</stringProp>
+          <stringProp name="connectTimeout">5000</stringProp>
+          <stringProp name="dataType">Text</stringProp>
+          <boolProp name="createNewConnection">false</boolProp>
+          <stringProp name="readTimeout">5000</stringProp>
+          <boolProp name="optional">false</boolProp>
+        </eu.luminis.jmeter.wssampler.SingleReadWebSocketSampler>
+        <hashTree/>
+        <!-- a recap takes the skier only -->
+        <eu.luminis.jmeter.wssampler.RequestResponseWebSocketSampler guiclass="eu.luminis.jmeter.wssampler.RequestResponseWebSocketSamplerGui" testclass="eu.luminis.jmeter.wssampler.RequestResponseWebSocketSampler" testname="post_recap">
+          <boolProp name="TLS">false</boolProp>
+          <stringProp name="server">${__P(host,localhost)}</stringProp>
+          <stringProp name="port">${__P(port,8080)}</stringProp>
+          <stringProp name="path">${__P(context,/ski-servlet)}/concierge-ws</stringProp>
+          <stringProp name="connectTimeout">5000</stringProp>
+          <boolProp name="createNewConnection">false</boolProp>
+          <stringProp name="requestData">${message}</stringProp>
+          <stringProp name="readTimeout">${__P(readtimeout,20000)}</stringProp>
+          <boolProp name="loadDataFromFile">false</boolProp>
+          <boolProp name="binaryPayload">false</boolProp>
+        </eu.luminis.jmeter.wssampler.RequestResponseWebSocketSampler>
+        <hashTree>
+          <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="the message">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="script">vars.put('rid', 'post-recap')
+vars.put('message', groovy.json.JsonOutput.toJson([requestId: 'post-recap', kind: 'recap', skierID: props.get('skier') as int]))</stringProp>
+          </JSR223PreProcessor>
+          <hashTree/>
+          <eu.luminis.jmeter.wssampler.TextFrameFilter guiclass="eu.luminis.jmeter.wssampler.TextFrameFilterGui" testclass="eu.luminis.jmeter.wssampler.TextFrameFilter" testname="skip the queued reply">
+            <stringProp name="comparisonType">Contains</stringProp>
+            <stringProp name="matchValue">"event":"queued"</stringProp>
+          </eu.luminis.jmeter.wssampler.TextFrameFilter>
+          <hashTree/>
+          <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="record the outcome">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename">${__P(scriptdir,.)}/concierge_reply.groovy</stringProp>
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="script"></stringProp>
+          </JSR223PostProcessor>
+          <hashTree/>
+          <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="save the message and its reply">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename">${__P(scriptdir,.)}/save_exchange.groovy</stringProp>
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="script"></stringProp>
+          </JSR223PostProcessor>
+          <hashTree/>
+        </hashTree>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>

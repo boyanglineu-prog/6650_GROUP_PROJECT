@@ -4,10 +4,11 @@
   Needs the plugin "WebSocket Samplers by Peter Doornbosch" (jmeter-websocket-samplers jar in JMeter's lib/ext).
   Each JMeter user is one WebSocket connection with one question open at a time:
     connect      open the connection, read {"event":"connected"} (again after a broken connection)
-    ask, recap   send {"requestId":..., <a row of the questions file>}; a text frame filter discards the
+    ask          send {"requestId":..., <a row of the questions file>}; a text frame filter discards the
                  {"event":"queued"} reply, so the sample's time runs from sending to the final reply:
                  answer (200, maybe degraded), timeout (504), failed (502) or error (refused: 400, 429, 503).
-                 concierge_reply.groovy records the outcome (c_event, c_code, c_degraded, c_jobid).
+                 concierge_reply.groovy records the outcome (c_event, c_code, c_degraded, c_jobid, c_convid).
+                 Each question starts a conversation of its own (no conversationId); post_checks.jmx has a follow-up.
   All users together send a fixed number of questions per second (Precise Throughput Timer, seed 6650) for send_s
   seconds after the test starts; then each user waits for its last reply and stops. Server pings are answered.
   Run it with run_concierge.sh (non-GUI). Properties (-Jname=value):

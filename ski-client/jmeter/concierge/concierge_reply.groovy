@@ -1,4 +1,4 @@
-// JSR223 PostProcessor of the question sampler (concierge.jmx). Its response is the FINAL reply to the question: the
+// JSR223 PostProcessor of the question samplers (concierge.jmx and post_checks.jmx). Its response is the FINAL reply to the question: the
 // "queued" reply was discarded by the sampler's text frame filter, so the sample's time runs from sending the question to
 // this reply. Records the outcome in variables that go into the results file (JMeter property sample_variables):
 //   c_event     answer | timeout | failed | error (refused) | no-reply (no final reply in time, or the connection broke)
@@ -6,12 +6,13 @@
 //   c_code      the reply's code (200, 504, 502, 400, 429, 503), or empty
 //   c_degraded  true/false for an answer
 //   c_jobid     the job id (the key of the job row in PostgreSQL)
+//   c_convid    the conversation's id, given by the server (a follow-up question sends it back); empty for a recap
 // The sample is successful only for an answer; its response code is the reply's code (or the event when there is none).
 import groovy.json.JsonSlurper
 
 String rid = vars.get("rid")
 props.get('open_q')?.decrementAndGet()   // this question has its final reply (or none will come)
-['event', 'code', 'degraded', 'jobid'].each { vars.put('c_' + it, '') }
+['event', 'code', 'degraded', 'jobid', 'convid'].each { vars.put('c_' + it, '') }
 
 void outcome(String event, String code, boolean ok, String message) {
     vars.put('c_event', event)
@@ -46,6 +47,7 @@ if (m.requestId != rid) {
 String event = m.event?.toString()
 String code = m.code?.toString()
 vars.put('c_jobid', m.jobId?.toString() ?: '')
+vars.put('c_convid', m.conversationId?.toString() ?: '')
 switch (event) {
     case 'answer':
         if (code != '200' || !(m.answer instanceof String) || m.answer.trim().isEmpty()) {

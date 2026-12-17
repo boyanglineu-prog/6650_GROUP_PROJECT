@@ -6,6 +6,11 @@
 > layout of the comparison and what each row means. Its numbers follow from the made-up rules below, not from the agent
 > or the mock model.
 
+> **Older than the agent.** These runs are from 2026-12-13, before the agent worker was in the repository, and used the
+> older questions (`ask` and `recap`). The load is now `ask` questions only, and the table has one more row (the reasons
+> of degraded and failed jobs). The real agent also behaves differently from the made-up rules below: it gives up a model
+> call after 3 s, tries up to 3 times, and has a circuit breaker.
+
 `comparison.md` is the side-by-side table (made with `../compare_concierge.py --example`). `runs/<condition>/` holds each
 run's summary, checks, settings and run record. The raw results stay on the laptop.
 
@@ -55,12 +60,13 @@ Its settings differ from the three runs above (40 s of sending, 10 s warm-up), s
 ## Making it again
 
 On the laptop stack (`LOCAL_PG=docker bash ../../local/local_stack.sh start`), from `ski-client/jmeter/concierge`, for
-each condition in turn (an empty queue first, the sample jobs in the background, then the test):
+each condition in turn (an empty queue first, the sample jobs in the background, then the test; `--no-post`, because
+the sample answers are placeholders, not recaps):
 
 ```bash
 docker exec skitrak-rabbit rabbitmqctl -q purge_queue concierge.jobs
 python3 example/sample_jobs.py --condition slow --seconds 300 --psql "psql -h localhost -p 55434 -U ski -d ski" --rabbit-env ~/skitrak-local/local.env &
-bash run_concierge.sh example_slow --condition slow --model "EXAMPLE: sample data from example/sample_jobs.py --condition slow (no agent, no model)" -Jrate=2 -Jsend_s=90 -Jwarmup=20 -Jrampup=5
+bash run_concierge.sh example_slow --no-post --condition slow --model "EXAMPLE: sample data from example/sample_jobs.py --condition slow (no agent, no model)" -Jrate=2 -Jsend_s=90 -Jwarmup=20 -Jrampup=5
 kill %1
 ```
 
