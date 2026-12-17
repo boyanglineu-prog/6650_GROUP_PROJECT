@@ -1,0 +1,46 @@
+{
+  "label": "a4_steps_8000",
+  "started_utc": "2026-12-17T17:35:10Z",
+  "ended_utc": "2026-12-17T17:39:56Z",
+  "target": {
+    "label": "team-ec2",
+    "host": "(not recorded)",
+    "port": 80,
+    "context": "/ski-servlet"
+  },
+  "app_commit": "8b24b14",
+  "tools_commit": "8b24b1498c37767f2a8d2056b06aa66f245599c9",
+  "tools_uncommitted_changes": true,
+  "local_builds_sha256": null,
+  "workload": {
+    "threads": 1000,
+    "rate_rps": 8000,
+    "warmup_s": 60,
+    "duration_s": 180,
+    "rampup_s": 30,
+    "reset": false,
+    "extra_jmeter_properties": ""
+  },
+  "data": {
+    "profile": "aws",
+    "mix_percent": [
+      70,
+      0,
+      30
+    ],
+    "requests_sha256": "fa648c2942640a188cddec4675bde4e8945af9c38ae08ba6bb57e0cfbdd20fa3",
+    "preload_sha256": "0b0840d80262279e8ffcfbd37b4d89070928b0dde79bd2506362661f16a33c38",
+    "starting_data": "already in the database (no reset)"
+  },
+  "jmeter": {
+    "version": "5.6.3",
+    "java": "21.0.13.1"
+  },
+  "load_generator": {
+    "label": "boyang-mac",
+    "os": "Darwin 24.6.0",
+    "cpus": 8,
+    "network_health_median_ms": 52.3
+  },
+  "checks_via": "ssh"
+}

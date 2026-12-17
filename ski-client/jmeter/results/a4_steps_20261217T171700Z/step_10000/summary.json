@@ -1,0 +1,87 @@
+{
+  "jtl": "/Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter/results/a4_steps_20261217T171700Z/step_10000/results.jtl",
+  "warmup_s": 60.0,
+  "target_rps": 10000.0,
+  "bad_rows": 0,
+  "run_s": 240.0,
+  "whole_run": {
+    "GET stats": {
+      "samples": 1566415,
+      "failures": 51,
+      "codes": {
+        "200": 1566364,
+        "Non HTTP response code: java.net.SocketTimeoutException": 51
+      }
+    },
+    "POST swipe": {
+      "samples": 670917,
+      "failures": 15,
+      "codes": {
+        "201": 670902,
+        "Non HTTP response code: java.net.SocketTimeoutException": 15
+      }
+    }
+  },
+  "total_samples": 2237332,
+  "total_failures": 66,
+  "accepted_swipes": 670902,
+  "http_429": 0,
+  "wrong_data": 0,
+  "wrong_data_examples": [],
+  "other_failure_examples": [
+    "Test failed: code expected to equal /\n\n****** received  : [[[Non HTTP response code: java.net.SocketTimeoutException]]]\n\n****** comparison: [[[201                                                    ]]]\n\n/",
+    "HTTP Non HTTP response code: java.net.SocketTimeoutException for skier 27235",
+    "HTTP Non HTTP response code: java.net.SocketTimeoutException for skier 6133",
+    "HTTP Non HTTP response code: java.net.SocketTimeoutException for skier 48651",
+    "HTTP Non HTTP response code: java.net.SocketTimeoutException for skier 27983"
+  ],
+  "steady": {
+    "GET stats": {
+      "samples": 1143403,
+      "errors": 51,
+      "error_pct": 0.004,
+      "rps": 6353.6,
+      "mean_ms": 72.3,
+      "p50_ms": 48,
+      "p95_ms": 135,
+      "p99_ms": 387,
+      "max_ms": 20008,
+      "codes": {
+        "200": 1143352,
+        "Non HTTP response code: java.net.SocketTimeoutException": 51
+      }
+    },
+    "POST swipe": {
+      "samples": 489695,
+      "errors": 15,
+      "error_pct": 0.003,
+      "rps": 2721.1,
+      "mean_ms": 69.6,
+      "p50_ms": 46,
+      "p95_ms": 129,
+      "p99_ms": 386,
+      "max_ms": 20007,
+      "codes": {
+        "201": 489680,
+        "Non HTTP response code: java.net.SocketTimeoutException": 15
+      }
+    },
+    "TOTAL": {
+      "samples": 1633098,
+      "errors": 66,
+      "error_pct": 0.004,
+      "rps": 9074.7,
+      "mean_ms": 71.5,
+      "p50_ms": 47,
+      "p95_ms": 133,
+      "p99_ms": 387,
+      "max_ms": 20008,
+      "codes": {
+        "200": 1143352,
+        "201": 489680,
+        "Non HTTP response code: java.net.SocketTimeoutException": 66
+      }
+    }
+  },
+  "achieved_rps": 9074.7
+}

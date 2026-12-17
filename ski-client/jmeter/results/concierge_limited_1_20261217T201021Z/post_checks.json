@@ -1,0 +1,35 @@
+{
+  "verdict": "PASS",
+  "checks": [
+    {
+      "name": "first question answered, with a conversationId",
+      "result": "PASS",
+      "detail": "answer in 2061 ms"
+    },
+    {
+      "name": "follow-up stays in the conversation",
+      "result": "PASS",
+      "detail": "answer in 1263 ms; same skier, same conversationId, a job of its own"
+    },
+    {
+      "name": "both turns saved, the first before the follow-up was picked up",
+      "result": "PASS",
+      "detail": "4 messages; the first turn was saved 4220 ms before the follow-up was picked up"
+    },
+    {
+      "name": "recap answered",
+      "result": "PASS",
+      "detail": "answer in 969 ms"
+    },
+    {
+      "name": "recap matches the skier's stats",
+      "result": "PASS",
+      "detail": "all 11 facts equal GET /skiers/{id}/stats"
+    },
+    {
+      "name": "model's paragraph agrees with the stats",
+      "result": "PASS",
+      "detail": "no numbers in it"
+    }
+  ]
+}

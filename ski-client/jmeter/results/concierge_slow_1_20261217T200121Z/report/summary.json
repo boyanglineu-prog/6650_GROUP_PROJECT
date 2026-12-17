@@ -1,0 +1,101 @@
+{
+  "run": "concierge_slow_1_20261217T200121Z",
+  "window": {
+    "start": 1797537712.686,
+    "end": 1797537862.686,
+    "seconds": 150.0,
+    "source": "--since/--until"
+  },
+  "jmeter": {
+    "ask": {
+      "requests": 595,
+      "errors": 2,
+      "error_rate": 0.0034,
+      "codes": {
+        "200": 593,
+        "502": 2
+      },
+      "throughput_per_s": 3.97,
+      "latency_ms": {
+        "n": 595,
+        "avg": 2316.0,
+        "p50": 1431.0,
+        "p95": 7583.0,
+        "p99": 10752.0,
+        "max": 11853.0
+      }
+    }
+  },
+  "agent": {
+    "ask": {
+      "outcomes": {
+        "done": 593,
+        "failed": 2
+      },
+      "jobs": 595,
+      "done": 593,
+      "failed": 2,
+      "degraded": 365,
+      "degraded_share": 0.6155,
+      "reasons": {
+        "circuit_open": 357,
+        "llm_timeout": 8,
+        "llm_unavailable:llm_timeout": 1,
+        "llm_unavailable:circuit_open": 1
+      },
+      "throughput_per_s": 3.95,
+      "agent_latency_ms": {
+        "n": 595,
+        "avg": 2291.8,
+        "p50": 1405.3,
+        "p95": 7541.2,
+        "p99": 10731.5,
+        "max": 11825.7
+      },
+      "queue_wait_ms": {
+        "n": 595,
+        "avg": 1077.2,
+        "p50": 116,
+        "p95": 4127,
+        "p99": 5982,
+        "max": 6658
+      },
+      "run_ms": {
+        "n": 595,
+        "avg": 1214.6,
+        "p50": 23.0,
+        "p95": 6540.5,
+        "p99": 9610.5,
+        "max": 9766.8
+      },
+      "llm_calls": 228,
+      "retries": 141,
+      "tokens_in": 28909,
+      "tokens_out": 6612,
+      "cost_usd": 0.185907,
+      "cost_per_1k_usd": 0.3124
+    }
+  },
+  "samples": {
+    "samples": 75,
+    "workers": 1,
+    "queue_depth": {
+      "n": 75,
+      "avg": 4.2,
+      "p50": 0.0,
+      "p95": 19.0,
+      "p99": 34.0,
+      "max": 34.0
+    },
+    "breaker_time_share": {
+      "closed": 0.6,
+      "half_open": 0.1067,
+      "open": 0.2933
+    }
+  },
+  "post": {
+    "label": "post_recap",
+    "code": "200",
+    "elapsed_ms": 1233
+  }
+}

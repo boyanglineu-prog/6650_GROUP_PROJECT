@@ -1,0 +1,111 @@
+{
+  "condition": "rate-limited",
+  "model_settings": "MOCK_LLM_RATE_LIMIT_RATE=0.3",
+  "rate_target": 4.0,
+  "rate_sent": 3.97,
+  "measured_s": 150.0,
+  "questions": 595,
+  "outcomes": {
+    "answer": 573,
+    "answer, degraded": 22
+  },
+  "time_to_final_reply_ms": {
+    "all final replies": {
+      "n": 595,
+      "mean": 1756.0,
+      "p50": 1247,
+      "p95": 4241,
+      "p99": 5278,
+      "max": 5647
+    },
+    "answers": {
+      "n": 595,
+      "mean": 1756.0,
+      "p50": 1247,
+      "p95": 4241,
+      "p99": 5278,
+      "max": 5647
+    },
+    "answers, not degraded": {
+      "n": 573,
+      "mean": 1694.1,
+      "p50": 1218,
+      "p95": 3169,
+      "p99": 5266,
+      "max": 5647
+    },
+    "answers, degraded": {
+      "n": 22,
+      "mean": 3366.6,
+      "p50": 2746,
+      "p95": 5061,
+      "p99": 5579,
+      "max": 5579
+    },
+    "timeouts": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+    }
+  },
+  "queue_depth": {
+    "samples": 184,
+    "at_start": 0,
+    "measured_max": 11,
+    "measured_mean": 0.7,
+    "run_max": 11,
+    "at_end": 0,
+    "server_waiting_max": 6
+  },
+  "jobs": {
+    "rows_read": true,
+    "expected": 595,
+    "found": 595,
+    "missing": {
+      "no_job_id": 0,
+      "not_in_job_rows": 0,
+      "total": 0
+    },
+    "unfinished": {
+      "queued": 0,
+      "running": 0,
+      "total": 0
+    },
+    "cost_provisional": false,
+    "rows_read_after_last_reply_s": 4.7,
+    "status": {
+      "done": 595
+    },
+    "reasons": {
+      "degraded: rate_limited": 19,
+      "degraded: llm_timeout": 3
+    },
+    "degraded": 22,
+    "llm_calls": 573,
+    "retries": 267,
+    "tokens_in": 72626,
+    "tokens_out": 16617,
+    "cost_usd": 0.467133,
+    "cost_per_1000_questions_usd": 0.7851,
+    "queue_wait_ms": {
+      "n": 595,
+      "mean": 186.8,
+      "p50": 2,
+      "p95": 1061,
+      "p99": 1732,
+      "max": 1919
+    },
+    "agent_work_ms": {
+      "n": 595,
+      "mean": 1540.1,
+      "p50": 1108,
+      "p95": 4098,
+      "p99": 5125,
+      "max": 5364
+    }
+  },
+  "bad_rows": 0
+}

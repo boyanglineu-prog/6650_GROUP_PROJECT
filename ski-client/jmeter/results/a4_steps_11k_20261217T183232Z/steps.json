@@ -1,0 +1,21 @@
+{
+  "max_p99_ms": 1000.0,
+  "capacity_rps": 10838.3,
+  "steps": [
+    {
+      "step": "step_11000",
+      "target_rps": 11000.0,
+      "achieved_rps": 10838.3,
+      "error_pct": 0.0,
+      "p50_ms": 77,
+      "p95_ms": 137,
+      "p99_ms": 449,
+      "p95_by_label": {
+        "GET stats": 140,
+        "POST swipe": 132
+      },
+      "checks": "PASS",
+      "kept_up": true
+    }
+  ]
+}

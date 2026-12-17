@@ -1,0 +1,95 @@
+{
+  "run": "concierge_limited_1_20261217T201021Z",
+  "window": {
+    "start": 1797538252.272,
+    "end": 1797538402.272,
+    "seconds": 150.0,
+    "source": "--since/--until"
+  },
+  "jmeter": {
+    "ask": {
+      "requests": 595,
+      "errors": 0,
+      "error_rate": 0.0,
+      "codes": {
+        "200": 595
+      },
+      "throughput_per_s": 3.97,
+      "latency_ms": {
+        "n": 595,
+        "avg": 1756.0,
+        "p50": 1247.0,
+        "p95": 4241.0,
+        "p99": 5278.0,
+        "max": 5647.0
+      }
+    }
+  },
+  "agent": {
+    "ask": {
+      "outcomes": {
+        "done": 595
+      },
+      "jobs": 595,
+      "done": 595,
+      "failed": 0,
+      "degraded": 22,
+      "degraded_share": 0.037,
+      "reasons": {
+        "rate_limited": 19,
+        "llm_timeout": 3
+      },
+      "throughput_per_s": 3.97,
+      "agent_latency_ms": {
+        "n": 595,
+        "avg": 1732.2,
+        "p50": 1216.5,
+        "p95": 4155.9,
+        "p99": 5250.5,
+        "max": 5627.8
+      },
+      "queue_wait_ms": {
+        "n": 595,
+        "avg": 186.9,
+        "p50": 2,
+        "p95": 1061,
+        "p99": 1732,
+        "max": 1919
+      },
+      "run_ms": {
+        "n": 595,
+        "avg": 1545.3,
+        "p50": 1112.8,
+        "p95": 4101.9,
+        "p99": 5129.3,
+        "max": 5368.0
+      },
+      "llm_calls": 573,
+      "retries": 267,
+      "tokens_in": 72626,
+      "tokens_out": 16617,
+      "cost_usd": 0.467133,
+      "cost_per_1k_usd": 0.7851
+    }
+  },
+  "samples": {
+    "samples": 75,
+    "workers": 1,
+    "queue_depth": {
+      "n": 75,
+      "avg": 0.7,
+      "p50": 0.0,
+      "p95": 6.0,
+      "p99": 11.0,
+      "max": 11.0
+    },
+    "breaker_time_share": {
+      "closed": 1.0
+    }
+  },
+  "post": {
+    "label": "post_recap",
+    "code": "200",
+    "elapsed_ms": 969
+  }
+}

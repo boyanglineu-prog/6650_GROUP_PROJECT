@@ -1,0 +1,36 @@
+{
+  "max_p99_ms": 1000.0,
+  "capacity_rps": 9979.6,
+  "steps": [
+    {
+      "step": "step_10000",
+      "target_rps": 10000.0,
+      "achieved_rps": 9979.6,
+      "error_pct": 0.0,
+      "p50_ms": 47,
+      "p95_ms": 132,
+      "p99_ms": 276,
+      "p95_by_label": {
+        "GET stats": 133,
+        "POST swipe": 131
+      },
+      "checks": "PASS",
+      "kept_up": true
+    },
+    {
+      "step": "step_12000",
+      "target_rps": 12000.0,
+      "achieved_rps": 10732.5,
+      "error_pct": 0.0,
+      "p50_ms": 107,
+      "p95_ms": 409,
+      "p99_ms": 532,
+      "p95_by_label": {
+        "GET stats": 413,
+        "POST swipe": 389
+      },
+      "checks": "PASS",
+      "kept_up": false
+    }
+  ]
+}

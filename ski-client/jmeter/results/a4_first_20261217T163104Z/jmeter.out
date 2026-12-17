@@ -1,0 +1,18 @@
+WARNING: package sun.awt.X11 not in java.desktop
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using /Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter/mixed.jmx
+Starting standalone test @ 2026 Dec 17 08:44:10 PST (1797525850696)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +      1 in 00:00:01 =    1.8/s Avg:   107 Min:   107 Max:   107 Err:     0 (0.00%) Active: 1 Started: 1 Finished: 0
+summary +     48 in 00:00:09 =    5.6/s Avg:    29 Min:    18 Max:    71 Err:     0 (0.00%) Active: 2 Started: 2 Finished: 0
+summary =     49 in 00:00:09 =    5.3/s Avg:    30 Min:    18 Max:   107 Err:     0 (0.00%)
+summary +     51 in 00:00:10 =    5.1/s Avg:    28 Min:    19 Max:   174 Err:     0 (0.00%) Active: 2 Started: 2 Finished: 0
+summary =    100 in 00:00:19 =    5.2/s Avg:    29 Min:    18 Max:   174 Err:     0 (0.00%)
+summary +     26 in 00:00:06 =    4.5/s Avg:    25 Min:    20 Max:    32 Err:     0 (0.00%) Active: 0 Started: 2 Finished: 2
+summary =    126 in 00:00:25 =    5.1/s Avg:    28 Min:    18 Max:   174 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 17 08:44:35 PST (1797525875818)
+... end of run

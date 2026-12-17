@@ -1,0 +1,107 @@
+{
+  "condition": "healthy",
+  "model_settings": "mock defaults",
+  "rate_target": 2.0,
+  "rate_sent": 1.87,
+  "measured_s": 30.0,
+  "questions": 56,
+  "outcomes": {
+    "answer": 56
+  },
+  "time_to_final_reply_ms": {
+    "all final replies": {
+      "n": 56,
+      "mean": 1295.9,
+      "p50": 1067,
+      "p95": 4337,
+      "p99": 4507,
+      "max": 4507
+    },
+    "answers": {
+      "n": 56,
+      "mean": 1295.9,
+      "p50": 1067,
+      "p95": 4337,
+      "p99": 4507,
+      "max": 4507
+    },
+    "answers, not degraded": {
+      "n": 56,
+      "mean": 1295.9,
+      "p50": 1067,
+      "p95": 4337,
+      "p99": 4507,
+      "max": 4507
+    },
+    "answers, degraded": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+    },
+    "timeouts": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+    }
+  },
+  "queue_depth": {
+    "samples": 70,
+    "at_start": 0,
+    "measured_max": 0,
+    "measured_mean": 0.0,
+    "run_max": 0,
+    "at_end": 0,
+    "server_waiting_max": 2
+  },
+  "jobs": {
+    "rows_read": true,
+    "expected": 56,
+    "found": 56,
+    "missing": {
+      "no_job_id": 0,
+      "not_in_job_rows": 0,
+      "total": 0
+    },
+    "unfinished": {
+      "queued": 0,
+      "running": 0,
+      "total": 0
+    },
+    "cost_provisional": false,
+    "rows_read_after_last_reply_s": 5.7,
+    "status": {
+      "done": 56
+    },
+    "reasons": {},
+    "degraded": 0,
+    "llm_calls": 56,
+    "retries": 4,
+    "tokens_in": 7121,
+    "tokens_out": 1624,
+    "cost_usd": 0.045723,
+    "cost_per_1000_questions_usd": 0.8165,
+    "queue_wait_ms": {
+      "n": 56,
+      "mean": 2.5,
+      "p50": 2,
+      "p95": 3,
+      "p99": 4,
+      "max": 4
+    },
+    "agent_work_ms": {
+      "n": 56,
+      "mean": 1257.8,
+      "p50": 1040,
+      "p95": 4309,
+      "p99": 4389,
+      "max": 4389
+    }
+  },
+  "bad_rows": 0
+}

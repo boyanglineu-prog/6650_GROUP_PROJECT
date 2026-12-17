@@ -1,0 +1,13 @@
+{
+  "label": "smoke",
+  "condition": "healthy",
+  "model_settings": "mock defaults",
+  "rate": 2.0,
+  "send_s": 60,
+  "warmup_s": 30,
+  "rampup_s": 10,
+  "connections": 50,
+  "read_timeout_ms": 20000,
+  "jmeter_start_ms": 1797537212682,
+  "jobs_read_ms": 1797537282631
+}

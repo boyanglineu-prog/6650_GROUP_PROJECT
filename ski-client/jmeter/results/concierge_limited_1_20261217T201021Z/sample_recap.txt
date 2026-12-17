@@ -1,0 +1,3 @@
+On day 222 you skied 937 vertical feet across 6 runs at resorts 1, 4, 9, 10; your favorite lift is Lift 34 (2 runs). Season so far: 937 vertical feet and 6 runs over 1 day; your best day was day 222 with 937 feet.
+
+This is a mock SkiTrak concierge response. Replace the mock server with a real LLM endpoint for production behavior.

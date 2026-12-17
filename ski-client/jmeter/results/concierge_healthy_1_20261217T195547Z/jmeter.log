@@ -1,0 +1,471 @@
+2026-12-17 11:55:48,419 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-12-17 11:55:48,430 INFO o.a.j.JMeter: Loading user properties from: /opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/user.properties
+2026-12-17 11:55:48,430 INFO o.a.j.JMeter: Loading system properties from: /opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/system.properties
+2026-12-17 11:55:48,431 INFO o.a.j.JMeter: Setting JMeter property: host=ski-alb-622641663.us-west-2.elb.amazonaws.com
+2026-12-17 11:55:48,431 INFO o.a.j.JMeter: Setting JMeter property: port=80
+2026-12-17 11:55:48,431 INFO o.a.j.JMeter: Setting JMeter property: context=/ski-servlet
+2026-12-17 11:55:48,431 INFO o.a.j.JMeter: Setting JMeter property: scriptdir=/Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter/concierge
+2026-12-17 11:55:48,431 INFO o.a.j.JMeter: Setting JMeter property: questions=/Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter/data/aws/concierge_questions.csv
+2026-12-17 11:55:48,431 INFO o.a.j.JMeter: Setting JMeter property: connections=90
+2026-12-17 11:55:48,431 INFO o.a.j.JMeter: Setting JMeter property: rampup=10
+2026-12-17 11:55:48,431 INFO o.a.j.JMeter: Setting JMeter property: rate=4
+2026-12-17 11:55:48,431 INFO o.a.j.JMeter: Setting JMeter property: send_s=180
+2026-12-17 11:55:48,431 INFO o.a.j.JMeter: Setting JMeter property: readtimeout=20000
+2026-12-17 11:55:48,431 INFO o.a.j.JMeter: Setting JMeter property: stop_s=215
+2026-12-17 11:55:48,431 INFO o.a.j.JMeter: Setting JMeter property: sample_variables=c_event,c_code,c_degraded,c_jobid,c_convid
+2026-12-17 11:55:48,431 INFO o.a.j.JMeter: Setting JMeter property: jmeter.save.saveservice.subresults=false
+2026-12-17 11:55:48,431 INFO o.a.j.JMeter: Setting JMeter property: summariser.interval=10
+2026-12-17 11:55:48,431 INFO o.a.j.JMeter: Setting JMeter property: websocket.thread.stop.policy=wsClose
+2026-12-17 11:55:48,434 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-12-17 11:55:48,434 INFO o.a.j.JMeter: Version 5.6.3
+2026-12-17 11:55:48,434 INFO o.a.j.JMeter: java.version=17.0.17
+2026-12-17 11:55:48,434 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-12-17 11:55:48,434 INFO o.a.j.JMeter: os.name=Mac OS X
+2026-12-17 11:55:48,434 INFO o.a.j.JMeter: os.arch=aarch64
+2026-12-17 11:55:48,434 INFO o.a.j.JMeter: os.version=15.6
+2026-12-17 11:55:48,434 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-12-17 11:55:48,434 INFO o.a.j.JMeter: java.awt.headless=true
+2026-12-17 11:55:48,434 INFO o.a.j.JMeter: Max memory     =2147483648
+2026-12-17 11:55:48,434 INFO o.a.j.JMeter: Available Processors =8
+2026-12-17 11:55:48,438 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-12-17 11:55:48,438 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-12-17 11:55:48,438 INFO o.a.j.JMeter: JMeterHome=/opt/homebrew/Cellar/jmeter/5.6.3/libexec
+2026-12-17 11:55:48,438 INFO o.a.j.JMeter: user.dir  =/Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter/concierge
+2026-12-17 11:55:48,438 INFO o.a.j.JMeter: PWD       =/Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter/concierge
+2026-12-17 11:55:48,440 INFO o.a.j.JMeter: IP: 127.0.0.1 Name: BY.local FullName: localhost
+2026-12-17 11:55:48,446 INFO o.a.j.s.FileServer: Default base='/Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter/concierge'
+2026-12-17 11:55:48,447 INFO o.a.j.s.FileServer: Set new base='/Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter/concierge'
+2026-12-17 11:55:48,514 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-12-17 11:55:48,528 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-12-17 11:55:48,529 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-12-17 11:55:48,530 INFO o.a.j.s.SaveService: Loading file: /Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter/concierge/concierge.jmx
+2026-12-17 11:55:48,573 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-12-17 11:55:48,581 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-12-17 11:55:48,581 INFO o.a.j.s.SampleEvent: List of sample_variables: [c_event, c_code, c_degraded, c_jobid, c_convid]
+2026-12-17 11:55:48,581 INFO o.a.j.s.SampleEvent: List of sample_variables: [c_event, c_code, c_degraded, c_jobid, c_convid]
+2026-12-17 11:55:48,583 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-12-17 11:55:48,583 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-12-17 11:55:48,596 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-manager-1.9.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-12-17 11:55:48,627 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-websocket-samplers-1.2.10.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-12-17 11:55:48,734 INFO o.a.j.JMeter: Running test (1797537348734)
+2026-12-17 11:55:48,745 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Users
+2026-12-17 11:55:48,745 INFO o.a.j.e.StandardJMeterEngine: Starting 90 threads for group Users.
+2026-12-17 11:55:48,745 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-17 11:55:48,745 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=90 ramp-up=10 delayedStart=false
+2026-12-17 11:55:48,752 INFO o.a.j.t.JMeterThread: Thread started: Users 1-1
+2026-12-17 11:55:48,753 INFO o.a.j.s.FileServer: Stored: /Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter/data/aws/concierge_questions.csv
+2026-12-17 11:55:48,764 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-12-17 11:55:48,765 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 2 : End of test
+2026-12-17 11:55:48,765 INFO o.a.j.e.StandardJMeterEngine: Starting 1 threads for group End of test.
+2026-12-17 11:55:48,765 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-17 11:55:48,765 INFO o.a.j.t.ThreadGroup: Starting thread group... number=2 threads=1 ramp-up=0 delayedStart=false
+2026-12-17 11:55:48,765 INFO o.a.j.t.ThreadGroup: Started thread group number 2
+2026-12-17 11:55:48,765 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-12-17 11:55:48,765 INFO o.a.j.t.JMeterThread: Thread started: End of test 2-1
+2026-12-17 11:55:48,863 INFO o.a.j.t.JMeterThread: Thread started: Users 1-2
+2026-12-17 11:55:48,964 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-12-17 11:55:48,964 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-12-17 11:55:48,964 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-12-17 11:55:48,964 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-12-17 11:55:48,973 INFO o.a.j.t.JMeterThread: Thread started: Users 1-3
+2026-12-17 11:55:49,088 INFO o.a.j.t.JMeterThread: Thread started: Users 1-4
+2026-12-17 11:55:49,099 INFO o.a.j.t.p.ConstantPoissonProcessGenerator: Generated 720 timings (Fixed question rate 720 required, rate 4.0, duration 180) in 0 ms. First 15 events will be fired at: 0.5497872095252454 (+0.5497872095252454), 0.5713316331408724 (+0.02154442361562703), 0.8310667977620501 (+0.2597351646211776), 1.2812494291432386 (+0.4501826313811885), 1.566812049199111 (+0.2855626200558725), 1.986867161777246 (+0.4200551125781349), 1.9997013478061376 (+0.012834186028891637), 2.0074311739414097 (+0.0077298261352720665), 2.2784501868165608 (+0.27101901287515107), 2.3541446558937373 (+0.07569446907717658), 3.124722454880442 (+0.7705777989867046), 3.5373174097638826 (+0.41259495488344067), 3.7209304862837334 (+0.1836130765198507), 4.9427487364571565 (+1.2218182501734232), 5.102375186225179 (+0.1596264497680222)
+2026-12-17 11:55:49,198 INFO o.a.j.t.JMeterThread: Thread started: Users 1-5
+2026-12-17 11:55:49,307 INFO o.a.j.t.JMeterThread: Thread started: Users 1-6
+2026-12-17 11:55:49,420 INFO o.a.j.t.JMeterThread: Thread started: Users 1-7
+2026-12-17 11:55:49,532 INFO o.a.j.t.JMeterThread: Thread started: Users 1-8
+2026-12-17 11:55:49,641 INFO o.a.j.t.JMeterThread: Thread started: Users 1-9
+2026-12-17 11:55:49,751 INFO o.a.j.t.JMeterThread: Thread started: Users 1-10
+2026-12-17 11:55:49,861 INFO o.a.j.t.JMeterThread: Thread started: Users 1-11
+2026-12-17 11:55:49,973 INFO o.a.j.t.JMeterThread: Thread started: Users 1-12
+2026-12-17 11:55:50,023 INFO o.a.j.r.Summariser: summary +     23 in 00:00:01 =   17.9/s Avg:    32 Min:     0 Max:   119 Err:     0 (0.00%) Active: 13 Started: 13 Finished: 0
+2026-12-17 11:55:50,083 INFO o.a.j.t.JMeterThread: Thread started: Users 1-13
+2026-12-17 11:55:50,189 INFO o.a.j.t.JMeterThread: Thread started: Users 1-14
+2026-12-17 11:55:50,301 INFO o.a.j.t.JMeterThread: Thread started: Users 1-15
+2026-12-17 11:55:50,416 INFO o.a.j.t.JMeterThread: Thread started: Users 1-16
+2026-12-17 11:55:50,526 INFO o.a.j.t.JMeterThread: Thread started: Users 1-17
+2026-12-17 11:55:50,634 INFO o.a.j.t.JMeterThread: Thread started: Users 1-18
+2026-12-17 11:55:50,747 INFO o.a.j.t.JMeterThread: Thread started: Users 1-19
+2026-12-17 11:55:50,856 INFO o.a.j.t.JMeterThread: Thread started: Users 1-20
+2026-12-17 11:55:50,971 INFO o.a.j.t.JMeterThread: Thread started: Users 1-21
+2026-12-17 11:55:51,076 INFO o.a.j.t.JMeterThread: Thread started: Users 1-22
+2026-12-17 11:55:51,192 INFO o.a.j.t.JMeterThread: Thread started: Users 1-23
+2026-12-17 11:55:51,302 INFO o.a.j.t.JMeterThread: Thread started: Users 1-24
+2026-12-17 11:55:51,414 INFO o.a.j.t.JMeterThread: Thread started: Users 1-25
+2026-12-17 11:55:51,525 INFO o.a.j.t.JMeterThread: Thread started: Users 1-26
+2026-12-17 11:55:51,634 INFO o.a.j.t.JMeterThread: Thread started: Users 1-27
+2026-12-17 11:55:51,747 INFO o.a.j.t.JMeterThread: Thread started: Users 1-28
+2026-12-17 11:55:51,855 INFO o.a.j.t.JMeterThread: Thread started: Users 1-29
+2026-12-17 11:55:51,967 INFO o.a.j.t.JMeterThread: Thread started: Users 1-30
+2026-12-17 11:55:52,080 INFO o.a.j.t.JMeterThread: Thread started: Users 1-31
+2026-12-17 11:55:52,190 INFO o.a.j.t.JMeterThread: Thread started: Users 1-32
+2026-12-17 11:55:52,300 INFO o.a.j.t.JMeterThread: Thread started: Users 1-33
+2026-12-17 11:55:52,410 INFO o.a.j.t.JMeterThread: Thread started: Users 1-34
+2026-12-17 11:55:52,525 INFO o.a.j.t.JMeterThread: Thread started: Users 1-35
+2026-12-17 11:55:52,633 INFO o.a.j.t.JMeterThread: Thread started: Users 1-36
+2026-12-17 11:55:52,744 INFO o.a.j.t.JMeterThread: Thread started: Users 1-37
+2026-12-17 11:55:52,857 INFO o.a.j.t.JMeterThread: Thread started: Users 1-38
+2026-12-17 11:55:52,967 INFO o.a.j.t.JMeterThread: Thread started: Users 1-39
+2026-12-17 11:55:53,078 INFO o.a.j.t.JMeterThread: Thread started: Users 1-40
+2026-12-17 11:55:53,190 INFO o.a.j.t.JMeterThread: Thread started: Users 1-41
+2026-12-17 11:55:53,301 INFO o.a.j.t.JMeterThread: Thread started: Users 1-42
+2026-12-17 11:55:53,412 INFO o.a.j.t.JMeterThread: Thread started: Users 1-43
+2026-12-17 11:55:53,520 INFO o.a.j.t.JMeterThread: Thread started: Users 1-44
+2026-12-17 11:55:53,631 INFO o.a.j.t.JMeterThread: Thread started: Users 1-45
+2026-12-17 11:55:53,747 INFO o.a.j.t.JMeterThread: Thread started: Users 1-46
+2026-12-17 11:55:53,853 INFO o.a.j.t.JMeterThread: Thread started: Users 1-47
+2026-12-17 11:55:53,963 INFO o.a.j.t.JMeterThread: Thread started: Users 1-48
+2026-12-17 11:55:54,074 INFO o.a.j.t.JMeterThread: Thread started: Users 1-49
+2026-12-17 11:55:54,189 INFO o.a.j.t.JMeterThread: Thread started: Users 1-50
+2026-12-17 11:55:54,299 INFO o.a.j.t.JMeterThread: Thread started: Users 1-51
+2026-12-17 11:55:54,411 INFO o.a.j.t.JMeterThread: Thread started: Users 1-52
+2026-12-17 11:55:54,523 INFO o.a.j.t.JMeterThread: Thread started: Users 1-53
+2026-12-17 11:55:54,632 INFO o.a.j.t.JMeterThread: Thread started: Users 1-54
+2026-12-17 11:55:54,744 INFO o.a.j.t.JMeterThread: Thread started: Users 1-55
+2026-12-17 11:55:54,855 INFO o.a.j.t.JMeterThread: Thread started: Users 1-56
+2026-12-17 11:55:54,966 INFO o.a.j.t.JMeterThread: Thread started: Users 1-57
+2026-12-17 11:55:55,078 INFO o.a.j.t.JMeterThread: Thread started: Users 1-58
+2026-12-17 11:55:55,189 INFO o.a.j.t.JMeterThread: Thread started: Users 1-59
+2026-12-17 11:55:55,306 INFO o.a.j.t.JMeterThread: Thread started: Users 1-60
+2026-12-17 11:55:55,411 INFO o.a.j.t.JMeterThread: Thread started: Users 1-61
+2026-12-17 11:55:55,521 INFO o.a.j.t.JMeterThread: Thread started: Users 1-62
+2026-12-17 11:55:55,627 INFO o.a.j.t.JMeterThread: Thread started: Users 1-63
+2026-12-17 11:55:55,743 INFO o.a.j.t.JMeterThread: Thread started: Users 1-64
+2026-12-17 11:55:55,854 INFO o.a.j.t.JMeterThread: Thread started: Users 1-65
+2026-12-17 11:55:55,962 INFO o.a.j.t.JMeterThread: Thread started: Users 1-66
+2026-12-17 11:55:56,075 INFO o.a.j.t.JMeterThread: Thread started: Users 1-67
+2026-12-17 11:55:56,185 INFO o.a.j.t.JMeterThread: Thread started: Users 1-68
+2026-12-17 11:55:56,294 INFO o.a.j.t.JMeterThread: Thread started: Users 1-69
+2026-12-17 11:55:56,408 INFO o.a.j.t.JMeterThread: Thread started: Users 1-70
+2026-12-17 11:55:56,518 INFO o.a.j.t.JMeterThread: Thread started: Users 1-71
+2026-12-17 11:55:56,631 INFO o.a.j.t.JMeterThread: Thread started: Users 1-72
+2026-12-17 11:55:56,741 INFO o.a.j.t.JMeterThread: Thread started: Users 1-73
+2026-12-17 11:55:56,855 INFO o.a.j.t.JMeterThread: Thread started: Users 1-74
+2026-12-17 11:55:56,961 INFO o.a.j.t.JMeterThread: Thread started: Users 1-75
+2026-12-17 11:55:57,072 INFO o.a.j.t.JMeterThread: Thread started: Users 1-76
+2026-12-17 11:55:57,187 INFO o.a.j.t.JMeterThread: Thread started: Users 1-77
+2026-12-17 11:55:57,297 INFO o.a.j.t.JMeterThread: Thread started: Users 1-78
+2026-12-17 11:55:57,408 INFO o.a.j.t.JMeterThread: Thread started: Users 1-79
+2026-12-17 11:55:57,519 INFO o.a.j.t.JMeterThread: Thread started: Users 1-80
+2026-12-17 11:55:57,631 INFO o.a.j.t.JMeterThread: Thread started: Users 1-81
+2026-12-17 11:55:57,742 INFO o.a.j.t.JMeterThread: Thread started: Users 1-82
+2026-12-17 11:55:57,852 INFO o.a.j.t.JMeterThread: Thread started: Users 1-83
+2026-12-17 11:55:57,963 INFO o.a.j.t.JMeterThread: Thread started: Users 1-84
+2026-12-17 11:55:58,074 INFO o.a.j.t.JMeterThread: Thread started: Users 1-85
+2026-12-17 11:55:58,185 INFO o.a.j.t.JMeterThread: Thread started: Users 1-86
+2026-12-17 11:55:58,291 INFO o.a.j.t.JMeterThread: Thread started: Users 1-87
+2026-12-17 11:55:58,405 INFO o.a.j.t.JMeterThread: Thread started: Users 1-88
+2026-12-17 11:55:58,517 INFO o.a.j.t.JMeterThread: Thread started: Users 1-89
+2026-12-17 11:55:58,626 INFO o.a.j.t.JMeterThread: Thread started: Users 1-90
+2026-12-17 11:56:00,458 INFO o.a.j.r.Summariser: summary +    200 in 00:00:10 =   19.2/s Avg:   242 Min:     0 Max:  1415 Err:     0 (0.00%) Active: 91 Started: 91 Finished: 0
+2026-12-17 11:56:00,459 INFO o.a.j.r.Summariser: summary =    223 in 00:00:12 =   19.0/s Avg:   221 Min:     0 Max:  1415 Err:     0 (0.00%)
+2026-12-17 11:56:10,610 INFO o.a.j.r.Summariser: summary +     40 in 00:00:10 =    3.9/s Avg:  1128 Min:   847 Max:  4176 Err:     0 (0.00%) Active: 91 Started: 91 Finished: 0
+2026-12-17 11:56:10,611 INFO o.a.j.r.Summariser: summary =    263 in 00:00:22 =   12.0/s Avg:   359 Min:     0 Max:  4176 Err:     0 (0.00%)
+2026-12-17 11:56:20,052 INFO o.a.j.r.Summariser: summary +     42 in 00:00:09 =    4.4/s Avg:  1113 Min:   857 Max:  4205 Err:     0 (0.00%) Active: 91 Started: 91 Finished: 0
+2026-12-17 11:56:20,054 INFO o.a.j.r.Summariser: summary =    305 in 00:00:31 =    9.7/s Avg:   463 Min:     0 Max:  4205 Err:     0 (0.00%)
+2026-12-17 11:56:30,045 INFO o.a.j.r.Summariser: summary +     36 in 00:00:10 =    3.6/s Avg:  1392 Min:   837 Max:  4318 Err:     0 (0.00%) Active: 91 Started: 91 Finished: 0
+2026-12-17 11:56:30,047 INFO o.a.j.r.Summariser: summary =    341 in 00:00:41 =    8.3/s Avg:   561 Min:     0 Max:  4318 Err:     0 (0.00%)
+2026-12-17 11:56:40,374 INFO o.a.j.r.Summariser: summary +     41 in 00:00:10 =    4.0/s Avg:  1226 Min:   844 Max:  4309 Err:     0 (0.00%) Active: 91 Started: 91 Finished: 0
+2026-12-17 11:56:40,375 INFO o.a.j.r.Summariser: summary =    382 in 00:00:52 =    7.4/s Avg:   632 Min:     0 Max:  4318 Err:     0 (0.00%)
+2026-12-17 11:56:50,079 INFO o.a.j.r.Summariser: summary +     38 in 00:00:10 =    3.9/s Avg:  1065 Min:   841 Max:  4157 Err:     0 (0.00%) Active: 91 Started: 91 Finished: 0
+2026-12-17 11:56:50,081 INFO o.a.j.r.Summariser: summary =    420 in 00:01:01 =    6.8/s Avg:   671 Min:     0 Max:  4318 Err:     0 (0.00%)
+2026-12-17 11:57:00,097 INFO o.a.j.r.Summariser: summary +     43 in 00:00:10 =    4.3/s Avg:  1133 Min:   852 Max:  4070 Err:     0 (0.00%) Active: 91 Started: 91 Finished: 0
+2026-12-17 11:57:00,098 INFO o.a.j.r.Summariser: summary =    463 in 00:01:11 =    6.5/s Avg:   714 Min:     0 Max:  4318 Err:     0 (0.00%)
+2026-12-17 11:57:10,455 INFO o.a.j.r.Summariser: summary +     38 in 00:00:10 =    3.7/s Avg:  1068 Min:   919 Max:  1223 Err:     0 (0.00%) Active: 91 Started: 91 Finished: 0
+2026-12-17 11:57:10,456 INFO o.a.j.r.Summariser: summary =    501 in 00:01:22 =    6.1/s Avg:   741 Min:     0 Max:  4318 Err:     0 (0.00%)
+2026-12-17 11:57:20,201 INFO o.a.j.r.Summariser: summary +     43 in 00:00:10 =    4.4/s Avg:  1268 Min:   844 Max:  4166 Err:     0 (0.00%) Active: 91 Started: 91 Finished: 0
+2026-12-17 11:57:20,202 INFO o.a.j.r.Summariser: summary =    544 in 00:01:31 =    5.9/s Avg:   783 Min:     0 Max:  4318 Err:     0 (0.00%)
+2026-12-17 11:57:30,337 INFO o.a.j.r.Summariser: summary +     28 in 00:00:10 =    2.8/s Avg:  1135 Min:   844 Max:  4130 Err:     0 (0.00%) Active: 91 Started: 91 Finished: 0
+2026-12-17 11:57:30,338 INFO o.a.j.r.Summariser: summary =    572 in 00:01:42 =    5.6/s Avg:   800 Min:     0 Max:  4318 Err:     0 (0.00%)
+2026-12-17 11:57:40,083 INFO o.a.j.r.Summariser: summary +     43 in 00:00:10 =    4.4/s Avg:  1367 Min:   837 Max:  7584 Err:     0 (0.00%) Active: 91 Started: 91 Finished: 0
+2026-12-17 11:57:40,084 INFO o.a.j.r.Summariser: summary =    615 in 00:01:51 =    5.5/s Avg:   839 Min:     0 Max:  7584 Err:     0 (0.00%)
+2026-12-17 11:57:50,392 INFO o.a.j.r.Summariser: summary +     36 in 00:00:10 =    3.5/s Avg:  1116 Min:   838 Max:  4377 Err:     0 (0.00%) Active: 91 Started: 91 Finished: 0
+2026-12-17 11:57:50,394 INFO o.a.j.r.Summariser: summary =    651 in 00:02:02 =    5.4/s Avg:   855 Min:     0 Max:  7584 Err:     0 (0.00%)
+2026-12-17 11:58:00,445 INFO o.a.j.r.Summariser: summary +     41 in 00:00:10 =    4.1/s Avg:  1434 Min:   845 Max:  7476 Err:     0 (0.00%) Active: 91 Started: 91 Finished: 0
+2026-12-17 11:58:00,447 INFO o.a.j.r.Summariser: summary =    692 in 00:02:12 =    5.3/s Avg:   889 Min:     0 Max:  7584 Err:     0 (0.00%)
+2026-12-17 11:58:10,028 INFO o.a.j.r.Summariser: summary +     43 in 00:00:10 =    4.5/s Avg:  1218 Min:   854 Max:  4242 Err:     0 (0.00%) Active: 91 Started: 91 Finished: 0
+2026-12-17 11:58:10,029 INFO o.a.j.r.Summariser: summary =    735 in 00:02:21 =    5.2/s Avg:   908 Min:     0 Max:  7584 Err:     0 (0.00%)
+2026-12-17 11:58:20,464 INFO o.a.j.r.Summariser: summary +     48 in 00:00:10 =    4.6/s Avg:  1089 Min:   837 Max:  4217 Err:     0 (0.00%) Active: 91 Started: 91 Finished: 0
+2026-12-17 11:58:20,465 INFO o.a.j.r.Summariser: summary =    783 in 00:02:32 =    5.2/s Avg:   919 Min:     0 Max:  7584 Err:     0 (0.00%)
+2026-12-17 11:58:27,017 INFO o.a.j.t.p.ConstantPoissonProcessGenerator: Generated 720 timings (Fixed question rate 720 required, rate 4.0, duration 180) in 1 ms. First 15 events will be fired at: 180.16942507586575 (+180.16942507586575), 180.1928303754275 (+0.02340529956174464), 180.35274742473752 (+0.1599170493100246), 182.01172600821621 (+1.6589785834786994), 182.0863175522728 (+0.07459154405657387), 182.19429689851825 (+0.10797934624545746), 182.4952612756804 (+0.30096437716215974), 182.59355703893087 (+0.09829576325046219), 182.87500550729496 (+0.2814484683640899), 183.07189074520463 (+0.19688523790966883), 183.77934251843448 (+0.7074517732298489), 183.92998926188918 (+0.15064674345470053), 183.97471246046612 (+0.04472319857694629), 184.4055005274569 (+0.43078806699077177), 184.66247254608035 (+0.25697201862345764)
+2026-12-17 11:58:30,217 INFO o.a.j.r.Summariser: summary +     45 in 00:00:10 =    4.6/s Avg:  1363 Min:   879 Max:  7470 Err:     0 (0.00%) Active: 91 Started: 91 Finished: 0
+2026-12-17 11:58:30,218 INFO o.a.j.r.Summariser: summary =    828 in 00:02:41 =    5.1/s Avg:   943 Min:     0 Max:  7584 Err:     0 (0.00%)
+2026-12-17 11:58:40,665 INFO o.a.j.r.Summariser: summary +     42 in 00:00:10 =    4.0/s Avg:  1297 Min:   839 Max:  4397 Err:     0 (0.00%) Active: 91 Started: 91 Finished: 0
+2026-12-17 11:58:40,667 INFO o.a.j.r.Summariser: summary =    870 in 00:02:52 =    5.1/s Avg:   961 Min:     0 Max:  7584 Err:     0 (0.00%)
+2026-12-17 11:58:48,757 INFO o.a.j.s.TestAction: Stopping current thread from element stop this user
+2026-12-17 11:58:48,758 INFO o.a.j.t.JMeterThread: Stopping: Users 1-62
+2026-12-17 11:58:48,758 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-62
+2026-12-17 11:58:48,777 INFO o.a.j.s.TestAction: Stopping current thread from element stop this user
+2026-12-17 11:58:48,777 INFO o.a.j.t.JMeterThread: Stopping: Users 1-35
+2026-12-17 11:58:48,777 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-35
+2026-12-17 11:58:48,939 INFO o.a.j.s.TestAction: Stopping current thread from element stop this user
+2026-12-17 11:58:48,940 INFO o.a.j.t.JMeterThread: Stopping: Users 1-70
+2026-12-17 11:58:48,940 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-70
+2026-12-17 11:58:50,314 INFO o.a.j.m.J.wait, then end the test: sending is over and every question has its final reply: ending the test
+2026-12-17 11:58:50,317 INFO o.a.j.t.JMeterThread: Thread is done: End of test 2-1
+2026-12-17 11:58:50,318 INFO o.a.j.t.JMeterThread: Thread finished: End of test 2-1
+2026-12-17 11:58:50,318 INFO o.a.j.t.JMeterThread: Stopping: Users 1-40
+2026-12-17 11:58:50,319 INFO o.a.j.t.JMeterThread: Stopping: Users 1-26
+2026-12-17 11:58:50,319 INFO o.a.j.t.JMeterThread: Stopping: Users 1-79
+2026-12-17 11:58:50,319 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,319 INFO o.a.j.t.JMeterThread: Stopping: Users 1-7
+2026-12-17 11:58:50,319 INFO o.a.j.t.JMeterThread: Stopping: Users 1-76
+2026-12-17 11:58:50,319 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,319 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-40
+2026-12-17 11:58:50,319 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,319 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,319 INFO o.a.j.t.JMeterThread: Stopping: Users 1-15
+2026-12-17 11:58:50,319 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,319 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-79
+2026-12-17 11:58:50,319 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-76
+2026-12-17 11:58:50,319 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,319 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-26
+2026-12-17 11:58:50,319 INFO o.a.j.t.JMeterThread: Stopping: Users 1-44
+2026-12-17 11:58:50,319 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-7
+2026-12-17 11:58:50,319 INFO o.a.j.t.JMeterThread: Stopping: Users 1-84
+2026-12-17 11:58:50,319 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,319 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-15
+2026-12-17 11:58:50,319 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,319 INFO o.a.j.t.JMeterThread: Stopping: Users 1-12
+2026-12-17 11:58:50,319 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-44
+2026-12-17 11:58:50,319 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-84
+2026-12-17 11:58:50,319 INFO o.a.j.t.JMeterThread: Stopping: Users 1-73
+2026-12-17 11:58:50,319 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,320 INFO o.a.j.t.JMeterThread: Stopping: Users 1-82
+2026-12-17 11:58:50,320 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-12
+2026-12-17 11:58:50,320 INFO o.a.j.t.JMeterThread: Stopping: Users 1-36
+2026-12-17 11:58:50,320 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,320 INFO o.a.j.t.JMeterThread: Stopping: Users 1-51
+2026-12-17 11:58:50,320 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,320 INFO o.a.j.t.JMeterThread: Stopping: Users 1-27
+2026-12-17 11:58:50,320 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-82
+2026-12-17 11:58:50,320 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,320 INFO o.a.j.t.JMeterThread: Stopping: Users 1-3
+2026-12-17 11:58:50,320 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,320 INFO o.a.j.t.JMeterThread: Stopping: Users 1-31
+2026-12-17 11:58:50,320 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,320 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-73
+2026-12-17 11:58:50,320 INFO o.a.j.t.JMeterThread: Stopping: Users 1-58
+2026-12-17 11:58:50,320 INFO o.a.j.t.JMeterThread: Stopping: Users 1-29
+2026-12-17 11:58:50,320 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,320 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,320 INFO o.a.j.t.JMeterThread: Stopping: Users 1-4
+2026-12-17 11:58:50,320 INFO o.a.j.t.JMeterThread: Stopping: Users 1-66
+2026-12-17 11:58:50,320 INFO o.a.j.t.JMeterThread: Stopping: Users 1-2
+2026-12-17 11:58:50,321 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-36
+2026-12-17 11:58:50,321 INFO o.a.j.t.JMeterThread: Stopping: Users 1-48
+2026-12-17 11:58:50,321 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,321 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-29
+2026-12-17 11:58:50,321 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,320 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-27
+2026-12-17 11:58:50,321 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-58
+2026-12-17 11:58:50,321 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,321 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,321 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,321 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,321 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-4
+2026-12-17 11:58:50,321 INFO o.a.j.t.JMeterThread: Stopping: Users 1-61
+2026-12-17 11:58:50,321 INFO o.a.j.t.JMeterThread: Stopping: Users 1-80
+2026-12-17 11:58:50,321 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-2
+2026-12-17 11:58:50,321 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,321 INFO o.a.j.t.JMeterThread: Stopping: Users 1-32
+2026-12-17 11:58:50,321 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-48
+2026-12-17 11:58:50,321 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,321 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-61
+2026-12-17 11:58:50,321 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-51
+2026-12-17 11:58:50,322 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-31
+2026-12-17 11:58:50,322 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-3
+2026-12-17 11:58:50,322 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-80
+2026-12-17 11:58:50,321 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-66
+2026-12-17 11:58:50,322 INFO o.a.j.t.JMeterThread: Stopping: Users 1-6
+2026-12-17 11:58:50,322 INFO o.a.j.t.JMeterThread: Stopping: Users 1-24
+2026-12-17 11:58:50,322 INFO o.a.j.t.JMeterThread: Stopping: Users 1-39
+2026-12-17 11:58:50,322 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,322 INFO o.a.j.t.JMeterThread: Stopping: Users 1-55
+2026-12-17 11:58:50,322 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,322 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,322 INFO o.a.j.t.JMeterThread: Stopping: Users 1-78
+2026-12-17 11:58:50,322 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-32
+2026-12-17 11:58:50,322 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-24
+2026-12-17 11:58:50,322 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,322 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-78
+2026-12-17 11:58:50,322 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-6
+2026-12-17 11:58:50,322 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,322 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,322 INFO o.a.j.t.JMeterThread: Stopping: Users 1-59
+2026-12-17 11:58:50,323 INFO o.a.j.t.JMeterThread: Stopping: Users 1-30
+2026-12-17 11:58:50,323 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,323 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-55
+2026-12-17 11:58:50,323 INFO o.a.j.t.JMeterThread: Stopping: Users 1-46
+2026-12-17 11:58:50,323 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-39
+2026-12-17 11:58:50,323 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,323 INFO o.a.j.t.JMeterThread: Stopping: Users 1-8
+2026-12-17 11:58:50,323 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-59
+2026-12-17 11:58:50,323 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,323 INFO o.a.j.t.JMeterThread: Stopping: Users 1-90
+2026-12-17 11:58:50,323 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,323 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-30
+2026-12-17 11:58:50,323 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-46
+2026-12-17 11:58:50,323 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,323 INFO o.a.j.t.JMeterThread: Stopping: Users 1-64
+2026-12-17 11:58:50,323 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-8
+2026-12-17 11:58:50,323 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,323 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-64
+2026-12-17 11:58:50,323 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-90
+2026-12-17 11:58:50,323 INFO o.a.j.t.JMeterThread: Stopping: Users 1-33
+2026-12-17 11:58:50,323 INFO o.a.j.t.JMeterThread: Stopping: Users 1-41
+2026-12-17 11:58:50,323 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,323 INFO o.a.j.t.JMeterThread: Stopping: Users 1-85
+2026-12-17 11:58:50,323 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,323 INFO o.a.j.t.JMeterThread: Stopping: Users 1-1
+2026-12-17 11:58:50,323 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-33
+2026-12-17 11:58:50,323 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,323 INFO o.a.j.t.JMeterThread: Stopping: Users 1-20
+2026-12-17 11:58:50,323 INFO o.a.j.t.JMeterThread: Stopping: Users 1-53
+2026-12-17 11:58:50,323 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-41
+2026-12-17 11:58:50,323 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,323 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,323 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,323 INFO o.a.j.t.JMeterThread: Stopping: Users 1-23
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-53
+2026-12-17 11:58:50,323 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-85
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Stopping: Users 1-65
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-1
+2026-12-17 11:58:50,324 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-20
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Stopping: Users 1-43
+2026-12-17 11:58:50,324 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Stopping: Users 1-16
+2026-12-17 11:58:50,324 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Stopping: Users 1-9
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-23
+2026-12-17 11:58:50,324 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-65
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-43
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-16
+2026-12-17 11:58:50,324 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Stopping: Users 1-54
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-9
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Stopping: Users 1-74
+2026-12-17 11:58:50,324 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Stopping: Users 1-89
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-54
+2026-12-17 11:58:50,324 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Stopping: Users 1-50
+2026-12-17 11:58:50,324 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-74
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Stopping: Users 1-63
+2026-12-17 11:58:50,324 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-89
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Stopping: Users 1-10
+2026-12-17 11:58:50,324 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-50
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Stopping: Users 1-25
+2026-12-17 11:58:50,324 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-63
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Stopping: Users 1-11
+2026-12-17 11:58:50,324 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-10
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Stopping: Users 1-56
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-25
+2026-12-17 11:58:50,324 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Stopping: Users 1-18
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Stopping: Users 1-37
+2026-12-17 11:58:50,324 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,324 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-11
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Stopping: Users 1-86
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-18
+2026-12-17 11:58:50,324 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-56
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Stopping: Users 1-75
+2026-12-17 11:58:50,325 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,325 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Stopping: Users 1-38
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-37
+2026-12-17 11:58:50,325 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-86
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Stopping: Users 1-72
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-75
+2026-12-17 11:58:50,325 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Stopping: Users 1-83
+2026-12-17 11:58:50,325 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-38
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Stopping: Users 1-69
+2026-12-17 11:58:50,325 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-72
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Stopping: Users 1-81
+2026-12-17 11:58:50,325 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Stopping: Users 1-60
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-83
+2026-12-17 11:58:50,325 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-69
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Stopping: Users 1-28
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-81
+2026-12-17 11:58:50,325 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,325 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Stopping: Users 1-87
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-60
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-28
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Stopping: Users 1-34
+2026-12-17 11:58:50,325 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Stopping: Users 1-19
+2026-12-17 11:58:50,325 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-87
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Stopping: Users 1-17
+2026-12-17 11:58:50,325 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Stopping: Users 1-68
+2026-12-17 11:58:50,325 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-34
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-19
+2026-12-17 11:58:50,325 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Stopping: Users 1-5
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-17
+2026-12-17 11:58:50,325 INFO o.a.j.t.JMeterThread: Stopping: Users 1-22
+2026-12-17 11:58:50,326 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-68
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Stopping: Users 1-13
+2026-12-17 11:58:50,326 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Stopping: Users 1-45
+2026-12-17 11:58:50,326 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-22
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Stopping: Users 1-57
+2026-12-17 11:58:50,326 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Stopping: Users 1-47
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-5
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-45
+2026-12-17 11:58:50,326 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-13
+2026-12-17 11:58:50,326 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Stopping: Users 1-42
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-57
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-47
+2026-12-17 11:58:50,326 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Stopping: Users 1-67
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Stopping: Users 1-71
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-42
+2026-12-17 11:58:50,326 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Stopping: Users 1-52
+2026-12-17 11:58:50,326 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Stopping: Users 1-88
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-67
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-71
+2026-12-17 11:58:50,326 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,326 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Stopping: Users 1-14
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-88
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Stopping: Users 1-21
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Stopping: Users 1-49
+2026-12-17 11:58:50,326 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Stopping: Users 1-77
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-52
+2026-12-17 11:58:50,326 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,326 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-21
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-14
+2026-12-17 11:58:50,326 WARN o.a.j.t.JMeterThread: The delay timer was interrupted - probably did not wait as long as intended.
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-49
+2026-12-17 11:58:50,326 INFO o.a.j.t.JMeterThread: Thread finished: Users 1-77
+2026-12-17 11:58:50,327 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-12-17 11:58:50,327 INFO o.a.j.s.FileServer: Close: /Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter/data/aws/concierge_questions.csv
+2026-12-17 11:58:50,330 INFO o.a.j.r.Summariser: summary +     30 in 00:00:10 =    3.1/s Avg:  1159 Min:   852 Max:  4459 Err:     0 (0.00%) Active: 0 Started: 91 Finished: 91
+2026-12-17 11:58:50,330 INFO o.a.j.r.Summariser: summary =    900 in 00:03:02 =    5.0/s Avg:   967 Min:     0 Max:  7584 Err:     0 (0.00%)

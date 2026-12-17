@@ -1,0 +1,81 @@
+{
+  "jtl": "/Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter/results/a4_steps_20261217T171700Z/step_2000/results.jtl",
+  "warmup_s": 60.0,
+  "target_rps": 2000.0,
+  "bad_rows": 0,
+  "run_s": 240.0,
+  "whole_run": {
+    "GET stats": {
+      "samples": 336504,
+      "failures": 0,
+      "codes": {
+        "200": 336504
+      }
+    },
+    "POST swipe": {
+      "samples": 144024,
+      "failures": 1,
+      "codes": {
+        "201": 144023,
+        "502": 1
+      }
+    }
+  },
+  "total_samples": 480528,
+  "total_failures": 1,
+  "accepted_swipes": 144023,
+  "http_429": 0,
+  "wrong_data": 0,
+  "wrong_data_examples": [],
+  "other_failure_examples": [
+    "Test failed: code expected to equal /\n\n****** received  : [[[502]]]\n\n****** comparison: [[[201]]]\n\n/"
+  ],
+  "steady": {
+    "GET stats": {
+      "samples": 251969,
+      "errors": 0,
+      "error_pct": 0.0,
+      "rps": 1399.5,
+      "mean_ms": 37.2,
+      "p50_ms": 34,
+      "p95_ms": 59,
+      "p99_ms": 122,
+      "max_ms": 1075,
+      "codes": {
+        "200": 251969
+      }
+    },
+    "POST swipe": {
+      "samples": 107944,
+      "errors": 1,
+      "error_pct": 0.001,
+      "rps": 599.6,
+      "mean_ms": 36.3,
+      "p50_ms": 33,
+      "p95_ms": 59,
+      "p99_ms": 124,
+      "max_ms": 1084,
+      "codes": {
+        "201": 107943,
+        "502": 1
+      }
+    },
+    "TOTAL": {
+      "samples": 359913,
+      "errors": 1,
+      "error_pct": 0.0,
+      "rps": 1999.0,
+      "mean_ms": 36.9,
+      "p50_ms": 33,
+      "p95_ms": 59,
+      "p99_ms": 123,
+      "max_ms": 1084,
+      "codes": {
+        "200": 251969,
+        "201": 107943,
+        "502": 1
+      }
+    }
+  },
+  "achieved_rps": 1999.0
+}

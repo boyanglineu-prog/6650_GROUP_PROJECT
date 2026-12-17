@@ -1,0 +1,38 @@
+{
+  "label": "smoke",
+  "started_utc": "2026-12-17T19:53:31Z",
+  "condition": "healthy",
+  "model_settings": "mock defaults",
+  "target": {
+    "label": "team-ec2",
+    "host": "(not recorded)",
+    "port": 80,
+    "context": "/ski-servlet"
+  },
+  "app_commit": "8b24b14",
+  "agent_commit": "8b24b14",
+  "tools_commit": "8b24b1498c37767f2a8d2056b06aa66f245599c9",
+  "tools_uncommitted_changes": false,
+  "workload": {
+    "rate": 2.0,
+    "send_s": 60,
+    "warmup_s": 30,
+    "rampup_s": 10,
+    "connections": 50,
+    "read_timeout_ms": 20000
+  },
+  "questions": {
+    "file": "concierge_questions.csv",
+    "sha256": "be174d4f076485cdb90eb53bd6a5750ec05e9514f0a79d06f0dec9fa5cf98e92"
+  },
+  "jmeter": {
+    "version": "5.6.3",
+    "java": "17.0.17"
+  },
+  "load_generator": {
+    "label": "boyang-mac",
+    "os": "Darwin 24.6.0",
+    "cpus": 8
+  },
+  "checks_via": "ssh"
+}

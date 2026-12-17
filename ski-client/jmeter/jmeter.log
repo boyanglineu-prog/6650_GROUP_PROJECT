@@ -1,20 +1,20 @@
-2026-12-14 09:31:14,776 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
-2026-12-14 09:31:14,785 INFO o.a.j.JMeter: Loading user properties from: /opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/user.properties
-2026-12-14 09:31:14,786 INFO o.a.j.JMeter: Loading system properties from: /opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/system.properties
-2026-12-14 09:31:14,788 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
-2026-12-14 09:31:14,788 INFO o.a.j.JMeter: Version 5.6.3
-2026-12-14 09:31:14,789 INFO o.a.j.JMeter: java.version=21.0.13.1
-2026-12-14 09:31:14,789 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
-2026-12-14 09:31:14,789 INFO o.a.j.JMeter: os.name=Mac OS X
-2026-12-14 09:31:14,789 INFO o.a.j.JMeter: os.arch=aarch64
-2026-12-14 09:31:14,789 INFO o.a.j.JMeter: os.version=15.6
-2026-12-14 09:31:14,789 INFO o.a.j.JMeter: file.encoding=UTF-8
-2026-12-14 09:31:14,789 INFO o.a.j.JMeter: java.awt.headless=null
-2026-12-14 09:31:14,789 INFO o.a.j.JMeter: Max memory     =1073741824
-2026-12-14 09:31:14,789 INFO o.a.j.JMeter: Available Processors =8
-2026-12-14 09:31:14,793 INFO o.a.j.JMeter: Default Locale=English (EN)
-2026-12-14 09:31:14,793 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
-2026-12-14 09:31:14,793 INFO o.a.j.JMeter: JMeterHome=/opt/homebrew/Cellar/jmeter/5.6.3/libexec
-2026-12-14 09:31:14,793 INFO o.a.j.JMeter: user.dir  =/Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter
-2026-12-14 09:31:14,793 INFO o.a.j.JMeter: PWD       =/Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter
-2026-12-14 09:31:14,795 INFO o.a.j.JMeter: IP: 127.0.0.1 Name: BY.local FullName: localhost
+2026-12-17 11:51:21,991 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-12-17 11:51:22,004 INFO o.a.j.JMeter: Loading user properties from: /opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/user.properties
+2026-12-17 11:51:22,005 INFO o.a.j.JMeter: Loading system properties from: /opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/system.properties
+2026-12-17 11:51:22,008 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-12-17 11:51:22,008 INFO o.a.j.JMeter: Version 5.6.3
+2026-12-17 11:51:22,008 INFO o.a.j.JMeter: java.version=17.0.17
+2026-12-17 11:51:22,008 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-12-17 11:51:22,008 INFO o.a.j.JMeter: os.name=Mac OS X
+2026-12-17 11:51:22,008 INFO o.a.j.JMeter: os.arch=aarch64
+2026-12-17 11:51:22,008 INFO o.a.j.JMeter: os.version=15.6
+2026-12-17 11:51:22,008 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-12-17 11:51:22,008 INFO o.a.j.JMeter: java.awt.headless=null
+2026-12-17 11:51:22,008 INFO o.a.j.JMeter: Max memory     =1073741824
+2026-12-17 11:51:22,008 INFO o.a.j.JMeter: Available Processors =8
+2026-12-17 11:51:22,012 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-12-17 11:51:22,013 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-12-17 11:51:22,013 INFO o.a.j.JMeter: JMeterHome=/opt/homebrew/Cellar/jmeter/5.6.3/libexec
+2026-12-17 11:51:22,013 INFO o.a.j.JMeter: user.dir  =/Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter
+2026-12-17 11:51:22,013 INFO o.a.j.JMeter: PWD       =/Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter
+2026-12-17 11:51:22,014 INFO o.a.j.JMeter: IP: 127.0.0.1 Name: BY.local FullName: localhost

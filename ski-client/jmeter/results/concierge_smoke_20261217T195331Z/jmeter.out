@@ -1,0 +1,26 @@
+WARNING: package sun.awt.X11 not in java.desktop
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using /Users/boyang/CS/NEU_6650/GROUP_PROJECT/ski-client/jmeter/concierge/concierge.jmx
+Starting standalone test @ 2026 Dec 17 11:53:32 PST (1797537212499)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +      1 in 00:00:00 =    2.8/s Avg:   137 Min:   137 Max:   137 Err:     0 (0.00%) Active: 3 Started: 3 Finished: 0
+summary +     87 in 00:00:07 =   12.3/s Avg:   176 Min:     0 Max:  1243 Err:     0 (0.00%) Active: 39 Started: 39 Finished: 0
+summary =     88 in 00:00:07 =   11.8/s Avg:   176 Min:     0 Max:  1243 Err:     0 (0.00%)
+summary +     46 in 00:00:11 =    4.2/s Avg:   868 Min:     0 Max:  4430 Err:     0 (0.00%) Active: 51 Started: 51 Finished: 0
+summary =    134 in 00:00:19 =    7.2/s Avg:   413 Min:     0 Max:  4430 Err:     0 (0.00%)
+summary +     27 in 00:00:11 =    2.5/s Avg:  1446 Min:   854 Max:  7493 Err:     0 (0.00%) Active: 51 Started: 51 Finished: 0
+summary =    161 in 00:00:29 =    5.5/s Avg:   586 Min:     0 Max:  7493 Err:     0 (0.00%)
+summary +     15 in 00:00:09 =    1.6/s Avg:  1041 Min:   847 Max:  1267 Err:     0 (0.00%) Active: 51 Started: 51 Finished: 0
+summary =    176 in 00:00:39 =    4.6/s Avg:   625 Min:     0 Max:  7493 Err:     0 (0.00%)
+summary +     21 in 00:00:09 =    2.4/s Avg:  1097 Min:   847 Max:  1239 Err:     0 (0.00%) Active: 51 Started: 51 Finished: 0
+summary =    197 in 00:00:47 =    4.2/s Avg:   676 Min:     0 Max:  7493 Err:     0 (0.00%)
+summary +     19 in 00:00:11 =    1.7/s Avg:  1391 Min:   867 Max:  4337 Err:     0 (0.00%) Active: 51 Started: 51 Finished: 0
+summary =    216 in 00:00:58 =    3.7/s Avg:   738 Min:     0 Max:  7493 Err:     0 (0.00%)
+summary +      4 in 00:00:07 =    0.6/s Avg:  2703 Min:   925 Max:  4507 Err:     0 (0.00%) Active: 0 Started: 51 Finished: 51
+summary =    220 in 00:01:05 =    3.4/s Avg:   774 Min:     0 Max:  7493 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 17 11:54:37 PST (1797537277894)
+... end of run
