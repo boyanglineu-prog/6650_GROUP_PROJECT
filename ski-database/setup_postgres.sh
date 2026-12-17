@@ -12,9 +12,10 @@ TUNING="${2:-$(dirname "$0")/postgresql_tuning.sql}"
 docker run -d --name pg --restart unless-stopped \
   -e POSTGRES_USER=ski -e POSTGRES_PASSWORD="$PASSWORD" -e POSTGRES_DB=ski \
   -p 5432:5432 -v pgdata:/var/lib/postgresql/data --shm-size=512m \
-  postgres:16
+  pgvector/pgvector:pg16
 sleep 8
 docker exec -i pg psql -U ski -d ski < "$TUNING"
 docker restart pg
+# image: pgvector/pgvector:pg16 is the official postgres:16 plus the pgvector extension (the agent needs it); the data volume is compatible
 # --shm-size: Docker's default /dev/shm is 64 MB, too small for parallel queries on a node with a large shared_buffers
 echo "ready. check: docker exec pg psql -U ski -d ski -Atc \"SHOW shared_buffers\""
