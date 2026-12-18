@@ -148,17 +148,42 @@ about me. I also left out the summaries Claude Code generates when it compacts a
 
 ## Hewen Shen
 
-*To be completed by Hewen.*
-
 ### 1. Where and how I used AI
+
+I used Claude Code extensively throughout CS6650 Assignment 4 as a coding, testing, analysis, and writing assistant.
+
+- **Implementation:** Inspected the existing architecture and implemented Python Concierge functionality, including the agent workflow, conversation history, context management, and RAG.
+- **Code review and testing:** Audited implementation against assignment requirements, ran tests, investigated failures, and reviewed edge cases.
+- **Performance analysis:** Analyzed JMeter results, worker logs, and CSV files to calculate latency and error metrics and verify test outcomes.
+- **Report preparation:** Drafted, revised, condensed, and fact-checked Part B, including technical explanations, measurement tables, and figures.
+
+I established clear boundaries: no access to the shared EC2 database, no exposed credentials, no changes to teammate-owned code or shared interfaces, and no commits or pushes. I reviewed Claude's work and made the final decisions.
 
 ### 2. Suggestions I accepted, and why
 
+- **PostgreSQL conversation history and persistence timing:** I accepted the design of storing conversation messages in PostgreSQL so the agent could support follow-up questions across jobs. We also moved history saving out of the orchestrator and placed it after `JobStore.finish()` successfully marks the job as done. This prevents a failed or retried job from leaving conversation history inconsistent with the final job result. I also accepted bounded history reads and saves so slow database operations would not block job completion indefinitely.
+- **Context management and trimming:** I accepted the 32,000-character context budget and the trimming strategy: remove older complete conversation turns first, then replace older tool results, while protecting the current question and latest results. This keeps requests bounded without unnecessarily losing the most relevant information.
+
 ### 3. Suggestions I rejected or had to correct, and why
+
+- **The combined workload definition:** Claude initially interpreted the combined scenario as running a slow model and rate limiting together. I corrected it using the instructor's clarification: a degraded model while the Part A swipe pipeline was under load. The distinction mattered because the test was intended to demonstrate that swipe operations remained stable.
+- **The `friend_id` field:** I reconsidered keeping `friend_id` after reviewing the actual project architecture. Although the assignment example mentioned comparing with a friend, the project had no corresponding friend/user data model. I questioned whether the field provided real functionality and whether it was worth adding to the job interface.
 
 ### 4. Decisions and mistakes that needed my own judgment
 
+### 4. Decisions and mistakes that needed my own judgment
+
+### 4. Decisions and mistakes that needed my own judgment
+
+- **Designing conversation identity:** I identified that using `skier-{skierID}` as the fallback conversation ID could not distinguish separate conversations belonging to the same skier. I proposed having the Java Server generate a UUID for each new conversation, while keeping `jobId` as a separate ID for each individual job. I also considered conversation ownership validation and backward compatibility.
+
+- **Choosing the database integration approach:** I proposed switching from `postgres:16` to `pgvector/pgvector:pg16` to support RAG without introducing a separate database. The proposal kept existing SkiTrak data and Concierge data in separate schemas within the same PostgreSQL database. I also identified that this infrastructure change needed coordination with the database owner.
+
+- **Verifying implementation and test evidence:** I did not treat passing tests or AI-generated explanations as sufficient proof. For example, after six tests failed following the publish-before-history-save change, I checked whether the new execution order was intentional before updating the tests. I also required load-test analysis to account for both rate-limit failures and Mock LLM timeouts rather than accepting an incomplete explanation.
+
 ### 5. Transcripts
+
+My complete Assignment 4 conversations with Claude Code, split by part: [Part 1](transcripts/hewen-shen/part-1-dec13.txt), [Part 2](transcripts/hewen-shen/part-2-dec14-dec18.txt).
 
 ---
 
