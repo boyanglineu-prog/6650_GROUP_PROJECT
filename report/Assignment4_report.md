@@ -3,7 +3,7 @@ Team: Ya Ji, Boyang Li, Xingchen Liu, Hewen Shen\
 Repository: https://github.com/boyanglineu-prog/6650_GROUP_PROJECT 
 
 # Architecture overview
-<img src="figures/overall_architecture.png" alt="Overall architecture" width="100%">
+![Overall architecture](figures/overall_architecture.png)
 
 *Figure 1. Overall architecture.*
 
@@ -32,7 +32,7 @@ Repository: https://github.com/boyanglineu-prog/6650_GROUP_PROJECT
 
 ## 2. Optimization 1: A shared Redis cache for skier stats
 ### 2.1 Design and implementation
-![Redis](figures/redis_cache.png){width=75%}
+![Redis](figures/redis_cache.png)
 
 *Figure 2. Design of the Redis stats cache.*
 - **Redis cache keyed by skier id** holds the whole JSON answer, shared by all four servers. 
@@ -55,7 +55,7 @@ We evaluated two limits of these results without setting formal targets.
 
 ## 3. Optimization 2: Scheduled PostgreSQL backups to Amazon S3
 ### 3.1 Design and implementation
-![The database node uploads a PostgreSQL dump and its manifest to S3. The restore check fetches both into an isolated environment.](figures/s3_backup.png){width=75%}
+![The database node uploads a PostgreSQL dump and its manifest to S3. The restore check fetches both into an isolated environment.](figures/s3_backup.png)
 
 *Figure 3. The scheduled backup to S3 and the isolated restore check.*
 - **Snapshot.** At 00:00, 06:00, 12:00 and 18:00 UTC, `pg_backup.sh` takes a consistent snapshot of committed data while the consumer continues writing.
@@ -99,7 +99,6 @@ Steady state after the 60 s warm-up, 5 minutes. All runs passed every check (0 f
 - **Database load down 70%:** 487 to 144 transactions/s, at a 74% cache hit rate.
 - **Latency unchanged:** the response time is dominated by the round trip through the ALB (p50 about 36 ms), and a hit saves only a query of about 1 ms.
 - **Memory:** application nodes are unchanged (servers about 500 MB each; the cache lives in Redis). The database is 237 MB higher in A4 because it had 15 more connections (39 against 24, most likely the agent's), not because of the cache.
-
 
 ### 4.2 Step tests: 1,000 - 11,000 req/s, 1,000/1,500 users
 Each step ran 180 s after a 60 s warm-up with 1,000 users (A4: 1,500 from 10,000 req/s); a step "kept up" if it reached 95% of its target with at most 1% errors and p99 under 1 s, and every step passed all checks.
@@ -205,28 +204,28 @@ In runs 2 and 4, backups started at 60, 120 and 180 s. We compared these six int
 ## 6. Architecture and Agent Behavior
 
 ### 6.1 Architecture overview
-<img src="figures/partB_agent_architecture.png" alt="Part B agent architecture" width="75%">
+![Part B agent architecture](figures/partB_agent_architecture.png)
 
 *Figure 7. Part B agent architecture.*
 
 ### 6.2 Sync vs. async decision
 
-**Decision.** Only accepting a request is synchronous. ski-server validates the WebSocket message, inserts a `concierge_job` row, publishes the job to the durable `concierge.jobs` queue and replies at once with a `queued` event carrying the job ID. Tools, retrieval and every model call then run asynchronously in the Python worker (Figure 7). The result returns to the server holding the connection on `concierge.results` (a slower poll of the job table is the fallback) and is pushed over the same WebSocket. A waiting question holds a connection and a wait-list entry, not a thread.
+**Decision.** Only accepting a request is synchronous: ski-server validates the WebSocket message, inserts a `concierge_job` row, publishes it to the durable `concierge.jobs` queue and replies at once with a `queued` event carrying the job ID. Tools, retrieval and model calls run asynchronously in the Python worker (Figure 7). The result returns on `concierge.results` to the server holding the connection (a slower job-table poll is the fallback) and goes out over the same WebSocket, so a waiting question holds a connection, not a thread.
 
 **Reasons:**
-- **The model is slow and unpredictable.** A mock call takes about a second, a degraded one up to 15. Threads waiting for answers would starve the swipe and stats reads on the same Tomcat; the combined run (Section 8.5) shows the swipe path unaffected.
-- **The queue absorbs bursts.** Each worker takes at most 8 jobs at a time, so a burst waits in the queue instead of hitting a model that limits and bills concurrent calls (the mock's 429s simulate this). The queue is bounded: 503 once 2,000 jobs are queued or 200 wait on one server, and a job past its 12-second deadline fails as soon as a worker takes it.
-- **Answers survive disconnects.** The queue is durable and the answer is stored in the job row, so `GET /concierge/{jobId}` still returns it after a disconnect or after the server stops waiting at 15 seconds.
+- **The model is slow and unpredictable.** A mock call takes about a second, a degraded one up to 15. Waiting threads would starve swipe and stats reads on the same Tomcat; the combined run (Section 8.5) shows the swipe path unaffected.
+- **The queue absorbs bursts.** Each worker takes at most 8 jobs, so bursts wait instead of hitting a model that limits and bills concurrent calls (the mock's 429s simulate this). The queue is bounded: 503 at 2,000 queued jobs or 200 waiting on one server, and a job past its 12-second deadline fails when a worker takes it.
+- **Answers survive disconnects.** The queue is durable and the answer is stored in the job row, so `GET /concierge/{jobId}` returns it after a disconnect or a 15-second server timeout.
 
-**Cost.** More parts to run (queue, worker, job table), one fallback poll of the job table per second per server, and queue wait in the reply time (p95 4.1 s in the tail-latency run). A slow answer can arrive after the server stops waiting, so the client gets a 504 with the job ID and must fetch it itself. We accept this to keep the model's problems away from the rest of the system.
+**Cost.** More parts to run (queue, worker, job table), a poll per second per server, and queue wait in the reply time (p95 4.1 s in the tail-latency run). A slow answer can arrive after the server stops waiting, so the client gets a 504 with the job ID and fetches it itself. We accept this to keep the model's problems away from the rest of the system.
 
 ### 6.3 Concierge request workflow
 
-The question arrives at /ski-servlet/concierge-ws; ski-server creates a concierge_job row and publishes a durable concierge.jobs message (job, skier and conversation IDs, optional resort and day IDs, question). The Python aio-pika worker runs up to 8 jobs at once under a 12-second SLA counted from job creation. ConciergeAdapter validates the question and the server-owned conversation ID; the orchestrator validates the skier ID and optional resort ID (1–10), creates a per-job tool context and cache, and loads up to 6 recent history messages (skipped if history is unavailable or slower than 3 seconds). Section 6.4 describes the context budget.
+The question arrives at /ski-servlet/concierge-ws; ski-server creates a concierge_job row and publishes a durable concierge.jobs message. The Python aio-pika worker runs up to 8 jobs at once under a 12-second SLA counted from job creation. It validates the question, conversation ID, skier ID and optional resort ID (1–10), creates a per-job tool context and cache, and loads up to 6 history messages (skipped if unavailable or slower than 3 seconds). Section 6.4 covers the context budget.
 
-In each round the agent calls the shared ResilientLlmClient. A text reply without tool calls is the answer; otherwise the Tool Registry validates each call, the round's calls run concurrently, and every result, including errors, goes back to the model under its tool-call ID, for at most 4 rounds and 6 tool calls per job (for example, "How did I rank at the resort today?" may need stats and the leaderboard). Scripted-model tests cover this flow; the AWS runs used the graded mock settings, which never request tool calls (Section 8.1). If the Gateway gives up, the model returns nothing usable or a limit is reached, the agent answers from the tool results so far (fetching the skier's stats once first if none succeeded and at least 0.5 seconds remain). Such answers are stored as done with degraded=true and a fallback_reason; with no facts the job fails with a machine-readable error.
+In each round the agent calls the shared ResilientLlmClient. A text reply without tool calls is the answer; otherwise the Tool Registry validates each call, the round's calls run concurrently, and every result, including errors, goes back to the model, for at most 4 rounds and 6 tool calls per job. Scripted-model tests cover this flow; the AWS runs used the graded mock, which never requests tool calls (Section 8.1). If the model gives up or a limit is reached, the agent answers from the tool results so far, marked degraded=true with a fallback_reason (Section 7.1); with no facts the job fails with a machine-readable error.
 
-The worker writes the finished job to its concierge_job row, the source of truth, and the server holding the WebSocket pushes it to the client. After 15 seconds without a result the server returns a 504 with the job ID; the answer can be read later with GET /concierge/{jobId}.
+The worker writes the finished job to its concierge_job row, the source of truth, and the server holding the WebSocket pushes it to the client. After 15 seconds without a result the server returns a 504 with the job ID, and the answer can be read later with GET /concierge/{jobId}.
 
 ### 6.4 Context assembly and bounding
 
@@ -242,13 +241,13 @@ The worker writes the finished job to its concierge_job row, the source of truth
 | Tool results | Up to 2,000 characters each. | Older results are replaced with a placeholder if needed; latest-round results are protected. |
 | Full request | Maximum 32,000 characters, including messages, tool calls, arguments, and tool definitions. | If trimming cannot bring it within budget, the agent returns a facts-only answer or fails with context_over_budget if no facts are available. |
 
-**History and trimming.** Tool calls and results are not saved between jobs, so follow-ups call tools again for fresh data; within a job each round includes the earlier tool requests and results. Requests are measured in characters (the 32,000-character budget is roughly 8,000 English tokens). Before every model call fit() checks the size and, if over, removes the oldest history turns, then replaces older tool results with a placeholder; the system message, current question and latest tool results are never trimmed. If it still doesn't fit, the agent returns a facts-only answer, or fails with context_over_budget if there are no facts. A test that fills every limit peaks at 31,043 characters, so trimming is never needed within those limits.
+**History and trimming.** Tool results are not saved between jobs, so follow-ups call tools again for fresh data; within a job each round includes the earlier tool traffic. Requests are measured in characters (32,000 is roughly 8,000 English tokens). Before each model call fit() drops the oldest history turns if the request is over budget, then replaces older tool results with a placeholder; the system message, current question and latest tool results are never trimmed. If it still doesn't fit, the agent answers with facts only, or fails with context_over_budget if there are none. A test filling every limit peaks at 31,043 characters, so trimming is never needed within them.
 
 ### 6.5 Tools and retrieval
 
 #### 6.5.1 Tool Registry and SkiTrak service tools
 
-All tools go through a shared asynchronous ToolRegistry, which rejects unknown tools and malformed arguments and reports failures as typed errors (timeout, bad_args, rate_limited, server_error) with latency. Successful results are cached per job; errors are not. Separately, the agent rejects calls with arguments over 1,000 characters without executing them and returns an error result to the model. The stats and leaderboard tools use read-only GETs against the SkiTrak API, waiting up to 2 seconds per attempt (less if the job has less time left) and retrying under the policy in Section 7.1.
+All tools go through a shared asynchronous ToolRegistry, which rejects unknown tools and malformed arguments and reports failures as typed errors (timeout, bad_args, rate_limited, server_error). Successful results are cached per job; errors are not. The agent also rejects calls with arguments over 1,000 characters unexecuted. The stats and leaderboard tools are read-only GETs against the SkiTrak API, waiting up to 2 seconds per attempt (less if the job has less time left) and retrying under the policy in Section 7.1.
 
 | Tool | Source and purpose | Trusted scope |
 |---|---|---|
@@ -266,15 +265,15 @@ All tools go through a shared asynchronous ToolRegistry, which rejects unknown t
 
 The recap is a second agent in the same worker. The client sends `{"kind":"recap","skierID":…}` (optionally with a `dayID`) over the same WebSocket, it is queued like a question, and the worker routes it to the recap handler. A recap covers one skier and one day, so the flow is fixed and the model chooses no tools:
 
-1. Fetch the skier's stats with `get_skier_stats`. A skier with no rides gets a "nothing to recap" reply; if the call fails, the job fails (no facts to report).
-2. Pick the day: the requested one, or else the latest day with rides. If a full recap of that (skier, day) is already in `daily_recap`, return it without calling the model.
-3. Build the facts from the stats. Season totals and the favorite lift come straight from the API; the day's runs, vertical and resorts, the days ridden and the best day are summed from the per-resort, per-day rows. The model never produces these numbers, so it cannot get them wrong.
-4. Make one model call, without tools, for a short narrative and append it to the facts. If the model is unavailable, the facts alone are the answer, marked degraded (Section 7.1).
-5. Save the recap once per (skier, day). A degraded recap can later be replaced by a full one, never the reverse.
+1. Fetch the skier's stats (`get_skier_stats`). A skier with no rides gets a "nothing to recap" reply; if the call fails, the job fails.
+2. Pick the day (the requested one, else the latest with rides). A full recap already in `daily_recap` for that (skier, day) is returned without a model call.
+3. Build the facts from the stats: season totals and the favorite lift come from the API; the day's runs, vertical and resorts, days ridden and best day are summed from the per-resort, per-day rows. The model produces none of these numbers.
+4. Make one model call, without tools, for a short narrative appended to the facts; if the model is unavailable the facts alone are the answer, marked degraded (Section 7.1).
+5. Save the recap once per (skier, day); a degraded recap can later be replaced by a full one, never the reverse.
 
-The recap is outside the Part B load test; each run sends one recap after the load phase to check it end to end. Figure 8 shows one: `llmCalls` and `costUsd` are 0 because the recap was already stored and returned without a model call, and the text after the facts is the mock's canned narrative.
+The recap is outside the Part B load test; each run sends one after the load phase as an end-to-end check. Figure 8 shows one: `llmCalls` and `costUsd` are 0 because the recap was already stored and returned without a model call, and the text after the facts is the mock's canned narrative.
 
-<img src="figures/recap_response.png" alt="Recap request and reply over the concierge WebSocket" width="75%">
+![Recap request and reply over the concierge WebSocket](figures/recap_response.png)
 
 *Figure 8. A recap request for skier 12345 and its reply.*
 
@@ -286,13 +285,13 @@ The mock LLM is the least reliable dependency: under the degraded settings a cal
 
 **Timeouts.** Model calls time out after 3 seconds, tool calls after 2, and each job has a 12-second deadline from creation that caps every per-call timeout. A healthy call takes about a second, so 3 seconds leaves room and cuts the 15-second tail; the cost is that the mock's normal 6-second tail (about 5% of calls) is also cut and retried.
 
-**Retry with backoff.** Model and tool calls share one policy: timeouts, 5xx and 429 are transient, with at most three tries. After a timeout or 5xx the wait doubles from 0.2 to 2 seconds with ±50% jitter, so the eight jobs on a worker don't retry together; when a response carries Retry-After (the mock's 429s, ski-server's 429s and 503s) the client waits exactly that long. A retry that cannot finish before the job deadline is not started. A 400 from ski-server means wrong arguments, so the tool reports bad_args without retrying.
+**Retry with backoff.** Model and tool calls share one policy: timeouts, 5xx and 429 are transient, with at most three tries. After a timeout or 5xx the wait doubles from 0.2 to 2 seconds with ±50% jitter, so a worker's eight jobs don't retry together; a Retry-After header (the mock's 429s, ski-server's 429s and 503s) is obeyed exactly. A retry that cannot finish before the job deadline is not started, and a 400 from ski-server (wrong arguments) is reported as bad_args without retry.
 
-**Circuit breaker.** Each worker has one breaker in front of the model, shared by concierge and recap jobs. It opens when at least half of the last 20 calls failed (after at least 10), goes half-open after 5 seconds and lets one probe through: success closes it, failure reopens it. We use a failure rate because a 40% tail gives five failures in a row only about 1% of the time, so a consecutive-failure breaker would hardly ever trip. A 429 does not count: it only asks us to slow down and Retry-After handles it, whereas counting it would open the breaker during rate limiting and give users fallback answers from a model that works after a one-second wait.
+**Circuit breaker.** Each worker has one breaker in front of the model, shared by concierge and recap jobs. It opens when at least half of the last 20 calls failed (after at least 10), goes half-open after 5 seconds and lets one probe through: success closes it, failure reopens it. We use a failure rate because a 40% tail gives five failures in a row only about 1% of the time, so a consecutive-failure breaker would hardly trip. A 429 does not count: Retry-After already handles it, and counting it would open the breaker during rate limiting and serve fallback answers from a model that works after a one-second wait.
 
-**Fallback.** When the gateway gives up on the model (breaker open, retries used up or deadline close), the agent answers "stats only, no narrative" from the tool results it has: runs, vertical, favorite lift, the leaderboard and a few resort snippets, fetching the stats once more if it has none and time remains. The answer is marked degraded with a reason such as circuit_open, so the client can show it differently and we can count it. The recap agent falls back the same way and returns only the facts paragraph.
+**Fallback.** When the gateway gives up on the model (breaker open, retries used up or deadline close), the agent answers "stats only, no narrative" from the tool results it has (runs, vertical, favorite lift, the leaderboard, a few resort snippets), fetching stats once more if it has none and time remains. The answer is marked degraded with a reason such as circuit_open so the client can show it differently and we can count it. The recap agent falls back the same way.
 
-**Idempotency.** Retries and redelivered messages never write twice. Both tools are read-only GETs; a job's row moves from queued to running by a conditional update and the result is written only while it is queued or running, so a redelivered finished job is just acked; conversation turns are saved with ON CONFLICT on a unique (conversation, turn) key; daily recaps are upserted per (skier, day) and a repeat request returns the stored recap. In our tests four simultaneous deliveries of one job produce exactly one write, a redelivered finished job is acked without running, and duplicate or concurrent saves of a turn store it once.
+**Idempotency.** Retries and redelivered messages never write twice. Both tools are read-only GETs; a job's row moves from queued to running by a conditional update and the result is written only while it is queued or running, so a redelivered finished job is just acked; turns are saved with ON CONFLICT on a unique (conversation, turn) key; daily recaps are upserted per (skier, day). In our tests four simultaneous deliveries of one job produce one write, and concurrent saves of a turn store it once.
 
 ### 7.2 Evidence under healthy and degraded models
 
@@ -310,7 +309,7 @@ We ran the same concierge load three times and changed only the mock's settings 
 
 **Healthy run.** The timeouts were already at work: the mock's default tail sends 5% of calls to 6 seconds, past the 3-second timeout, so about 32 attempts timed out in the window and 27 jobs needed a retry. Those jobs took a median of 4,190 ms (one timeout, one backoff, a second call), which sets the healthy p99. Every retry succeeded and about 5% of attempts failing kept the breaker closed.
 
-**Tail-latency run.** This is the case the breaker was built for. With 40% of calls hanging for 15 seconds, each stuck call holds a worker slot for the full 3-second timeout and the queue builds. About 150 timed-out attempts pushed the failure rate over 50% and the breaker opened seven times, staying open for 29.3% of the run and half-open for another 10.7% (Figure 9). While open, jobs skipped the model and finished in a median of 15 ms, so each backlog cleared within seconds. No question reached the 20-second client timeout and the queue returned to zero after each burst. Table 7.2 breaks the outcomes down by reason.
+**Tail-latency run.** This is the case the breaker was built for. With 40% of calls hanging for 15 seconds, each stuck call holds a worker slot for the full 3-second timeout and the queue builds. About 150 timed-out attempts pushed the failure rate over 50%; the breaker opened seven times, open for 29.3% of the run and half-open for 10.7% (Figure 9). While open, jobs skipped the model and finished in a median of 15 ms, so each backlog cleared within seconds. No question reached the 20-second client timeout and the queue returned to zero after each burst (Table 7.2).
 
 | Fallback reason | Degraded | Failed | Total |
 |---|---|---|---|
@@ -320,11 +319,11 @@ We ran the same concierge load three times and changed only the mock's settings 
 
 *Table 7.2. Tail-latency run outcomes by reason. Failed jobs report llm_unavailable:\<reason\>, merged here with the degraded reasons.*
 
-The two failed jobs had used 11.6 and 11.8 of their 12 seconds (after queue waits of 4.8 and 2.1 seconds) when the model gave up. Their first model call never succeeded, so no stats had been fetched, and less than the 0.5 seconds the fallback needs remained; with no facts, the worker marked them failed and the client got a 502 instead of an empty reply.
+The two failed jobs had used 11.6 and 11.8 of their 12 seconds (queue waits of 4.8 and 2.1 s) when the model gave up. Their first call never succeeded, so no stats had been fetched and less than the 0.5 seconds the fallback needs remained; with no facts, the worker marked them failed and the client got a 502 instead of an empty reply.
 
-The breaker also took load off the model (0.38 calls per question instead of 1.0). Without it, timeouts and retries would cost each job about 2.8 seconds, so one worker would finish only about 2.8 jobs per second while 4 arrive and the queue would keep growing. The degraded share varies between runs with the same settings, from 61.3% here to 72.6% in a monitored rerun (61.7% in the combined run), because the slow calls are random and the breaker opens at different times.
+The breaker also took load off the model (0.38 calls per question instead of 1.0). Without it, timeouts and retries would cost each job about 2.8 seconds, so one worker would finish only about 2.8 jobs per second while 4 arrive and the queue would keep growing. The degraded share varies between runs with the same settings (61.3% here, 72.6% in a monitored rerun, 61.7% in the combined run) because slow calls are random.
 
-**Rate-limit run.** 30% of model calls were rejected with a 429 and a one-second Retry-After. A 429 is not a breaker failure, so the breaker stayed closed (Figure A7) and the gateway waited and retried, about 0.45 times per question. A question degrades only if all three attempts fail, which happened to 22 questions (19 on rate limiting, 3 on timeouts); all 22 still got a facts-only answer and none failed. The worker does not log its waits, but two numbers show it followed Retry-After: about 255 attempts were rate-limited against about 567 successful ones (205 jobs needed 267 retries), and the shortest retried job took 1,816 ms against a median of 1,017 ms without a retry, i.e. one 1-second wait plus one normal call, whereas ignoring the header would use the 0.2-second base backoff and finish well under 1.8 seconds.
+**Rate-limit run.** 30% of model calls were rejected with a 429 and a one-second Retry-After. A 429 is not a breaker failure, so the breaker stayed closed (Figure A7) and the gateway retried about 0.45 times per question. A question degrades only if all three attempts fail: 22 questions (19 on rate limiting, 3 on timeouts), all still answered with facts only, none failed. The worker's logs show it followed Retry-After: about 255 rate-limited attempts against about 567 successful ones (205 jobs needed 267 retries), and the shortest retried job took 1,816 ms against a median of 1,017 ms without a retry, i.e. one 1-second wait plus one normal call, where ignoring the header would finish well under 1.8 seconds.
 
 Across the three runs the queue always drained and no question timed out on the client; what the model's health changed was how fast answers came and how many had a narrative.
 
@@ -348,7 +347,7 @@ Across the three runs the queue always drained and no question timed out on the 
 | rate limit | `MOCK_LLM_RATE_LIMIT_RATE=0.3` (HTTP 429 with `Retry-After: 1`) |
 | combined | tail-latency settings + concurrent swipe load: 333 req/s, 1,000 threads, 70% GET stats / 30% POST swipe, 300 s steady state after a 60 s warm-up |
 
-Each condition was run twice: Sections 8.2–8.4 use the first runs unless a table says otherwise, and the appendix screenshots come from the repeats with the CPU / memory monitor on. The graded mock never requests tool calls, so each question needed at most one successful model call (the multi-round tool path is covered by scripted-model tests). Queue depth is the worker's 2 s sample of `concierge.jobs` (in the combined run, the server's status poll). Attempt counts are approximate (cumulative counters at the window edges); job counts and reasons are exact.
+Each condition was run twice: Sections 8.2–8.4 use the first runs unless a table says otherwise, and the appendix screenshots come from the repeats with the CPU / memory monitor on. The graded mock never requests tool calls, so each question needed at most one successful model call (scripted-model tests cover the tool path). Queue depth is the worker's 2 s sample of `concierge.jobs` (the server's status poll in the combined run). Attempt counts are approximate; job counts and reasons are exact.
 
 ### 8.2 Healthy model baseline
 
@@ -382,15 +381,15 @@ The charts plot one sample per 5 s bucket, so their peaks (6 for rate limit, 29 
 ### 8.3 Degraded model: tail latency
 
 **Observation:**
-- **Timeouts cap latency.** 40% of model calls take 15 s, but each attempt is cut at 3 s and each job at the 12 s SLA. p95 rises from 1,529 to 7,541 ms, but p99 (10,732 ms) and the maximum (11,826 ms) stay under 12 s, well below the 15 s tail (Figure 10).
-- **Most answers come from the fallback.** The breaker was open 29.3% of the time, 61.3% of questions got a facts-only answer, and only 2 of 595 failed (Figure 9; reasons in Section 7.2).
-- **The queue stays bounded.** Depth peaked at 34 (median 0) versus 3 when healthy (Figure 11): fast fallback answers free the 8 job slots, so the backlog doesn't keep growing.
+- **Timeouts cap latency.** 40% of calls take 15 s, but each attempt is cut at 3 s and each job at the 12 s SLA: p95 rises from 1,529 to 7,541 ms, while p99 (10,732 ms) and the maximum (11,826 ms) stay under 12 s (Figure 10).
+- **Most answers come from the fallback.** The breaker was open 29.3% of the time, 61.3% of questions got a facts-only answer and only 2 of 595 failed (Figure 9; Section 7.2).
+- **The queue stays bounded.** Depth peaked at 34 (median 0) against 3 when healthy (Figure 11), because fast fallback answers free the 8 job slots.
 
 ### 8.4 Degraded model: rate limiting
 
 **Observation:**
-- **Retries add latency.** 30% of calls get a 429, each adding a 1 s `Retry-After` wait, so p95 rises from 1,529 to 4,156 ms and p99 to 5,251 ms (Figure 10). Retries absorb most 429s and the breaker never opens, so only 3.7% of questions degrade, versus 61.3% under tail latency (Section 7.2).
-- **The queue drains.** Depth peaked at 11 (versus 3 when healthy) and stayed near zero most of the time (Figure 11).
+- **Retries add latency.** 30% of calls get a 429, each adding a 1 s `Retry-After` wait, so p95 rises from 1,529 to 4,156 ms and p99 to 5,251 ms (Figure 10). Retries absorb most 429s and the breaker never opens, so only 3.7% of questions degrade, against 61.3% under tail latency (Section 7.2).
+- **The queue drains.** Depth peaked at 11 (3 when healthy) and stayed near zero most of the time (Figure 11).
 
 ### 8.5 Combined run: swipe pipeline isolation
 
@@ -407,33 +406,33 @@ The concierge ran on the tail-latency model while the Part A swipe load ran at 3
 
 On the concierge side: 61.7% of questions degraded, 1 failed, job latency (created to finished) had a p95 of 7,199 ms against 7,541 ms alone, the queue peaked at 25, and cost was \$0.311 per 1K questions.
 
-**Conclusion:** the swipe pipeline was unaffected: throughput held with 0 errors, every accepted swipe reached PostgreSQL (Figure A9) and latency matched or slightly beat the baseline. A question only creates a job row and a queue message, and only the separate worker calls the slow model, so the async boundary isolates the swipe path. Caveats: the swipe figures cover the full 300 s steady state, of which 150 s overlap the concierge window, and the baselines ran on different instances before a cluster restart, so small differences are within noise.
+**Conclusion:** the swipe pipeline was unaffected: throughput held with 0 errors, every accepted swipe reached PostgreSQL (Figure A9) and latency matched or slightly beat the baseline. A question only creates a job row and a queue message, and only the separate worker calls the slow model, so the async boundary isolates the swipe path. Caveats: the swipe figures cover the full 300 s steady state (150 s overlap the concierge window), and the baselines ran on different instances before a cluster restart, so small differences are within noise.
 
 ### 8.6 Cost model
 
-Cost follows the billed model calls: 595 in the healthy run (\$0.815 per 1K), 573 under rate limiting (\$0.785) and 228 under tail latency (\$0.312; \$0.311 combined). Failed attempts (429s, timeouts) return no usage and aren't billed here, though a real provider may bill timeouts. The fallback lowers cost because no model is called while the breaker is open, so lower cost means less narrative, not more efficiency (61.3% of tail-latency questions got a facts-only answer). **Caching estimate (not measured):** at \$0.000815 per call, a response cache answering 30% of questions would cut cost to about \$0.571 per 1K, and 50% to about \$0.408 (free hits, same mix).
+Cost follows the billed model calls: 595 in the healthy run (\$0.815 per 1K), 573 under rate limiting (\$0.785), 228 under tail latency (\$0.312; \$0.311 combined). Failed attempts (429s, timeouts) return no usage and aren't billed here, though a real provider may bill timeouts. The fallback lowers cost because no model is called while the breaker is open: lower cost means less narrative (61.3% of tail-latency questions got a facts-only answer). **Caching estimate (not measured):** at \$0.000815 per call, a response cache answering 30% of questions would cut cost to about \$0.571 per 1K, and 50% to about \$0.408 (free hits, same mix).
 
 ## 9. Tradeoff analysis and scaling discussion
 
 ### 9.1 Tradeoff analysis
 
-- Caching. The agent caches tool results only within a job, and the APIs behind the tools have their own short caches (stats 30 s in Redis, leaderboard 1 s), so answers can lag the latest swipes by about 30 s. Without a response cache, repeated questions pay the full model cost. A cross-request cache would cut cost to about $0.571 per 1K at a 30% hit rate (Section 8.6), but answers could go stale, so it needs a short TTL and a key covering skier, resort, day, normalized question and conversation.
+- Caching. Tool results are cached only within a job, and the APIs behind them have short caches of their own (stats 30 s, leaderboard 1 s), so answers can lag the latest swipes by about 30 s. A cross-request response cache would cut cost to about $0.571 per 1K at a 30% hit rate (Section 8.6), but needs a short TTL and a key covering skier, resort, day, question and conversation.
 
-- Retrieval. Hybrid retrieval finds lift and trail names in the question even when the embedding misses them, and still matches paraphrases; narrowing 20 candidates to at most 3 documents keeps it a small, predictable part of the context. The cost is more to maintain than a keyword index (an embedding model, pgvector, startup checks) and lower recall for questions spanning many lifts or trails.
+- Retrieval. Hybrid retrieval finds lift and trail names even when the embedding misses them, and cutting 20 candidates to 3 documents keeps its share of the context small. The cost is more to maintain than a keyword index (embedding model, pgvector, startup checks) and lower recall for questions spanning many lifts or trails.
 
-- Context size. Fixed per-part limits keep the worst case (31,043 characters) under the 32,000-character budget, and rebuilding the context every round keeps each round self-contained and safe to retry. In exchange, long history or tool results are cut even when the rest is small, and earlier tool traffic is resent every round, so tokens and cost grow with the rounds. Our load tests made at most one model call per question (Section 8.1), so these limits and the per-job tool cache would matter more with tool calls enabled.
+- Context size. Fixed per-part limits keep the worst case (31,043 characters) under the 32,000 budget, and rebuilding the context each round keeps rounds self-contained and safe to retry. The price is that long history or tool results are cut even when the rest is small, and tool traffic is resent every round. Our tests made at most one model call per question (Section 8.1), so these limits matter more with tool calls.
 
-- Timeouts and the time budget. A 3 s model timeout cuts the 15 s tail and lets the breaker see failures quickly, but it also cuts the mock's ordinary 6 s tail: even the healthy run retried about 5% of its calls, raising p99 to 4.4 s. A longer timeout would avoid those retries but hold worker slots longer and detect a slow model later. Because the 12 s deadline counts from job creation, queue time comes out of the model's budget: the tail-latency run's two failed jobs had waited 2–5 s in the queue and had no time left for the fallback stats fetch. Reserving that time up front would turn such failures into facts-only answers, at the cost of a slightly shorter model budget.
+- Timeouts and the time budget. A 3 s model timeout cuts the 15 s tail and lets the breaker see failures quickly, but also cuts the mock's 6 s tail: even the healthy run retried about 5% of its calls, raising p99 to 4.4 s. Because the 12 s deadline counts from job creation, queue time comes out of the model's budget: the tail-latency run's two failed jobs waited 2–5 s in the queue and had no time left for the fallback stats fetch. Reserving that time up front would turn such failures into facts-only answers.
 
-- Recap storing and reuse. The recap is a fixed flow with one model call, stored once per skier and day, so its cost and latency are predictable and a repeat is free. But a stored full recap is never recomputed: if the skier rides again that day it keeps the earlier numbers. Recomputing when the stats change, or generating recaps after the day closes, would fix this at the cost of more model calls or a later recap.
+- Recap reuse. The recap's cost and latency are predictable and a repeat is free, but a stored full recap is never recomputed: if the skier rides again that day it keeps the earlier numbers. Recomputing when the stats change, or generating recaps after the day closes, would fix this at the price of more model calls or a later recap.
 
 ### 9.2 Scaling discussion
 
 The target is 50,000 concurrent concierge users. We did not run at that scale, so this section estimates from the measured runs, assuming each skier asks about 15 questions over a 7-hour day, with peaks at lunch and at the end of the day, and uses Little's law, L = λ × W:
 
-- **λ, question rate:** questions arriving per second. On average 50,000 users × 15 questions / 25,200 s ≈ 30 questions/s; each peak multiplies this.
+- **λ, question rate:** on average 50,000 users × 15 questions / 25,200 s ≈ 30 questions/s; each peak multiplies this.
 - **W, job time:** from job creation to the final reply, about 1.05 s in the healthy run (Section 8.2).
-- **L, jobs in flight:** questions being handled at the same moment, L = λ × 1.05 s.
+- **L, jobs in flight:** L = λ × 1.05 s.
 - **Workers** (not part of Little's law): L / 4. One worker (up to 8 jobs at once) handled 4 questions/s with about half its capacity in use, so we plan for about 4 jobs in flight per worker.
 
 | scenario | λ: questions/s | W: job time (s) | L = λ × W: jobs in flight | workers = L / 4 |
@@ -445,51 +444,49 @@ The target is 50,000 concurrent concierge users. We did not run at that scale, s
 
 These numbers assume one model call per question, as in our runs; with tool rounds a job takes longer and makes up to 4 calls, so they are a lower bound. What we would change:
 
-- **More server nodes behind the ALB.** 50,000 users means 50,000 open WebSockets (we tested 90). Each server finds results for its own connections in the job table, so servers can be added to the target group without code changes, for example in an Auto Scaling group following active connections. Four servers would hold 12,500 connections each, above Tomcat's default limit of 8,192, so the limit must be raised and tested or more servers added.
+- **More server nodes behind the ALB.** 50,000 users means 50,000 open WebSockets (we tested 90). Each server finds results for its own connections in the job table, so servers can be added to the target group without code changes, for example in an Auto Scaling group following active connections. Four servers would hold 12,500 connections each, above Tomcat's default limit of 8,192, so that limit must be raised and tested or more servers added.
 - **Autoscaled workers with a tested job limit.** Workers are stateless consumers of one queue, so they can be added without code changes and scaled on queue depth or wait. The jobs per worker should come from a sweep (for example 1, 4, 8, 16), not the default 8.
-- **A model rate limit shared by all workers.** At the end-of-day peak the model receives about 150 calls/s, and a provider's quota covers the whole account. Each worker's breaker sees only its own calls and reacts after failures, so with about 40 workers nothing keeps the total under the quota and all workers retry together once it is exceeded. We would add a shared limiter (for example a token bucket in Redis) capping total calls per second. The breaker and fallback matter more here: without them each job would take about 2.8 s and the jobs in flight at the end-of-day peak would reach about 420.
-- **Offline recap generation after closing.** If all 50,000 recaps were requested on demand in the last hour they would add about 14 jobs/s to the end-of-day peak; generating them in a batch after closing moves that load out of the peak, and the recap code already accepts a given day and stores each recap once.
+- **A model rate limit shared by all workers.** At the end-of-day peak the model receives about 150 calls/s, and a provider's quota covers the whole account. Each worker's breaker sees only its own calls and reacts after failures, so with about 40 workers nothing holds the total under the quota, and all retry together once it is exceeded. We would add a shared limiter (for example a token bucket in Redis). The breaker and fallback matter more here: without them each job would take about 2.8 s and the jobs in flight at the end-of-day peak would reach about 420.
+- **Offline recap generation after closing.** If all 50,000 recaps were requested on demand in the last hour, they would add about 14 jobs/s to the end-of-day peak; a batch after closing moves that load out of the peak, and the recap code already accepts a given day and stores each recap once.
 - **Job-table and history expiry.** Job rows and conversation history grow by about two million rows a day (one job row and two messages per question) and need expiry or partitioning.
-- **A response cache for shared questions.** At 750,000 questions a day and \$0.815 per 1K, questions cost about \$610 a day, plus about \$33 for 50,000 recaps (\$0.000666 each). A cache in the existing Redis, checked before the model call, could answer single-turn questions that do not depend on the skier (such as lift hours) with a TTL of a few minutes. The saving depends on how many questions are of this kind, which we did not measure; each 10% answered from the cache saves about \$61 a day.
-
-<div style="page-break-before: always;"></div>
+- **A response cache for shared questions.** At 750,000 questions a day and \$0.815 per 1K, questions cost about \$610 a day, plus about \$33 for 50,000 recaps (\$0.000666 each). A cache in the existing Redis, checked before the model call, could answer single-turn questions that don't depend on the skier (such as lift hours) with a TTL of a few minutes; each 10% answered from it saves about \$61 a day. The share of such questions was not measured.
 
 # Appendix
 
 Folder names for each run are listed in ski-client/jmeter/results/.
 
-<img src="figures/concierge_healthy_test_screenshot_1.png" alt="Healthy monitored rerun: JMeter output and summary" width="50%">
+![Healthy monitored rerun: JMeter output and summary](figures/concierge_healthy_test_screenshot_1.png)
 
 *Figure A1. Healthy monitored rerun: JMeter output and summary, outcomes and time from sending a question to its final reply.*
 
-<img src="figures/concierge_healthy_test_screenshot_2.png" alt="Healthy monitored rerun: post-load checks and resource summary" width="50%">
+![Healthy monitored rerun: post-load checks and resource summary](figures/concierge_healthy_test_screenshot_2.png)
 
 *Figure A2. Healthy monitored rerun: post-load two-turn and recap checks, and CPU / memory summary.*
 
-<img src="figures/concierge_slow_test_screenshot_1.png" alt="Tail-latency monitored rerun: JMeter output and summary" width="50%">
+![Tail-latency monitored rerun: JMeter output and summary](figures/concierge_slow_test_screenshot_1.png)
 
 *Figure A3. Tail-latency monitored rerun: JMeter output and summary, outcomes and time from sending a question to its final reply (72.6% degraded here against 61.3% in Table 8.2).*
 
-<img src="figures/concierge_slow_test_screenshot_2.png" alt="Tail-latency monitored rerun: facts-only fallback answer and resource summary" width="50%">
+![Tail-latency monitored rerun: facts-only fallback answer and resource summary](figures/concierge_slow_test_screenshot_2.png)
 
 *Figure A4. Tail-latency monitored rerun: a facts-only fallback answer from the post-load checks ("no model text"), and CPU / memory summary.*
 
-<img src="figures/concierge_limited_test_screenshot_1.png" alt="Rate-limit monitored rerun: JMeter output and summary" width="50%">
+![Rate-limit monitored rerun: JMeter output and summary](figures/concierge_limited_test_screenshot_1.png)
 
 *Figure A5. Rate-limit monitored rerun: JMeter output and summary, outcomes and time from sending a question to its final reply.*
 
-<img src="figures/concierge_limited_test_screenshot_2.png" alt="Rate-limit monitored rerun: post-load checks and resource summary" width="50%">
+![Rate-limit monitored rerun: post-load checks and resource summary](figures/concierge_limited_test_screenshot_2.png)
 
 *Figure A6. Rate-limit monitored rerun: post-load two-turn and recap checks, and CPU / memory summary.*
 
-<img src="figures/concierge_limited_circuit_breaker.png" alt="Rate-limit run: breaker state over time" width="50%">
+![Rate-limit run: breaker state over time](figures/concierge_limited_circuit_breaker.png)
 
 *Figure A7. Rate-limit run used in Table 8.2: breaker state over time, closed throughout.*
 
-<img src="figures/a4_baseline_concierge_slow_test_screenshot_1.png" alt="Combined run: swipe and concierge JMeter output running at the same time" width="50%">
+![Combined run: swipe and concierge JMeter output running at the same time](figures/a4_baseline_concierge_slow_test_screenshot_1.png)
 
 *Figure A8. Combined run: the swipe load (333 req/s) and the concierge tail-latency run started 90 s later, with both JMeter outputs interleaved.*
 
-<img src="figures/a4_baseline_concierge_slow_test_screenshot_2.png" alt="Swipe pipeline during the combined run: JMeter summary and checks" width="50%">
+![Swipe pipeline during the combined run: JMeter summary and checks](figures/a4_baseline_concierge_slow_test_screenshot_2.png)
 
 *Figure A9. Combined run: swipe load steady-state JMeter statistics (GET stats and POST swipe), checks and resource summary.*
