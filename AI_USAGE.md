@@ -121,7 +121,14 @@ I established clear boundaries: no access to the shared EC2 database, no exposed
 
 ### 4. Decisions and mistakes that needed my own judgment
 
-- **Keeping changes within project ownership:** I decided to limit my implementation to the Concierge service rather than modifying the shared LLM Gateway or Java-owned components. This required distinguishing changes necessary for my work from changes belonging to teammates.
+### 4. Decisions and mistakes that needed my own judgment
+
+### 4. Decisions and mistakes that needed my own judgment
+
+- **Designing conversation identity:** I identified that using `skier-{skierID}` as the fallback conversation ID could not distinguish separate conversations belonging to the same skier. I proposed having the Java Server generate a UUID for each new conversation, while keeping `jobId` as a separate ID for each individual job. I also considered conversation ownership validation and backward compatibility.
+
+- **Choosing the database integration approach:** I proposed switching from `postgres:16` to `pgvector/pgvector:pg16` to support RAG without introducing a separate database. The proposal kept existing SkiTrak data and Concierge data in separate schemas within the same PostgreSQL database. I also identified that this infrastructure change needed coordination with the database owner.
+
 - **Verifying implementation and test evidence:** I did not treat passing tests or AI-generated explanations as sufficient proof. For example, after six tests failed following the publish-before-history-save change, I checked whether the new execution order was intentional before updating the tests. I also required load-test analysis to account for both rate-limit failures and Mock LLM timeouts rather than accepting an incomplete explanation.
 
 ### 5. Transcripts
