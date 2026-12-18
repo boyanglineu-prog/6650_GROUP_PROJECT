@@ -395,6 +395,8 @@ The mock LLM is the least reliable dependency in the system. Under the degraded 
 - A job's row in concierge_job moves from queued to running through a conditional update, and the result is written only while the row is still queued or running. If RabbitMQ redelivers a job that already finished, the worker sees the finished row and simply acks the message.
 - Conversation turns are saved with ON CONFLICT on a unique (conversation, turn) key. Daily recaps are upserted per (skier, day), and a repeated request returns the stored recap without calling the model.
 
+In our tests, when four deliveries of one job finish at the same moment, exactly one write succeeds; a redelivered job that already finished is acked without running; and duplicate or concurrent saves of a turn store it once.
+
 ### 2.2 Evidence under healthy and degraded models
 
 We ran the same concierge load three times and changed only the mock's settings: healthy, tail latency and rate limit. Section 3.1 gives the setup, and Section 3 reports latency, queue depth and cost. Table 2.1 shows what the resilience mechanisms did in each run.
