@@ -1,11 +1,11 @@
 # Assignment 4 Report
 
-Team: Boyang Li, Xingchen Liu, Ya Ji, Hewen Shen
+Team: Boyang Li, Xingchen Liu, Hewen Shen, Ya Ji\
 Repository: https://github.com/boyanglineu-prog/6650_GROUP_PROJECT 
 
 # PART A
 
-## 1. Key improvements.
+## 1. Key improvements
 
 | requirement | result (section) |
 |---|---|
@@ -40,7 +40,7 @@ JMeter (laptop) --> ALB (HTTP, sticky cookie, idle timeout 120 s)
 
 ### 2.2 Selection criteria
 
-We compared the members' Assignment 3 implementations on their key specs: correctness checks (no failed request, every read matches the starting data, every accepted swipe stored in PostgreSQL), capacity from the step test (the highest rate that kept up: at least 95% of the target, at most 1% errors, p99 under 1 s), latency at the assignment's baseline load (333 req/s, 1,000 users), and the node that saturates first.
+We compared the members' Assignment 3 implementations on their key specs: correctness checks (no failed request, every accepted swipe stored in the database and, where reads were tested, every read matching the starting data), capacity (the highest throughput each member measured with their own Assignment 3 test setup), p95 latency (at the assignment's baseline load of 333 req/s where measured, otherwise at the rate noted in the table), and the node that saturates first.
 
 **Comparison of implementations.**
 
@@ -49,7 +49,7 @@ We compared the members' Assignment 3 implementations on their key specs: correc
 | member 1 (selected) | pass | ~10,000 | 65 ms | database (98% CPU) | cache-friendly read path, queue-based writes                                           |
 | member 2 | pass | ~6,200 | ≤9 ms (measured at 3,600 req/s) | consumer DynamoDB writes | pre-aggregated key-lookup reads, queue-based batched write-behind, on-demand DynamoDB  |
 | member 3 | pass (1M swipes) | ~3,107 (POST only, observed) | 30.8 ms (measured at ~3,107 POST/s) | limit not reached (RabbitMQ 83.5% CPU) | batched writes to RDS PostgreSQL, consumer ACK after commit |
-| member 4 | TBD | TBD | TBD | TBD |                                                                                        |
+| member 4 | pass (1M swipes) | ~8,501 | 118 ms (measured at ~8,501 POST/s) | RabbitMQ host (96.8% CPU); PostgreSQL disk I/O in the 30-min run | consumer batch-writes to PostgreSQL, ACKs after commit; shared Redis stats cache |
 
 **Why this architecture suits Optimization.**
 
@@ -121,7 +121,7 @@ The [Assignment 3 recovery test](../ski-database/backup_restore_test.sh) restore
 
 ![The database node uploads a PostgreSQL dump and its manifest to S3. The restore check fetches both into an isolated environment.](figures/s3_backup.png)
 
-*Scheduled backup and on-demand recovery. The restore check leaves the live database untouched.*
+*Figure 1. Scheduled backup and on-demand recovery. The restore check leaves the live database untouched.*
 
 - **Snapshot.** At 00:00, 06:00, 12:00 and 18:00 UTC, `pg_backup.sh` takes a consistent snapshot of committed data while the consumer continues writing.
 - **Upload.** After checking the uploaded file size, the script publishes a manifest listing the checksum, schema and row counts. The restore script ignores dumps without a manifest.
@@ -166,7 +166,7 @@ Steady state after the 60 s warm-up, 5 minutes. All runs passed every check (0 f
 
 ![Database transactions per second and CPU at 333 req/s, run 1 of each version](figures/fig3_baseline_db_timeseries.png)
 
-*Figure 1. Database transactions per second and CPU at 333 req/s, run 1 of each version.*
+*Figure 2. Database transactions per second and CPU at 333 req/s, run 1 of each version.*
 
 
 **Observation:** 
@@ -207,7 +207,7 @@ Six steps for A3 (1,000 to 10,000 req/s) and seven for A4 (1,000 to 11,000 req/s
 
 ![Database CPU, database transactions per second and ingest-server CPU against the request rate](figures/fig1_resources_vs_rate.png)
 
-*Figure 2. Resource use against the target rate. In A3 the database CPU rises in a straight line and saturates at 10,000 req/s; in A4 it flattens near 40% (the star is the maxThreads 400 run).*
+*Figure 3. Resource use against the target rate. In A3 the database CPU rises in a straight line and saturates at 10,000 req/s; in A4 it flattens near 40% (the star is the maxThreads 400 run).*
 
 **Observation:**
 - **A3's limit was the database:** CPU 27% to 98% from 1,000 to 10,000 req/s, while the second busiest node (RabbitMQ) was at 62%.
@@ -233,7 +233,7 @@ A3 throughput capacity is **10,000 req/s** while A4 throughput capacity is **11,
 
 ![Latency p95 and p99 against the request rate](figures/fig2_latency_vs_rate.png)
 
-*Figure 3. Latency against the target rate. The star is the maxThreads 400 run at 11,000 req/s.*
+*Figure 4. Latency against the target rate. The star is the maxThreads 400 run at 11,000 req/s.*
 
 **Observation:**
 - **Capacity rose from 10,000 to 11,000 req/s (+10%):** the highest step that kept up with all checks passed. The 11,000 step ran with the larger thread pool (footnote above), so the gain is not attributed to the cache alone.
@@ -309,19 +309,19 @@ In runs 2 and 4, backups started at 60, 120 and 180 s. We compared these six int
 
 ### 1.1 Architecture overview
 
-Part B adds the concierge to the Part A system without touching the swipe pipeline: ski-server accepts the request over a WebSocket and publishes it to `concierge.jobs`, and a separate Python worker runs the agent and calls the mock LLM (Figure 4). Figure 5 shows the agent side in detail, with the synchronous request path on the left and the asynchronous agent run on the right.
+Part B adds the concierge to the Part A system without touching the swipe pipeline: ski-server accepts the request over a WebSocket and publishes it to `concierge.jobs`, and a separate Python worker runs the agent and calls the mock LLM (Figure 5). Figure 6 shows the agent side in detail, with the synchronous request path on the left and the asynchronous agent run on the right.
 
 ![Overall architecture](figures/overall_architecture.png)
 
-*Figure 4. Overall architecture. Gray components were built in Assignments 1–3; colored ones are new in Assignment 4.*
+*Figure 5. Overall architecture. Gray components were built in Assignments 1–3; colored ones are new in Assignment 4.*
 
 ![Part B agent architecture](figures/partB_agent_architecture.png)
 
-*Figure 5. Part B agent architecture; the numbered arrows show the request flow.*
+*Figure 6. Part B agent architecture; the numbered arrows show the request flow.*
 
 ### 1.2 Sync vs. async decision
 
-**Decision.** Only accepting a request is synchronous. When a question or recap arrives on the WebSocket, ski-server validates it, inserts a `concierge_job` row, publishes the job to the durable `concierge.jobs` queue and replies at once with a `queued` event that carries the job ID. Everything after that, including the tool calls, retrieval and every model call, runs asynchronously in the Python worker (Figure 5). When the job finishes, the server that holds the connection picks up the result, either by polling the job table or from a notification on `concierge.results`, and pushes the answer over the same WebSocket. While a question waits, it holds an open connection and an entry in the server's wait list, not a thread.
+**Decision.** Only accepting a request is synchronous. When a question or recap arrives on the WebSocket, ski-server validates it, inserts a `concierge_job` row, publishes the job to the durable `concierge.jobs` queue and replies at once with a `queued` event that carries the job ID. Everything after that, including the tool calls, retrieval and every model call, runs asynchronously in the Python worker (Figure 6). When the job finishes, the server that holds the connection picks up the result, either by polling the job table or from a notification on `concierge.results`, and pushes the answer over the same WebSocket. While a question waits, it holds an open connection and an entry in the server's wait list, not a thread.
 
 **Reasons:**
 - **The model is slow and unpredictable.** A healthy mock call takes about a second, and a degraded one can take 15 seconds. If a Tomcat thread waited for each answer, a slow model would use up the threads that also serve swipes and stats reads, and the Part A pipeline would slow down with it. The combined run in Section 3.5 shows the swipe path was unaffected while the concierge ran on the slow model.
@@ -398,11 +398,11 @@ The recap is a second agent in the same worker. The client sends `{"kind":"recap
 4. Make one model call, without tools, for a short narrative and append it to the facts sentence. If the model is unavailable, the facts sentence alone is the answer, marked as degraded (Section 2.1).
 5. Save the recap once per (skier, day). A degraded recap can later be replaced by a full one, but never the other way round.
 
-The recap is outside the scope of the Part B concierge load test, so we did not put it under load. Instead, each test run sends one recap request after the load phase ends, to check that the recap still works end to end. Figure 6 shows a recap request and its reply. The reply reports `llmCalls` 0 and `costUsd` 0 because this recap was already stored, so it was returned without a model call; the narrative after the facts sentence is the mock's canned text.
+The recap is outside the scope of the Part B concierge load test, so we did not put it under load. Instead, each test run sends one recap request after the load phase ends, to check that the recap still works end to end. Figure 7 shows a recap request and its reply. The reply reports `llmCalls` 0 and `costUsd` 0 because this recap was already stored, so it was returned without a model call; the narrative after the facts sentence is the mock's canned text.
 
 ![Recap request and reply over the concierge WebSocket](figures/recap_response.png)
 
-*Figure 6. A recap request for skier 12345 and its reply.*
+*Figure 7. A recap request for skier 12345 and its reply.*
 
 ## 2. Resilience
 
@@ -442,7 +442,7 @@ We ran the same concierge load three times and changed only the mock's settings:
 
 **Healthy run.** The timeouts were already at work here. The mock's default tail sends 5% of calls to 6 seconds, past the 3-second timeout, so about 32 attempts timed out in the measurement window and 27 jobs needed a retry. These jobs took a median of 4,190 ms (one timeout, one backoff and a second call), which sets the healthy p99. Every retry succeeded, so none of them was degraded, and with only about 5% of attempts failing, the breaker stayed closed.
 
-**Tail-latency run.** This is the case the breaker was built for. In this run 40% of model calls hang for 15 seconds, and each stuck call holds a worker slot for the full 3-second timeout, so the queue starts to build. About 150 timed-out attempts pushed the failure rate over 50%, and the breaker opened seven times. It was open for 29.3% of the run and half-open for another 10.7% (Figure 7). While it was open, jobs skipped the model entirely and finished in a median of 15 ms, so each backlog cleared within seconds.
+**Tail-latency run.** This is the case the breaker was built for. In this run 40% of model calls hang for 15 seconds, and each stuck call holds a worker slot for the full 3-second timeout, so the queue starts to build. About 150 timed-out attempts pushed the failure rate over 50%, and the breaker opened seven times. It was open for 29.3% of the run and half-open for another 10.7% (Figure 8). While it was open, jobs skipped the model entirely and finished in a median of 15 ms, so each backlog cleared within seconds.
 
 Even so, no question reached the 20-second client timeout, and the queue went back to zero after each burst. Table 2.2 breaks the outcomes down by reason.
 
@@ -469,7 +469,7 @@ Across the three runs, the queue always drained and no question timed out on the
 
 ![Tail-latency run: breaker state and job outcomes over time](figures/fig6_breaker_jobs.png)
 
-*Figure 7. Tail-latency run: breaker state (left) and done / degraded / failed jobs per 5 s (right).*
+*Figure 8. Tail-latency run: breaker state (left) and done / degraded / failed jobs per 5 s (right).*
 
 ## 3. Measurement
 
@@ -507,31 +507,31 @@ The graded mock settings never request tool calls (`MOCK_LLM_TOOL_CALL_RATE` sta
 | cost per 1K (\$) | 0.815 | **0.312** | 0.785 |
 
 **Observation:**
-- All 595 questions were answered by the model; none were degraded or failed. The p50 of 1,023 ms is essentially the mock's generation time (800–1,200 ms), and the queue stayed nearly empty (max 3) (Figures 8 and 9), so 8 concurrent jobs are enough for 4 questions/s.
+- All 595 questions were answered by the model; none were degraded or failed. The p50 of 1,023 ms is essentially the mock's generation time (800–1,200 ms), and the queue stayed nearly empty (max 3) (Figures 9 and 10), so 8 concurrent jobs are enough for 4 questions/s.
 - The p99 of 4,370 ms comes from the mock's default tail: 5% of calls take 6 s, time out at 3 s and succeed on a retry (Section 2.2).
 
 ![Client latency over time: healthy, tail latency, rate limit](figures/fig4_latency_3panel.png)
 
-*Figure 8. Concierge client latency (JMeter, p50 and p95 per 5 s) over the measured window, runs used in Table 3.2; left to right: healthy, tail latency, rate limit.*
+*Figure 9. Concierge client latency (JMeter, p50 and p95 per 5 s) over the measured window, runs used in Table 3.2; left to right: healthy, tail latency, rate limit.*
 
 ![Queue depth over time: healthy, tail latency, rate limit](figures/fig5_queue_depth_3panel.png)
 
-*Figure 9. Messages waiting in `concierge.jobs` over the measured window, runs used in Table 3.2, in the same order as Figure 8.*
+*Figure 10. Messages waiting in `concierge.jobs` over the measured window, runs used in Table 3.2, in the same order as Figure 9.*
 
 The charts plot one sample per 5 s bucket, so their peaks (6 for rate limit, 29 for tail latency) are lower than the queue depth maximum in Table 3.2 (11 and 34), which is taken over every raw 2 s sample.
 
 ### 3.3 Degraded model: tail latency
 
 **Observation:**
-- **Timeouts cap latency.** 40% of model calls now take 15 s, but each attempt is cut at 3 s and the whole job at the 12 s SLA. Against the healthy column, p95 rises from 1,529 to 7,541 ms, yet p99 (10,732 ms) and the maximum (11,826 ms) stay under 12 s and far below the 15 s tail (Figure 8).
-- **Most answers come from the fallback.** The breaker was open 29.3% of the time and 61.3% of questions got a facts-only answer; only 2 of 595 failed. Section 2.2 breaks these down by reason and shows the breaker over time (Figure 7).
-- **The queue stays bounded.** Depth peaked at 34 (p95 19, median 0) against 3 in the healthy run (Figure 9). Fast fallback answers free the 8 job slots, so the backlog does not grow without limit.
+- **Timeouts cap latency.** 40% of model calls now take 15 s, but each attempt is cut at 3 s and the whole job at the 12 s SLA. Against the healthy column, p95 rises from 1,529 to 7,541 ms, yet p99 (10,732 ms) and the maximum (11,826 ms) stay under 12 s and far below the 15 s tail (Figure 9).
+- **Most answers come from the fallback.** The breaker was open 29.3% of the time and 61.3% of questions got a facts-only answer; only 2 of 595 failed. Section 2.2 breaks these down by reason and shows the breaker over time (Figure 8).
+- **The queue stays bounded.** Depth peaked at 34 (p95 19, median 0) against 3 in the healthy run (Figure 10). Fast fallback answers free the 8 job slots, so the backlog does not grow without limit.
 
 ### 3.4 Degraded model: rate limiting
 
 **Observation:**
-- **Retries add latency.** With 30% of calls rejected, each 429 adds a 1 s `Retry-After` wait, so p95 rises from 1,529 to 4,156 ms and p99 to 5,251 ms (Figure 8). Only 3.7% of questions degrade, against 61.3% under tail latency, because retries absorb most 429s and the breaker never opens (Section 2.2).
-- **The queue drains.** Depth peaked at 11 against 3 in the healthy run and stayed near zero most of the time (Figure 9).
+- **Retries add latency.** With 30% of calls rejected, each 429 adds a 1 s `Retry-After` wait, so p95 rises from 1,529 to 4,156 ms and p99 to 5,251 ms (Figure 9). Only 3.7% of questions degrade, against 61.3% under tail latency, because retries absorb most 429s and the breaker never opens (Section 2.2).
+- **The queue drains.** Depth peaked at 11 against 3 in the healthy run and stayed near zero most of the time (Figure 10).
 
 ### 3.5 Combined run: swipe pipeline isolation
 
