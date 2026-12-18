@@ -7,7 +7,7 @@ folder per member.
 | Member | Main areas | Section |
 |---|---|---|
 | Xingchen Liu | JMeter testing framework, Concierge performance testing, PostgreSQL backups to Amazon S3 | [Xingchen Liu](#xingchen-liu) |
-| Boyang Li | *(to be filled in by Boyang)* | [Boyang Li](#boyang-li) |
+| Boyang Li | Ingest servers, RabbitMQ, consumer, PostgreSQL and Redis; AWS deployment; Assignment 3 vs 4 load comparison; Part A report | [Boyang Li](#boyang-li) |
 | Hewen Shen | *(to be filled in by Hewen)* | [Hewen Shen](#hewen-shen) |
 | Ya Ji | *(to be filled in by Ya)* | [Ya Ji](#ya-ji) |
 
@@ -82,17 +82,67 @@ output of tool calls that read Claude's private notes about me.
 
 ## Boyang Li
 
-*To be completed by Boyang.*
+**My parts:** the ingest servers, RabbitMQ, the consumer, PostgreSQL and the Redis cache, deploying the whole stack to
+AWS, the Assignment 3 against Assignment 4 load comparison, and the Part A report. The agent, the model and the JMeter and
+Concierge test frameworks are my teammates'. **AI tool:** Claude Code (Claude Sonnet 5.5 in the latest sessions).
 
 ### 1. Where and how I used AI
 
+I used Claude Code for most of the implementation and analysis. It wrote the Redis stats cache and its container-free
+checks, the conversation-id change in the server, the monitoring wrapper for the load tests, and the scripts that turn
+result folders into tables and figures, and it drafted the Part A report from the results. It also deployed to AWS over
+SSH, but only one step at a time, after I confirmed each step and was told what it would do on each node. I set the
+scope, ran every JMeter test myself on my laptop, read the numbers, and committed and pushed myself.
+
 ### 2. Suggestions I accepted, and why
+
+- **A server-made conversation id, checked per skier.** Claude recommended that the server create the id and refuse an id
+  the skier does not own (400). I accepted because a client-chosen id would let one user read another's conversation.
+- **A shared Redis cache with stampede protection and a breaker.** One Redis node holds one copy for all four servers, and
+  any Redis problem counts as a cache miss, so Redis can slow a request but not break it. A cache inside each server would
+  load every key up to four times per TTL.
+- **The mock model on the agent node.** The lab allows 9 instances, so Claude suggested running the mock on the agent
+  node, bound to 127.0.0.1. I accepted it and labeled every concierge result as using the mock.
+- **Three runs per version and steady-state windows.** Claude proposed three baseline runs for each of A3 and A4 and
+  measuring only after the warm-up, because single runs differ. I accepted it, and it is why we could say what the cache
+  changes and what it does not.
 
 ### 3. Suggestions I rejected or had to correct, and why
 
+- **A speed-up that was not real.** An early draft said the cache cut stats p95 from 65 to 57 ms. The three-against-three
+  runs did not reproduce it: latency at 333 req/s is unchanged and the gain is in database load. We retracted the claim in
+  the report and the design document.
+- **A wrong Tomcat setting.** Claude said Tomcat's thread limit was 150. The server had no setting, so the default (200)
+  applied; it was corrected before the change to 400. That test's JMeter folder was later lost, so the report does not
+  quote any thread-pool result.
+- **Explanations that did not hold.** Claude first blamed the 9,075 req/s shortfall at the 10,000 step on the 1,000 users
+  (Little's law). The cause was not found, and the report now says so. When I asked why the A4 database used more memory,
+  the first answer (more stored data) was wrong: the monitor showed the database only 26 MB larger but with 39
+  connections instead of 24. The report now says "most likely the agent's connections", and that we did not check.
+- **Touching a teammate's file.** While checking a script, Claude overwrote my local questions file. I had it regenerate
+  the file and restored the script with `git checkout`, because it is a teammate's file.
+
 ### 4. Decisions and mistakes that needed my own judgment
 
+- **Boundaries.** I told Claude not to touch the agent code, and I kept the commits and pushes for myself.
+- **Secrets.** Once I pasted a private key into the chat instead of the AWS credentials. Claude refused to use or save it.
+  The credentials went only to the database node over SSH, never into the repository or a printed log.
+- **What the report claims.** I ended the step-test table at 11,000 req/s and wrote that the limit is most likely my
+  laptop as load generator, since every node was idle and the ALB's own response time stayed under 20 ms. I did not credit
+  the cache for the capacity gain alone, because the 11,000 step also used a larger thread pool. The A3 and A4 runs were
+  on different days, so small latency differences are not attributed to the cache.
+- **Lab limits.** I restarted the cluster before the 30-minute run so the lab's auto-shutdown would not cut it.
+
 ### 5. Transcripts
+
+My Assignment 4 conversation with Claude Code, split by day:
+[part 1](transcripts/boyang-li/part-1-dec8-dec11.md), [part 2](transcripts/boyang-li/part-2-dec12.md),
+[part 3](transcripts/boyang-li/part-3-dec14.md), [part 4](transcripts/boyang-li/part-4-dec15.md),
+[part 5](transcripts/boyang-li/part-5-dec16-dec17.md), [part 6](transcripts/boyang-li/part-6-dec18.md). Every prompt, every
+visible reply and every tool call is included, in order. Long tool outputs are cut at 3,500 characters, and the contents of
+files Claude wrote are not repeated. I removed IP addresses, the load balancer's name, email addresses, passwords, the
+private key and AWS credentials I pasted, home-folder paths, and the output of tool calls that read Claude's private notes
+about me. I also left out the summaries Claude Code generates when it compacts a long conversation.
 
 ---
 
