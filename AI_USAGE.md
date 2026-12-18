@@ -6,9 +6,9 @@ folder per member.
 
 | Member | Main areas | Report sections |
 |---|---|---|
-| [Xingchen Liu](#xingchen-liu) | JMeter testing framework, Concierge performance testing, PostgreSQL backups to Amazon S3 | *(to be filled in)* |
-| [Boyang Li](#boyang-li) | Ingest servers, RabbitMQ, consumer, PostgreSQL and Redis; AWS deployment; Assignment 3 vs 4 load comparison; Part A report | *(to be filled in)* |
-| [Hewen Shen](#hewen-shen) | *(to be filled in by Hewen)* | *(to be filled in)* |
+| [Xingchen Liu](#xingchen-liu) | JMeter testing framework, Concierge performance testing, PostgreSQL backups to Amazon S3 | 3, 4.4 |
+| [Boyang Li](#boyang-li) | Ingest servers, RabbitMQ, consumer, PostgreSQL and Redis; AWS deployment; Assignment 3 vs 4 load comparison; Part A report | 1, 2, 4.1–4.3, 5 |
+| [Hewen Shen](#hewen-shen) | *(to be filled in by Hewen)* | 6.3–6.5, 8, 9 |
 | [Ya Ji](#ya-ji) | Agent model gateway (resilience), stats and leaderboard tools, job worker and store, recap agent; Part B report | 6.1, 6.2, 6.6, 7, 9 |
 
 ---
