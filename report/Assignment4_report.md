@@ -58,6 +58,29 @@ We compared the members' Assignment 3 implementations on their key specs: correc
 - **Roles are separate and settings are not constants.** Servers, broker, consumer, database and (now) cache are separate nodes with their own settings (pool sizes, TTLs, timeouts), so a change is local and can be switched off (`STATS_CACHE_TTL_MS=0`) to give a clean before/after comparison.
 - **Correctness is already checked.** The JMeter checks prove no wrong answer and no lost swipe, so any optimization is verified by the same checks.
 
+### 2.3 Optimizations already included
+
+The selected design already has these Assignment 3 optimizations, so the A4 optimizations in sections 3 and 4 are added on top of them.
+
+**Server**
+- **Connection pool:** a read pool of 5 PostgreSQL connections per server, and a pool of RabbitMQ channels for publishing.
+- **Circuit breaker on database reads:** with the database down, a request fails in about 1 ms (503) instead of waiting 2 s.
+- **Rate limits** on the stats and metrics endpoints.
+- **In-memory cache** (per server) for the leaderboard (1 s) and the active-skier list (5 s).
+
+**Consumer**
+- **Write-behind:** the swipe is acknowledged after the in-memory update and written to PostgreSQL later.
+- **Batches to the database:** 500 swipes or 100 ms, whichever comes first.
+- **Idempotent writes:** a `processed_event` table, so a redelivered message is written once.
+- **Dead-letter queue** for messages that cannot be processed.
+- **Circuit breaker** on the database writer, with retries and backoff.
+
+**Database**
+- **Batches merged by key before the write:** 20 swipes of one skier on one day become one update.
+- **Secondary index** on `skier_day (skier_id)`: skier stats 41 to 1.8 ms.
+- **Leaderboard index** `(resort_id, day_id, vertical DESC)`: leaderboard 22 to 1.5 ms.
+- **Materialized views** for the analytics queries.
+
 ## 3. Optimization 1: A shared Redis cache for skier stats
 
 ## 3.1 What and why
