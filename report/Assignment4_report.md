@@ -83,20 +83,18 @@ The selected design already has these Assignment 3 optimizations, so the A4 opti
 
 ## 3. Optimization 1: A shared Redis cache for skier stats
 
-## 3.1 What and why
+### 3.1 What and why
 
-`GET /skiers/{id}/stats` runs two queries on PostgreSQL on every request. Reads are 70% of the test traffic and the step test shows the database saturating first, so the stats answer is the best thing to cache: the same skiers ask again and again, and an answer is small (about 1 KB).
+Every `GET /skiers/{id}/stats` ran two queries on PostgreSQL. Reads are 70% of the test traffic and the database saturates first, so the small (about 1 KB), often repeated stats answer is the best thing to cache.
 
-## 3.2 How
+### 3.2 How
 
-- **Cache keyed by skier id** holds the whole assembled JSON answer, so a hit saves both queries and the Java aggregation. An unknown skier (404) is not cached.
-- **Shared in Redis, not per server.** One Redis node holds one copy for all four servers; a per-server cache would load each key up to four times per TTL and lose its content at every restart.
-- **Stampede protection (`SingleFlight`).** Concurrent requests for the same missing key wait for the first one's query (40 concurrent misses ran 1 query).
-- **Redis cannot make a request worse.** 200 ms timeouts, a pool of 16 connections per server and a circuit breaker; any Redis problem counts as a miss and the database answers.
-- **TTL is a setting** (`STATS_CACHE_TTL_MS`, 0 = off); the measured runs use 30 s.
-- **Checked:** `RedisCacheCheck` (25 checks) and `CacheTtlCheck` (9 checks) run without a live Redis; on AWS the runs had 0 wrong answers in about 84,000 reads each.
+- **Redis cache keyed by skier id** holds the whole JSON answer, shared by all four servers (one copy, survives Tomcat restarts). Unknown skiers (404) are not cached.
+- **Stampede protection (`SingleFlight`):** concurrent misses for one key run one query.
+- **Redis cannot make a request worse:** 200 ms timeouts, a circuit breaker, and any Redis problem falls back to the database.
+- **TTL 30 s**, a setting (`STATS_CACHE_TTL_MS`, 0 = off).
 
-## 3.3 Tradeoffs
+### 3.3 Tradeoffs
 
 | tradeoff | cost | how it is limited |
 |---|---|---|
