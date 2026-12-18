@@ -11,7 +11,7 @@ Repository: https://github.com/boyanglineu-prog/6650_GROUP_PROJECT
 |---|---|
 | Baseline | the Assignment 3 pipeline: ALB, 4 Tomcat nodes, RabbitMQ, consumer with write-behind, PostgreSQL |
 | Optimization 1: Redis | a shared Redis result cache for `GET /skiers/{id}/stats`, with stampede protection and a circuit breaker |
-| Optimization 2: S3 DB backup/recovery |  |
+| Optimization 2: S3 DB backup/recovery | A timer schedules PostgreSQL backups to S3 every six hours, and a separate restore check verifies the archive and the data (sections 4 and 5.4). |
 | Throughput capacity | **10,000 to 11,000 req/s (+10%)** |
 | Database load at 333 req/s | **487 to 144 transactions/s (-70.4%), stats cache hit rate 74.3%** |
 | Database load at 10,000 req/s | **CPU 98% to 39%, transactions/s 14,143 to 1,368 (-90%), server CPU 45% to 27%** |
@@ -48,7 +48,7 @@ We compared the members' Assignment 3 implementations on their key specs: correc
 |---|---|--|--|---|----------------------------------------------------------------------------------------|
 | member 1 (selected) | pass | ~10,000 | 65 ms | database (98% CPU) | cache-friendly read path, queue-based writes                                           |
 | member 2 | pass | ~6,200 | ≤9 ms (measured at 3,600 req/s) | consumer DynamoDB writes | pre-aggregated key-lookup reads, queue-based batched write-behind, on-demand DynamoDB  |
-| member 3 | TBD | TBD | TBD | TBD |                                                                                        |
+| member 3 | pass (1M swipes) | ~3,107 (POST only, observed) | 30.8 ms (measured at ~3,107 POST/s) | limit not reached (RabbitMQ 83.5% CPU) | batched writes to RDS PostgreSQL, consumer ACK after commit |
 | member 4 | TBD | TBD | TBD | TBD |                                                                                        |
 
 **Why this architecture suits Optimization.**
@@ -113,25 +113,41 @@ Every `GET /skiers/{id}/stats` ran two queries on PostgreSQL. Reads are 70% of t
 
 The measured hit rate with a 30 s TTL was 74.3% at 333 req/s (31,303 hits and 10,838 misses on one server over two runs), matching the simulation (73%), and about 72% at 250 req/s in the 30-minute run (58,858 hits and 22,765 misses on one server). Counted over all A4 runs up to the second step test it was about 86% (about 1.15 million hits and 190,000 misses per server). The ceiling of about 85% is a property of the test: it asks about 22,876 distinct skiers over and over, so a larger population would show a lower hit rate.
 
-## 4. S3 backup and recovery
-(by LXC)
-(by LXC)
-(by LXC)
-(by LXC)
-(by LXC)
-(by LXC)
-(by LXC)
-(by LXC)
-(by LXC)
-(by LXC)
-(by LXC)
-(by LXC)
-(by LXC)
-(by LXC)
-(by LXC)
-(by LXC)
+## 4. Optimization 2: Scheduled PostgreSQL backups to Amazon S3
+
+### 4.1 Design and implementation
+
+The [Assignment 3 recovery test](../ski-database/backup_restore_test.sh) restored a dump on the same node, compared three counts and deleted the dump. We now keep a copy in S3 so we can recover the data even if we lose the database node.
+
+![The database node uploads a PostgreSQL dump and its manifest to S3. The restore check fetches both into an isolated environment.](figures/s3_backup.png)
+
+*Scheduled backup and on-demand recovery. The restore check leaves the live database untouched.*
+
+- **Snapshot.** At 00:00, 06:00, 12:00 and 18:00 UTC, `pg_backup.sh` takes a consistent snapshot of committed data while the consumer continues writing.
+- **Upload.** After checking the uploaded file size, the script publishes a manifest listing the checksum, schema and row counts. The restore script ignores dumps without a manifest.
+
+### 4.2 Recovery verification
+
+- **Archive and schema.** `pg_restore_verify.sh` verifies the SHA-256 checksum before restoring to a fresh PostgreSQL instance. It compares tables, indexes, materialized views and extensions with the manifest.
+- **Data.** For tables that grow during the test, the restored row count must fall between the counts recorded before and after the dump. We direct new swipes to day 223 so we can check day 222 totals, skier stats and leaderboards exactly against the test data.
+
+### 4.3 Tradeoffs and limitations
+
+**S3 backups and PostgreSQL replication.** A standby with failover could take over quickly if the primary failed. It would also replicate an accidental deletion. We chose S3 to keep earlier copies without running a second EC2 instance continuously. The database remains a single point of failure, and rebuilding it takes time.
+
+| decision | benefit | cost and alternative |
+|---|---|---|
+| Full dumps | each backup can be restored independently | full scans compete with live traffic for CPU and disk I/O. A base backup plus continuous log archiving allows point-in-time recovery but requires an unbroken log sequence |
+| Six-hour schedule | four predictable runs per day | we back up even when little changes. An event-driven trigger based on swipe count could leave long gaps on quiet days and add load at peak times. An extra backup before a schema migration could protect against a failed change |
+
+We evaluated two recovery risks without setting formal targets.
+
+- **Recovery point objective (RPO)** defines how much recent data loss is acceptable. If every run succeeds on schedule, the latest usable snapshot can be six hours plus one backup duration old. Expired lab credentials can widen that gap.
+- **Recovery time objective (RTO)** defines the maximum acceptable downtime. The local restore times in section 5.4 exclude validation and reconnecting the application. We did not measure total downtime on AWS.
 
 ## 5. Test Results
+
+**Test methodology.** We compared the selected Assignment 3 system with the optimized Assignment 4 system on AWS. For the baseline, step and endurance tests, JMeter ran on a laptop and sent 70% skier stats queries and 30% swipes through the load balancer. We excluded the first 60 s from throughput and latency measurements. We tracked errors, CPU and memory, checked query results against the preloaded data and compared accepted and stored swipe counts over each full run, including warm-up. Section 5.4 separates the AWS upload from local tests of backup overhead and recovery.
 
 ### 5.1 Baseline test: 333 req/s, 1,000 users
 Steady state after the 60 s warm-up, 5 minutes. All runs passed every check (0 failed requests, 0 wrong answers, 0 rate-limited, nothing dead-lettered, every accepted swipe stored).
@@ -256,23 +272,36 @@ Per 5-minute block (A4, measured period only):
 - **One slow request is not a trend:** one request took 1,072 ms (A3's slowest was 376 ms) in the 21 to 25 minute block; it did not move that block's p99 (80 ms), and one request in 465,000 is not a trend, so the report does not claim a better maximum.
 - **Database memory:** 1,225 to 1,494 MB, then 1,451 MB, starts higher than A3's (997 to 1,161 MB) because the A4 database holds the data of all the earlier runs; it stayed within 1.5 GB on a 4 GB node.
 
-### 5.4 S3 backup and recovery
-(by LXC)
-(by LXC)
-(by LXC)
-(by LXC)
-(by LXC)
-(by LXC)
-(by LXC)
-(by LXC)
-(by LXC)
-(by LXC)
-(by LXC)
-(by LXC)
-(by LXC)
-(by LXC)
-(by LXC)
-(by LXC)
+### 5.4 Backup and recovery results
+
+#### 5.4.1 Backup on AWS
+
+After installing the timer on December 15, we [ran one manual backup](https://github.com/boyanglineu-prog/6650_GROUP_PROJECT/blob/a201f811ab06c68d47da608232f8ff4a2512b26b/DESIGN_AND_OPTIMIZATIONS.md#L265-L270) on the idle EC2 database node. The database held aggregates for about 3.8 million swipes. The job took **21 s** overall, including 14.2 s for `pg_dump` and 2.9 s to upload the **90.4 MiB** dump. Both the dump and manifest reached S3.
+
+The manual upload did not test whether the timer ran reliably every six hours. To assess what recovery point objective (RPO) we could meet, we would need to track the age of the latest usable backup across multiple scheduled runs.
+
+#### 5.4.2 Impact under load (local)
+
+We ran JMeter and the application on one laptop with one Tomcat server, PostgreSQL 16 in Docker and a local folder in place of S3. Each of [four runs](../ski-database/backup/local-measurements/2026-12-13_laptop/impact/impact.md) started with 500,000 swipes. Fifty users targeted 1,000 req/s (50% stats, 20% leaderboards, 30% swipes) for 240 s after a 30 s warm-up.
+
+In runs 2 and 4, backups started at 60, 120 and 180 s. We compared these six intervals with the corresponding intervals in runs 1 and 3, totaling 14.3 s per condition.
+
+| during the matched intervals | without backups | with backups |
+|---|---:|---:|
+| requests | 14,443 | 14,422 |
+| throughput (req/s) | 1,013.3 | 1,011.7 |
+| p50 / p95 / p99 (ms) | 1 / 7 / 13 | 1 / 8 / 15 |
+| failed requests | 0 | 0 |
+
+**Throughput differed by less than 0.2%.** The p99 rose from 10 to 20 ms in the first pair and fell from 16 to 7 ms in the second. We saw no consistent slowdown across the two pairs.
+
+#### 5.4.3 Recovery and correctness (local)
+
+[All six backups](../ski-database/backup/local-measurements/2026-12-13_laptop/RESULTS.md) taken under load passed the restore checks. Backups took **2.2 to 2.8 s** each. Fetching the file, starting PostgreSQL and restoring the data took **2.6 to 5.2 s**, excluding validation and reconnecting the application. Stats for 22,876 skiers and all 10 leaderboards matched the expected answers.
+
+**Why we check day totals.** In a separate test, we changed the run count for a skier outside the sample. Row counts and sampled answers still matched, but the day total revealed 500,006 runs instead of 500,000.
+
+**Remaining validation.** We have yet to restore a backup from S3 on AWS or repeat the JMeter comparison on EC2 with S3 uploads enabled.
 
 # PART B
 
