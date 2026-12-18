@@ -44,12 +44,12 @@ We compared the members' Assignment 3 implementations on their key specs: correc
 
 **Comparison of implementations.**
 
-| member | correctness checks | capacity (req/s) | p95 at 333 req/s | bottleneck | notes |
-|---|---|---|---|---|---|
-| member 1 (selected) | pass | ~10,000 | 65 ms | database (98% CPU) | cache-friendly read path, queue-based writes |
-| member 2 | TBD | TBD | TBD | TBD | |
-| member 3 | TBD | TBD | TBD | TBD | |
-| member 4 | TBD | TBD | TBD | TBD | |
+| member | correctness checks | capacity (req/s) | p95 at 333 req/s | bottleneck | notes                                                                                  |
+|---|---|--|--|---|----------------------------------------------------------------------------------------|
+| member 1 (selected) | pass | ~10,000 | 65 ms | database (98% CPU) | cache-friendly read path, queue-based writes                                           |
+| member 2 | pass | ~6,200 | ≤9 ms (measured at 3,600 req/s) | consumer DynamoDB writes | pre-aggregated key-lookup reads, queue-based batched write-behind, on-demand DynamoDB  |
+| member 3 | TBD | TBD | TBD | TBD |                                                                                        |
+| member 4 | TBD | TBD | TBD | TBD |                                                                                        |
 
 **Why this architecture suits Optimization.**
 
@@ -338,6 +338,10 @@ The stats and leaderboard tools call the SkiTrak API using read-only GET request
 
 **Results and startup checks.** The tool returns at most 3 documents. Like every tool result, its response is limited to 2,000 characters when added to the model's context. If nothing relevant is found, it returns a not-found result. Database or embedding failures are reported as server errors. When configured to use PostgreSQL, the worker checks at startup that pgvector is installed, the document table exists, the embedding column has the expected 384 dimensions, and the lift_ids column exists. The worker refuses to start if any of these checks fail; an empty table only produces a warning.
 
+### 1.6 End-of-day recap agent
+
+## 2. Resilience
+
 ## 3. Measurement
 
 ### 3.1 Test setup
@@ -377,11 +381,11 @@ The graded mock settings never request tool calls (`MOCK_LLM_TOOL_CALL_RATE` sta
 
 ![Client latency over time: healthy, tail latency, rate limit](figures/fig4_latency_3panel.png)
 
-*Figure 4. Concierge client latency (JMeter, p50 and p95 per 5 s) over the measured window; left to right: healthy, tail latency, rate limit (`concierge_{healthy,slow,limited}_1_*/report/latency.png`).*
+*Figure 4. Concierge client latency (JMeter, p50 and p95 per 5 s) over the measured window, runs used in Table 3.2; left to right: healthy, tail latency, rate limit.*
 
 ![Queue depth over time: healthy, tail latency, rate limit](figures/fig5_queue_depth_3panel.png)
 
-*Figure 5. Messages waiting in `concierge.jobs` over the measured window, in the same order as Figure 4 (`concierge_{healthy,slow,limited}_1_*/report/queue_depth.png`).*
+*Figure 5. Messages waiting in `concierge.jobs` over the measured window, runs used in Table 3.2, in the same order as Figure 4.*
 
 The charts plot one sample per 5 s bucket, so their peaks (6 for rate limit, 29 for tail latency) are lower than the queue depth maximum in Table 3.2 (11 and 34), which is taken over every raw 2 s sample.
 
@@ -403,7 +407,7 @@ Failed jobs report their reason as `llm_unavailable:<reason>`, merged here with 
 
 ![Tail-latency run: breaker state and job outcomes over time](figures/fig6_breaker_jobs.png)
 
-*Figure 6. Tail-latency run: breaker state (left) and done / degraded / failed jobs per 5 s (right) (`concierge_slow_1_20261217T200121Z/report/breaker.png`, `jobs.png`).*
+*Figure 6. Tail-latency run used in Table 3.2: breaker state (left) and done / degraded / failed jobs per 5 s (right).*
 
 ### 3.4 Degraded model: rate limiting
 
@@ -438,40 +442,54 @@ Cost follows the number of billed model calls: 595 in the healthy run ($0.815 pe
 
 **Caching estimate (not measured):** the healthy run cost $0.000815 per model call. If a response cache answered 30% of questions without a model call, cost would fall to about $0.571 per 1K; at a 50% hit rate, to about $0.408 per 1K. This assumes cache hits are free and the question mix is unchanged. No response cache exists, so no hit rate was measured.
 
+## 4. Tradeoff analysis and scaling discussion
+
+### 4.1 Tradeoff analysis
+
+- **Caching.** The agent caches tool results only within a job; the stats and leaderboard APIs behind the tools keep their own short caches (stats 30 s in Redis, leaderboard 1 s), so answers can lag the latest swipes by up to about 30 s. There is no response cache, so repeated questions pay the full model cost. A cross-request response cache would cut cost to an estimated $0.571 per 1K at a 30% hit rate (Section 3.6), but cached answers could go stale as the leaderboard changes, so it would need a short TTL and a key that includes the skier, resort, day and the normalized question (and conversation).
+
+- **Retrieval.** Hybrid retrieval (vector search plus lift and trail name matching) finds lift and trail names that appear in the question even when the embedding misses them, and still matches paraphrases. Narrowing 20 candidates to at most 3 documents keeps retrieval a small, predictable part of the context. The cost is more to maintain than a keyword index (an embedding model, pgvector and startup checks) and lower recall for questions that span many lifts or trails.
+
+- **Context size.** Fixed per-part limits within a 32,000-character budget mean the worst case (31,043 characters) fits without trimming, and rebuilding the context every round keeps each round self-contained and safe to retry. In exchange, long history or tool results are cut even when the rest of the request is small, and earlier tool traffic is resent every round, so input tokens and cost grow with the number of rounds, and with a real model so would latency. Our load tests made at most one successful model call per question, with no tool rounds (Section 3.1); with tool calls enabled, these limits and the per-job tool cache would matter more than Section 3's numbers show.
+
+### 4.2 Scaling discussion
+
 ## Appendix: Part B figures
+
+Folder names for each run are listed in ski-client/jmeter/results/.
 
 ![Healthy monitored rerun: JMeter output and summary](figures/concierge_healthy_test_screenshot_1.png)
 
-*Figure A1. JMeter output and summary of the healthy monitored rerun (`concierge_healthy_monitor_on_20261218T012943Z`), not the `_1_` run used in Table 3.2: outcomes and time from sending a question to its final reply.*
+*Figure A1. Healthy monitored rerun: JMeter output and summary, outcomes and time from sending a question to its final reply.*
 
 ![Healthy monitored rerun: post-load checks and resource summary](figures/concierge_healthy_test_screenshot_2.png)
 
-*Figure A2. Healthy monitored rerun (`concierge_healthy_monitor_on_20261218T012943Z`): post-load two-turn and recap checks, and the CPU / memory summary of the servers, RabbitMQ, consumer and database (`mon_concierge_healthy_monitor_on_20261217_172922`).*
+*Figure A2. Healthy monitored rerun: post-load two-turn and recap checks, and CPU / memory summary.*
 
 ![Tail-latency monitored rerun: JMeter output and summary](figures/concierge_slow_test_screenshot_1.png)
 
-*Figure A3. JMeter output and summary of the tail-latency monitored rerun (`concierge_slow_monitor_on_20261218T013709Z`), not the `_1_` run used in Table 3.2 (72.6% degraded here against 61.3%): outcomes and time from sending a question to its final reply.*
+*Figure A3. Tail-latency monitored rerun: JMeter output and summary, outcomes and time from sending a question to its final reply (72.6% degraded here against 61.3% in Table 3.2).*
 
 ![Tail-latency monitored rerun: facts-only fallback answer and resource summary](figures/concierge_slow_test_screenshot_2.png)
 
-*Figure A4. Tail-latency monitored rerun (`concierge_slow_monitor_on_20261218T013709Z`): a facts-only fallback answer from the post-load checks ("no model text"), and the CPU / memory summary (`mon_concierge_slow_monitor_on_20261217_173647`).*
+*Figure A4. Tail-latency monitored rerun: a facts-only fallback answer from the post-load checks ("no model text"), and CPU / memory summary.*
 
 ![Rate-limit monitored rerun: JMeter output and summary](figures/concierge_limited_test_screenshot_1.png)
 
-*Figure A5. JMeter output and summary of the rate-limit monitored rerun (`concierge_limited_monitor_on_20261218T014250Z`), not the `_1_` run used in Table 3.2: outcomes and time from sending a question to its final reply.*
+*Figure A5. Rate-limit monitored rerun: JMeter output and summary, outcomes and time from sending a question to its final reply.*
 
 ![Rate-limit monitored rerun: post-load checks and resource summary](figures/concierge_limited_test_screenshot_2.png)
 
-*Figure A6. Rate-limit monitored rerun (`concierge_limited_monitor_on_20261218T014250Z`): post-load two-turn and recap checks, and the CPU / memory summary (`mon_concierge_limited_monitor_on_20261217_174228`).*
+*Figure A6. Rate-limit monitored rerun: post-load two-turn and recap checks, and CPU / memory summary.*
 
 ![Rate-limit run: breaker state over time](figures/concierge_limited_circuit_breaker.png)
 
-*Figure A7. Rate-limit run used in Table 3.2: breaker state over time, closed throughout (`concierge_limited_1_20261217T201021Z/report/breaker.png`).*
+*Figure A7. Rate-limit run used in Table 3.2: breaker state over time, closed throughout.*
 
 ![Combined run: swipe and concierge JMeter output running at the same time](figures/a4_baseline_concierge_slow_test_screenshot_1.png)
 
-*Figure A8. Combined run: the swipe load (333 req/s) and the concierge tail-latency run started 90 s later, with both JMeter outputs interleaved (`a4_baseline_concierge_slow_monitor_on_20261218T015121Z` and `concierge_slow_monitor_on_with_a4_baseline_20261218T015248Z`).*
+*Figure A8. Combined run: the swipe load (333 req/s) and the concierge tail-latency run started 90 s later, with both JMeter outputs interleaved.*
 
 ![Swipe pipeline during the combined run: JMeter summary and checks](figures/a4_baseline_concierge_slow_test_screenshot_2.png)
 
-*Figure A9. Swipe load during the combined run: steady-state JMeter statistics (GET stats and POST swipe), checks and resource summary (`a4_baseline_concierge_slow_monitor_on_20261218T015121Z`).*
+*Figure A9. Combined run: swipe load steady-state JMeter statistics (GET stats and POST swipe), checks and resource summary.*
