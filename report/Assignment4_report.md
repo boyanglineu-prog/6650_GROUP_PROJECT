@@ -18,6 +18,7 @@ Repository: https://github.com/boyanglineu-prog/6650_GROUP_PROJECT
 | Latency at 333 req/s | unchanged: p95 64.7 to 67.0 ms, p99 86.0 to 86.3 ms |
 | Latency at 10,000 req/s | **p95 274 to 132 ms (-52%), p99 424 to 276 ms (-35%)** |
 | Endurance (30 min at 250 req/s) | p50 / p95 / p99 32 / 49 / 77 ms against A3's 32 / 48 / 77; database transactions **372 to 125 per second (-66%)**; no drift, queue empty, 0 errors|
+| Memory | no extra memory on the application nodes: servers 515 to 496 MB at 333 req/s and **643 to 556 MB at 10,000 req/s (-14%)**; the database's memory follows the stored data (section 5.2) |
 | Correctness | **0 errors, every accepted swipe stored in PostgreSQL** |
 
 ## 2. Architecture selection
@@ -83,18 +84,16 @@ The selected design already has these Assignment 3 optimizations, so the A4 opti
 
 ## 3. Optimization 1: A shared Redis cache for skier stats
 
-### 3.1 What and why
+### 3.1 Design: caching skier stats in Redis
 
 Every `GET /skiers/{id}/stats` ran two queries on PostgreSQL. Reads are 70% of the test traffic and the database saturates first, so the small (about 1 KB), often repeated stats answer is the best thing to cache.
-
-### 3.2 How
 
 - **Redis cache keyed by skier id** holds the whole JSON answer, shared by all four servers (one copy, survives Tomcat restarts). Unknown skiers (404) are not cached.
 - **Stampede protection (`SingleFlight`):** concurrent misses for one key run one query.
 - **Redis cannot make a request worse:** 200 ms timeouts, a circuit breaker, and any Redis problem falls back to the database.
 - **TTL 30 s**, a setting (`STATS_CACHE_TTL_MS`, 0 = off).
 
-### 3.3 Tradeoffs
+### 3.2 Tradeoffs
 
 | tradeoff | cost | how it is limited |
 |---|---|---|
@@ -142,6 +141,9 @@ Steady state after the 60 s warm-up, 5 minutes. All runs passed every check (0 f
 | stats cache hit rate | no cache | **74.3%** | - |
 | database transactions/s | 487 | **144** | **-70.4%** |
 | database CPU, average | 19.5% | **16.3%** | **-3.2 points (-16%)** |
+| database memory (MB) | 931 | 1,168 | +237 (stored data, see below) |
+| servers memory, average of 4 (MB) | 515 | 496 | -19 |
+| RabbitMQ / consumer memory (MB) | 686 / 533 | 692 / 541 | - |
 | p50 (ms) | 35 | 36 | - |
 | p95 (ms) | 65 | 67 | - |
 | p99 (ms) | 86 | 86 | - |
@@ -153,12 +155,15 @@ Steady state after the 60 s warm-up, 5 minutes. All runs passed every check (0 f
 
 **Observation:** 
 - At this rate the optimization removes 70% of the database transactions but does not change latency: the response time is dominated by the round trip from the laptop through the ALB (p50 about 36 ms), and a cache hit saves a database query of about 1 ms. 
+- Memory on the application nodes does not change: the servers use about 500 MB each with or without the cache (the cached answers live in Redis, not in Tomcat), and RabbitMQ and the consumer are the same. The database is 237 MB higher in A4 because the A4 database had already stored the swipes of all earlier runs (its memory grows with the stored data), not because of the cache.
 
 
 ### 5.2 Step tests: 1,000 - 11,000 req/s, 1,000/1,500 users
 Six steps for A3 (1,000 to 10,000 req/s) and seven for A4 (1,000 to 11,000 req/s), each with a 30 s ramp-up, a 60 s warm-up and 180 s measured. A3 used 1,000 users at every step; A4 used 1,000 users up to 8,000 req/s and 1,500 from 10,000 req/s, with 200 Tomcat threads per node (400 at the 11,000 step). A step "kept up" if it achieved at least 95% of its target with at most 1% errors and p99 under 1 s. All steps passed every check (0 failed requests, 0 wrong answers, 0 rate-limited, nothing dead-lettered, every accepted swipe stored).
 
-#### 5.2.1 Resource usage:
+#### 5.2.1 Resource usage: CPU and memory
+
+**CPU**
 
 | target req/s| A3 DB CPU / tx/s | A3 servers CPU | A4 DB CPU / tx/s | A4 servers CPU |
 |---|---|---|---|---|
@@ -172,6 +177,18 @@ Six steps for A3 (1,000 to 10,000 req/s) and seven for A4 (1,000 to 11,000 req/s
 
 *Steps 1,000 to 8,000 of A4 ran with 1,000 users and 200 threads per node; 10,000 with 1,500 users and 200 threads; 11,000 with 1,500 users and 400 threads. A3 ran every step with 1,000 users.*
 
+**Memory** (MB, steady state of each step; servers are the average of the four)
+
+| target req/s | A3 DB / servers / consumer | A4 DB / servers / consumer |
+|---|---|---|
+| 1,000 | 971 / 519 / 536 | 1,164 / 495 / 556 |
+| 2,000 | 1,031 / 567 / 544 | 1,171 / 501 / 553 |
+| 4,000 | 1,091 / 582 / 603 | 1,167 / 508 / 576 |
+| 6,000 | 1,167 / 610 / 709 | 1,203 / 522 / 641 |
+| 8,000 | 1,234 / 636 / 785 | 1,274 / 546 / 804 |
+| 10,000 | 1,334 / 643 / 866 | 1,488 / 556 / 811 |
+| 11,000 | - | 2,028 / 590 / 818 |
+
 ![Database CPU, database transactions per second and ingest-server CPU against the request rate](figures/fig1_resources_vs_rate.png)
 
 *Figure 2. Resource use against the target rate. In A3 the database CPU rises in a straight line and saturates at 10,000 req/s; in A4 it flattens near 40% (the star is the maxThreads 400 run).*
@@ -179,6 +196,10 @@ Six steps for A3 (1,000 to 10,000 req/s) and seven for A4 (1,000 to 11,000 req/s
 **Observation:**
 - **A3's limit was the database:** CPU 27% to 98% from 1,000 to 10,000 req/s, while the second busiest node (RabbitMQ) was at 62%.
 - **The cache removes the database as the bottleneck:** at 10,000 req/s the database handles **90% fewer** transactions (14,143 to 1,368) and runs at 39% CPU instead of 98% (-60%); the ingest servers fall from 45% to 27% because they no longer assemble as many answers.
+- **Memory on the servers is lower with the cache:** the four servers average 556 MB against 643 MB at 10,000 req/s (-87 MB, -14%), and the gap widens with the rate (A3 grows 519 to 643 MB, A4 495 to 556 MB), probably because fewer database results are fetched and assembled per second (not isolated).
+- **The database's memory grows with the stored data, not with the version:** every step adds swipes, so memory rises through the test in both versions (A3 971 to 1,334 MB, A4 1,164 to 2,028 MB). The A4 database started each step with more data than A3's, so its values are higher; no conclusion about the cache can be drawn from them. RabbitMQ stays at 690 to 740 MB in both versions. No node ran short of memory (the database node has 4 GB).
+- **The consumer's memory grows with the rate in both versions** (about 540 MB to 810 to 870 MB at 8,000 to 10,000 req/s, since it buffers more swipes); the cache does not change it.
+- **Redis memory was not monitored:** the monitor does not cover the Redis node. Its data is about 33 MB for the 22,876 skiers (section 3.2).
 - **At the highest step no node was busy:** at 11,000 req/s the database was at 38%, the servers at 29 to 37%, the consumer at 18% and RabbitMQ at 52%, with an empty queue. The limit is most likely the load generator (one laptop): the ALB's own response time stayed under 20 ms while JMeter measured about 133 ms.
 
 #### 5.2.2 Latency and capacity
@@ -214,6 +235,7 @@ A3 throughput capacity is **10,000 req/s** while A4 throughput capacity is **11,
 | swipes p50 / p95 / p99 (ms) | 32 / 46 / 75 | 31 / 47 / 76 |
 | database transactions/s (mean of the six blocks) | 372.5 | **124.8 (-66.5%)** |
 | database CPU | 19 to 21% | 20 to 21% |
+| memory: database / servers (average of 4) / RabbitMQ / consumer (MB) | 1,064 / 465 / 680 / 412 | 1,344 / 474 / 690 / 401 |
 | consumer CPU / lag p95 / queue depth | 3 to 4% / 5 ms / 0 | 3 to 6% / 5 ms / 0 |
 | stats cache hit rate | no cache | about 72%, Redis errors 0, breaker closed |
 

@@ -1,0 +1,5 @@
+id,job_id,role,content,saved_ms,started_ms
+8913,e6386fbd-89d6-45c1-90b3-323c543d4f67,user,How many runs did I ski today?,1797558363431,1797558361259
+8914,e6386fbd-89d6-45c1-90b3-323c543d4f67,assistant,This is a mock SkiTrak concierge response. Replace the mock server with a real LLM endpoint for production behavior.,1797558363431,1797558361259
+8915,978455cf-7954-4d7f-8cd6-ea87c5989aac,user,And how much vertical was that?,1797558368872,1797558367721
+8916,978455cf-7954-4d7f-8cd6-ea87c5989aac,assistant,This is a mock SkiTrak concierge response. Replace the mock server with a real LLM endpoint for production behavior.,1797558368872,1797558367721

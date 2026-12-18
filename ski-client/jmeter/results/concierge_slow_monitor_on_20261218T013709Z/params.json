@@ -1,0 +1,13 @@
+{
+  "label": "slow_monitor_on",
+  "condition": "slow",
+  "model_settings": "MOCK_LLM_TAIL_RATE=0.4 MOCK_LLM_TAIL_LATENCY_MS=15000",
+  "rate": 4.0,
+  "send_s": 180,
+  "warmup_s": 30,
+  "rampup_s": 10,
+  "connections": 90,
+  "read_timeout_ms": 20000,
+  "jmeter_start_ms": 1797557830648,
+  "jobs_read_ms": 1797558023901
+}

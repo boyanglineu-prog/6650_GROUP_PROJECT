@@ -1,0 +1,13 @@
+{
+  "label": "limited_monitor_on",
+  "condition": "rate-limited",
+  "model_settings": "MOCK_LLM_RATE_LIMIT_RATE=0.3",
+  "rate": 4.0,
+  "send_s": 180,
+  "warmup_s": 30,
+  "rampup_s": 10,
+  "connections": 90,
+  "read_timeout_ms": 20000,
+  "jmeter_start_ms": 1797558171559,
+  "jobs_read_ms": 1797558358813
+}
