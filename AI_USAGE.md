@@ -4,12 +4,12 @@ The course expects us to use AI coding assistants and asks each of us to reflect
 wrote their own section below, using the same headings. Chat transcripts are in [`transcripts/`](transcripts/), one
 folder per member.
 
-| Member | Main areas | Section |
+| Member | Main areas | Report sections |
 |---|---|---|
-| Xingchen Liu | JMeter testing framework, Concierge performance testing, PostgreSQL backups to Amazon S3 | [Xingchen Liu](#xingchen-liu) |
-| Boyang Li | Ingest servers, RabbitMQ, consumer, PostgreSQL and Redis; AWS deployment; Assignment 3 vs 4 load comparison; Part A report | [Boyang Li](#boyang-li) |
-| Hewen Shen | *(to be filled in by Hewen)* | [Hewen Shen](#hewen-shen) |
-| Ya Ji | *(to be filled in by Ya)* | [Ya Ji](#ya-ji) |
+| [Xingchen Liu](#xingchen-liu) | JMeter testing framework, Concierge performance testing, PostgreSQL backups to Amazon S3 | *(to be filled in)* |
+| [Boyang Li](#boyang-li) | Ingest servers, RabbitMQ, consumer, PostgreSQL and Redis; AWS deployment; Assignment 3 vs 4 load comparison; Part A report | *(to be filled in)* |
+| [Hewen Shen](#hewen-shen) | *(to be filled in by Hewen)* | *(to be filled in)* |
+| [Ya Ji](#ya-ji) | Agent model gateway (resilience), stats and leaderboard tools, job worker and store, recap agent; Part B report | 6.1, 6.2, 6.6, 7, 9 |
 
 ---
 
@@ -171,10 +171,6 @@ I established clear boundaries: no access to the shared EC2 database, no exposed
 
 ### 4. Decisions and mistakes that needed my own judgment
 
-### 4. Decisions and mistakes that needed my own judgment
-
-### 4. Decisions and mistakes that needed my own judgment
-
 - **Designing conversation identity:** I identified that using `skier-{skierID}` as the fallback conversation ID could not distinguish separate conversations belonging to the same skier. I proposed having the Java Server generate a UUID for each new conversation, while keeping `jobId` as a separate ID for each individual job. I also considered conversation ownership validation and backward compatibility.
 
 - **Choosing the database integration approach:** I proposed switching from `postgres:16` to `pgvector/pgvector:pg16` to support RAG without introducing a separate database. The proposal kept existing SkiTrak data and Concierge data in separate schemas within the same PostgreSQL database. I also identified that this infrastructure change needed coordination with the database owner.
@@ -189,14 +185,54 @@ My complete Assignment 4 conversations with Claude Code, split by part: [Part 1]
 
 ## Ya Ji
 
-*To be completed by Ya.*
+**My parts:** the shared layers of the agent in `ski-agent`: the model gateway and its resilience (timeouts, retries
+with backoff and `Retry-After`, circuit breaker, cost metering), the tools that fetch skier stats and the leaderboard,
+the agent worker and the job store, and the end-of-day recap agent. In the Part B report I wrote the sections on the
+architecture, the sync-vs-async decision, the recap agent, resilience, and the tradeoff and scaling discussion. The overall
+architecture and ski-agent architecture diagrams are drawn by me without AI. **AI tool:** Claude Code with Claude Opus 5.5.
 
 ### 1. Where and how I used AI
 
+I set the scope from the assignment and our team split, had it list a plan, and asked it to stop after every step and explain its edits before going on. Before accepting a design I
+usually asked what it meant and which parts it would affect, and only then chose which parts and how the AI should implement the code. For the report, I used it to check numbers against the run logs
+and the code, and to draft and shorten sections.
+
 ### 2. Suggestions I accepted, and why
+
+- **One async worker with aio-pika.** Claude proposed one asyncio process that runs up to N jobs at once (the RabbitMQ
+  prefetch), using aio-pika instead of the blocking pika library, which would stall the event loop. I first asked
+  whether the two choices conflict; they don't, since prefetch stays the concurrency setting.
+- **A failure-rate circuit breaker that ignores 429s.** Under a 40% slow tail, five failures in a row happen only about
+  1% of the time, so a breaker counting consecutive failures would hardly ever open. A 429 only asks the client to slow
+  down, and `Retry-After` already does that. The runs matched: the breaker was open 29% of the tail-latency run and
+  never in the rate-limit run, where only 3.7% of answers degraded.
+- **Idempotency in the SQL.** Conditional updates on the job row, `ON CONFLICT` for conversation turns and an upsert per
+  (skier, day) for recaps, tested against a real PostgreSQL, including four deliveries of one job finishing at once.
 
 ### 3. Suggestions I rejected or had to correct, and why
 
+- **Editing teammates' code.** Claude's first fix plan also changed a teammate's files. I limited it to code I had
+  committed and described the changes needed elsewhere to the teammate instead.
+- **Unclear names, comments and docs.** I renamed `jobs/`, `resilience/` and `contracts/` to `worker/`, `gateway/` and
+  `shared/`, and `consumer.py` to `mq_job_consumer.py`. Its comments and documentation explained design history and
+  other files, so I asked for short comments that say what the code does and kept the README in step with the code.
+- **A batch recap run.** Claude planned an end-of-day batch of recaps after each load test. I asked how "end of day"
+  would be defined during a load test; since the assignment does not ask for recap metrics, we replaced it with one
+  recap request after each load phase as an end-to-end check.
+
 ### 4. Decisions and mistakes that needed my own judgment
 
+- **Eight jobs per worker.** Claude had picked 8 jobs at once per worker without any test behind it. When I asked why 8,
+  it had no measurement. At 4 questions/s one worker used about half of that, so the report says this limit should be
+  set by a sweep rather than presenting 8 as tuned.
+- **Checking an inference.** Claude explained the two failed jobs in the tail-latency run from reading the code. I asked
+  it to check the worker logs first; they confirmed it (11.6 and 11.8 s of the 12 s budget used, too little left for
+  the fallback to fetch stats).
+- **The deployed setting, not the default.** The report first described result delivery by polling, the code default.
+  I checked that our tests ran with result notifications on and had the report corrected.
+
 ### 5. Transcripts
+
+My Assignment 4 conversations with Claude Code: [part 1](transcripts/ya-ji/part-1-dec12-dec15.txt),
+[part 2](transcripts/ya-ji/part-2-dec15-dec16.txt), [part 3](transcripts/ya-ji/part-3-dec18.txt),
+[part 4](transcripts/ya-ji/part-4-dec18.txt).

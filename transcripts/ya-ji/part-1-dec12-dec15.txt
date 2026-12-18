@@ -1,0 +1,2476 @@
+ ▐▛███▛█   Claude Code v2.1.346
+▝▜██████▀  Opus 5.5 · Claude Pro
+ ▝▝   ▝▝   ~/…/assignment4/6650_GROUP_PROJECT
+
+❯ give me the commands to remove current .idea/, and add it into gitignore
+
+⏺ Run these from the repo root:
+
+    # Stop tracking .idea/ in git (your local files stay on disk)
+    git rm -r --cached .idea
+    
+    # Add it to .gitignore
+    echo ".idea/" >> .gitignore
+    
+    # Commit the change
+    git add .gitignore
+    git commit -m "Stop tracking .idea/ and add it to .gitignore"
+
+  - git rm --cached removes .idea/ from the repo, but the folder stays on your
+    machine, so your IntelliJ settings keep working.
+  - If you also want to delete the folder from your machine, run rm -rf .idea
+    afterwards.
+  - If .gitignore doesn't end with a newline, echo will stick .idea/ onto the
+    end of its last line. Check with tail -c1 .gitignore | xxd. If that prints
+    anything other than 0a, use printf "\n.idea/\n" >> .gitignore instead.
+  - If git says .idea didn't match any files, it was never tracked. Skip the
+    first command and just add the .gitignore line.
+
+❯ now the ski-agent registry is async, but recap handler still doesn't match,
+  tell me your plan how to fix all those mismatches in ski-agent
+
+⏺ Bash(cd ski-agent && git status --short . && find . -path ./.venv -prun…)
+  ⎿  ?? README.md
+     ?? scripts/
+     ?? sql/
+     … +70 lines (ctrl+o to expand)
+
+⏺ Bash(cd src/ski_agent && cat tools/tool_registry.py recap_service/recap…)
+  ⎿  """Tool execution: what the agent loop calls when the model returns a
+     tool_call. Layer 2 of the tool layer.
+     
+         A's agent_loop:  tools=registry.specs() -> model -> tool_call(name,
+     arguments) -> await registry.execute(name, arguments, ctx)
+     … +659 lines (ctrl+o to expand)
+
+⏺ Bash(cat resilience/resilient_llm_client.py resilience/circuit_breaker.…)
+  ⎿  """The only way the agents call the model: breaker + per-call timeout +
+     retry + cost metering around ONE send_chat.
+     
+         agent (A's agent_loop, recap_handler)
+     … +344 lines (ctrl+o to expand)
+
+⏺ Bash(cd ../.. && grep -n "async def\|await \|def test\|import\|\.handle…)
+  ⎿  tests/conftest.py:1:import os
+     tests/conftest.py:2:import sys
+     tests/conftest.py:4:# `import ski_agent` from src/ when pytest runs in ski-
+     agent/
+     … +124 lines (ctrl+o to expand)
+
+⏺ Bash(cd concierge-service && cat tests/shared_tool_layer.py; grep -n "a…)
+  ⎿  """TEST-ONLY: make the shared Tool Layer importable as
+     ``ski_agent.tools.*``.
+     
+     The workspace holds only two files of the teammate's ``ski_agent`` package:
+     … +214 lines (ctrl+o to expand)
+
+⏺ Bash(cd src/ski_agent/concierge-service && sed -n 1,60p app/agent/llm.p…)
+  ⎿  """INTEGRATION POINT: what the Concierge agent loop needs from the shared
+     LLM Gateway.
+     
+     This is NOT an LLM client and NOT the shared Gateway interface. The
+     Gateway, the
+     … +235 lines (ctrl+o to expand)
+
+⏺ Bash(python -m pytest tests -q 2>&1 | tail -25; cd src/ski_agent/concie…)
+  ⎿  (eval):1: command not found: python
+     (eval):1: command not found: python
+
+⏺ Bash(cd /Users/gina/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignm…)
+  ⎿  .
+     ..
+     .gitignore
+     … +36 lines (ctrl+o to expand)
+
+⏺ Tests are failing as expected, 16 of them. Now checking the concierge side
+  before writing the plan.
+
+⏺ Bash(cd src/ski_agent/concierge-service && ../../../.venv/bin/python -m…)
+  ⎿  Exit code 1
+         from app.agent.context_builder import ContextBuilder, ContextLimits  #
+     noqa: E402
+     app/agent/context_builder.py:32: in <module>
+     … +6 lines (ctrl+o to expand)
+
+⏺ I read through the ski-agent code and ran the tests. 16 fail and 33 pass. The
+  registry is now async, but nothing that calls it has caught up. Here's every
+  mismatch I found and how I'd fix it.
+
+  What doesn't match
+
+  ┌────┬───────────────────────────────────┬───────────────────────────────────┐
+  │ #  │ Where                             │ Problem                           │
+  ├────┼───────────────────────────────────┼───────────────────────────────────┤
+  │ 1  │ recap_service/recap_handler.py:51 │ handle() is sync and calls        │
+  │    │                                   │ self._tools.execute(...) without  │
+  │    │                                   │ await. It gets back a coroutine,  │
+  │    │                                   │ then crashes on stats.ok. This    │
+  │    │                                   │ causes all 8 test_recap failures. │
+  ├────┼───────────────────────────────────┼───────────────────────────────────┤
+  │ 2  │ contracts/job_handler.py          │ The JobHandler protocol says def  │
+  │    │                                   │ handle(...), but A's              │
+  │    │                                   │ orchestrator.run is async. The    │
+  │    │                                   │ worker can't call both through    │
+  │    │                                   │ one interface.                    │
+  ├────┼───────────────────────────────────┼───────────────────────────────────┤
+  │ 3  │ resilience/resilient_llm_client.p │ chat() is sync and uses           │
+  │    │ y                                 │ time.sleep for retry waits. If an │
+  │    │                                   │ async handler calls it, it blocks │
+  │    │                                   │ the whole event loop for up to    │
+  │    │                                   │ about 3 s per attempt plus the    │
+  │    │                                   │ waits, which stalls every other   │
+  │    │                                   │ job on that worker.               │
+  ├────┼───────────────────────────────────┼───────────────────────────────────┤
+  │ 4  │ Same file, _attempt               │ except Exception doesn't catch    │
+  │    │                                   │ asyncio.CancelledError. Once this │
+  │    │                                   │ is async, a call cancelled during │
+  │    │                                   │ a half-open probe would never     │
+  │    │                                   │ call release(). The probe slot    │
+  │    │                                   │ would stay taken and the breaker  │
+  │    │                                   │ would be stuck open.              │
+  ├────┼───────────────────────────────────┼───────────────────────────────────┤
+  │ 5  │ contracts/job_handler.py SendChat │ It's typed as a sync callable.    │
+  │    │                                   │ The real send should be async     │
+  │    │                                   │ (httpx.AsyncClient, which is      │
+  │    │                                   │ already in requirements).         │
+  ├────┼───────────────────────────────────┼───────────────────────────────────┤
+  │ 6  │ A's app/agent/llm.py AgentLLM     │ It expects async                  │
+  │    │                                   │ complete(list[ChatMessage],       │
+  │    │                                   │ tools) -> LLMReply (pydantic). My │
+  │    │                                   │ client is chat(dicts, deadline,   │
+  │    │                                   │ meter, tools) -> LlmReply         │
+  │    │                                   │ (dataclass), so an adapter is     │
+  │    │                                   │ needed (A left a TODO for it).    │
+  │    │                                   │ complete() also takes no deadline │
+  │    │                                   │ or meter, so the adapter has to   │
+  │    │                                   │ be created once per job.          │
+  ├────┼───────────────────────────────────┼───────────────────────────────────┤
+  │ 7  │ recap_service/recap_store.py      │ PostgresRecapStore uses blocking  │
+  │    │                                   │ psycopg2, which would block the   │
+  │    │                                   │ event loop inside an async        │
+  │    │                                   │ handler.                          │
+  ├────┼───────────────────────────────────┼───────────────────────────────────┤
+  │ 8  │ tests/test_tools.py               │ 8 tests call execute() without    │
+  │    │                                   │ await. 2 of them register sync    │
+  │    │                                   │ tool functions, which register()  │
+  │    │                                   │ now rejects.                      │
+  ├────┼───────────────────────────────────┼───────────────────────────────────┤
+  │ 9  │ tests/test_recap.py,              │ The fake LLM, fake send_chat and  │
+  │    │ tests/test_resilience.py          │ fake sleep are sync. The ski-     │
+  │    │                                   │ agent tests also have no          │
+  │    │                                   │ pytest.ini with asyncio_mode =    │
+  │    │                                   │ auto; only concierge-service has  │
+  │    │                                   │ one.                              │
+  ├────┼───────────────────────────────────┼───────────────────────────────────┤
+  │ 10 │ scripts/recap_mock_smoke.py       │ It uses a ThreadPoolExecutor with │
+  │    │                                   │ sync handler.handle and a sync    │
+  │    │                                   │ dev_send_chat.                    │
+  ├────┼───────────────────────────────────┼───────────────────────────────────┤
+  │ 11 │ Docstrings in recap_handler.py    │ They still describe the sync      │
+  │    │ and job_handler.py                │ flow.                             │
+  └────┴───────────────────────────────────┴───────────────────────────────────┘
+
+  Plan, in order
+
+  1. Contracts: make JobHandler.handle async def, and make SendChat return
+     Awaitable[dict].
+  2. ResilientLlmClient: make chat async. It will await self._send(...) and wait
+     with asyncio.sleep, and the sleep injected for tests becomes async. Add
+     except BaseException: breaker.release(); raise so cancellation frees the
+     probe slot. CircuitBreaker can keep its threading.Lock, because nothing
+     awaits while holding it.
+  3. RecapHandler: make handle async def and await both execute and llm.chat.
+     Run store get and save through asyncio.to_thread, the same stopgap the
+     registry already uses for SkiApiClient. Later the store could move onto A's
+     async Postgres pool.
+  4. Tests: add ski-agent/pytest.ini with asyncio_mode = auto. Convert the
+     affected tests to async def with await, and make the fakes async:
+     FakeLlm.chat, the test tool functions, the send_chat fakes and sleep.
+     FakeApi stays sync because the registry runs it in a thread. Add one new
+     test: cancelling a half-open probe frees the slot.
+  5. Smoke script: switch to asyncio.gather with a Semaphore for concurrency,
+     and send through httpx.AsyncClient.
+  6. Adapter for A: a small ResilientAgentLLM(client, deadline, meter) that
+     converts between ChatMessage and dicts and between LlmReply and A's
+     LLMReply. It turns LlmUnavailable into whatever degraded signal A wants.
+     I'd write the class and leave the wiring in A's code to A.
+  7. Verify: run pytest in ski-agent. The concierge tests can't run in .venv yet
+     because pydantic isn't installed. I'd run pip install -r requirements.txt
+     first, then the concierge suite, to confirm nothing on A's side broke.
+
+  I'm leaving SkiApiClient sync behind to_thread. Switching it to async httpx
+  would be a separate improvement, not a fix for these mismatches.
+
+  Two decisions before I start: should I make the LLM client fully async as
+  above, rather than keeping it sync and wrapping it in to_thread? And should I
+  write the adapter class for A in step 6, or leave it to A?
+
+❯ check the commit history, only fix the part that I submitted (recap,
+  resilience, etc)
+
+⏺ Bash(cd .. 2>/dev/null; cd /Users/gina/Documents/Study/NEU/CSA/Term5_26…)
+  ⎿  f6d07bc hewen <dreamershim@163.com> 2026-12-14 update resort-info corpus
+     d9e0991 hewen <dreamershim@163.com> 2026-12-14 Remove some files
+     064e33d hewen <dreamershim@163.com> 2026-12-14 integration
+     … +38 lines (ctrl+o to expand)
+
+⏺ Bash(git log --format='%h %an %s' -- ski-agent/src/ski_agent/tools/tool…)
+  ⎿  064e33d hewen integration
+     24c82c7 ygie3679 add tool layer for skier stats and resort leaderboard
+     commit 064e33dfcb43b019cf35feaf49144a442b96834f
+     … +39 lines (ctrl+o to expand)
+
+⏺ Bash(cd ski-agent && cat tests/test_tools.py | sed -n 115,210p; echo ==…)
+  ⎿      with pytest.raises(ToolError):
+             api(server, per_call_timeout_s=5).get_skier_stats(7,
+     Deadline.after(0.5))
+         assert time.monotonic() - t < 1.0
+     … +386 lines (ctrl+o to expand)
+
+⏺ Bash(.venv/bin/python -c "import pytest_asyncio, httpx; print(pytest_as…)
+  ⎿  Traceback (most recent call last):
+       File "<string>", line 1, in <module>
+     ModuleNotFoundError: No module named 'pytest_asyncio'
+     … +1 lines (ctrl+o to expand)
+
+⏺ Bash(.venv/bin/python -c "import httpx" ; .venv/bin/python -c "import r…)
+  ⎿  Traceback (most recent call last):
+       File "<string>", line 1, in <module>
+     ModuleNotFoundError: No module named 'httpx'
+     … +3 lines (ctrl+o to expand)
+
+⏺ Bash(cat src/ski_agent/contracts/job_handler.py | sed -n 1,12p; cat src…)
+  ⎿  """The interfaces between the worker (jobs/), the two agents (concierge/ by
+     A, recap/) and A's single LLM request."""
+     from __future__ import annotations
+     
+     … +24 lines (ctrl+o to expand)
+
+⏺ Write(~/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments/assignment4/66
+  50_GROUP_PROJECT/ski-agent/src/ski_agent/contracts/job_handler.py)
+  ⎿  Wrote 31 lines to ~/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments
+     /assignment4/6650_GROUP_PROJECT/ski-
+     agent/src/ski_agent/contracts/job_handler.py
+
+⏺ Read(~/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments/assignment4/665
+  0_GROUP_PROJECT/ski-agent/src/ski_agent/resilience/resilient_llm_client.py)
+  ⎿  Read 10 lines
+
+⏺ Bash(cd src/ski_agent/resilience && .venv/bin/python 2>/dev/null; ../..…)
+  ⎿  20:import time
+
+⏺ Bash(sed -i '' '/^import time$/d' resilient_llm_client.py && cd ../reca…)
+  ⎿  [This command modified 1 file you've previously read:
+     ../resilience/resilient_llm_client.py. Call Read before editing.]
+
+⏺ Source files are done. Now the tests.
+
+⏺ Bash(cd ../../../tests && ../.venv/bin/python - <<'EOF'…)
+  ⎿  136:    """ToolRegistry.execute is a coroutine: drive it to the end on a
+     fresh event loop."""
+     152:    r = run(ToolRegistry(fake).execute("get_skier_stats", '{"skierID":
+     12345}', ctx(skier=7, friend=8)))
+     158:    run(ToolRegistry(fake).execute("get_skier_stats", {"skierID": 8},
+     ctx(skier=7, friend=8)))
+     … +15 lines (ctrl+o to expand)
+
+⏺ Bash(sed -i '' 's|    r = ToolRegistry(FakeApi()).execute("get_skier_st…)
+  ⎿      r = run(ToolRegistry(FakeApi()).execute("get_skier_stats", {"skierID":
+     404}, ctx(skier=404)))
+     114:    r = run(h.handle(recap_job(), Deadline.after(10)))
+     123:    r = run(h.handle(recap_job(), Deadline.after(10)))
+     … +8 lines (ctrl+o to expand)
+
+⏺ Bash(sed -i '' '138s|.*|    run(make(llm=FakeLlm(fail="llm_timeout"), s…)
+  ⎿  def test_degraded_recap_is_upgraded_on_next_run():
+         store = InMemoryRecapStore()
+         run(make(llm=FakeLlm(fail="llm_timeout"),
+     store=store)[0].handle(recap_job(12), Deadline.after(10)))
+     … +2 lines (ctrl+o to expand)
+
+⏺ Bash(../.venv/bin/python - <<'EOF'…)
+  ⎿  55:class Clock:
+     154:    reply = run(c.chat([{"role": "user", "content": "hi"}],
+     Deadline.after(10), m))
+     163:    run(c.chat([], Deadline.after(10), m))
+     … +13 lines (ctrl+o to expand)
+
+⏺ All 50 pass. Next I'll check that the new cancellation test actually catches
+  the old bug.
+
+⏺ Bash(f=src/ski_agent/resilience/resilient_llm_client.py; sed -i '' 's/ …)
+  ⎿  1 failed, 49 deselected, 1 warning in 0.11s
+     114:        except BaseException:
+     [This command modified 1 file you've previously read:
+     src/ski_agent/resilience/resilient_llm_client.py. Call Read before
+     editing.]
+
+⏺ With the old except Exception the test fails, and with the fix it passes. Last
+  is the smoke script.
+
+⏺ Bash(.venv/bin/python - <<'EOF'…)
+  ⎿  000
+     mock not running
+
+⏺ The mock LLM isn't running, so I'll run the script against a dead port. That
+  checks the async path end to end, and every recap should fall back to the
+  facts-only answer.
+
+⏺ Bash(.venv/bin/python scripts/recap_mock_smoke.py --n 12 --concurrency …)
+  ⎿  12 recaps in 0.8s (15.7/s), status {'done': 12}
+     latency p50 0.00s  p95 0.76s  max 0.76s
+     outcome {'circuit_open': 11, 'llm_timeout': 1}  (fallback share 100%)
+     … +3 lines (ctrl+o to expand)
+
+⏺ Bash(cd .. && git diff --stat; git status --short)
+  ⎿   .gitignore                                         |  1 +
+      .../src/ski_agent/recap_service/recap_handler.py   | 18 ++++++++------
+      .../ski_agent/resilience/resilient_llm_client.py   | 29
+     +++++++++++++---------
+     … +9 lines (ctrl+o to expand)
+
+⏺ Your recap and resilience code now works with hewen's async tool registry. All
+  50 tests in ski-agent/tests pass; before the fix, 16 of 49 were failing.
+
+  What I left alone: according to the git history, hewen made tool_registry.py
+  async in commit 064e33d and wrote everything under concierge-service/. I
+  didn't touch either, and I didn't write the LLM adapter for A's code.
+
+  Changes to your files:
+  - recap_service/recap_handler.py: handle() is now async and waits for the tool
+    call and the model call to finish. The recap store still uses blocking
+    database calls, so it now runs in a background thread, the same way the
+    registry handles the ski-server client.
+  - resilience/resilient_llm_client.py: chat() is now async, and retry waits no
+    longer block other jobs.
+    - I also fixed a bug: if a job was cancelled during the circuit breaker's
+      single test call, that test slot was never freed and the breaker could
+      stay open for good. A new test fails on the old code and passes now.
+  - contracts/job_handler.py: the handler interface and the send_chat type are
+    now async, matching A's orchestrator.
+  - Tests (test_tools.py, test_recap.py, test_resilience.py): updated to run the
+    async code, plus the new cancellation test. I didn't add pytest-asyncio: the
+    venv runs Python 3.9 and doesn't have it installed, so the tests use plain
+    asyncio.run.
+  - scripts/recap_mock_smoke.py: now runs the recaps concurrently on one event
+    loop. --threads still works as another name for the new --concurrency flag.
+    The mock LLM wasn't running, so I ran it against a dead port instead. All 12
+    recaps finished as "done" with the facts-only answer, and the breaker opened
+    as expected. It hasn't been run against the real mock yet.
+
+  Things to know:
+  - A's AgentLLM.complete() still doesn't match ResilientLlmClient.chat().
+    Someone needs to write the adapter on A's side.
+  - I couldn't run the concierge tests because pydantic isn't installed in
+    .venv.
+  - .gitignore also shows as modified. That's from the .idea/ step earlier, not
+    from this fix.
+
+  Nothing is committed yet.
+
+❯ dont mention the work allocation (A's xxx ...) in the comments and
+  documentation, remember it. and also remember only change the code I
+  wrote/commited in the future until I told you to change someone else's code
+
+⏺ Bash(cd /Users/gina/.claude/projects/-Users-gina-Documents-Study-NEU-CS…)
+  ⎿  MEMORY.md
+     mock-llm-location.md
+     user-role-agent-split.md
+     … +22 lines (ctrl+o to expand)
+
+⏺ Bash(cd /Users/gina/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignm…)
+  ⎿  scripts/recap_mock_smoke.py:7:Stats come from a stub (no ski-server
+     needed); the model calls are real. dev_send_chat below is a stand-in for
+     A's
+     src/ski_agent/tools/tool_registry.py:3:    A's agent_loop:
+     tools=registry.specs() -> model -> tool_call(name, arguments) -> await
+     registry.execute(name, arguments, ctx)
+     src/ski_agent/tools/tool_registry.py:86:        """For A: register
+     search_resort_info (RAG). Appended after the built-ins, so get_skier_stats
+     stays first."""
+     … +10 lines (ctrl+o to expand)
+
+⏺ Bash(git blame -L 3,3 -L 86,86 src/ski_agent/tools/tool_registry.py; gi…)
+  ⎿  064e33df (hewen    2026-12-14 15:30:38 -0800  3)     A's agent_loop:
+     tools=registry.specs() -> model -> tool_call(name, arguments) -> await
+     registry.execute(name, arguments, ctx)
+     24c82c7e (ygie3679 2026-12-13 22:22:58 -0800 86)         """For A: register
+     search_resort_info (RAG). Appended after the built-ins, so get_skier_stats
+     stays first."""
+     26e8083c (ygie3679 2026-12-13 22:28:14 -0800 8) - lift names are not in
+     lift_vertical.json: a LiftNamer (e.g. from A's resort corpus) gives them,
+     else "Lift 12"
+     … +8 lines (ctrl+o to expand)
+
+⏺ Bash(.venv/bin/python - <<'EOF'…)
+  ⎿  (eval):27: no matches found: --include=*.py
+     50 passed, 1 warning in 4.92s
+
+⏺ Bash(.venv/bin/python - <<'EOF'…)
+  ⎿  src/ski_agent/tools/tool_registry.py:3:    A's agent_loop:
+     tools=registry.specs() -> model -> tool_call(name, arguments) -> await
+     registry.execute(name, arguments, ctx)
+
+⏺ Now saving both rules to memory.
+
+⏺ Write(~/.claude/projects/-Users-gina-Documents-Study-NEU-CSA-Term5-26Fall-CS66
+  50-Assignments-assignment4-6650-GROUP-PROJECT/memory/no-ownership-in-comments.
+  md)
+  ⎿  Wrote 13 lines to ~/.claude/projects/-Users-gina-Documents-Study-NEU-CSA-
+     Term5-26Fall-CS6650-Assignments-assignment4-6650-GROUP-PROJECT/memory/no-
+     ownership-in-comments.md
+
+⏺ Write(~/.claude/projects/-Users-gina-Documents-Study-NEU-CSA-Term5-26Fall-CS66
+  50-Assignments-assignment4-6650-GROUP-PROJECT/memory/only-edit-own-code.md)
+  ⎿  Wrote 13 lines to ~/.claude/projects/-Users-gina-Documents-Study-NEU-CSA-
+     Term5-26Fall-CS6650-Assignments-assignment4-6650-GROUP-PROJECT/memory/only-
+     edit-own-code.md
+
+⏺ Bash(cd /Users/gina/.claude/projects/-Users-gina-Documents-Study-NEU-CS…)
+  ⎿  - [User's role in agent split](user-role-agent-split.md) — user owns recap,
+     tools, LlmClient resilience, Kafka/worker; A owns concierge; front door
+     undecided
+     - [Mock LLM location](mock-llm-location.md) — course mock LLM source path
+     for assignment 4
+     - [No ownership in comments](no-ownership-in-comments.md) — never write
+     "A's ..."/teammate ownership into code comments or docs
+     … +2 lines (ctrl+o to expand)
+
+⏺ I've saved both rules to memory, so they'll apply in future sessions too:
+  - Comments and docs won't say who owns what. They'll name the component
+    instead, like "the concierge agent loop".
+  - I'll only change code you wrote. Before editing, I'll check the git history,
+    and I won't touch a teammate's code until you tell me to.
+
+  I also removed the existing ownership mentions from your files:
+  - contracts/job.py and contracts/job_handler.py
+  - resilience/resilient_llm_client.py
+  - recap_service/recap_facts.py and recap_service/recap_handler.py
+  - scripts/recap_mock_smoke.py
+
+  All 50 tests still pass.
+
+  Two mentions are left, both in tools/tool_registry.py, which hewen also
+  edited:
+  - Line 3: "A's agent_loop: …" was written by hewen, so it stays unless you
+    tell me to change it.
+  - Line 86: "For A: register search_resort_info …" is your own line, but it's
+    in a file hewen changed, so I left it to be safe.
+
+  Want me to fix line 86 in tools/tool_registry.py?
+
+❯ yes fix both line 3 and line 86
+
+⏺ Bash(cd ski-agent && .venv/bin/python - <<'EOF'…)
+  ⎿  """Tool execution: what the agent loop calls when the model returns a
+     tool_call. Layer 2 of the tool layer.
+     
+         concierge agent loop:  tools=registry.specs() -> model ->
+     tool_call(name, arguments) -> await registry.execute(name, arguments, ctx)
+     … +10 lines (ctrl+o to expand)
+
+⏺ The text is fixed. Lines 3 and 86 are now too long, so I'll rewrap them.
+
+⏺ Bash(.venv/bin/python - <<'EOF'…)
+  ⎿  """Tool execution: what the agent loop calls when the model returns a
+     tool_call. Layer 2 of the tool layer.
+     
+         concierge agent loop:  tools=registry.specs() -> model ->
+     tool_call(name, arguments)
+     … +9 lines (ctrl+o to expand)
+
+⏺ I fixed both lines in src/ski_agent/tools/tool_registry.py, and all 50 tests
+  still pass:
+
+  - Line 3 now says "concierge agent loop" instead of "A's agent_loop". It was
+    too long, so the example call now wraps onto a second line.
+  - Line 86 now reads "Register an extra tool, e.g. the concierge's
+    search_resort_info (RAG)." The rest of that note moved to a second line.
+
+  Only the comments changed. Nothing in ski-agent outside concierge-service/
+  mentions who owns what any more. That folder is hewen's, so I didn't check or
+  change it.
+
+❯ should i also remove the .idea/ folder in ski-agent/?
+
+⏺ Bash(cd .. && git ls-files | grep "\.idea/" ; echo ---; cat .gitignore …)
+  ⎿  ski-agent/.idea/.gitignore
+     ski-agent/.idea/inspectionProfiles/profiles_settings.xml
+     ski-agent/.idea/misc.xml
+     … +18 lines (ctrl+o to expand)
+
+⏺ Yes, I'd untrack it. Both your root .gitignore and ski-agent/.gitignore
+  already list .idea/, but that only stops new files from being added. These 5
+  files were committed before the rule existed, so git still tracks them:
+
+    ski-agent/.idea/.gitignore
+    ski-agent/.idea/inspectionProfiles/profiles_settings.xml
+    ski-agent/.idea/misc.xml
+    ski-agent/.idea/modules.xml
+    ski-agent/.idea/ski-agent.iml
+
+  hewen committed them, but they're IDE settings rather than code, and they're
+  machine-specific. Removing them won't affect anyone's work. To stop tracking
+  them while keeping your local copies:
+
+    git rm -r --cached ski-agent/.idea
+    git commit -m "Stop tracking ski-agent/.idea"
+
+  No .gitignore change is needed, since the rule is already there.
+
+  The same applies to tracked .idea/ folders in ski-server/, ski-consumer/ and
+  ski-client/client/. Those belong to the teammates who own those modules, so
+  I'd mention it to them before untracking them.
+
+❯ now based on /Users/gina/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignmen
+  ts/assignment4/assignment4.md, and my part in the allocation [Image #1], are:
+  tools level (stats & leaderboard used by both recap & concierge, but not the
+  resort RAG search part); resilience level, queue, worker, store. List the next
+  steps and your plan
+
+⏺ Bash(wc -l ../assignment4.md; cat ../assignment4.md)
+  ⎿       154 ../assignment4.md
+     # CS6650 Assignment 4: Optimization and an Agentic Feature (Group
+     Assignment)
+     
+     … +153 lines (ctrl+o to expand)
+
+⏺ Bash(ls ski-agent/sql ski-agent/scripts; find . -name "HANDSHAKE*" -o -…)
+  ⎿  ski-agent/scripts:
+     recap_mock_smoke.py
+     
+     … +22 lines (ctrl+o to expand)
+
+⏺ Bash(cat HANDSHAKE_AGENT.md; git log --format='%h %an %ad %s' --date=sh…)
+  ⎿  # Handshake: ski-server  <->  agent team
+     
+     What the server side provides, and what the agent (and model) side must do.
+     The server never calls the agent directly:
+     … +185 lines (ctrl+o to expand)
+
+⏺ Bash(cd ski-agent/src/ski_agent/concierge-service && cat app/api/job_qu…)
+  ⎿  """INTEGRATION POINT: what the Concierge API needs from the shared
+     Queue/Worker.
+     
+     This is NOT a queue implementation. The queue, workers, job storage,
+     retries
+     … +64 lines (ctrl+o to expand)
+
+⏺ Bash(sed -n 60,135p app/models/schemas.py; grep -n "llm_error\|degraded…)
+  ⎿      call_id: str
+         name: str
+         status: Literal["ok", "cached", "rejected", "error"]
+     … +90 lines (ctrl+o to expand)
+
+⏺ I've read the assignment, the server's agent contract (HANDSHAKE_AGENT.md) and
+  what the concierge code expects from the worker. Here's the plan.
+
+  Where things stand
+
+  ┌──────────────────────────────────────┬─────────────────────────────────────┐
+  │ Your part                            │ Status                              │
+  ├──────────────────────────────────────┼─────────────────────────────────────┤
+  │ Tool layer (stats and leaderboard    │ Done. Async, idempotent GETs,       │
+  │ client, registry, specs)             │ timeouts, retries, per-job cache,   │
+  │                                      │ tool-latency metrics, skier allow-  │
+  │                                      │ list. Not yet tested against the    │
+  │                                      │ real load balancer.                 │
+  ├──────────────────────────────────────┼─────────────────────────────────────┤
+  │ Resilience (timeouts, backoff,       │ Mostly done. ResilientLlmClient and │
+  │ Retry-After, circuit breaker)        │ the breaker are async and tested.   │
+  │                                      │ Missing: the real send_chat that    │
+  │                                      │ calls the mock LLM; only the smoke  │
+  │                                      │ script has a stand-in.              │
+  ├──────────────────────────────────────┼─────────────────────────────────────┤
+  │ Recap flow, dedupe save, facts-only  │ Done. RecapHandler, daily_recap     │
+  │ fallback                             │ table and store.                    │
+  ├──────────────────────────────────────┼─────────────────────────────────────┤
+  │ Batch recap trigger                  │ Missing.                            │
+  ├──────────────────────────────────────┼─────────────────────────────────────┤
+  │ Queue and worker                     │ Missing. Nothing reads              │
+  │                                      │ concierge.jobs yet.                 │
+  ├──────────────────────────────────────┼─────────────────────────────────────┤
+  │ Job store (concierge_job row writes) │ Missing.                            │
+  ├──────────────────────────────────────┼─────────────────────────────────────┤
+  │ Experiments: recap throughput, the   │ Missing. Depends on the worker and  │
+  │ two degraded-model runs              │ metrics.                            │
+  ├──────────────────────────────────────┼─────────────────────────────────────┤
+  │ Joint with the concierge side:       │ Missing.                            │
+  │ metrics format, queue-depth graph,   │                                     │
+  │ cost model                           │                                     │
+  └──────────────────────────────────────┴─────────────────────────────────────┘
+
+  Next steps, in order
+
+  1. Real send_chat (resilience/llm_api.py)
+  - One async HTTP POST to the mock LLM per call. It turns 429 into RateLimited
+    (with Retry-After), 5xx into ServerError and a timeout into CallTimeout.
+  - The concierge code says this gateway belongs to the teammate doing
+    resilience, so it's yours.
+
+  2. Job store (jobs/job_store.py)
+  - mark_running and finish follow the contract exactly, including WHERE status
+    IN ('queued','running').
+  - finish returns the number of rows changed. If it's 0, the job was already
+    finished, so no second answer message and no double-counted cost.
+
+  3. Worker (jobs/worker.py). For each message:
+  1. Parse it. A message that can't be parsed is marked failed and acked.
+  2. Check the SLA. A job older than 12 s is closed as failed with
+     sla_expired_in_queue, without calling the model.
+  3. Mark the row running.
+  4. Send it to the right handler: recap goes to RecapHandler, ask goes to the
+     concierge.
+  5. Write the finished row.
+  6. If the message has a serverId, publish the answer to concierge.results.
+  7. Ack.
+
+  Two design choices:
+  - One async process with prefetch N, so one process runs up to N jobs at once
+    (one per message in flight). The contract's "prefetch 1 per worker" assumes
+    one blocking worker per process, and N is the knob for the throughput
+    experiment.
+  - The RabbitMQ library. I'd add aio-pika. The pika already in requirements is
+    blocking and would stall the event loop.
+
+  4. Concierge glue. The worker has to translate between the shared job types
+  and the concierge's own:
+  - The concierge's ConciergeJob uses string IDs and has no friendID, dayID or
+    serverId. The worker converts the queue message into it.
+  - The concierge returns a ConciergeJobResult (statuses completed, llm_error,
+    …). The worker converts it back into JobResult.
+  - A small adapter lets ResilientLlmClient act as the concierge's AgentLLM.
+    It's created per job, because complete() has no deadline or usage-meter
+    parameter.
+
+  All of this goes in new files of yours, and I won't edit the concierge code.
+  One thing the concierge side has to provide: today, when the model is down it
+  returns llm_error with no answer. Your allocation table puts the concierge's
+  stats-only fallback on their side, so until it exists those jobs end as
+  failed. That needs raising with them.
+
+  5. Batch recap trigger (recap_service/recap_batch.py --day D)
+  - It publishes one recap job per skier who rode on day D.
+  - It publishes to a separate recap.jobs queue, not concierge.jobs. A batch of
+    thousands of recaps ahead of live questions would push those questions past
+    the server's 15 s limit. The server never reads this queue, so nothing on
+    its side changes.
+  - Batch jobs have no concierge_job row and no serverId, so the worker only
+    saves them to daily_recap.
+  - To list who rode that day, I need the server's rides table schema from
+    Boyang. Otherwise I'd have to call the stats API once per skier.
+
+  6. Metrics (metrics/)
+  - One JSON line per job: kind, queue wait, total latency, status, degraded
+    flag and reason, LLM calls, retries, tokens, cost.
+  - A sampler that records every second: queue depth (from the RabbitMQ
+    management API), breaker state and failure rate, and in-flight jobs.
+  - An analysis script that turns these into p50/p95/p99, a queue-depth graph, a
+    breaker-state timeline, the fallback share, and cost per 1K requests (and
+    how dedupe and fallback change it).
+  - Since the metrics format is a joint task, I'd propose this format to the
+    concierge side before writing it.
+
+  7. Deploy. Run the worker on EC2 next to the mock LLM, with all settings
+  (queue, database, load balancer address, mock LLM URL, concurrency) read from
+  environment variables.
+
+  8. Your experiments. Run each three ways: healthy, slow model
+  (MOCK_LLM_TAIL_RATE=0.4 MOCK_LLM_TAIL_LATENCY_MS=15000) and rate-limited
+  (MOCK_LLM_RATE_LIMIT_RATE=0.3).
+  - Recap batch throughput at several worker concurrencies.
+  - Breaker state over time, fallback share, latency and cost.
+  - The count_rate_limit setting on and off under the rate-limited run, as your
+    tradeoff point.
+
+  9. Write-up. Your parts of the report, plus your section of AI_USAGE.md. This
+  conversation has good material for it: you corrected my scope (only your own
+  code) and the async mismatch I missed.
+
+  Order against the 12/18 5 PM deadline
+
+  - 12/15–16: steps 1–3, with tests against a local RabbitMQ and Postgres, or
+    fakes.
+  - 12/16: steps 4–5, then a first run on the real deployment.
+  - 12/17: steps 6–8, all runs and graphs.
+  - 12/18 morning: write-up, with a buffer before 5 PM.
+
+  Need from others
+
+  - Concierge side: the stats-only fallback when the model is down (it decides
+    grading for "fallback" on concierge questions); agreement on the metrics
+    format; confirming the job and result conversion in step 4.
+  - Boyang: the rides table schema for the batch trigger, and the database and
+    RabbitMQ connection values for the agent machine.
+
+  Should I start on steps 1–3? That means adding aio-pika to requirements.txt
+  and creating a new jobs/ folder.
+
+❯ "
+
+  <pasted_content id="442d">
+  Two design choices:
+    - One async process with prefetch N, so one process runs up to N jobs at
+  once (one per message in flight). The contract's "prefetch 1 per worker"
+      assumes one blocking worker per process, and N is the knob for the
+  throughput experiment.
+    - The RabbitMQ library. I'd add aio-pika. The pika already in requirements
+  is blocking and would stall the event loop.
+  </pasted_content id="442d">
+
+  " what does this mean? which part does it affect?
+
+⏺ These two choices only affect the worker I haven't built yet (jobs/worker.py),
+  plus one line in requirements.txt. Nothing you've already written changes, and
+  ski-server sees no difference.
+
+  1. Prefetch N in one async process
+
+  Prefetch is how many messages RabbitMQ hands one consumer before it acks any
+  of them. With prefetch 1, the consumer gets one job, and the next only arrives
+  after the first is acked.
+
+  The contract says "prefetch 1 per worker". It assumes each worker does one job
+  at a time, so 8 jobs at once would need 8 workers:
+
+    blocking style:   8 processes × prefetch 1   → 8 jobs in flight
+    async style:      1 process   × prefetch 8   → 8 jobs in flight
+
+  A job spends nearly all its time waiting: about 1 s for the model, plus the
+  stats call and the database writes. An async process can wait on 8 jobs at
+  once without 8 copies of Python, so I'd run one process with prefetch N.
+
+  For the server, both setups behave the same:
+  - At most N jobs are taken off the queue at once, and the rest stay queued.
+    That's what the queue-depth graph shows.
+  - Each job is still acked only after its row is written, so if the worker
+    crashes, RabbitMQ sends the job again.
+
+  The one difference: if the process crashes, all N in-flight jobs are
+  redelivered, not just one. Your code already handles redelivery. The WHERE
+  status IN ('queued','running') row write and the daily_recap dedupe make the
+  second delivery a no-op.
+
+  N becomes the knob for your throughput experiment: run the recap batch at N =
+  1, 4, 8, 16 and plot recaps per second, latency and queue depth. Too high an N
+  mostly gets you more 429s from the mock, which feeds into the breaker and
+  fallback story.
+
+  2. aio-pika instead of pika
+
+  Both are RabbitMQ client libraries:
+  - pika (already in requirements.txt) is blocking. While it waits for messages,
+    it holds its thread. Your handlers are now async, so pika would need a
+    thread bridge. It also has to service RabbitMQ heartbeats itself, and if
+    it's blocked too long, RabbitMQ drops the connection.
+  - aio-pika is the asyncio version. Consuming, acking and publishing the answer
+    to concierge.results are all await calls on the same event loop as your
+    handlers.
+
+  What changes:
+  - requirements.txt: add aio-pika, and drop pika if nothing else uses it.
+  - jobs/worker.py: written with aio-pika.
+  - The batch recap trigger would publish with aio-pika too, so there's one
+    library.
+
+  hewen also edited requirements.txt. I'd only add the new line and leave the
+  rest alone. Removing pika would wait until you've confirmed nothing else uses
+  it.
+
+❯ so the 2 choices are conflicting? pre-fetch should be still configured while
+  we use aio-pika, right? explain and answer concisely
+
+⏺ No, they don't conflict. They answer different questions:
+
+  - Prefetch is a RabbitMQ setting on the channel: how many unacked jobs this
+    consumer may hold. Any client library sets it.
+  - aio-pika is just the library the worker uses to talk to RabbitMQ.
+
+  So yes, prefetch still needs setting with aio-pika:
+
+    channel = await connection.channel()
+    await channel.set_qos(prefetch_count=N)   # choice 1: the value N
+    # choice 2: aio-pika consumes the queue and runs up to N handlers at once on
+     the event loop
+
+  They also need each other. Prefetch N without async does nothing useful: one
+  blocking pika consumer still finishes one job before starting the next. And
+  async without prefetch is worse: with no limit, RabbitMQ would push the whole
+  queue into the one process. Together they give exactly N jobs in flight in one
+  process.
+
+❯ so for step1, does the resilience/ behave like the gateway?
+  "(resilience/llm_api.py)"
+
+⏺ Yes. The concierge code's llm.py describes a "shared LLM Gateway" in charge of
+  the mock LLM connection, timeouts, retries, Retry-After, the circuit breaker
+  and fallback. That's your resilience/ folder plus the missing llm_api.py. The
+  gateway has three layers:
+
+    concierge loop / RecapHandler
+       └─ AgentLLM adapter        ← missing: converts to the concierge's message
+     and reply types (step 4)
+           └─ ResilientLlmClient  ← done: breaker, per-call timeout, retry and b
+    ackoff, Retry-After, cost metering
+               └─ llm_api.send_chat  ← missing: one HTTP POST to the mock, error
+    s classified, no retry
+
+  llm_api.send_chat is the bottom layer, the only code that touches the network.
+  It makes exactly one attempt and turns the HTTP result into what the layer
+  above understands:
+  - 200: the response dict
+  - 429: RateLimited, with the Retry-After value
+  - 5xx: ServerError
+  - timeout or connection error: CallTimeout
+
+  The retrying and the breaker are already in ResilientLlmClient. Keeping them
+  out of send_chat makes sure every call goes through the breaker, and that the
+  tests can swap in a fake send_chat.
+
+  The assignment's optional bonus of pointing at a real model would also live in
+  llm_api.py: same function, different URL and API key from environment
+  variables. Nothing above it changes.
+
+❯ go ahead with step 1. after you finish every step, stop and confirm with me,
+  explain your edits concisely
+
+⏺ Bash(cat /Users/gina/.claude/projects/-Users-gina-Documents-Study-NEU-C…)
+  ⎿  ---
+     name: mock-llm-location
+     description: Where the course-provided Mock LLM for assignment 4 lives
+     locally
+     … +12 lines (ctrl+o to expand)
+
+⏺ Bash(M=/Users/gina/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Vishal_G…)
+  ⎿  README.md
+     mock_llm.py
+     #!/usr/bin/env python3
+     … +169 lines (ctrl+o to expand)
+
+⏺ Starting step 1. httpx is already in requirements.txt (hewen added it), but it
+  isn't installed in the venv, so first I'll check whether that pinned version
+  installs on Python 3.9.
+
+⏺ Bash(cd ski-agent && .venv/bin/pip install "httpx==0.29.0" 2>&1 | tail …)
+  ⎿  ERROR: No matching distribution found for httpx==0.29.0
+     WARNING: You are using pip version 21.2.4; however, version 26.0.1 is
+     available.
+     You should consider upgrading via the '/Users/gina/Documents/Study/NEU/CSA/
+     Term5_26Fall/CS6650/Assignments/assignment4/6650_GROUP_PROJECT/ski-
+     agent/.venv/bin/python3 -m pip install --upgrade pip' command.
+     … +26 lines (ctrl+o to expand)
+
+⏺ Bash(cd ski-agent && .venv/bin/pip index versions httpx 2>/dev/null | h…)
+  ⎿  httpx (0.28.1)
+     Available versions: 0.28.1, 0.28.0, 0.27.2, 0.27.1, 0.27.0, 0.26.0, 0.25.2,
+     0.25.1, 0.25.0, 0.24.1, 0.24.0, 0.23.3, 0.23.2, 0.23.1, 0.23.0, 0.22.0,
+     0.21.3, 0.21.2, 0.21.1, 0.21.0, 0.20.0, 0.19.0, 0.18.2, 0.18.1, 0.18.0,
+     0.17.1, 0.17.0, 0.16.1, 0.16.0, 0.15.5, 0.15.4, 0.15.3, 0.15.2, 0.15.1,
+     0.15.0, 0.14.3, 0.14.2, 0.14.1, 0.14.0, 0.13.3, 0.13.2, 0.13.1, 0.13.0,
+     0.12.1, 0.12.0, 0.11.1, 0.11.0, 0.10.1, 0.10.0, 0.9.5, 0.9.4, 0.9.3, 0.9.2,
+     0.9.1, 0.9.0, 0.8.0, 0.7.8, 0.7.7, 0.7.6, 0.7.5, 0.7.4, 0.7.3, 0.7.2,
+     0.7.1, 0.7.0, 0.6.8, 0.6.7
+     You should consider upgrading via the '/Users/gina/Documents/Study/NEU/CSA/
+     Term5_26Fall/CS6650/Assignments/assignment4/6650_GROUP_PROJECT/ski-
+     agent/.venv/bin/python3 -m pip install --upgrade pip' command.
+
+⏺ Bash(ls /private/tmp/claude-501/s/194654543557/scratchpad/hx 2>&1; curl…)
+  ⎿  httpx-0.29.0-py3-none-any.whl
+     0.29.0 >=3.10
+
+⏺ Bash(.venv/bin/pip install -q "httpx==0.28.1" 2>&1 | grep -v "pip versi…)
+  ⎿  Exit code 1
+     0.28.1
+     (eval):1: no matches found: /usr/local/bin/python3.1*
+
+⏺ Installed. Now writing llm_api.py.
+
+⏺ Write(~/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments/assignment4/66
+  50_GROUP_PROJECT/ski-agent/src/ski_agent/resilience/llm_api.py)
+  ⎿  Wrote 83 lines to ~/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments
+     /assignment4/6650_GROUP_PROJECT/ski-
+     agent/src/ski_agent/resilience/llm_api.py
+
+⏺ Next, the tests. They run LlmApi against a small local HTTP server that plays
+  scripted replies, the same approach test_tools.py uses.
+
+⏺ Bash(sed -n 15,70p tests/test_tools.py)
+  ⎿  from ski_agent.tools.tool_registry import ToolContext, ToolRegistry
+     
+     STATS = {"skierID": 7, "totalRuns": 3, "totalVertical": 900,
+     "favoriteLift": 12, "favoriteLiftRuns": 2,
+     … +53 lines (ctrl+o to expand)
+
+⏺ Write(~/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments/assignment4/66
+  50_GROUP_PROJECT/ski-agent/tests/test_llm_api.py)
+  ⎿  Wrote 182 lines to ~/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignment
+     s/assignment4/6650_GROUP_PROJECT/ski-agent/tests/test_llm_api.py
+
+⏺ Bash(.venv/bin/python -m pytest tests -q 2>&1 | tail -15; awk 'length >…)
+  ⎿  ...............................................................
+     [100%]
+     =============================== warnings summary
+     ===============================
+     .venv/lib/python3.9/site-packages/urllib3/__init__.py:35
+     … +6 lines (ctrl+o to expand)
+
+⏺ All 63 pass. Next: fixing one long line, pointing the smoke script and the
+  contract comment at the new class, then a test against the real mock.
+
+⏺ Bash(.venv/bin/python - <<'EOF'…)
+  ⎿  #!/usr/bin/env python3
+     """Run N recaps against a running mock LLM and print outcomes, fallback
+     reasons, cost and the breaker state.
+     
+     … +72 lines (ctrl+o to expand)
+
+⏺ Now running the real course mock locally, from a throwaway venv in the
+  scratchpad so the project venv stays clean.
+
+⏺ Bash(S=/private/tmp/claude-501/s/194654543557/scratchpad; /usr/bin/pyth…)
+  ⎿  flask ok
+
+⏺ Bash(S=/private/tmp/claude-501/s/194654543557/scratchpad; M=/Users/gina…)
+  ⎿  Exit code 143
+     == healthy
+     40 recaps in 6.2s (6.5/s), status {'done': 40}
+     … +16 lines (ctrl+o to expand)
+
+⏺ The 143 exit code is just from stopping the last mock, which I started.
+  Checking that nothing was left running:
+
+⏺ Bash(curl -s -m 1 localhost:9011/health || echo "mock stopped"; cd .. &…)
+  ⎿  mock stopped
+      M ski-agent/src/ski_agent/recap_service/recap_facts.py
+      M ski-agent/src/ski_agent/recap_service/recap_handler.py
+     … +8 lines (ctrl+o to expand)
+
+⏺ Step 1 is done. LlmApi.send_chat makes the real HTTP call to the model, so the
+  gateway is complete except for the concierge adapter in step 4. All 63 tests
+  pass (13 new), and it works against the real course mock.
+
+  Edits:
+  - New resilience/llm_api.py: LlmApi sends one POST to /v1/chat/completions and
+    turns each outcome into an error your ResilientLlmClient already handles:
+    - 200: returns the JSON reply.
+    - 429: RateLimited, with the Retry-After seconds.
+    - Any other 4xx or 5xx: ServerError(status).
+    - Slow reply: CallTimeout. The whole call is capped at timeout_s, not just
+      each network read.
+    - Model unreachable: ServerError(0).
+
+    It never retries; that stays in ResilientLlmClient, so the breaker sees
+    every call. One connection pool serves the whole process. Settings come from
+    LLM_BASE_URL, LLM_MODEL and an optional LLM_API_KEY, so the real-model bonus
+    is just a different URL.
+  - New tests/test_llm_api.py: 13 tests against a local fake server: each error
+    case, the request shape, settings from environment variables, and one test
+    through the full ResilientLlmClient + LlmApi stack (a 429, a retry, then
+    metered usage).
+  - scripts/recap_mock_smoke.py: removed the stand-in dev_send_chat. It now uses
+    the real ResilientLlmClient + LlmApi path that production will use.
+  - contracts/job_handler.py: the SendChat comment now points to
+    LlmApi.send_chat.
+
+  Smoke run against the real mock (40 recaps, 8 at a time):
+
+  ┌──────────────────┬─────────┬─────────────────┬─────────────────┬───────────┐
+  │ Mock setting     │ Recaps  │ Fallback        │ Breaker         │ Cost / 1K │
+  ├──────────────────┼─────────┼─────────────────┼─────────────────┼───────────┤
+  │ healthy          │ 40 done │ 0%              │ closed          │ $0.666    │
+  ├──────────────────┼─────────┼─────────────────┼─────────────────┼───────────┤
+  │ slow (tail 0.4,  │ 40 done │ 85%             │ opened after 10 │ $0.100    │
+  │ 15 s)            │         │ circuit_open    │ calls           │           │
+  ├──────────────────┼─────────┼─────────────────┼─────────────────┼───────────┤
+  │ rate-limited     │ 40 done │ 3%              │ closed, as      │ $0.649    │
+  │ (0.3)            │         │                 │ designed (429s  │           │
+  │                  │         │                 │ don't count)    │           │
+  └──────────────────┴─────────┴─────────────────┴─────────────────┴───────────┘
+
+  Under the slow model, no call waits the full 15 s: the 3 s timeout cuts it and
+  the breaker takes over. The 85% is high because the run was shorter than the
+  breaker's 5 s open period, so it never reached half-open. The longer runs in
+  step 8 will show the full open, half-open, closed cycle.
+
+  One thing to know: your .venv runs Python 3.9, but hewen's pin httpx==0.29.0
+  needs Python 3.10+, and the concierge code uses 3.10-only syntax. I installed
+  httpx 0.28.1 into the venv only to run these tests, and changed no pins. The
+  agent machine will need Python 3.10+, and recreating .venv with 3.10+ would
+  let the concierge tests run locally too.
+
+  Shall I continue with step 2, the job store that writes the concierge_job row?
+
+❯ "scripts/recap_mock_smoke.py: removed the stand-in dev_send_chat. It now uses
+  the real ResilientLlmClient + LlmApi path that production will use. " what
+  does recap_mock_smoke.py do? do we still need it?
+
+⏺ What it does
+
+  recap_mock_smoke.py is a quick manual check, not a test (pytest doesn't run
+  it). It runs N recaps directly inside one Python process, with no queue,
+  worker, database or ski-server:
+
+    fake stats (fixed numbers) → RecapHandler → ResilientLlmClient → LlmApi → re
+    al mock LLM
+
+  It then prints throughput, latency, fallback share, cost per 1K recaps and the
+  breaker state. It's for answering "do the gateway and the recap behave right
+  under this mock setting?" in a few seconds, without deploying anything. The
+  table in my last message came from it.
+
+  Do we still need it?
+
+  For now, yes. Until the worker exists (step 3), it's the only way to run
+  recaps end to end against the mock.
+
+  After step 8, it's optional. The graded experiments must go through the real
+  path (queue, worker, database), because the assignment asks for queue depth
+  over time, which this script can't show. At that point you have two options:
+  - Delete it, so there's one fewer file to explain.
+  - Keep it as a no-infrastructure baseline for the report. Comparing its
+    numbers with the full-pipeline numbers shows how much latency comes from the
+    queue and the database versus the model alone. That's a useful tradeoff
+    point, but only if you'd actually use it.
+
+  I'd keep it until step 8 and decide then. Shall I go on to step 2?
+
+❯ the namings are implicit and unclear now. should contracts/ be called shared/?
+  and also change these in your future edits: jobs/ -> worker/, resilience/ ->
+  gateway/
+
+⏺ Bash(cd ski-agent && grep -rn "ski_agent\.resilience\|ski_agent\.contra…)
+  ⎿     2 README.md
+        5 scripts/recap_mock_smoke.py
+        2 src/ski_agent/concierge-service/tests/conftest.py
+     … +15 lines (ctrl+o to expand)
+
+⏺ Bash(grep -n "ski_agent\.resilience\|ski_agent\.contracts" src/ski_agen…)
+  ⎿  src/ski_agent/concierge-service/tests/conftest.py:9:from
+     ski_agent.contracts.job import Job  # noqa: E402
+     src/ski_agent/concierge-service/tests/conftest.py:10:from
+     ski_agent.resilience.deadline import Deadline  # noqa: E402
+     src/ski_agent/concierge-service/tests/shared_tool_layer.py:8:
+     ski_agent.contracts.errors.ToolError(tool, reason)  -> .reason
+     … +11 lines (ctrl+o to expand)
+
+⏺ Bash(git blame -L 25,27 src/ski_agent/tools/tool_registry.py; grep -rn …)
+  ⎿  24c82c7e (ygie3679 2026-12-13 22:22:58 -0800 25) from
+     ski_agent.contracts.errors import ToolError
+     24c82c7e (ygie3679 2026-12-13 22:22:58 -0800 26) from
+     ski_agent.contracts.job import Job
+     24c82c7e (ygie3679 2026-12-13 22:22:58 -0800 27) from
+     ski_agent.resilience.deadline import Deadline
+     … +9 lines (ctrl+o to expand)
+
+⏺ Write(~/.claude/projects/-Users-gina-Documents-Study-NEU-CSA-Term5-26Fall-CS66
+  50-Assignments-assignment4-6650-GROUP-PROJECT/memory/ski-agent-package-names.m
+  d)
+  ⎿  Wrote 13 lines to ~/.claude/projects/-Users-gina-Documents-Study-NEU-CSA-
+     Term5-26Fall-CS6650-Assignments-assignment4-6650-GROUP-PROJECT/memory/ski-
+     agent-package-names.md
+
+⏺ Bash(cd /Users/gina/.claude/projects/-Users-gina-Documents-Study-NEU-CS…)
+  ⎿  Shell cwd was reset to /Users/gina/Documents/Study/NEU/CSA/Term5_26Fall/CS6
+     650/Assignments/assignment4/6650_GROUP_PROJECT
+
+⏺ I've saved worker/ and gateway/ to memory, so I'll use them from now on,
+  including in later sessions. I haven't renamed anything yet, because the
+  rename touches a teammate's files.
+
+  Should contracts/ become shared/?
+
+  Yes, but only if two files move with it. resilience/ currently holds two kinds
+  of things:
+
+  - LLM-only: llm_api.py, resilient_llm_client.py, circuit_breaker.py
+  - Used by the tool layer too: deadline.py and retry_policy.py.
+    ski_api_client.py imports both, for the stats and leaderboard timeouts and
+    retries.
+
+  If all of resilience/ became gateway/, the tool layer would import from the
+  LLM gateway, which is misleading. So I'd split it:
+
+    ski_agent/
+      shared/          (was contracts/)  job.py, errors.py, job_handler.py, dead
+    line.py, retry_policy.py
+      gateway/         (was resilience/) llm_api.py, resilient_llm_client.py, ci
+    rcuit_breaker.py
+      tools/           unchanged
+      recap_service/   unchanged
+      worker/          new in step 3 (was going to be jobs/)
+
+  With deadline and retry moved in, shared/ is the right name: it's everything
+  every part uses. contracts/ would no longer fit, because a deadline isn't a
+  contract.
+
+  The catch: hewen's tests import the old paths
+
+  These four files in concierge-service/tests/ import ski_agent.contracts.* or
+  ski_agent.resilience.deadline:
+
+  - conftest.py
+  - shared_tool_layer.py
+  - test_agent_loop.py
+  - test_tool_registry_async.py
+
+  After the rename they'd fail to import. All the other files involved are
+  yours, including the import lines in tool_registry.py, which git blame shows
+  you wrote. I see two ways:
+
+  - Update the import paths in hewen's 4 test files. Only the module paths
+    change, no logic. This needs your OK, and hewen should be told.
+  - Leave them alone and add small alias modules at the old paths that re-export
+    the new ones. Nothing of hewen's breaks, but you keep two names for the same
+    thing until hewen switches over.
+
+  I'd update hewen's imports, because the aliases would bring back the confusing
+  names you want to get rid of.
+
+  Should I do the rename with the layout above and update the import paths in
+  hewen's 4 test files?
+
+❯ "If all of resilience/ became gateway/, the tool layer would import from the
+  LLM gateway, which is misleading. So I'd split it: " i don't see how you split
+  what?
+
+⏺ I should have spelled that out. The split is of the five files now in
+  resilience/: they go to two different folders, based on who uses them.
+
+  ┌─────────────────────────┬───────────────────────────────────────┬──────────┐
+  │ File now in resilience/ │ Used by                               │ Moves to │
+  ├─────────────────────────┼───────────────────────────────────────┼──────────┤
+  │ llm_api.py              │ LLM calls only                        │ gateway/ │
+  ├─────────────────────────┼───────────────────────────────────────┼──────────┤
+  │ resilient_llm_client.py │ LLM calls only                        │ gateway/ │
+  ├─────────────────────────┼───────────────────────────────────────┼──────────┤
+  │ circuit_breaker.py      │ LLM calls only                        │ gateway/ │
+  ├─────────────────────────┼───────────────────────────────────────┼──────────┤
+  │ deadline.py             │ LLM calls and the tool layer          │ shared/  │
+  │                         │ (ski_api_client.py,                   │          │
+  │                         │ tool_registry.py), plus the worker    │          │
+  │                         │ later                                 │          │
+  ├─────────────────────────┼───────────────────────────────────────┼──────────┤
+  │ retry_policy.py         │ LLM calls and the tool layer          │ shared/  │
+  │                         │ (ski_api_client.py retries the stats  │          │
+  │                         │ and leaderboard calls with it)        │          │
+  └─────────────────────────┴───────────────────────────────────────┴──────────┘
+
+  So gateway/ gets only the three LLM files. deadline.py and retry_policy.py
+  join job.py, errors.py and job_handler.py in shared/ (the renamed contracts/),
+  because every part uses them.
+
+  Without the split, ski_api_client.py would have to from
+  ski_agent.gateway.retry_policy import RetryPolicy. That reads as if the stats
+  client went through the LLM gateway, which it doesn't.
+
+❯ looks good, don't change the imports paths in conceirge tests yet.
+
+⏺ Bash(cd ski-agent/src/ski_agent && git ls-files resilience contracts; l…)
+  ⎿  contracts/__init__.py
+     contracts/errors.py
+     contracts/job.py
+     … +20 lines (ctrl+o to expand)
+
+⏺ The user has committed these files since my last check, so I'll use git mv to
+  keep their history.
+
+⏺ Bash(set -e…)
+  ⎿  gateway:
+     __init__.py
+     circuit_breaker.py
+     … +16 lines (ctrl+o to expand)
+
+⏺ Now updating the import paths in your files only. The concierge tests stay as
+  they are.
+
+⏺ Bash(cd ../.. && FILES=$(grep -rlE "ski_agent\.(contracts|resilience)" …)
+  ⎿  src/ski_agent/tools/tool_registry.py
+     src/ski_agent/tools/ski_api_client.py
+     src/ski_agent/shared/job_handler.py
+     … +76 lines (ctrl+o to expand)
+
+⏺ The loop didn't run: zsh doesn't split a variable into words, so sed got the
+  whole file list as one filename and nothing changed. Redoing it with a small
+  Python script:
+
+⏺ Bash(.venv/bin/python - <<'EOF'…)
+  ⎿  updated src/ski_agent/tools/ski_api_client.py
+     updated src/ski_agent/tools/tool_registry.py
+     updated src/ski_agent/shared/retry_policy.py
+     … +14 lines (ctrl+o to expand)
+
+⏺ Imports are done. Next, the comments and README rows that still use the old
+  names.
+
+⏺ Bash(sed -n 1,25p README.md; grep -n "resilience\|contracts\|jobs/" REA…)
+  ⎿  # Agent node (Python)
+     
+     Runs the concierge jobs that ski-server puts on RabbitMQ
+     (`concierge.jobs`): the concierge question agent and the
+     … +24 lines (ctrl+o to expand)
+
+⏺ Bash(.venv/bin/python - <<'EOF'…)
+  ⎿  src/ski_agent/shared/job.py: 60
+     src/ski_agent/shared/retry_policy.py: 34
+     63 passed, 1 warning in 10.79s
+
+⏺ Bash(git status --short . | head -30)
+  ⎿  R  src/ski_agent/resilience/__init__.py ->
+     src/ski_agent/gateway/__init__.py
+     R  src/ski_agent/resilience/circuit_breaker.py ->
+     src/ski_agent/gateway/circuit_breaker.py
+     AM src/ski_agent/gateway/llm_api.py
+     … +15 lines (ctrl+o to expand)
+
+⏺ The rename is done and all 63 tests pass.
+
+  New layout:
+    ski_agent/
+      shared/    job.py, errors.py, job_handler.py, deadline.py, retry_policy.py
+       (was contracts/, plus 2 files from resilience/)
+      gateway/   llm_api.py, resilient_llm_client.py, circuit_breaker.py        
+      (was resilience/)
+      tools/  recap_service/  concierge-service/                                
+      (unchanged)
+
+  Edits:
+  - Moves: done with git mv, so git records the moves as renames and the history
+    follows the files. contracts/ and llm_api.py were staged but not committed,
+    so they show as new files in their new place.
+  - Imports: updated in 13 of your files across src/, tests/ and scripts/. That
+    includes lines 25–27 of tools/tool_registry.py, which you wrote.
+  - Old names in text: fixed two comments (shared/job_handler.py,
+    shared/errors.py) and the two folder rows of README.md.
+
+  As you asked, not changed: the 4 concierge test files still import
+  ski_agent.contracts.* and ski_agent.resilience.deadline, so they will fail to
+  import until those paths are updated. Nothing else in concierge-service/ uses
+  the old names.
+
+  Minor: tests/test_resilience.py keeps its name. It tests the breaker, retry,
+  deadline and client together, so the name still fits. I can rename it to
+  test_gateway.py if you prefer.
+
+  Shall I go on to step 2, the job store? Its file will be worker/job_store.py.
+
+❯ go ahead with step 2. and stop to confirm when you finish
+
+⏺ Bash(grep -n "^import\|^from\|pool" src/ski_agent/concierge-service/app…)
+  ⎿  16:    await history.open()          # opens the pool and creates the
+     schema (IF NOT EXISTS)
+     22:Errors: an unreachable or too slow database (connection refused, pool
+     timeout,
+     29:from __future__ import annotations
+     … +96 lines (ctrl+o to expand)
+
+⏺ Bash(which psql postgres pg_ctl docker 2>&1 | grep -v "not found"; ls /…)
+  ⎿  /Applications/Postgres.app/Contents/Versions/latest/bin/psql
+     /Applications/Postgres.app/Contents/Versions/latest/bin/postgres
+     /Applications/Postgres.app/Contents/Versions/latest/bin/pg_ctl
+     … +10 lines (ctrl+o to expand)
+
+⏺ Bash(.venv/bin/pip install -q "psycopg[binary]>=3.2,<3.3" "psycopg-pool…)
+  ⎿  3.2.13 3.2.8
+
+⏺ Writing the job store.
+
+⏺ Write(~/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments/assignment4/66
+  50_GROUP_PROJECT/ski-agent/src/ski_agent/worker/__init__.py)
+  ⎿  Wrote 1 lines to ~/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments/
+     assignment4/6650_GROUP_PROJECT/ski-agent/src/ski_agent/worker/__init__.py
+
+⏺ Write(~/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments/assignment4/66
+  50_GROUP_PROJECT/ski-agent/src/ski_agent/worker/job_store.py)
+  ⎿  Wrote 90 lines to ~/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments
+     /assignment4/6650_GROUP_PROJECT/ski-agent/src/ski_agent/worker/job_store.py
+
+⏺ Now the tests. They run against a real Postgres when AGENT_TEST_DB_DSN is set,
+  and are skipped otherwise. The table definition is copied from the server's
+  JobStore.java.
+
+⏺ Write(~/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments/assignment4/66
+  50_GROUP_PROJECT/ski-agent/tests/test_job_store.py)
+  ⎿  Wrote 140 lines to ~/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignment
+     s/assignment4/6650_GROUP_PROJECT/ski-agent/tests/test_job_store.py
+
+⏺ Starting a throwaway Postgres in the scratchpad: its own data folder, port
+  55432, connections from this machine only.
+
+⏺ Bash(S=/private/tmp/claude-501/s/194654543557/scratchpad/pg; B=/Applica…)
+  ⎿  initdb: could not find suitable text search configuration for locale
+     "UTF-8"
+     CREATE DATABASE
+
+⏺ Bash(AGENT_TEST_DB_DSN="host=127.0.0.1 port=55432 dbname=ski_test user=…)
+  ⎿  ......................................................................
+     [100%]
+     
+     63 passed, 7 skipped, 1 warning in 10.71s
+
+⏺ Bash(AGENT_TEST_DB_DSN="host=127.0.0.1 port=55432 dbname=ski_test user=…)
+  ⎿  70 passed, 1 warning in 10.94s
+
+⏺ All 70 tests pass against the real Postgres, including the race test where 4
+  finishes run at once. Last: the requirements line, the README, and stopping
+  the test database.
+
+⏺ Bash(.venv/bin/python - <<'EOF'…)
+  ⎿  # ---- Storage / messaging ----
+     psycopg2-binary>=2.9        # PostgresRecapRepository (daily_recap); tests
+     do not need it
+     psycopg[binary]>=3.2        # async PostgreSQL: worker job store
+     (concierge_job)
+     … +3 lines (ctrl+o to expand)
+
+⏺ Step 2 is done. The worker can now write the concierge_job row exactly as the
+  server contract requires. All 70 tests pass against a real Postgres, 7 of them
+  new.
+
+  New worker/job_store.py, JobStore, with two methods:
+  - begin(job_id): marks a queued job running. It returns the status it found
+    and the job's age, which the worker needs for the 12 s SLA check:
+    - queued: the normal case.
+    - running: a redelivery after a worker crash, so the job runs again.
+    - done / failed: an earlier delivery already finished it, so the worker just
+      acks.
+    - None: no row exists, so the message is bad.
+  - finish(job, result): the contract's update, guarded by WHERE status IN
+    ('queued','running'). It returns True only for the call that actually
+    finished the job. On False, the worker must not publish a second answer or
+    count the cost again.
+
+  Design choices:
+  - Database clock for all times. Timestamps use clock_timestamp() in Postgres,
+    the same clock the server used for created_ms, so the job's age isn't thrown
+    off by clock differences between the server and agent machines.
+  - Timeouts everywhere. Each statement times out at 3 s, and waiting for a free
+    pooled connection at 5 s, so a slow database can't hold a job past its
+    deadline.
+  - Errors go up. A database error is raised to the worker, which won't ack, so
+    RabbitMQ delivers the job again.
+  - Async psycopg 3, the same driver the concierge code uses. Connection
+    settings come from AGENT_DB_DSN and AGENT_DB_POOL_SIZE.
+
+  Other edits:
+  - New tests/test_job_store.py: 7 tests run against a real Postgres, using the
+    server's table definition. They cover each begin case, every field finish
+    writes, a failed job, a second finish changing nothing, and 4 finishes
+    racing on the same job with exactly one winning. They're skipped unless
+    AGENT_TEST_DB_DSN is set, because they drop the table. I ran them on a
+    throwaway Postgres in the scratchpad and stopped it afterwards.
+  - requirements.txt: added psycopg[binary]>=3.2 and psycopg-pool>=3.2, and
+    touched no existing line. The concierge code already imports both but they
+    weren't listed, so this also fixes a missing dependency for hewen's code.
+  - README.md: added a worker/ row and how to run the database tests.
+
+  Two things to know:
+  - Python 3.9 again: for your 3.9 venv I installed psycopg 3.2. The newest
+    release needs 3.10, which the agent machine should run anyway.
+  - Recap store: recap_service/recap_store.py still uses the older blocking
+    driver (psycopg2) in a thread. It works, but it means two database drivers.
+    I'd move it to async psycopg later, after the worker runs.
+
+  Shall I continue with step 3, the worker (worker/worker.py, RabbitMQ consumer
+  with aio-pika)?
+
+❯ go ahead with step 3, stop to confirm when done
+
+⏺ Bash(cd ski-agent; for p in aio-pika aiormq; do curl -s https://pypi.or…)
+  ⎿  (eval):cd:1: no such file or directory: ski-agent
+     aio-pika 10.2.7 <4,>=3.11
+     aiormq 7.2.6 <4,>=3.11
+     … +10 lines (ctrl+o to expand)
+
+⏺ Bash(cd /Users/gina/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignm…)
+  ⎿  /opt/homebrew/sbin/rabbitmq-server
+     /opt/homebrew/bin/erl
+     erlang
+     … +5 lines (ctrl+o to expand)
+
+⏺ Bash(.venv/bin/python - <<'EOF'…)
+  ⎿  98:    assert with_store(lambda s: s.finish("j1", done(degraded=True,
+     reason="circuit_open"))) is True
+     110:    assert with_store(lambda s: s.finish("j1", failed)) is True       #
+     finish without begin: queued -> failed
+     118:    assert with_store(lambda s: s.finish("j1", done("first"))) is True
+     … +2 lines (ctrl+o to expand)
+
+⏺ Now the core: job_processor.py takes one message through the whole contract.
+  It has no RabbitMQ code, so it can be tested with fakes.
+
+⏺ Write(~/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments/assignment4/66
+  50_GROUP_PROJECT/ski-agent/src/ski_agent/worker/job_processor.py)
+  ⎿  Wrote 151 lines to ~/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignment
+     s/assignment4/6650_GROUP_PROJECT/ski-
+     agent/src/ski_agent/worker/job_processor.py
+
+⏺ Next, consumer.py: the RabbitMQ side.
+
+⏺ Write(~/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments/assignment4/66
+  50_GROUP_PROJECT/ski-agent/src/ski_agent/worker/consumer.py)
+  ⎿  Wrote 98 lines to ~/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments
+     /assignment4/6650_GROUP_PROJECT/ski-agent/src/ski_agent/worker/consumer.py
+
+⏺ Two more pieces: cancelling jobs still running after the drain timeout, and
+  the entry point python -m ski_agent.worker.
+
+⏺ Bash(.venv/bin/python - <<'EOF'…)
+  ⎿  73:class PostgresRecapStore:
+     74-    """psycopg2 with a small thread-safe pool. dsn like "host=10.0.1.9
+     dbname=ski user=... password=..."."""
+     75-
+     … +4 lines (ctrl+o to expand)
+
+⏺ Write(~/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments/assignment4/66
+  50_GROUP_PROJECT/ski-agent/src/ski_agent/worker/__main__.py)
+  ⎿  Wrote 63 lines to ~/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments
+     /assignment4/6650_GROUP_PROJECT/ski-agent/src/ski_agent/worker/__main__.py
+
+⏺ Now the tests. test_job_processor.py uses fakes for the store, the handlers
+  and publishing.
+
+⏺ Write(~/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments/assignment4/66
+  50_GROUP_PROJECT/ski-agent/tests/test_job_processor.py)
+  ⎿  Wrote 182 lines to ~/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignment
+     s/assignment4/6650_GROUP_PROJECT/ski-agent/tests/test_job_processor.py
+
+⏺ Bash(.venv/bin/python -m pytest tests/test_job_processor.py -q 2>&1 | t…)
+  ⎿  ................
+     [100%]
+     16 passed in 0.47s
+
+⏺ Write(~/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments/assignment4/66
+  50_GROUP_PROJECT/ski-agent/tests/test_consumer.py)
+  ⎿  Wrote 130 lines to ~/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignment
+     s/assignment4/6650_GROUP_PROJECT/ski-agent/tests/test_consumer.py
+
+⏺ Starting a throwaway RabbitMQ node in the scratchpad: its own name, its own
+  data folder, port 55672, no plugins. Any RabbitMQ of yours stays untouched.
+
+⏺ Bash(S=/private/tmp/claude-501/s/194654543557/scratchpad/rmq; rm -rf $S…)
+  ⎿  Connection to 127.0.0.1 port 55672 [tcp/*] succeeded!
+     Connection to 127.0.0.1 port 55672 [tcp/*] succeeded!
+     rabbitmq up on 55672
+
+⏺ Bash(AGENT_TEST_AMQP_URL="amqp://guest:guest@127.0.0.1:55672/" timeout …)
+  ⎿  (eval):1: command not found: timeout
+
+⏺ Bash(AGENT_TEST_AMQP_URL="amqp://guest:guest@127.0.0.1:55672/" .venv/bi…)
+  ⎿  ...
+     [100%]
+     3 passed in 2.69s
+
+⏺ Bash(.venv/bin/pip install -q "psycopg2-binary>=2.9" 2>&1 | grep -v "pi…)
+  ⎿  NOTICE:  database "ski_e2e" does not exist, skipping
+     db ready
+
+⏺ Write(/private/tmp/claude-501/s/194654543557/scratchpad/e2e_worker.py)
+  ⎿  Wrote 89 lines to
+     /private/tmp/claude-501/s/194654543557/scratchpad/e2e_worker.py
+
+⏺ Bash(S=/private/tmp/claude-501/s/194654543557/scratchpad; M=/Users/gina…)
+  ⎿  9 answers for 9 jobs in 3.2s
+       ask-1          failed degraded=False err=unsupported_kind:ask llm=0
+     cost=0.0 |
+       recap-0        done   degraded=False err=None llm=1 cost=0.000666 | On
+     day 12 you skied 14,000 vertical feet across 22 runs at r
+     … +18 lines (ctrl+o to expand)
+
+⏺ Bash(S=/private/tmp/claude-501/s/194654543557/scratchpad; grep -E "dupl…)
+  ⎿  2026-12-15 14:18:46,640 INFO ski_agent.worker.consumer: consuming
+     concierge.jobs with prefetch 4
+     2026-12-15 14:18:47,670 INFO ski_agent.worker.consumer: job recap-1
+     kind=recap outcome=done degraded=False reason=None wait_ms=17 run_s=0.87
+     2026-12-15 14:18:47,768 INFO ski_agent.worker.consumer: job recap-0
+     kind=recap outcome=done degraded=False reason=None wait_ms=16 run_s=0.97
+     … +7 lines (ctrl+o to expand)
+
+⏺ Bash(S=/private/tmp/claude-501/s/194654543557/scratchpad; grep -c "" $S…)
+  ⎿  21
+     2026-12-15 14:18:47,768 INFO ski_agent.worker.consumer: job recap-0
+     kind=recap outcome=done degraded=False reason=None wait_ms=16 run_s=0.97
+     2026-12-15 14:18:47,878 INFO ski_agent.worker.job_processor: job recap-0:
+     already done (redelivered); acking
+     … +1 lines (ctrl+o to expand)
+
+⏺ Last: the requirements line, the README, and the full test suite.
+
+⏺ Bash(.venv/bin/python - <<'EOF'…)
+  ⎿  79 passed, 10 skipped, 1 warning in 11.13s
+     src/ski_agent/worker/job_processor.py: 120
+     src/ski_agent/worker/job_store.py: 3
+     … +1 lines (ctrl+o to expand)
+
+⏺ Bash(sed -n 3p src/ski_agent/worker/job_store.py; sed -n 120p src/ski_a…)
+  ⎿  ski-server inserts the row (status queued) BEFORE it publishes the job, and
+     creates the table (JobStore.java); the worker
+             """A message with a jobId but missing or wrong fields: close its
+     row as failed so the user is not left waiting."""
+         assert (body["jobId"], body["status"], body["answer"],
+     body["llmCalls"]) == ("j1", "done", "You skied 14,000 ft.", 1)
+
+⏺ Bash(.venv/bin/python - <<'EOF'…)
+  ⎿  79 passed, 10 skipped, 1 warning in 11.13s
+
+⏺ The database tests haven't run since I changed finish to take a job ID.
+  Restarting the test Postgres briefly to run them:
+
+⏺ Bash(S=/private/tmp/claude-501/s/194654543557/scratchpad; B=/Applicatio…)
+  ⎿  7 passed in 0.22s
+     postgres stopped
+
+⏺ Step 3 is done. The worker takes jobs from concierge.jobs, runs them, writes
+  the row and sends the answer, following the server contract. Recap jobs work
+  end to end. Concierge (ask) jobs are closed as failed (unsupported_kind:ask)
+  until step 4 connects the concierge.
+
+  New files in worker/:
+  - job_processor.py: handles one message from start to finish, with no RabbitMQ
+    code in it:
+    1. Parse. An unreadable message is dropped. If it has a jobId, its row is
+       closed as failed (bad_message) so the user isn't left waiting.
+    2. begin. A job that's already finished, or has no row, is acked without
+       running.
+    3. SLA check. A job older than 12 s fails with sla_expired_in_queue, without
+       a model call.
+    4. Run the handler for its kind, with whatever is left of the 12 s. A
+       handler that crashes or overruns ends as failed.
+    5. finish. If an earlier delivery already finished the job, nothing is
+       published.
+    6. Publish to concierge.results, only when the job has a serverId. A failed
+       publish doesn't fail the job.
+
+    If the database is down, the message is requeued so the job runs later.
+  - consumer.py: the RabbitMQ side, with aio-pika:
+    - It sets prefetch N, and each message runs as its own task, so at most N
+      jobs run at once.
+    - It declares the queue and exchange exactly as the server does.
+    - It acks finished jobs, and requeues after a 1 s pause when the database
+      failed, so a down database isn't hammered.
+    - It reconnects by itself after a broker restart.
+    - On SIGTERM it takes no new jobs, lets running ones finish, then closes.
+  - __main__.py: python -m ski_agent.worker builds everything from environment
+    variables: RABBITMQ_URL, AGENT_DB_DSN, SKI_API_BASE_URL, LLM_*,
+    WORKER_PREFETCH, and BREAKER_COUNT_RATE_LIMIT for the experiments.
+
+  Other edits:
+  - worker/job_store.py: finish now takes the job ID instead of the job, so the
+    worker can close a row whose message didn't fully parse.
+  - requirements.txt: added aio-pika>=9.4,<11.
+  - README.md: worker row, and how to run the RabbitMQ tests.
+
+  Tests: 79 pass, plus the 10 that need a real database or broker. Those pass
+  too when run against the throwaway Postgres and RabbitMQ.
+  - test_job_processor.py (16): every path above, using fakes.
+  - test_consumer.py (3): against a real RabbitMQ:
+    - 9 jobs with prefetch 3 never run more than 3 at once, and finish in about
+      1.2 s instead of 3.6 s.
+    - A database failure is requeued and the job then completes.
+    - Stopping mid-job still finishes and acks both running jobs.
+
+  End-to-end run: the real worker process, with the test Postgres, the test
+  RabbitMQ, the real mock LLM and a fake stats server. I sent 9 jobs the way
+  ski-server does (insert the row, then publish), plus a second delivery of one
+  job:
+
+  ┌────────────────────────────┬───────────────────────────────────────────────┐
+  │ Job                        │ Result                                        │
+  ├────────────────────────────┼───────────────────────────────────────────────┤
+  │ 6 recaps                   │ done, one model call each, about 1 s each,    │
+  │                            │ saved to daily_recap                          │
+  ├────────────────────────────┼───────────────────────────────────────────────┤
+  │ skier with no rides        │ done, "no rides yet", no model call           │
+  ├────────────────────────────┼───────────────────────────────────────────────┤
+  │ job created 20 s earlier   │ failed, sla_expired_in_queue, no model call   │
+  ├────────────────────────────┼───────────────────────────────────────────────┤
+  │ ask                        │ failed, unsupported_kind:ask (until step 4)   │
+  ├────────────────────────────┼───────────────────────────────────────────────┤
+  │ second delivery of recap-0 │ logged "already done (redelivered)", no       │
+  │                            │ second answer                                 │
+  └────────────────────────────┴───────────────────────────────────────────────┘
+
+  The worker then stopped cleanly on SIGTERM. I've stopped everything I started.
+
+  Python version: the agent machine needs Python 3.11+ to use the newest
+  aio-pika (10.x). On 3.10, pip will pick 9.x, which works the same. Your 3.9
+  venv uses 9.5.
+
+  Shall I go on to step 4, connecting the concierge so ask jobs work?
+
+❯ before you do that, should the consumer.py naming be more descriptive? it's
+  too vague now
+
+⏺ Yes. "Consumer" doesn't say what it consumes or from where, and the file's
+  real job is being the RabbitMQ side of the worker. I'd name it after that:
+
+  ┌────────────────────┬─────────────────────────────┐
+  │ Now                │ Proposed                    │
+  ├────────────────────┼─────────────────────────────┤
+  │ worker/consumer.py │ worker/rabbitmq_consumer.py │
+  ├────────────────────┼─────────────────────────────┤
+  │ class Consumer     │ class RabbitMqJobConsumer   │
+  └────────────────────┴─────────────────────────────┘
+
+  Then all three worker files say what they do:
+  - rabbitmq_consumer.py: takes messages from RabbitMQ, and acks or requeues
+    them
+  - job_processor.py: runs one job through the contract
+  - job_store.py: writes the concierge_job row
+
+  I'd name it after RabbitMQ, not after the concierge.jobs queue. The same class
+  will also consume the separate recap.jobs queue in step 5, with only the queue
+  name changed.
+
+  The rename also covers its imports in __main__.py, tests/test_consumer.py
+  (which I'd rename to test_rabbitmq_consumer.py) and the README.
+
+  Should I make this rename?
+
+❯ how about mq_job_consumer? and also make sure the comments are concise and
+  clear, don't mention other designs or decisions, for exaple this is a bad one:
+  "One job message, start to finish (HANDSHAKE_AGENT.md sections 2, 4 and 5). No
+  RabbitMQ here: consumer.py hands each message body to process() and acks or
+  requeues it by the verdict."
+
+⏺ Bash(cd src/ski_agent/worker && git mv -f consumer.py mq_job_consumer.p…)
+  ⎿  src/ski_agent/worker:
+     __init__.py
+     __main__.py
+     … +27 lines (ctrl+o to expand)
+
+⏺ Files renamed. Now I'll rewrite the worker comments to be short and describe
+  only what the code does. First, saving your comment-style rule to memory:
+
+⏺ Write(~/.claude/projects/-Users-gina-Documents-Study-NEU-CSA-Term5-26Fall-CS66
+  50-Assignments-assignment4-6650-GROUP-PROJECT/memory/concise-comments.md)
+  ⎿  Wrote 13 lines to ~/.claude/projects/-Users-gina-Documents-Study-NEU-CSA-
+     Term5-26Fall-CS6650-Assignments-assignment4-6650-GROUP-
+     PROJECT/memory/concise-comments.md
+
+⏺ Bash(cd /Users/gina/.claude/projects/-Users-gina-Documents-Study-NEU-CS…)
+  ⎿  """The RabbitMQ side of the worker: take job messages from a queue, run
+     each through JobProcessor, ack or requeue.
+     
+     One async process runs up to `prefetch` jobs at once: RabbitMQ hands it at
+     most that many unacked messages, and each
+     … +56 lines (ctrl+o to expand)
+
+⏺ Bash(grep -n '"""\|#' src/ski_agent/worker/job_processor.py src/ski_age…)
+  ⎿  src/ski_agent/worker/__main__.py:1:"""Run the worker:  PYTHONPATH=src
+     python -m ski_agent.worker
+     src/ski_agent/worker/__main__.py:14:"""
+     src/ski_agent/worker/job_processor.py:1:"""One job message, start to finish
+     (HANDSHAKE_AGENT.md sections 2, 4 and 5). No RabbitMQ here: consumer.py
+     hands
+     … +54 lines (ctrl+o to expand)
+
+⏺ Bash(.venv/bin/python - <<'EOF'…)
+  ⎿  src/ski_agent/worker/__main__.py:45:        consumer =
+     MqJobConsumer(JobProcessor(store, handlers), env["RABBITMQ_URL"],
+     tests/test_mq_job_consumer.py:3:
+     AGENT_TEST_AMQP_URL="amqp://guest:guest@127.0.0.1:5672/" .venv/bin/python
+     -m pytest tests/test_mq_job_consumer.py
+     tests/test_mq_job_consumer.py:87:        consumer =
+     MqJobConsumer(JobProcessor(store, {"recap": handler}), AMQP,
+     queue=queue_name,
+     … +2 lines (ctrl+o to expand)
+
+⏺ Bash(.venv/bin/python - <<'EOF'…)
+  ⎿  82 passed, 7 skipped, 1 warning in 13.70s
+     rabbitmq stopped
+     /Users/gina/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments/assignm
+     ent4/6650_GROUP_PROJECT/ski-agent/.venv/lib/python3.9/site-
+     packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only
+     supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with
+     'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+     … +2 lines (ctrl+o to expand)
+
+⏺ The rename is done, and the worker comments are rewritten to be short. All
+  tests pass, including the 3 RabbitMQ tests against a fresh test broker, which
+  I've stopped again.
+
+  Rename:
+  - worker/consumer.py → worker/mq_job_consumer.py, class Consumer →
+    MqJobConsumer
+  - tests/test_consumer.py → tests/test_mq_job_consumer.py
+  - Imports in __main__.py and the README updated.
+
+  Comments: I rewrote the docstrings and inline comments in all four worker
+  files and the worker tests. They now only say what the code does. For example,
+  job_processor.py now opens with:
+    """Processes one job message:
+    
+      1. parse          not a job                -> failed "bad_message" (if it 
+    has a jobId)
+      2. begin          no row, or already done  -> skip
+      3. SLA check      older than sla_s         -> failed "sla_expired_in_queue
+    "
+      4. run handler    by kind, within the time left; overrun or crash -> faile
+    d
+      5. finish         write the row once; skip the rest if it was already fini
+    shed
+      6. publish        the answer, if the job has a serverId
+    
+    Returns RETRY when the database failed, ACK otherwise.
+    """
+  I removed the references to the contract's section numbers, what other files
+  do, the reasoning (why prefetch N, why the database clock, why the pause
+  before a requeue), and the "for the experiments" and "for the metrics later"
+  notes. I've saved this as a rule in memory for future edits.
+
+  Your earlier files have the same problem. For example, the circuit_breaker.py
+  docstring explains why it uses a failure rate instead of a streak, and
+  resilient_llm_client.py lists facts about the mock LLM. That reasoning is good
+  material for the report, but under this rule it doesn't belong in the code.
+
+  Should I clean up the comments in gateway/, shared/, tools/ and recap_service/
+  the same way before step 4?
+
+❯ yes
+
+⏺ Bash(cd src/ski_agent && git blame --line-porcelain tools/tool_registry…)
+  ⎿  (Bash completed with no output)
+
+⏺ Bash(git blame tools/tool_registry.py | grep -v "Not Committed" | awk '…)
+  ⎿    17 (hewen
+      185 (ygie3679
+     064e33df (hewen    2026-12-14 15:30:38 -0800   7) Async only: execute() is
+     a coroutine and every tool fn is an async def. The built-in tools run the (
+     … +15 lines (ctrl+o to expand)
+
+⏺ In tools/tool_registry.py, hewen wrote the comments on lines 7–8, 11, 70, 92
+  and 139 (the async notes). I'll leave those and clean only yours. Reading the
+  comments in your files:
+
+⏺ Bash(for f in shared/job.py shared/errors.py shared/deadline.py shared/…)
+  ⎿  === shared/job.py
+          1  """Job and JobResult: the shapes shared by the worker, the
+     concierge and the recap.
+          3  Field names follow HANDSHAKE_AGENT.md. The queue message uses
+     camelCase (skierID, jobId); Python uses snake_case and
+     … +168 lines (ctrl+o to expand)
+
+⏺ Bash(cd ../.. && .venv/bin/python - <<'EOF'…)
+  ⎿  === gateway/circuit_breaker.py
+          1  """Circuit breaker around the LLM call, based on the failure RATE
+     in a sliding window.
+          3  Why a rate and not "N failures in a row": under the graded slow-
+     model setting (MOCK_LLM_TAIL_RATE=0.4) a call fails
+     … +49 lines (ctrl+o to expand)
+
+⏺ Bash(sed -n 1,14p gateway/resilient_llm_client.py; sed -n 1,16p gateway…)
+  ⎿  """The only way the agents call the model: breaker + per-call timeout +
+     retry + cost metering around ONE send_chat.
+     
+         agent (concierge agent loop, recap_handler)
+     … +39 lines (ctrl+o to expand)
+
+⏺ Bash(cd ../.. && .venv/bin/python - <<'EOF'…)
+  ⎿  === tools/ski_api_client.py
+          1  """HTTP calls to ski-server's two read endpoints
+     (HANDSHAKE_AGENT.md section 3). Layer 3 of the tool layer.
+         14  """
+     … +24 lines (ctrl+o to expand)
+
+⏺ Bash(sed -n 1,8p tools/tool_specs.py; sed -n 36,44p tools/tool_specs.py…)
+  ⎿  """Tool definitions the model sees (OpenAI "tools" format). Layer 1 of the
+     tool layer.
+     
+     Order matters with the mock: when MOCK_LLM_TOOL_CALL_RATE > 0 it always
+     calls tools[0] with {"skierID": 12345}, so
+     … +49 lines (ctrl+o to expand)
+
+⏺ Bash(for l in 1 3 4 5 10 38 42 46 60 66 87 88 98 111 119 124 129 138 14…)
+  ⎿  1 (ygie3679 3 (ygie3679 4 (ygie3679 5 (ygie3679 10 (ygie3679 38 (ygie3679
+     42 (ygie3679 46 (ygie3679 60 (ygie3679 66 (ygie3679 87 (ygie3679 88
+     (ygie3679 98 (ygie3679 111 (ygie3679 119 (ygie3679 124 (ygie3679 129
+     (ygie3679 138 (ygie3679 149 (ygie3679 159 (ygie3679 180 (ygie3679
+
+⏺ All of them are yours. Applying the tools/ edits:
+
+⏺ Bash(cd ../.. && .venv/bin/python - <<'EOF'…)
+  ⎿  === recap_service/__init__.py
+     === recap_service/recap_facts.py
+          1  """Turn the stats JSON into the facts of a recap. Pure functions,
+     no I/O.
+     … +77 lines (ctrl+o to expand)
+
+⏺ Bash(sed -n 1,4p recap_service/recap_template.py; sed -n 14,19p recap_s…)
+  ⎿  """Text built from facts only, no model. It opens every recap, and it is
+     the whole recap when degraded
+     (the assignment's fallback option "stats only, no narrative").
+     """
+     … +18 lines (ctrl+o to expand)
+
+⏺ Bash(cd ../.. && .venv/bin/python - <<'EOF'…)
+  ⎿  src/ski_agent/shared/job.py: 56
+     src/ski_agent/tools/tool_registry.py: 35
+     79 passed, 10 skipped, 1 warning in 10.56s
+
+⏺ Bash(sed -n 56p src/ski_agent/shared/job.py; sed -n 35p src/ski_agent/t…)
+  ⎿      fallback_reason: Optional[str] = None    # "circuit_open" |
+     "llm_timeout" | "rate_limited" | "llm_error" | "deadline"
+         error: Optional[str] = None      # timeout | rate_limited |
+     server_error | bad_args | deadline | unknown_tool | tool_bug
+     src/ski_agent/recap_service/recap_handler.py:45:        # 1. facts
+     … +10 lines (ctrl+o to expand)
+
+⏺ Bash(.venv/bin/python - <<'EOF'…)
+  ⎿  79 passed, 10 skipped, 1 warning in 11.14s
+      14 files changed, 90 insertions(+), 165 deletions(-)
+
+⏺ The comments in shared/, gateway/, tools/ and recap_service/ now say only what
+  the code does. Only comments and docstrings changed, about 75 lines shorter
+  overall, and all tests still pass.
+
+  What changed:
+  - Removed: reasoning and history (why a failure-rate breaker, why recaps make
+    one model call, why numbers aren't computed by the model, why the database
+    clock), facts about the mock LLM, references to the assignment and contract
+    sections, notes about the experiments and metrics, and descriptions of other
+    files' or callers' roles.
+  - Kept: short descriptions of behavior, such as the circuit breaker's state
+    diagram, the recap handler's 5 steps, llm_api.py's status-code-to-error
+    table, the stats and leaderboard endpoint shapes, and field meanings.
+  - Fixed: an ownership mention I'd missed earlier, in tools/tool_specs.py ("A
+    registers search_resort_info…"), is gone.
+  - Left alone: the async-related comments hewen wrote in tools/tool_registry.py
+    (lines 7–8, 11, 70, 92, 139).
+
+  The removed reasoning is useful for the report's tradeoff sections. If you'd
+  like, I can collect it into a notes file outside the code, such as
+  ski-agent/DESIGN_NOTES.md or your report draft, before it's only in git
+  history. Some examples:
+  - A streak-based breaker almost never opens at a 40% failure rate (0.4⁵ ≈ 1%).
+  - The 3 s per-call timeout cuts about 5% of healthy mock calls.
+  - Recaps make at most one model call, which keeps their latency and cost
+    predictable.
+
+  Shall I go on to step 4, connecting the concierge so ask jobs work?
+
+❯ forget it, recover these comments edits just now
+
+⏺ Reverting only last turn's comment edits in shared/, gateway/, tools/ and
+  recap_service/. These files also hold earlier uncommitted work (the folder
+  rename, import paths), so a git checkout would lose that. Instead I'll apply
+  each edit in reverse.
+
+  ⎿  Interrupted · What should Claude do instead?
+
+❯ the folder rename and import paths change were commited, right? double check.
+  only Reverting only last turn's comment edits in shared/, gateway/, tools/ and
+  recap_service/
+
+⏺ Bash(cd ski-agent && git log --oneline -5; echo ---; git status --short…)
+  ⎿  68df26a add the async HTTP caller to LLM
+     5843399 move deadline and retry into shared/; rename resilience/ to
+     gateway/; update the imports
+     0dfa48b add shared/ for code used by tools, recap and the gateway: job and
+     result types, errors, deadline, retry
+     … +33 lines (ctrl+o to expand)
+
+⏺ Bash(git log -1 --format='%h %ad' --date=iso 68df26a; git show 68df26a …)
+  ⎿  68df26a 2026-12-15 14:59:11 -0800
+     
+         add the async HTTP caller to LLM
+     … +14 lines (ctrl+o to expand)
+
+⏺ Bash(git restore -- src/ski_agent/shared src/ski_agent/gateway/circuit_…)
+  ⎿   M src/ski_agent/gateway/llm_api.py
+     ?? src/ski_agent/worker/
+      ski-agent/requirements.txt                 |  3 +++
+     … +3 lines (ctrl+o to expand)
+
+⏺ Bash(git diff src/ski_agent/gateway/llm_api.py | grep '^[-+]' | grep -v…)
+  ⎿  -"""One POST to an OpenAI-style /v1/chat/completions endpoint, no retry:
+     +"""ONE attempt at the model over HTTP: the bottom layer of the LLM
+     gateway.
+     -    200                         -> the parsed JSON body
+     … +22 lines (ctrl+o to expand)
+
+⏺ Bash(cd /Users/gina/.claude/projects/-Users-gina-Documents-Study-NEU-CS…)
+  ⎿  15:**How to apply:** comments I write from now on. Do not rewrite existing
+     comments in bulk: on 2026-12-15 the user reverted a cleanup of the comments
+     in shared/, gateway/, tools/ and recap_service/. Related: [[no-ownership-
+     in-comments]].
+     Shell cwd was reset to /Users/gina/Documents/Study/NEU/CSA/Term5_26Fall/CS6
+     650/Assignments/assignment4/6650_GROUP_PROJECT
+
+⏺ I've reverted last turn's comment edits, and all tests still pass.
+
+  You were right about the commits: the folder rename and import paths are in
+  commit 5843399, so they weren't affected.
+
+  - 14 files in shared/, gateway/, tools/ and recap_service/: their only
+    uncommitted changes were last turn's comment edits, so I restored them from
+    your last commit.
+  - gateway/llm_api.py: you'd committed it (68df26a) after I shortened its
+    comments, so restoring from the commit wasn't enough. I put the original
+    comments back by hand. Its uncommitted diff is now comment lines only, so it
+    shows as modified until you commit.
+  - Not touched: the worker files and their tests keep the new names and short
+    comments from the turn before.
+
+  Two things to know:
+  - One ownership mention is back. tools/tool_specs.py line 5 again reads "A
+    registers search_resort_info (RAG)…". That fix was part of the reverted
+    edits.
+  - Memory: I kept the short-comments rule for comments I write from now on, and
+    added that existing comments shouldn't be rewritten in bulk. Tell me if you
+    meant to drop the rule entirely.
+
+  Should I fix line 5 of tool_specs.py on its own, then go on to step 4?
+
+❯ revert the llm_api.py and let it stay as was (when i committed it), and yes
+  fix line 5 of tool_specs.py
+
+⏺ Bash(cd ski-agent && git restore -- src/ski_agent/gateway/llm_api.py &&…)
+  ⎿  """Tool definitions the model sees (OpenAI "tools" format). Layer 1 of the
+     tool layer.
+     
+     Order matters with the mock: when MOCK_LLM_TOOL_CALL_RATE > 0 it always
+     calls tools[0] with {"skierID": 12345}, so
+     … +4 lines (ctrl+o to expand)
+
+⏺ Bash(sed -i '' '5s/.*/search_resort_info (RAG) is added with ToolRegist…)
+  ⎿  search_resort_info (RAG) is added with ToolRegistry.register(); it is not
+     defined here.
+      M src/ski_agent/tools/tool_specs.py
+     ?? src/ski_agent/worker/
+     … +4 lines (ctrl+o to expand)
+
+⏺ Both are done, and all tests pass.
+
+  - gateway/llm_api.py is back to exactly what you committed in 68df26a, with no
+    uncommitted changes.
+  - tools/tool_specs.py line 5 now reads: "search_resort_info (RAG) is added
+    with ToolRegistry.register(); it is not defined here." That's the file's
+    only change.
+
+  Still uncommitted from earlier steps: the new worker/ folder, its tests, and
+  the three new lines in requirements.txt (psycopg, psycopg-pool, aio-pika).
+
+  Should I go on to step 4, connecting the concierge so ask jobs work?
+
+❯ yes
+
+⏺ Bash(ls /opt/homebrew/bin/ | grep -E "^python3\.[0-9]+$|^uv$"; which uv…)
+  ⎿  python3.11
+     uv not found
+     pyenv not found
+     … +24 lines (ctrl+o to expand)
+
+⏺ Bash(cat app/agent/orchestrator.py)
+  ⎿  """Concierge Orchestrator: runs the whole LLM-driven agent loop for ONE
+     job.
+     
+         load history (skier-owned; degraded to none if the store is down)
+     … +272 lines (ctrl+o to expand)
+
+⏺ Bash(sed -n 1,60p app/main.py | sed -n 1,30p; grep -n "def parse_skier_…)
+  ⎿  """Concierge service entry point and wiring.
+     
+     Run from ``concierge-service/``:  uvicorn app.main:app --reload
+     … +87 lines (ctrl+o to expand)
+
+⏺ Bash(sed -n 1,30p app/memory/postgres_history.py; sed -n 60,130p app/me…)
+  ⎿  """PostgreSQL Conversation History (schema ``concierge`` in the group's
+     ``ski`` database).
+     
+     Configuration (environment, the group's names; never hardcoded):
+     … +164 lines (ctrl+o to expand)
+
+⏺ Bash(cat app/tools/resort_info_tool.py | sed -n 1,104p; sed -n 1,60p ap…)
+  ⎿  """``search_resort_info``: the Concierge's RAG tool, registered in the
+     shared ToolRegistry.
+     
+         register_resort_info_tool(registry, retriever)
+     … +113 lines (ctrl+o to expand)
+
+⏺ Bash(sed -n 1,40p app/retrieval/embeddings.py; sed -n 40,56p app/models…)
+  ⎿  """Embedding provider for Resort RAG.
+     
+     The retrievers depend only on the ``Embedder`` Protocol, never on
+     FastEmbed.
+     … +76 lines (ctrl+o to expand)
+
+⏺ Bash(sed -n 40,70p app/retrieval/embeddings.py; grep -n "^class " app/m…)
+  ⎿      def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
+             """One unit-length vector per text (synchronous, CPU-bound)."""
+             ...
+     … +96 lines (ctrl+o to expand)
+
+⏺ Bash(V=/private/tmp/claude-501/s/194654543557/scratchpad/venv311; /opt/…)
+  ⎿  2.14.4 0.168.1 10.2.7 0.29.0 3.3.10
+
+⏺ Bash(V=/private/tmp/claude-501/s/194654543557/scratchpad/venv311; cd /U…)
+  ⎿  79 passed, 10 skipped in 14.77s
+     ../tools/tool_registry.py:25: in <module>
+         from ski_agent.shared.errors import ToolError
+     … +1 lines (ctrl+o to expand)
+
+⏺ Write(~/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments/assignment4/66
+  50_GROUP_PROJECT/ski-agent/src/ski_agent/worker/concierge_handler.py)
+  ⎿  Wrote 128 lines to ~/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignment
+     s/assignment4/6650_GROUP_PROJECT/ski-
+     agent/src/ski_agent/worker/concierge_handler.py
+
+⏺ Bash(cd /Users/gina/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignm…)
+  ⎿  """Run the worker:  PYTHONPATH=src python -m ski_agent.worker
+     
+     Settings (environment):
+     … +41 lines (ctrl+o to expand)
+
+⏺ Bash(.venv/bin/python - <<'EOF'…)
+  ⎿  async def add_concierge(handlers, env, llm, tools, exits: AsyncExitStack)
+     -> None:
+         from app.memory.postgres_history import PostgresConversationHistory,
+     PostgresHistoryConfig
+         from app.retrieval.config import RagConfig, create_resort_retriever
+     … +42 lines (ctrl+o to expand)
+
+⏺ The app.* imports in add_concierge would run before concierge_handler puts the
+  concierge folder on the import path. Fixing the order, then writing the tests:
+
+⏺ Bash(.venv/bin/python - <<'EOF'…)
+  ⎿  global.json
+     resort_1.json
+     resort_10.json
+     … +9 lines (ctrl+o to expand)
+
+⏺ Write(~/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments/assignment4/66
+  50_GROUP_PROJECT/ski-agent/tests/test_concierge_handler.py)
+  ⎿  Wrote 157 lines to ~/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignment
+     s/assignment4/6650_GROUP_PROJECT/ski-agent/tests/test_concierge_handler.py
+
+⏺ Bash(V=/private/tmp/claude-501/s/194654543557/scratchpad/venv311; $V/bi…)
+  ⎿  /private/tmp/claude-
+     501/s/194654543557/scratchpad/venv311/lib/python3.11/site-
+     packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The
+     configuration option "asyncio_default_fixture_loop_scope" is unset.
+     The event loop scope for asynchronous fixtures will default to the fixture
+     scope. Future versions of pytest-asyncio will default the loop scope for
+     asynchronous fixtures to "function" scope. Set the default fixture loop
+     scope explicitly in order to avoid unexpected behavior in the future. Valid
+     fixture loop scopes are: "function", "class", "module", "package",
+     "session". Set it to "fixture-scope" to keep the current behavior.
+     
+     … +3 lines (ctrl+o to expand)
+
+⏺ Bash(S=/private/tmp/claude-501/s/194654543557/scratchpad…)
+  ⎿  db ready
+     rabbitmq up
+     {"status":"ok"}
+
+⏺ Bash(S=/private/tmp/claude-501/s/194654543557/scratchpad; /usr/bin/pyth…)
+  ⎿  24:                           "perResortDay": [{"resortID": 3, "dayID": 12,
+     "runs": 22, "vertical": 14000},
+     25:                                            {"resortID": 3, "dayID": 9,
+     "runs": 18, "vertical": 14000}]}).encode()
+     44:if len(sys.argv) > 4 and sys.argv[4] == "ask":
+     … +2 lines (ctrl+o to expand)
+
+⏺ Bash(S=/private/tmp/claude-501/s/194654543557/scratchpad; V=$S/venv311;…)
+  ⎿  2026-12-15 15:09:46,754 INFO ski_agent.worker: handling ask, recap
+     2026-12-15 15:09:46,763 INFO ski_agent.worker.mq_job_consumer: consuming
+     concierge.jobs with prefetch 8
+     9 answers for 9 jobs in 3.3s
+     … +20 lines (ctrl+o to expand)
+
+⏺ Bash(S=/private/tmp/claude-501/s/194654543557/scratchpad; B=/Applicatio…)
+  ⎿  concierge.conversations
+     concierge.conversation_messages
+     16
+     … +25 lines (ctrl+o to expand)
+
+⏺ Bash(S=/private/tmp/claude-501/s/194654543557/scratchpad; kill -TERM $(…)
+  ⎿  worker exited
+     2026-12-15 15:10:14,441 INFO ski_agent.worker.mq_job_consumer: stopping: no
+     new jobs, waiting for 0 running
+     rabbitmq stopped
+     … +2 lines (ctrl+o to expand)
+
+⏺ Bash(.venv/bin/python - <<'EOF'…)
+  ⎿  79 passed, 17 skipped, 1 warning in 11.13s
+     86 passed, 10 skipped in 11.41s
+      M ski-agent/requirements.txt
+     … +6 lines (ctrl+o to expand)
+
+⏺ Step 4 is done. The worker now runs ask jobs through the concierge's
+  orchestrator, and nothing in concierge-service/ was changed.
+
+  New worker/concierge_handler.py:
+  - ConciergeHandler handles ask jobs:
+    - It converts the queue job into the concierge's ConciergeJob. Each skier
+      gets one conversation (skier-<id>), so the concierge remembers that
+      skier's earlier questions.
+    - It runs the orchestrator, then converts the result into a JobResult. If
+      the model was unavailable, the job ends as failed with
+      llm_unavailable:<reason>.
+    - A job with no question ends as failed with no_question.
+  - ResilientAgentLlm makes ResilientLlmClient work as the concierge's AgentLLM:
+    it converts messages, tool calls and token usage both ways.
+  - Per-job deadline and meter: the orchestrator is built once, but each job has
+    its own deadline and usage meter. A context variable carries them to the
+    model calls and to each job's fresh ToolContext, so the timeouts, breaker,
+    retries and cost counting all apply to concierge jobs.
+  - build_concierge_handler uses the concierge's own build_orchestrator, which
+    also adds search_resort_info to your tool registry.
+
+  worker/__main__.py:
+  - New WORKER_KINDS setting (default recap,ask) picks the job kinds a process
+    handles. The concierge's code is only loaded when ask is on.
+  - The concierge's history and resort search are set up from AGENT_DB_DSN and
+    its RAG_* settings.
+  - AGENT_DB_DSN must now be a URL (postgresql://user:password@host:5432/ski),
+    because the concierge's history only accepts that form. The other stores
+    accept it too.
+  - Cleanup now uses an exit stack.
+
+  Tests:
+  - tests/test_concierge_handler.py (7): run the real orchestrator with a
+    scripted model:
+    - a tool round then an answer, with the job's skier used instead of the
+      mock's 12345
+    - resort search limited to the job's resort
+    - history carried from one question to the next
+    - circuit open → llm_unavailable:circuit_open; no time left →
+      llm_unavailable:deadline; no question → no_question
+    - message conversion
+  - Results: on Python 3.11, all 86 pass (the other 10 need a database or
+    broker). Your 3.9 venv skips these new tests.
+
+  End-to-end (real worker process, RabbitMQ, mock LLM with tool calls on,
+  history in Postgres, resort search in memory):
+
+  ┌──────────────────┬─────────────────────────────────────────────────────────┐
+  │ Mock setting     │ 8 asks + 1 recap                                        │
+  ├──────────────────┼─────────────────────────────────────────────────────────┤
+  │ healthy          │ all done. 3 asks did a tool round (2 model calls), and  │
+  │                  │ history rows were saved in                              │
+  │                  │ concierge.conversation_messages                         │
+  ├──────────────────┼─────────────────────────────────────────────────────────┤
+  │ always 15 s slow │ every job ended in about 6.5 s. Asks: failed,           │
+  │                  │ llm_unavailable:circuit_open. Recap: done, degraded     │
+  │                  │ (facts only)                                            │
+  └──────────────────┴─────────────────────────────────────────────────────────┘
+
+  Gaps on the concierge side. These belong in that code, so I didn't fix them:
+  1. No fallback when the model is down, so concierge questions fail instead of
+     returning a degraded stats-only answer. The assignment requires a fallback,
+     so this matters for grading.
+  2. The model never learns the friend's ID. ConciergeJob has no friend field,
+     so the model can't ask for the friend's stats. (The tool layer already
+     allows reading the friend's stats.)
+  3. Its code needs Python 3.11+ (it uses asyncio.timeout), so the agent machine
+     needs 3.11.
+  4. Production resort search wasn't tested here. It needs a pgvector table
+     filled by its ingest script and the 90 MB embedding model.
+  5. Its own tests still use the old import paths (ski_agent.contracts,
+     ski_agent.resilience), as you asked me to leave them.
+
+  Shall I go on to step 5, the batch recap trigger?
+
+❯ what does a friend ID do? where does it come from? who defines it
+
+⏺ Bash(grep -n -i "friend" ski-server/src/main/java/ConciergeSocket.java …)
+  ⎿  ski-server/src/main/java/util/ConciergeService.java:30:        public
+     Integer friendID;
+     ski-server/src/main/java/util/ConciergeService.java:204:
+     store.insert(jobId, kind, r.skierID, r.friendID, r.resortID, r.dayID,
+     r.question);
+     ski-server/src/main/java/util/ConciergeService.java:252:        if
+     (r.friendID != null && (r.friendID < 1 || r.friendID > 100_000)) {
+     … +5 lines (ctrl+o to expand)
+
+⏺ What it does: it's the skier ID of the friend the user wants to compare
+  against. The assignment's example question is "How did I do today, and which
+  lift should I hit next to beat my friend Sam?" To answer that, the agent needs
+  Sam's stats as well as the user's, and friendID says which skier Sam is.
+
+  Where it comes from: the user's own request. The client sends it over the
+  WebSocket when asking a question:
+    {"requestId":"q1","skierID":7,"friendID":8,"question":"How did I do today?"}
+  ski-server checks it (1–100000, or null), stores it in the concierge_job row,
+  and puts it in the job message as friendID (ConciergeService.java, lines 30,
+  204, 252, 276).
+
+  Who defines it: Boyang, in the server contract HANDSHAKE_AGENT.md: friendID is
+  an integer 1–100000 or null, and for ask jobs the agent should call GET
+  /skiers/{friendID}/stats when it's set.
+
+  How your code uses it:
+  - Job.friend_id reads it from the message.
+  - ToolContext.allowed_skiers() lets a tool read only the job's skier and the
+    friend. This is a safety rule: whatever skier ID the model asks for, it
+    can't read anyone else's stats.
+
+  The gap: the concierge's ConciergeJob has no friend field, and its prompt
+  never mentions the friend. So the model doesn't know skier 8 is the friend and
+  has no reason to ask for their stats. In practice, "compare me to my friend"
+  questions can't use the friend's data yet. Fixing it is on the concierge side:
+  add the friend ID to its job type and prompt. The tool layer already allows
+  the read.
+
+❯ the ConciergeJob is written by the other teammate? right?
+
+⏺ Bash(cd ski-agent/src/ski_agent/concierge-service && git blame -L 45,53…)
+  ⎿  064e33df (hewen 2026-12-14 15:30:38 -0800 45) class
+     ConciergeJob(BaseModel):
+     064e33df (hewen 2026-12-14 15:30:38 -0800 46)     """One user question =
+     one job
+     064e33df (hewen 2026-12-14 15:30:38 -0800 47)
+     … +8 lines (ctrl+o to expand)
+
+⏺ Yes. hewen wrote ConciergeJob, in concierge-service/app/models/schemas.py,
+  added in the "integration" commit 064e33d on 12/14. Every line of the class is
+  hewen's, so adding a friend field there is hewen's change to make, unless you
+  tell me otherwise.
+
+  My worker/concierge_handler.py only creates a ConciergeJob from the queue job.
+  Once hewen adds a friend field, passing the friend ID through is a one-line
+  change on my side.
+
+❯ should concierge_handler.py be called "concierge_adaptor.py"? it's more clear
+
+⏺ "Adapter" is a good fit. The file has no concierge logic of its own: it
+  converts between your types and the concierge's (the job, the result, the
+  model interface, the tool context). The name "handler" makes it sound like the
+  counterpart to recap_handler.py, which actually does the recap's work.
+
+  Two small suggestions:
+  - Spell it concierge_adapter.py. "Adaptor" is also correct, but "adapter" is
+    the usual spelling in code (the "adapter pattern").
+  - Keep the class name ConciergeHandler. That class is the job handler for ask,
+    so handlers["ask"] = ConciergeHandler(...) still reads right. The file name
+    says what the module as a whole does.
+
+  The rename also touches its imports in __main__.py,
+  tests/test_concierge_handler.py (which becomes test_concierge_adapter.py) and
+  the README.
+
+  Should I rename it to concierge_adapter.py?
+
+❯ but does the ConciergeHandler class conflict with what the concierge part
+  actually uses?
+
+⏺ Bash(grep -rn "ConciergeHandler\|class Concierge\|concierge_handler\|Co…)
+  ⎿  app/agent/orchestrator.py:89:class ConciergeOrchestrator:
+     app/models/schemas.py:28:class ConciergeRequest(BaseModel):
+     app/models/schemas.py:45:class ConciergeJob(BaseModel):
+     … +1 lines (ctrl+o to expand)
+
+⏺ There's no name clash in the code. The concierge code has
+  ConciergeOrchestrator, ConciergeRequest, ConciergeJob and ConciergeJobResult,
+  but nothing called ConciergeHandler.
+
+  There is an overlap in meaning, though. hewen's app/agent/job_runner.py has
+  run_concierge_job(), whose docstring calls itself the "Concierge job handler:
+  what the SHARED worker calls for one Concierge job". It wraps
+  orchestrator.run() and publishes progress events (running, progress, result)
+  to the concierge's SSE event bus. My class calls orchestrator.run() directly
+  instead, because answers go back through RabbitMQ and ski-server's WebSocket,
+  and nothing listens on that event bus. So there would be two things both
+  described as "the concierge job handler", only one of them used.
+
+  To avoid that confusion, I'd also rename the class:
+
+  ┌─────────────────────────────────┬─────────────────────────────────┐
+  │ Now                             │ Proposed                        │
+  ├─────────────────────────────────┼─────────────────────────────────┤
+  │ worker/concierge_handler.py     │ worker/concierge_adapter.py     │
+  ├─────────────────────────────────┼─────────────────────────────────┤
+  │ class ConciergeHandler          │ class ConciergeAdapter          │
+  ├─────────────────────────────────┼─────────────────────────────────┤
+  │ build_concierge_handler()       │ build_concierge_adapter()       │
+  ├─────────────────────────────────┼─────────────────────────────────┤
+  │ tests/test_concierge_handler.py │ tests/test_concierge_adapter.py │
+  └─────────────────────────────────┴─────────────────────────────────┘
+
+  handlers["ask"] = ConciergeAdapter(...) still reads clearly: the ask handler
+  is the adapter to the concierge.
+
+  Should I make these renames?
+
+❯ sounds good
+
+⏺ Bash(cd /Users/gina/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignm…)
+  ⎿  updated src/ski_agent/worker/concierge_adapter.py
+     updated src/ski_agent/worker/__main__.py
+     updated tests/test_concierge_adapter.py
+     … +8 lines (ctrl+o to expand)
+
+⏺ Bash(sed -n 1p src/ski_agent/worker/concierge_adapter.py; sed -n 1p tes…)
+  ⎿  """The "ask" job handler: runs the concierge orchestrator (concierge-
+     service/app) for one job."""
+     """ConciergeAdapter with the real concierge orchestrator. Needs Python
+     3.11+ and the concierge's packages."""
+     79 passed, 17 skipped, 1 warning in 11.17s
+     … +1 lines (ctrl+o to expand)
+
+⏺ The renames are done, and all tests still pass: 86 on Python 3.11, and on your
+  3.9 venv the concierge tests are skipped as before.
+
+  ┌─────────────────────────────────┬─────────────────────────────────┐
+  │ Before                          │ After                           │
+  ├─────────────────────────────────┼─────────────────────────────────┤
+  │ worker/concierge_handler.py     │ worker/concierge_adapter.py     │
+  ├─────────────────────────────────┼─────────────────────────────────┤
+  │ class ConciergeHandler          │ class ConciergeAdapter          │
+  ├─────────────────────────────────┼─────────────────────────────────┤
+  │ build_concierge_handler()       │ build_concierge_adapter()       │
+  ├─────────────────────────────────┼─────────────────────────────────┤
+  │ tests/test_concierge_handler.py │ tests/test_concierge_adapter.py │
+  └─────────────────────────────────┴─────────────────────────────────┘
+
+  I also updated the import and call in worker/__main__.py, the test docstring
+  and the README. Nothing else refers to the old names.
+
+  Shall I go on to step 5, the batch recap trigger?
+
+❯ how does the job store worker handles table creation in DB? should it create
+  auto
+
+⏺ Bash(grep -rn "CREATE\|daily_recap.sql\|ensure\|schema" --include='*.py…)
+  ⎿  src/ski_agent/worker/concierge_adapter.py:21:from app.models.schemas import
+     ConciergeJob, ConciergeJobResult  # noqa: E402
+     src/ski_agent/worker/mq_job_consumer.py:65:        task =
+     asyncio.ensure_future(self._handle(message))     # one task per message
+     src/ski_agent/recap_service/recap_store.py:1:"""Save each (skier, day)
+     recap once. Table: sql/daily_recap.sql.
+     … +3 lines (ctrl+o to expand)
+
+⏺ Right now the worker creates no tables. That's correct for one table and a bug
+  for another.
+
+  ┌─────────────────────────┬─────────────────────────┬────────────────────────┐
+  │ Table                   │ Who creates it now      │ Should the worker      │
+  │                         │                         │ create it?             │
+  ├─────────────────────────┼─────────────────────────┼────────────────────────┤
+  │ concierge_job           │ ski-server, at startup  │ No. The server owns    │
+  │                         │ (CREATE TABLE IF NOT    │ it, and a second       │
+  │                         │ EXISTS in               │ definition in the      │
+  │                         │ JobStore.java)          │ worker could drift     │
+  │                         │                         │ from the server's. In  │
+  │                         │                         │ practice it always     │
+  │                         │                         │ exists before a job    │
+  │                         │                         │ arrives, because the   │
+  │                         │                         │ server creates the     │
+  │                         │                         │ table, then inserts    │
+  │                         │                         │ the row, then          │
+  │                         │                         │ publishes the message. │
+  ├─────────────────────────┼─────────────────────────┼────────────────────────┤
+  │ concierge.conversations │ The concierge history,  │ No. The concierge code │
+  │ , concierge.conversatio │ in history.open()       │ already handles it.    │
+  │ n_messages              │                         │                        │
+  ├─────────────────────────┼─────────────────────────┼────────────────────────┤
+  │ daily_recap (yours)     │ Nobody.                 │ Yes.                   │
+  │                         │ sql/daily_recap.sql     │                        │
+  │                         │ only runs if someone    │                        │
+  │                         │ runs it by hand. It     │                        │
+  │                         │ worked in my end-to-end │                        │
+  │                         │ runs because I ran it   │                        │
+  │                         │ myself.                 │                        │
+  └─────────────────────────┴─────────────────────────┴────────────────────────┘
+
+  What goes wrong today on a fresh database: every recap get and save fails. The
+  recap handler catches those errors, so jobs still end as done and nothing
+  visibly breaks. But no recap is ever stored, so dedupe never works: a
+  redelivered or re-triggered recap pays for a second model call, and a degraded
+  recap is never upgraded later. The only sign is an exception in the log for
+  every recap.
+
+  What I'd do:
+  1. Create daily_recap at worker startup with CREATE TABLE IF NOT EXISTS, the
+     same way the server and the concierge history create theirs. Running it on
+     every startup is safe, even with several workers at once. I'd read
+     sql/daily_recap.sql so the table is defined in one place. Only processes
+     that handle recap would run it.
+  2. Check that concierge_job exists at startup, without creating it. If it's
+     missing, the worker stops right away with a clear message, such as
+     "concierge_job not found: start ski-server first". Otherwise every job
+     would fail with a database error and be requeued over and over.
+
+  Should I make both changes?
+
+❯ yes
+
+⏺ Bash(sed -n 70,105p src/ski_agent/recap_service/recap_store.py; sed -n …)
+  ⎿  _SELECT = "SELECT answer, degraded, fallback_reason FROM daily_recap WHERE
+     skier_id = %s AND day_id = %s"
+     
+     
+     … +44 lines (ctrl+o to expand)
+
+⏺ Bash(.venv/bin/python - <<'EOF'…)
+  ⎿  54:        await store.check_table()
+     64:            await asyncio.to_thread(recap_store.create_table)
+
+⏺ Bash(cat >> tests/test_job_store.py <<'EOF'…)
+  ⎿  ...........
+     [100%]
+     11 passed in 0.47s
+
+⏺ All 11 pass. To check whether the race test actually triggers a race, I'll
+  temporarily remove the IntegrityError handling and run it 10 times:
+
+⏺ Bash(f=src/ski_agent/recap_service/recap_store.py; cp $f /private/tmp/c…)
+  ⎿  without the handling: 1/10 runs failed
+     1
+     [This command modified 1 file you've previously read:
+     src/ski_agent/recap_service/recap_store.py. Call Read before editing.]
+
+⏺ The race is real: without the handling, 1 of 10 runs failed. With it, none do.
+  Now checking the real worker startup on a database that has neither table,
+  then one with only the server's table:
+
+⏺ Bash(S=/private/tmp/claude-501/s/194654543557/scratchpad; B=/Applicatio…)
+  ⎿  NOTICE:  database "ski_fresh" does not exist, skipping
+     == no concierge_job:
+         raise RuntimeError("table concierge_job not found: start ski-server
+     first, it creates the table")
+     … +7 lines (ctrl+o to expand)
+
+⏺ Both work. Last: a README note and the full test suite.
+
+⏺ Bash(grep -n "daily_recap.sql" README.md; .venv/bin/python - <<'EOF'…)
+  ⎿  13:| `sql/daily_recap.sql` | the table of saved recaps, one per skier and
+     day |
+     79 passed, 21 skipped, 1 warning in 11.06s
+     86 passed, 14 skipped in 10.97s
+
+⏺ Both changes are in, and the worker now checks its tables when it starts.
+
+  Edits:
+  - recap_service/recap_store.py: new PostgresRecapStore.create_table() runs
+    sql/daily_recap.sql, which uses CREATE TABLE IF NOT EXISTS, so the table is
+    defined in one place. If two workers create it at the same moment, the
+    second one's error is ignored.
+  - worker/job_store.py: new JobStore.check_table() raises if concierge_job is
+    missing. It never creates that table.
+  - worker/__main__.py: at startup it runs check_table() first, then
+    create_table(), but only when the process handles recap.
+  - README.md: notes that the worker creates daily_recap.
+
+  Tests:
+  - test_job_store.py: a new test that check_table passes when the table exists
+    and raises once it's dropped.
+  - New test_postgres_recap_store.py (3):
+    - create_table can run twice without error.
+    - 4 workers creating it at once all succeed. Without the error handling,
+      that race failed 1 run in 10, so the race is real.
+    - The real upsert SQL saves once and only upgrades degraded → full, never
+      the reverse. This SQL had no tests before.
+  - All 11 database tests pass on the test Postgres, which I've stopped again.
+
+  Real worker startup on a fresh database:
+  - Without concierge_job: it stops right away with RuntimeError: table
+    concierge_job not found: start ski-server first, it creates the table.
+  - With concierge_job: it creates daily_recap, then continues. It stopped at
+    the RabbitMQ connection only because no broker was running for this check.
+
+  One deployment note: create_table() reads ski-agent/sql/daily_recap.sql
+  relative to the code, so the sql/ folder must be deployed with src/. It will
+  be if you copy the whole ski-agent folder.
+
+  Shall I go on to step 5, the batch recap trigger?

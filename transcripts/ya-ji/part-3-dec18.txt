@@ -1,0 +1,174 @@
+ ▐▛███▛█   Claude Code v2.1.348
+▝▜██████▀  Opus 5.5 · Claude Pro
+ ▝▝   ▝▝   ~/…/assignment4/6650_GROUP_PROJECT
+
+❯ read the codebase now, and test results in ski-client/results, according to
+  the requirements in /Users/gina/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/As
+  signments/assignment4/assignment4.md, especially the ones on partB
+  deliverables, submission requirements, help me structure the partB report, be
+  concise and clear
+
+⏺ Bash(cd /Users/gina/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments…)
+  ⎿  # CS6650 Assignment 4: Optimization and an Agentic Feature (Group Assignmen
+     
+     ## Overview
+     
+     … +269 lines (ctrl+o to expand)
+
+⏺ Bash(cd ski-client/jmeter/results; ls; for d in concierge_*_1_*; do echo "=…)
+  ⎿  a3_baseline_20261215T175538Z
+     a3_baseline_20261215T180430Z
+     a3_baseline_20261215T181339Z
+     a3_first_20261215T174003Z
+     … +256 lines (ctrl+o to expand)
+
+⏺ Bash(cd /Users/gina/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments…)
+  ⎿  Exit code 1
+          234 report/Assignment4_report.md
+     1:# Assignment 4 Report
+     6:# PART A
+     … +63 lines (ctrl+o to expand)
+
+⏺ Bash(cd /Users/gina/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments…)
+  ⎿  tools/ski_api_client.py:28:MIN_USEFUL_TIMEOUT_S = 0.05
+     tools/ski_api_client.py:70:            if timeout < MIN_USEFUL_TIMEOUT_S:
+     concierge-service/app/memory/postgres_history.py:93:                timeout
+     concierge-service/app/memory/postgres_history.py:95:                stateme
+     … +10 lines (ctrl+o to expand)
+
+⏺ Bash(cd /Users/gina/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments…)
+  ⎿  3:Why a rate and not "N failures in a row": under the graded slow-model set
+     4:about 40% of the time; 5 failures in a row happen with probability 0.4**5
+     7:    CLOSED    -- failure rate >= threshold over the last `window` outcome
+     19:from dataclasses import dataclass
+     … +39 lines (ctrl+o to expand)
+
+⏺ Checking one config mismatch (job deadline 12 s in the outline vs 30 s in the
+  orchestrator), then I'll write the structure.
+
+⏺ Bash(cd /Users/gina/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments…)
+  ⎿  ski-agent/src/ski_agent/worker/concierge_adapter.py:113:                   
+     ski-agent/src/ski_agent/worker/concierge_adapter.py:117:def _tool_context(j
+
+⏺ Bash(cd /Users/gina/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments…)
+  ⎿  ski-agent/src/ski_agent/worker/job_processor.py:5:  3. SLA check      older
+     ski-agent/src/ski_agent/worker/job_processor.py:23:from ski_agent.shared.de
+     ski-agent/src/ski_agent/worker/job_processor.py:53:    def __init__(self, s
+     ski-agent/src/ski_agent/worker/job_processor.py:57:        self._sla_s = sl
+     … +4 lines (ctrl+o to expand)
+
+⏺ Bash(cd /Users/gina/Documents/Study/NEU/CSA/Term5_26Fall/CS6650/Assignments…)
+  ⎿  ski-model/mock_llm.py:28:    MOCK_LLM_TOOL_CALL_RATE       default 0.0    P
+     ski-model/mock_llm.py:72:    "tool_call_rate":    _env_float("MOCK_LLM_TOOL
+     ski-agent/src/ski_agent/shared/deadline.py:11:AGENT_SLA_S = 12.0
+
+⏺ I read the assignment, the agent code, the three concierge runs in `ski-
+  client/jmeter/results/` (there is no `ski-client/results` folder), and your
+  existing `report/PartB_outline.md`. The numbers in your outline match the run
+  summaries, and the config values I spot-checked match the code. Your outline
+  is complete, but it's too dense to drop into the report as is. Here's a
+  shorter structure that follows the grading rubric.
+
+  # Part B structure (about 4.5 pages; the whole PDF has a 10-page limit)
+
+  ## 6. Agent architecture and loop — 6 pts, ~1.25 pp
+  - **6.1 Figure B1: architecture diagram.** Start from `../ski-agent-flow-
+  ask.svg`. It needs to show:
+    - **Sync part:** Client → ski-server over WebSocket. The server checks the
+  request, rate-limits it, creates the job row in Postgres, puts it on RabbitMQ
+  `concierge.jobs`, and returns a `jobId`.
+    - **Async part:** the Python worker picks up the job and runs it (ask or
+  recap). LLM calls go through the shared Gateway to the Mock LLM. The tools are
+  Stats GET, Leaderboard GET and the pgvector search.
+    - **Return path:** the worker writes the final job state, and the result
+  goes back on the original connection.
+  - **6.2 Why async (one paragraph).** Seconds-long, unpredictable model calls
+  would tie up request threads. The queue frees those threads, and the worker's
+  limited concurrency (prefetch 8) caps the load on the model. The cost is a
+  queue wait, a state store and result routing.
+  - **6.3 Agent loop and context.** Walk through the "beat Sam" example.
+    - Limits: up to 4 LLM rounds and 6 tool calls per job. Tool calls in one
+  round run in parallel, and each result is matched back by `tool_call_id`.
+    - Retrieval: top 3 documents, filtered to the resort.
+    - Context limits: last 6 history messages, at most 2,000 characters per tool
+  result, and a total budget in characters. When over budget, the oldest turns
+  are dropped first.
+    - Cite `test_agent_loop.py` as a controlled test.
+  - **6.4 Recap and checks.** Facts are computed first and the LLM only adds the
+  narrative. Results are saved per skier and day (upsert), so a repeat request
+  skips the model. Cite `post_checks.md` (skier 101, 7 runs, 1,594 ft).
+
+  ## 7. Resilience — 8 pts, ~1.25 pp
+  One table with columns **risk → mechanism and settings → evidence**:
+
+  | Risk | Mechanism | Evidence |
+  |---|---|---|
+  | Slow calls | Timeouts: LLM 3 s, tools 2 s, job 12 s including queue time |
+  Slow run: 0 client timeouts (504) |
+  | Retry storms | 3 attempts, backoff 0.2→2 s ±50% jitter, honors `Retry-After`
+  on 429 | Limited run: 267 retries, all 595 questions answered |
+  | Model keeps failing | Breaker trips at ≥50% failures over the last 20 calls
+  (min 10), stays open 5 s, then lets one test call through. 429s don't count as
+  failures | Slow run: breaker closed/half-open/open 60/10.7/29.3% of samples;
+  357 `circuit_open` fallbacks |
+  | Fallback | Answer from stats only, with no narrative | Slow run: 593/595
+  answered, 61.3% of them degraded |
+  | Duplicate tool work | Reads only; same tool and arguments reused within a
+  job; recap upsert | `partB_selected_tests.txt` |
+
+  Figure B2: the Slow run's `breaker.png` and `jobs.png`, side by side with the
+  Healthy run's.
+
+  ## 8. Measurement and cost — 4 pts, ~1.5 pp
+  - **8.1 Setup.** JMeter with 90 WebSocket connections at 4 questions/s for 180
+  s, first 30 s not measured. Each run has 595 questions with the same question
+  set. The only change between runs is the Mock settings.
+  - **8.2 Table B1** (from `concierge_comparison.md`): p50/p95/p99, degraded and
+  error share, queue max/mean/end, queue wait p95, LLM calls and retries,
+  tokens, $/1K. Then **Figure B3** (`figures/partB_comparison.png`) for latency
+  and queue depth.
+  - **Key points:**
+    - **Slow run:** p95 is 4.9× healthy, the queue peaks at 32 and then drains
+  to 0.
+    - **Limited run:** p95 is 2.7× healthy and every question is answered.
+    - **All three runs:** every job finished, and the queue was empty at the
+  end.
+  - **8.3 Cost.**
+    - Per 1,000 questions: Healthy $0.815, Slow $0.312, Limited $0.785.
+    - Formula: (input tokens × 0.003 + output tokens × 0.015) / 1000.
+    - Fallback cuts cost because the model is skipped, but answers get worse.
+    - For recap, cost per 1,000 = (1 − hit rate) × full-miss cost. Present this
+  as a model, not a measurement: recap hit rate wasn't measured.
+
+  ## 9. Trade-offs and Week 13 scale — 2 pts, ~0.5 p
+  - Workers needed ≈ λS/ρ (λ = arrival rate, S = time per job, ρ = target
+  utilization).
+  - Three changes, each with its cost:
+    1. Autoscale workers on the age of the oldest queued job, with a global cap
+  on model concurrency and retries.
+    2. Separate queues for interactive asks and batch recaps.
+    3. A cache with an explicit freshness policy.
+  - Be honest about two gaps: there was no mixed-load run that measured the core
+  pipeline at the same time, and these results don't extend beyond 4
+  questions/s.
+  - You still need to fill in the actual Week 13 target from the course
+  material.
+
+  # Gaps to fix before the deadline (12/18 5 PM PST)
+  1. **AI_USAGE.md is missing.** It's worth 5 points and required for each
+  group.
+  2. **Screenshots.** The rubric asks for screenshots of the JMeter results and
+  the Mock LLM degradation runs. There are none yet, and the runs have no `.jtl`
+  files. At minimum, include screenshots of `jmeter.out`, `params.json` and the
+  generated PNGs, clearly labeled.
+  3. **The load tests never trigger a tool call.** The Mock's
+  `MOCK_LLM_TOOL_CALL_RATE` defaults to 0. Back up the 6-point "tool calls +
+  retrieval" claim with the controlled loop test plus one traced end-to-end run.
+  4. **No CPU or memory data for the concierge runs** (only Part A has it). Add
+  it if you can find it; don't reuse Part A graphs.
+  5. **Two easily confused numbers.** Report the Slow run's queue peak as 32
+  (from `status.csv`), not 34. Say degraded is 61.3% of all questions, not 61.6%
+  of answered ones.
+
+  Want me to replace `PartB_outline.md` with this shorter version, or draft §6–9
+  directly into `Assignment4_report.md`?
