@@ -12,6 +12,7 @@ Lift-ride tracking for ski resorts. Skiers' swipes enter through web servers, pa
 - `ski-agent/`: the Concierge and Recap worker (Python). It takes jobs from RabbitMQ, calls tools and the model, and stores the answer.
 - `ski-model/`: the model node: the course's mock LLM and its deploy scripts.
 - `ski-client/`: the laptop side: the load-generating client, the JMeter tests and run scripts (including the Concierge test), the load-test and monitoring scripts, and the saved results.
+  - JMeter tests: [`ski-client/jmeter/`](ski-client/jmeter/). `mixed.jmx` is the Part A swipe and stats load, and `concierge/concierge.jmx` and `concierge/post_checks.jmx` are the Part B Concierge load and post-load checks. The results of every run, one folder per run, are saved in [`ski-client/jmeter/results/`](ski-client/jmeter/results/).
 - `resources/`: shared data files, for example `lift_vertical.json`.
 - `report/`: the Assignment 4 report (Part A and Part B) and its figures.
 - `transcripts/`: each member's Claude Code conversations. [`AI_USAGE.md`](AI_USAGE.md) is each member's reflection on how they used AI.
